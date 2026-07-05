@@ -1,0 +1,31 @@
+#25 - Install QuickPost (social media scheduler) as a standalone service
+What & Why
+The user uploaded a CodeCanyon script, "QuickPost - Multiplatform Social Media Scheduler" (zip at attached_assets/codecanyon-tjiq9zru-quickpost-multiplatform-social-media-sched_1783285319987.zip). Inside: Files/application/ is a Laravel PHP application (composer.json, artisan, .env.example), Database/database.sql is a MySQL dump, and Documentation/index.html has the vendor's install instructions. This is a completely different tech stack from the rest of this monorepo (which is Node.js/TypeScript with a shared PostgreSQL database via Drizzle) — it must NOT be merged into the existing dashboard/api-server code. It should run as its own fully separate, self-contained artifact/service that the main dashboard will link out to (a follow-on task, tracked separately, will add a "Social" menu item that opens it in a new tab).
+The user confirmed: run it standalone, and if the install process prompts for an Envato purchase code / license activation, come back and ask them for it (they will provide one if prompted) rather than trying to bypass license checks.
+Done looks like
+The QuickPost Laravel app is extracted, its PHP dependencies installed (composer install), and it is registered as its own artifact with a unique preview path/port, running under a Replit workflow — reachable and loading its setup/login page in the preview pane.
+It has its own database. Since only PostgreSQL is set up in this environment today, either: (a) provision a MySQL runtime for it per the vendor's requirements (adding the mysql Replit module / nix package, since Laravel apps of this vintage are commonly written against MySQL-specific SQL and this is what the app ships (Database/database.sql is a MySQL dump) — check compatibility before assuming Postgres will work), or (b) if adapting to Postgres is clearly low-risk after inspecting the schema/dump, use Postgres instead via a separate database/schema (not the shared lib/db Drizzle schema — this app manages its own tables independently). Prefer whichever approach the vendor's documentation supports without heavy modification; note the choice and why in the completion summary.
+.env is configured for this environment: app key generated (php artisan key:generate), DB connection pointed at the provisioned database, APP_URL set to the Replit preview URL, migrations run (php artisan migrate) and Database/database.sql imported if that's the vendor-recommended install path (check Documentation/index.html for the exact steps — CodeCanyon Laravel scripts often want either a fresh migrate+seed OR importing the provided SQL dump, not both).
+If the installer/setup wizard requests an Envato purchase code, stop and ask the user for it via a clarifying question rather than trying to fake/bypass the check — they said they will supply one when prompted.
+The service survives a workflow restart (i.e. it's wired into a workflow command, not just started ad hoc in the shell).
+Out of scope
+Any changes to the existing dashboard/api-server codebase or shared lib/db schema.
+Adding the "Social" menu item in the dashboard nav (separate, dependent task).
+Deep integration/SSO between this app and the main dashboard beyond a plain external link — this is a standalone tool for now.
+Payment gateway configuration, production email/SMS setup, or any other optional integrations the script offers unless required just to get past initial setup.
+Steps
+Extract Files/ from the zip into a new location, e.g. artifacts/quickpost/ (treat as a new artifact directory per the artifacts skill — check that skill for how to register a non-Node "web" or generic service artifact with its own previewPath/port).
+Read Documentation/index.html (and any README inside Files/application/) for the vendor's official install steps and server requirements (PHP version, required extensions, DB type).
+Add a PHP runtime via the package-management skill/replit.nix, and add whichever database module is decided on in "Done looks like".
+Run composer install inside the app directory, copy .env.example to .env, generate an app key, set DB + APP_URL env values.
+Set up the database (migrate and/or import Database/database.sql per vendor docs) and run any required seeders.
+Create a workflow that serves the PHP app (e.g. php artisan serve --host 0.0.0.0 --port $PORT, or configure php -S against Files/index.php if that's how the vendor's raw Files/ structure expects to be served — check Files/.htaccess and Files/index.php to see whether it expects to be served from the Files/ root with application/ alongside it as in a typical shared-hosting CodeCanyon layout, not just from Files/application/).
+Register the new artifact (unique slug/previewPath) so it shows up in the workspace preview dropdown, per the artifacts skill.
+Open the preview and confirm the QuickPost installer/login page loads without fatal PHP errors. If a purchase-code/license prompt appears, pause and ask the user for the code via a clarifying question before continuing.
+Record the final reachable preview path/URL clearly in the completion summary — the dependent "Social" menu item task needs it.
+Relevant files
+attached_assets/codecanyon-tjiq9zru-quickpost-multiplatform-social-media-sched_1783285319987.zip
+.local/skills/artifacts/SKILL.md
+.local/skills/package-management/SKILL.md
+.replit, replit.nix
+
