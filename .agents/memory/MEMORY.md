@@ -1,0 +1,2 @@
+- [PHP built-in server + reverse proxy routing](php-builtin-server-base-path.md) — router.php can't `return false` for static files once you rewrite $uri for a BASE_PATH prefix; must serve the file manually.
+- [Legacy MySQL Laravel app on SQLite](mysql-to-sqlite-legacy-laravel.md) — vendor MySQL dumps as schema source, and MySQL-only SQL functions (MONTHNAME etc.) need PDO shims when running on SQLite.

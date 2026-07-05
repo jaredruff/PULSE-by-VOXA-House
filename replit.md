@@ -1,6 +1,6 @@
-# [Project name]
+# Artifacts Monorepo
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A pnpm monorepo hosting multiple independent artifacts (apps/services) behind a shared reverse proxy.
 
 ## Run & Operate
 
@@ -22,15 +22,17 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/api-server/` — main Node/Express/Postgres API
+- `artifacts/mockup-sandbox/` — canvas component preview server
+- `artifacts/quickpost/` — standalone vendor PHP/Laravel 12 app ("QuickPost - Multiplatform Social Media Scheduler"), served via `php -S` with a custom `router.php`. Own SQLite DB at `artifacts/quickpost/application/database/database.sqlite`, isolated from the main Postgres DB. Preview path `/quickpost`; admin panel at `/quickpost/admin` (default creds `admin`/`admin` — change before any real use).
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- QuickPost runs on SQLite instead of MySQL/MariaDB: a real MySQL server wasn't reliably startable in this sandbox, and the app's own migrations are incomplete (the real schema lives in a vendor-provided MySQL dump). Schema + seed data were converted from that dump; a few MySQL-only SQL functions (`MONTHNAME`, `MONTH`, `YEAR`, `DAYNAME`) are shimmed via SQLite PDO user-defined functions in `AppServiceProvider::boot()`.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- **QuickPost** (`/quickpost`) — a multi-platform social media post scheduler (vendor app), admin-only dashboard for now; not integrated with the main app's nav/SSO by design (scoped out of initial install).
 
 ## User preferences
 
