@@ -6,8 +6,21 @@
 $basePath = getenv('BASE_PATH') ?: '';
 $publicRoot = __DIR__;
 
-$uri = urldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+$rawUri = urldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
 
+// Symfony's Request::getBaseUrl() fails to strip the base path when the raw
+// request path is *exactly* the base path with no trailing slash (e.g.
+// "/quickpost" with SCRIPT_NAME "/quickpost/index.php") - it falls back to
+// treating the whole thing as PATH_INFO, which then 404s because no route
+// matches "/quickpost" itself (only "/"). Redirect to the trailing-slash
+// form so this always lands on the app's actual root route.
+if ($basePath !== '' && $rawUri === $basePath) {
+    $query = parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY);
+    header('Location: ' . $basePath . '/' . ($query ? '?' . $query : ''), true, 301);
+    exit;
+}
+
+$uri = $rawUri;
 if ($basePath !== '' && strpos($uri, $basePath) === 0) {
     $uri = substr($uri, strlen($basePath));
 }
