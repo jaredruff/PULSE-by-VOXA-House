@@ -113,7 +113,7 @@ class PostController extends Controller
         }
 
         $accounts = SocialAccount::active()->whereHas('platform', function ($query) use ($platform) {
-            $query->where('status', Status::ENABLE)->where('name', $platform);
+            $query->where('status', Status::ENABLE)->whereRaw('LOWER(name) = ?', [strtolower($platform)]);
         })->where('user_id', auth()->id())->get();
 
 

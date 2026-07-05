@@ -516,7 +516,7 @@ function platform($name)
 
 function checkPlanPlatform($platformName)
 {
-    $platform = Platform::where('name', $platformName)->first();
+    $platform = Platform::whereRaw('LOWER(name) = ?', [strtolower($platformName)])->first();
     if($platform){
         $user = auth()->user();
 

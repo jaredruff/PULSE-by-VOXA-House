@@ -13,4 +13,4 @@ PORT = "8000"
 BASE_PATH = "/quickpost"
 
 [services.development]
-run = "php -S 0.0.0.0:8000 -t . router.php"
+run = "sh -c '(sh scheduler.sh &) ; exec php -S 0.0.0.0:8000 -t . router.php'"

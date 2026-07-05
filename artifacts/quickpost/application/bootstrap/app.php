@@ -35,6 +35,14 @@ return Application::configure(basePath: dirname(__DIR__))
         }
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // The app always runs behind Replit's shared reverse proxy, which
+        // terminates TLS and forwards plain HTTP internally with
+        // X-Forwarded-Proto/Host headers set. Without trusting it, Laravel
+        // builds URLs (login form action, redirects) with scheme "http"
+        // even though the public page is "https", which browsers block as
+        // mixed content.
+        $middleware->trustProxies(at: '*');
+
         $middleware->group('web',[
             \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
             \Illuminate\Session\Middleware\StartSession::class,

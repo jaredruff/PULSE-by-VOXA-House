@@ -104,7 +104,7 @@ class CronController extends Controller
         $postSchedules = Post::with(['socialAccounts', 'user', 'socialAccounts.platform'])->where('is_schedule', Status::ENABLE)->where('schedule_time', '<=', now())->where('status', Status::POST_SCHEDULE)->take(30)->orderBy('schedule_time')->get();
 
         foreach ($postSchedules as $postSchedule) {
-            if ($postSchedule->status == Status::POST_PUBLISHED) {
+            if ($postSchedule->status == Status::POST_SCHEDULE) {
                 foreach ($postSchedule->socialAccounts as $account) {
                     $platform = $account->platform;
 
