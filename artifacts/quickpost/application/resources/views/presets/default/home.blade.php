@@ -15,6 +15,12 @@
     </div>
     <div class="container">
         <div class="hero__editorial__content">
+            <ul class="hero__editorial__social">
+                <li><a href="#" target="_blank" aria-label="TikTok"><img src="{{ asset('assets/images/frontend/social/tiktok.png') }}" alt="TikTok"></a></li>
+                <li><a href="#" target="_blank" aria-label="Instagram"><img src="{{ asset('assets/images/frontend/social/instagram.png') }}" alt="Instagram"></a></li>
+                <li><a href="#" target="_blank" aria-label="X"><img src="{{ asset('assets/images/frontend/social/x.png') }}" alt="X"></a></li>
+                <li><a href="#" target="_blank" aria-label="Facebook"><img src="{{ asset('assets/images/frontend/social/facebook.png') }}" alt="Facebook"></a></li>
+            </ul>
             <span class="hero__editorial__eyebrow">{{ __($bannerContent->data_values->title ?? 'Voxa House') }}</span>
             <h1>{!! __($bannerContent->data_values->heading) !!}</h1>
             <p>{{ __($bannerContent->data_values->subheading) }}</p>

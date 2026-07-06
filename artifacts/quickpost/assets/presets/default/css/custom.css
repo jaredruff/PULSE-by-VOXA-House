@@ -82,6 +82,57 @@
     }
 }
 
+.hero__editorial__social {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 26px;
+}
+
+.hero__editorial__social li a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid hsl(0 0% 100% / 0.35);
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero__editorial__social li a:hover,
+.hero__editorial__social li a:focus,
+.hero__editorial__social li a:focus-visible {
+    border-color: hsl(var(--base));
+    background-color: hsl(0 0% 100% / 0.08);
+    transform: translateY(-2px);
+}
+
+.hero__editorial__social li a img {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+}
+
+@media screen and (max-width: 575px) {
+    .hero__editorial__social {
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .hero__editorial__social li a {
+        width: 28px;
+        height: 28px;
+    }
+
+    .hero__editorial__social li a img {
+        width: 12px;
+        height: 12px;
+    }
+}
+
 .hero__editorial__eyebrow {
     display: inline-block;
     font-family: var(--heading-font);
