@@ -69,7 +69,7 @@
                         </ul>
                     </div>
                     <div class="header__logo header__logo--center">
-                        <a href="{{ route('home') }}"><img class="pt-[3px] pb-[3px] pl-[0px] pr-[0px]" src="{{ siteLogo() }}" alt="@lang('Logo')"></a>
+                        <a href="{{ route('home') }}"><img class="pt-[3px] pb-[3px] pl-[28px] pr-[28px]" src="{{ siteLogo() }}" alt="@lang('Logo')"></a>
                     </div>
                     <div class="header__pulse">
                         <img class="header__pulse__word pt-[0px] pb-[0px] ml-[26px] mr-[26px]" src="{{ asset('assets/images/frontend/brand/pulse-wordmark.png') }}" alt="@lang('Pulse')">
