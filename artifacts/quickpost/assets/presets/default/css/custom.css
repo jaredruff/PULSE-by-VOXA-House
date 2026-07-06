@@ -746,3 +746,13 @@
     }
 }
 
+/* -------------------- Utility spacing classes (element style editor) -------------------- */
+.pt-\[0px\] { padding-top: 0px; }
+.pb-\[0px\] { padding-bottom: 0px; }
+.pl-\[0px\] { padding-left: 0px; }
+.pr-\[0px\] { padding-right: 0px; }
+.ml-\[26px\] { margin-left: 26px; }
+.mr-\[26px\] { margin-right: 26px; }
+.pt-\[3px\] { padding-top: 3px; }
+.pb-\[3px\] { padding-bottom: 3px; }
+
