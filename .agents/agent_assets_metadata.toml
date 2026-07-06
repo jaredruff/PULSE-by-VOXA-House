@@ -6,3 +6,9 @@ id = "bhnG2dnRlMwU0NItvcv9P"
 uri = "file://attached_assets/generated_images/voxa_house_hero.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "kqTPEAAzjJJICmV8N3VPX"
+uri = "file://attached_assets/social_icons/snapchat_gold.png"
+type = "image"
+title = "generated_image"
