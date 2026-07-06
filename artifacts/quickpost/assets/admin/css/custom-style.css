@@ -83,6 +83,37 @@ p, span, li, label, .label--text {
   background: hsl(var(--primary) / 0.12) !important;
 }
 
+/* Vendor CSS sets color directly on .menu-title/.menu-icon (child spans/icons),
+   which wins over the parent link color even with !important since it's a
+   more specific, non-inherited declaration on the element itself. Override
+   explicitly so inactive sidebar items stay light on the dark background. */
+.sidebar__menu .menu-title,
+.sidebar__menu .menu-icon,
+.sidebar__menu-header {
+  color: #cfc8b8 !important;
+}
+
+.sidebar__menu .sidebar-submenu .sidebar-menu-item a .menu-icon {
+  color: #a89f8d !important;
+}
+
+.sidebar__menu .sidebar-menu-item.active > a .menu-title,
+.sidebar__menu .sidebar-menu-item.active > a .menu-icon,
+.sidebar__menu .sidebar-menu-item .side-menu--open .menu-title,
+.sidebar__menu .sidebar-menu-item .side-menu--open .menu-icon,
+.sidebar__menu .sidebar-menu-item > a:hover .menu-title,
+.sidebar__menu .sidebar-menu-item > a:hover .menu-icon,
+.sidebar__menu .sidebar-submenu .sidebar-menu-item.active a .menu-title,
+.sidebar__menu .sidebar-submenu .sidebar-menu-item.active a .menu-icon,
+.sidebar__menu .sidebar-submenu .sidebar-menu-item a:hover .menu-title,
+.sidebar__menu .sidebar-submenu .sidebar-menu-item a:hover .menu-icon {
+  color: hsl(var(--primary)) !important;
+}
+
+.sidebar .admin__version {
+  color: #8a8272 !important;
+}
+
 /* ---- topnav / header ---- */
 .navbar-wrapper {
   background-color: #0b0b0a !important;
