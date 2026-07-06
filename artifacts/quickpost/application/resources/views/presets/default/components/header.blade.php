@@ -65,7 +65,7 @@
 
 
 <!-- ==================== Header Start Here ==================== -->
-<header class="header__area">
+<header class="header__area @if(request()->routeIs('home')) header__area--transparent @endif">
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
