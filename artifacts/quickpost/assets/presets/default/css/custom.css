@@ -1,1 +1,225 @@
 /* Write your css codes here  */
+
+/* ==========================================================
+   Voxa House — High-Fashion Hero Redesign
+   Overrides only the hero/header section; rest of the site
+   keeps its existing look.
+   ========================================================== */
+
+.hero__area {
+    padding-top: 0;
+    padding-bottom: 0;
+    background-color: #0a0a0a;
+    background-image:
+        radial-gradient(circle at 18% 20%, hsl(var(--base) / 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, hsl(var(--base) / 0.10) 0%, transparent 50%);
+    overflow: hidden;
+    position: relative;
+}
+
+.hero__area::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(hsl(0 0% 100% / 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, hsl(0 0% 100% / 0.035) 1px, transparent 1px);
+    background-size: 42px 42px;
+    -webkit-mask-image: radial-gradient(circle at 30% 35%, #000 0%, transparent 65%);
+    mask-image: radial-gradient(circle at 30% 35%, #000 0%, transparent 65%);
+}
+
+.hero__wrap {
+    border-right: 1px solid hsl(0 0% 100% / 0.08);
+    border-left: 1px solid hsl(0 0% 100% / 0.08);
+    padding: 150px 40px 110px 40px;
+}
+
+@media screen and (max-width: 991px) {
+    .hero__wrap {
+        padding: 110px 24px 70px 24px;
+    }
+}
+
+@media screen and (max-width: 575px) {
+    .hero__wrap {
+        padding: 80px 16px 40px 16px;
+    }
+}
+
+.hero__line {
+    opacity: 0.12;
+    filter: invert(1) brightness(1.8);
+}
+
+.hero__main {
+    max-width: 580px;
+}
+
+/* -------------------- Social platform row -------------------- */
+.platform {
+    gap: 22px;
+    margin-bottom: 32px;
+}
+
+.platform__img {
+    gap: 0;
+}
+
+.platform__img span {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background-color: #0a0a0a;
+    border: 2px solid hsl(var(--base) / 0.55);
+    box-shadow: 0 6px 18px hsl(0 0% 0% / 0.45);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.platform__img span:hover {
+    transform: translateY(-4px) scale(1.06);
+    border-color: hsl(var(--base));
+    box-shadow: 0 10px 24px hsl(var(--base) / 0.35);
+    z-index: 5;
+}
+
+.platform__img span:not(:first-child) {
+    margin-left: -14px;
+}
+
+.platform__img span img {
+    padding: 0;
+}
+
+.platform p {
+    font-family: var(--heading-font);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 13px;
+    color: hsl(0 0% 92%);
+}
+
+@media screen and (max-width: 1199px) {
+    .platform p {
+        font-size: 12px;
+    }
+}
+
+/* -------------------- Heading / copy -------------------- */
+.hero__content h1 {
+    font-family: var(--heading-font);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 1.04;
+    font-size: 64px;
+    color: hsl(0 0% 97%) !important;
+    margin-bottom: 28px;
+}
+
+.hero__content h1::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 3px;
+    margin-top: 26px;
+    background: hsl(var(--base));
+}
+
+@media screen and (max-width: 1199px) {
+    .hero__content h1 {
+        font-size: 46px;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .hero__content h1 {
+        font-size: 34px;
+        margin-bottom: 18px;
+    }
+
+    .hero__content h1::after {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+.hero__content p {
+    color: hsl(0 0% 78%) !important;
+    font-size: 19px;
+    font-weight: 400;
+    max-width: 460px;
+    line-height: 1.7;
+}
+
+@media screen and (max-width: 575px) {
+    .hero__content p {
+        max-width: none;
+        margin-inline: auto;
+    }
+}
+
+/* -------------------- CTA buttons -------------------- */
+.hero__btn {
+    margin-top: 48px;
+}
+
+.hero__btn .btn {
+    padding: 22px 40px;
+    border-radius: 2px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    font-size: 13px;
+}
+
+.hero__btn .btn--base {
+    background-color: hsl(var(--base)) !important;
+    color: #0a0a0a !important;
+    border: 1px solid hsl(var(--base)) !important;
+}
+
+.hero__btn .btn--base:hover,
+.hero__btn .btn--base:focus,
+.hero__btn .btn--base:focus-visible {
+    background-color: transparent !important;
+    color: hsl(var(--base)) !important;
+    border-color: hsl(var(--base)) !important;
+}
+
+.hero__btn .btn--white {
+    background-color: transparent !important;
+    color: hsl(0 0% 97%) !important;
+    border: 1px solid hsl(0 0% 100% / 0.35) !important;
+}
+
+.hero__btn .btn--white:hover,
+.hero__btn .btn--white:focus,
+.hero__btn .btn--white:focus-visible {
+    background-color: hsl(0 0% 100% / 0.08) !important;
+    border-color: hsl(0 0% 100%) !important;
+    color: hsl(0 0% 100%) !important;
+}
+
+/* -------------------- Right-side visual -------------------- */
+.hero__ripple .ripple__inner {
+    --loader-background: linear-gradient(0deg, hsl(var(--base) / 0.16) 0%, hsl(var(--base) / 0.16) 100%);
+}
+
+.hero__ripple .ripple__inner .hero__sp {
+    border: 1px solid hsl(var(--base) / 0.25);
+    box-shadow: none;
+}
+
+.hero__ripple .ripple__inner .hero__logo {
+    background-color: #0a0a0a;
+    border: 2px solid hsl(var(--base));
+    border-radius: 50%;
+    padding: 18px;
+    box-shadow: 0 0 40px hsl(var(--base) / 0.35);
+}
+
+.hero__img__single img {
+    border-radius: 12px;
+    box-shadow: 0 20px 45px hsl(0 0% 0% / 0.55);
+}
