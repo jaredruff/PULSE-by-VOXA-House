@@ -25,7 +25,6 @@
             </ul>
             <span class="hero__editorial__eyebrow">{{ __($bannerContent->data_values->title ?? 'Voxa House') }}</span>
             <h1>{!! __($bannerContent->data_values->heading) !!}</h1>
-            <p>{{ __($bannerContent->data_values->subheading) }}</p>
             <div class="hero__btn">
                 <a href="{{ url($bannerContent->data_values->primary_button_url)}}" class="btn btn--base">{{ __($bannerContent->data_values->primary_button_text) }}</a>
                 <a href="{{ url($bannerContent->data_values->secondary_button_url)}}" class="btn btn--white">{{ __($bannerContent->data_values->secondary_button_text) }}</a>
