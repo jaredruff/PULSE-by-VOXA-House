@@ -29,10 +29,11 @@ A pnpm monorepo hosting multiple independent artifacts (apps/services) behind a 
 ## Architecture decisions
 
 - QuickPost runs on SQLite instead of MySQL/MariaDB: a real MySQL server wasn't reliably startable in this sandbox, and the app's own migrations are incomplete (the real schema lives in a vendor-provided MySQL dump). Schema + seed data were converted from that dump; a few MySQL-only SQL functions (`MONTHNAME`, `MONTH`, `YEAR`, `DAYNAME`) are shimmed via SQLite PDO user-defined functions in `AppServiceProvider::boot()`.
+- QuickPost's admin panel theme is hardcoded in the vendor's 9500-line `assets/admin/css/admin.css` (not driven by the `general_settings.base_color`/`secondary_color` DB fields — those only affect the public-facing preset pages). The Voxa House dark rebrand was applied as an override layer instead of editing the vendor file: `assets/admin/css/custom-style.css` (loaded last, previously empty — intended vendor override point) holds the dark-theme rules, and `assets/admin/css/auth.css` (login-page-only stylesheet, loaded via `@push('style')` after custom-style.css) was edited directly for the login screen. Logo/favicon are generated PNGs (PHP GD + DejaVu Serif) at `assets/images/general/{logo,logo_white,favicon}.png`, sized to the vendor's expected 458x96 / 128x128.
 
 ## Product
 
-- **QuickPost** (`/quickpost`) — a multi-platform social media post scheduler (vendor app), admin-only dashboard for now; not integrated with the main app's nav/SSO by design (scoped out of initial install).
+- **QuickPost** (`/quickpost`) — a multi-platform social media post scheduler (vendor app), admin-only dashboard for now; not integrated with the main app's nav/SSO by design (scoped out of initial install). Rebranded as "Voxa House" — a black-background, cream-text, warm-gold-accent editorial admin theme (matching voxahouse.com). `general_settings.site_name` in the DB drives the displayed name; the dark color theme itself is CSS-only (see Architecture decisions below), not DB-driven.
 
 ## User preferences
 

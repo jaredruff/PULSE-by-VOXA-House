@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Voxa House — dark editorial theme override
+   Black background, cream/off-white text, warm gold accent.
+   Loaded after admin.css, so these rules win the cascade.
+   ========================================================================== */
+
+:root {
+  --primary-h: 38;
+  --primary-s: 55%;
+  --primary-l: 52%;
+
+  --secondary-h: 30;
+  --secondary-s: 6%;
+  --secondary-l: 62%;
+
+  --body-bg: #0b0b0a;
+  --heading-color: 42 33% 92%;
+}
+
+body {
+  background-color: #0b0b0a !important;
+  color: #d9d3c7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #f2ebdc !important;
+  letter-spacing: 0.02em;
+}
+
+a {
+  color: hsl(var(--primary));
+}
+
+p, span, li, label, .label--text {
+  color: #cfc8b8;
+}
+
+::selection {
+  background: hsl(var(--primary) / 0.35);
+  color: #f2ebdc;
+}
+
+/* ---- surfaces: cards / panels ---- */
+.bg--white,
+.bg--gray,
+.card {
+  background-color: #141311 !important;
+  color: #d9d3c7;
+  border: 1px solid rgba(242, 235, 220, 0.08);
+}
+
+.card-header {
+  border-bottom: 1px solid rgba(242, 235, 220, 0.1) !important;
+}
+
+.box--shadow1 {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* ---- sidebar ---- */
+.sidebar {
+  background: #0b0b0a !important;
+  border-right: 1px solid rgba(201, 162, 92, 0.18);
+}
+
+.sidebar__logo .sidebar__main-logo img {
+  filter: none;
+}
+
+.sidebar .nav-link,
+.sidebar a {
+  color: #cfc8b8 !important;
+}
+
+.sidebar .nav-link.active,
+.sidebar .nav-link:hover,
+.sidebar a.active,
+.sidebar a:hover {
+  color: hsl(var(--primary)) !important;
+}
+
+.sidebar .nav-link.active {
+  background: hsl(var(--primary) / 0.12) !important;
+}
+
+/* ---- topnav / header ---- */
+.navbar-wrapper {
+  background-color: #0b0b0a !important;
+  border-bottom: 1px solid rgba(242, 235, 220, 0.08);
+  box-shadow: none !important;
+}
+
+.breadcrumb-wrapper {
+  background-color: transparent !important;
+}
+
+/* ---- forms ---- */
+.form-control,
+select.form-control,
+.form-select {
+  background-color: #16150f !important;
+  border: 1px solid rgba(242, 235, 220, 0.14) !important;
+  color: #f2ebdc !important;
+}
+
+.form-control::placeholder {
+  color: rgba(217, 211, 199, 0.45);
+}
+
+.form-control:focus,
+select.form-control:focus {
+  border-color: hsl(var(--primary)) !important;
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.15) !important;
+}
+
+/* ---- buttons ---- */
+.btn--primary {
+  background-color: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
+  color: #0b0b0a !important;
+  font-weight: 600;
+}
+
+.btn--primary:hover {
+  background-color: hsl(var(--primary) / 0.85) !important;
+  border-color: hsl(var(--primary) / 0.85) !important;
+  color: #0b0b0a !important;
+}
+
+/* ---- tables ---- */
+.table {
+  color: #d9d3c7;
+}
+
+.table th {
+  color: #f2ebdc;
+  background-color: #141311;
+  border-bottom: 1px solid rgba(242, 235, 220, 0.12) !important;
+}
+
+.table td {
+  border-bottom: 1px solid rgba(242, 235, 220, 0.06) !important;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(201, 162, 92, 0.06);
+}
+
+/* ---- dropdowns / menus ---- */
+.dropdown-menu {
+  background-color: #141311 !important;
+  border: 1px solid rgba(242, 235, 220, 0.1) !important;
+}
+
+.dropdown-menu .dropdown-item {
+  color: #d9d3c7;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: hsl(var(--primary) / 0.12) !important;
+  color: #f2ebdc;
+}
+
+/* ---- modals ---- */
+.modal-content {
+  background-color: #141311 !important;
+  color: #d9d3c7;
+}
+
+/* ---- scrollbar ---- */
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.4);
+}

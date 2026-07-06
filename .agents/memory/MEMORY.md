@@ -1,3 +1,4 @@
 - [PHP built-in server + reverse proxy routing](php-builtin-server-base-path.md) — router.php can't `return false` for static files once you rewrite $uri for a BASE_PATH prefix; must serve the file manually.
 - [Legacy MySQL Laravel app on SQLite](mysql-to-sqlite-legacy-laravel.md) — vendor MySQL dumps as schema source, and MySQL-only SQL functions (MONTHNAME etc.) need PDO shims when running on SQLite.
 - [Laravel behind Replit's reverse proxy](laravel-behind-reverse-proxy.md) — Laravel 11+ needs explicit `trustProxies()` in bootstrap/app.php or it generates mixed-content http:// URLs behind the https proxy.
+- [Theming vendor admin panels without editing the vendor stylesheet](vendor-admin-theme-overrides.md) — use the vendor's own (often empty) override stylesheet loaded last; watch for later-loading page-specific pushes; check CRLF before editing vendor CSS directly.

@@ -5,14 +5,15 @@ body {
   background-size: cover;
   background-repeat: no-repeat;
   position: relative;
-  background-color: #e9ebf1;
+  background-color: #0b0b0a;
 }
 
 .login--logo {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background-color: hsl(var(--primary) / .1);
+  background-color: hsl(var(--primary) / .12);
+  border: 1px solid hsl(var(--primary) / .35);
   margin-bottom: 16px;
   display: flex;
   justify-content: center;
@@ -38,7 +39,7 @@ body {
 
 .login {
   width: 380px;
-  background: #fff;
+  background: #141311;
   padding: 38px 30px;
   box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
   border-radius: 20px;
@@ -59,7 +60,7 @@ body {
     line-height: 40px;
     font-weight: 700;
     text-align: center;
-    color: hsl(var(--black));
+    color: #f2ebdc;
     margin-bottom: 10px;
 }
 
@@ -68,7 +69,7 @@ body {
 }
 
 .login__header p {
-  color: hsl(0deg, 2%, 49%);
+  color: #a89f8d;
   text-align: center;
   font-size: 16px;
   margin-bottom: 10px;
@@ -88,11 +89,12 @@ body {
   width: 100%;
   display: inline-block;
   margin: 8px 0 0px 0;
-  border: 1px solid #ddd;
+  border: 1px solid rgba(242, 235, 220, 0.18);
   border-radius: 8px;
   padding: 10px 15px;
   padding-right: 60px;
   background-color: transparent;
+  color: #f2ebdc;
 }
 
 .login__body .field .show-pass {
@@ -103,7 +105,7 @@ body {
 }
 
 .remember {
-  color: #3f3f3f;
+  color: #cfc8b8;
   font-weight: 600;
 }
 
@@ -114,7 +116,7 @@ body {
 }
 
 label {
-  color: #3f3f3f;
+  color: #cfc8b8;
   margin-bottom: 0 !important;
   font-weight: 600;
   font-size: 16px;
@@ -128,7 +130,7 @@ label {
 }
 
 .login__footer .remember_wrapper span {
-  color: rgba(29, 29, 29, 0.6509803922);
+  color: rgba(217, 211, 199, 0.65);
 }
 
 .login__footer a {
@@ -150,12 +152,12 @@ label {
   padding: 10px 15px;
   font-size: 17px;
   background: hsl(var(--primary));
-  color: #fff;
+  color: #0b0b0a;
 }
 
 .sign-in:hover {
   background: hsl(var(--primary) / 0.8);
-  color: #fff;
+  color: #0b0b0a;
   transition: 0.3s ease-in-out;
   border: 1px solid transparent;
 }
@@ -172,7 +174,7 @@ input:-webkit-autofill,
 textarea:-webkit-autofill,
 select:-webkit-autofill {
   -webkit-box-shadow: 0 0 0px 1000px transparent inset;
-  -webkit-text-fill-color: hsl(var(--black)) !important;
+  -webkit-text-fill-color: #f2ebdc !important;
 }
 
 .form--check {
@@ -185,7 +187,7 @@ select:-webkit-autofill {
     border-radius: 5px;
     width: 18px;
     height: 18px;
-    border: 1px solid #ddd;
+    border: 1px solid rgba(242, 235, 220, 0.18);
     margin-top: 0px;
 
     &:checked {
@@ -213,7 +215,7 @@ select:-webkit-autofill {
 
   .form-check-label {
     padding-left: 8px;
-    color: hsl(var(--black) / 0.7);
+    color: #cfc8b8;
     font-size: 16px;
     font-weight: 600;
     line-height: 29px;
