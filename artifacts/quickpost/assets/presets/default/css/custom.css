@@ -503,16 +503,26 @@
     }
 
     .key__feature__single img {
-        width: 76px;
-        height: 76px;
+        width: 60px;
+        height: 60px;
         flex: 0 0 auto;
         margin-bottom: 0;
         object-fit: cover;
         border-radius: 12px;
     }
 
+    .key__feature__single__text {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
     .key__feature__single__text h4 {
         margin-bottom: 4px;
+        font-size: 15px;
+        line-height: 1.3;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     /* -------------------- Pricing card header: icon beside title -------------------- */
@@ -540,6 +550,12 @@
         margin-bottom: 0;
     }
 
+    .pricing__topbar__text h5 {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
     .pricing__topbar h3 {
         flex: 0 0 100%;
         margin-top: 8px;
@@ -558,9 +574,20 @@
         flex: 0 0 auto;
     }
 
+    .feature__single__text {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
     .feature__single__text h5,
     .feature__single__text p {
         margin-bottom: 0;
+    }
+
+    .feature__single__text h5 {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     /* -------------------- General mobile-first spacing/typography pass -------------------- */
