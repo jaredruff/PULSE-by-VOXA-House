@@ -187,7 +187,7 @@
 }
 
 .header__area .header__main {
-    padding: 22px 40px;
+    padding: 26px 40px;
     border: none;
 }
 
@@ -207,9 +207,9 @@
 
 .header__area .header__menu ul li a {
     color: hsl(0 0% 90%);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
 }
 
@@ -220,6 +220,70 @@
 
 .header__area .header__widgets {
     gap: 22px;
+}
+
+/* -------------------- Minimal split layout: nav | centered logo | nav + icons -------------------- */
+.header__main--split {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+}
+
+.header__main--split .header__menu--left,
+.header__main--split .header__menu--right {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.header__main--split .header__menu--left ul {
+    justify-content: flex-end;
+}
+
+.header__main--split .header__menu--right ul {
+    justify-content: flex-start;
+}
+
+.header__logo--center {
+    flex: 0 0 auto;
+    text-align: center;
+}
+
+.header__logo--center a img {
+    max-width: 100px;
+}
+
+.header__widgets--split {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: flex-end;
+    gap: 18px;
+}
+
+@media screen and (max-width: 1199px) {
+    .header__main--split {
+        gap: 24px;
+    }
+
+    .header__main--split .header__menu--left ul,
+    .header__main--split .header__menu--right ul {
+        gap: 18px;
+    }
+}
+
+@media screen and (max-width: 991px) {
+    .header__main--split .header__menu--left,
+    .header__main--split .header__menu--right {
+        display: none;
+    }
+
+    .header__main--split {
+        justify-content: space-between;
+    }
+
+    .header__widgets--split {
+        flex: 0 0 auto;
+    }
 }
 
 .header__social {

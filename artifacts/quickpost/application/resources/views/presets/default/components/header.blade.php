@@ -65,32 +65,51 @@
 
 
 <!-- ==================== Header Start Here ==================== -->
-<header class="header__area @if(request()->routeIs('home')) header__area--transparent @endif">
+@php
+    $pagesList = $pages ? collect($pages)->values() : collect();
+    $splitAt = (int) ceil($pagesList->count() / 2);
+    $pagesLeft = $pagesList->slice(0, $splitAt);
+    $pagesRight = $pagesList->slice($splitAt);
+@endphp
+<header class="header__area header__area--split @if(request()->routeIs('home')) header__area--transparent @endif">
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
-                <div class="header__main">
-                    <div class="header__logo">
-                        <a href="{{ route('home') }}"><img src="{{ siteLogo() }}" alt="@lang('Logo')"></a>
-                    </div>
-                    <div class="header__menu">
+                <div class="header__main header__main--split">
+                    <div class="header__menu header__menu--left">
                         <ul>
-                            @if($pages)
-                                @foreach($pages as $k => $data)
-                                    @if($data->link_type == 2)
-                                        <li>
-                                            <a href="{{ $data->url ?? '' }}" target="_blank">{{__($data->title)}}</a>
-                                        </li>
-                                    @else
-                                        <li>
-                                            <a href="{{route('pages',[$data->url])}}" class="{{ route('pages',[$data->url]) == url()->current() ? 'active' : null }}">{{__($data->title)}}</a>
-                                        </li>
-                                    @endif
-                                @endforeach
-                            @endif
+                            @foreach($pagesLeft as $data)
+                                @if($data->link_type == 2)
+                                    <li>
+                                        <a href="{{ $data->url ?? '' }}" target="_blank">{{__($data->title)}}</a>
+                                    </li>
+                                @else
+                                    <li>
+                                        <a href="{{route('pages',[$data->url])}}" class="{{ route('pages',[$data->url]) == url()->current() ? 'active' : null }}">{{__($data->title)}}</a>
+                                    </li>
+                                @endif
+                            @endforeach
                         </ul>
                     </div>
-                    <div class="header__widgets">
+                    <div class="header__logo header__logo--center">
+                        <a href="{{ route('home') }}"><img src="{{ siteLogo() }}" alt="@lang('Logo')"></a>
+                    </div>
+                    <div class="header__menu header__menu--right">
+                        <ul>
+                            @foreach($pagesRight as $data)
+                                @if($data->link_type == 2)
+                                    <li>
+                                        <a href="{{ $data->url ?? '' }}" target="_blank">{{__($data->title)}}</a>
+                                    </li>
+                                @else
+                                    <li>
+                                        <a href="{{route('pages',[$data->url])}}" class="{{ route('pages',[$data->url]) == url()->current() ? 'active' : null }}">{{__($data->title)}}</a>
+                                    </li>
+                                @endif
+                            @endforeach
+                        </ul>
+                    </div>
+                    <div class="header__widgets header__widgets--split">
                         <ul class="header__social">
                             <li><a href="#" target="_blank" aria-label="Instagram"><img src="{{ asset('assets/images/frontend/social/instagram.png') }}" alt="Instagram"></a></li>
                             <li><a href="#" target="_blank" aria-label="X"><img src="{{ asset('assets/images/frontend/social/x.png') }}" alt="X"></a></li>
@@ -99,23 +118,6 @@
                             <li><a href="#" target="_blank" aria-label="Facebook"><img src="{{ asset('assets/images/frontend/social/facebook.png') }}" alt="Facebook"></a></li>
                             <li><a href="#" target="_blank" aria-label="YouTube"><img src="{{ asset('assets/images/frontend/social/youtube.png') }}" alt="YouTube"></a></li>
                         </ul>
-                        <div class="dropdown header__lang">
-                            <div role="button" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                <div class="language__item">
-                                    <img src="{{ getImage(getFilePath('language') . '/' . $selectedLang->image) }}" alt="@lang('Flag')">
-                                </div>
-                            </div>
-                            <ul class="dropdown-menu">
-                                @foreach ($language as $item)
-                                <li class="langSel" data-value="{{ $item->code }}">
-                                    <div class="language__item dropdown-item">
-                                        <img src="{{ getImage(getFilePath('language') . '/' . $item->image) }}" alt="@lang('Flag')">
-                                        <p>{{ __($item->name) }}</p>
-                                    </div>
-                                </li>
-                                @endforeach
-                            </ul>
-                        </div>
                         <div class="header__login">
                             @guest
                                 <a href="{{ route('user.login') }}"><i class="fa-regular fa-user"></i></a>
