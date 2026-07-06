@@ -1,0 +1,29 @@
+#19 - Rebrand SEO/meta content to PULSE by Voxa House
+What & Why
+The public-facing site still has "QuickPost" hardcoded into SEO/meta content and several page texts, even though the visible branding was already changed to Voxa House. The user wants all "QuickPost" references in meta tags and header/page content replaced with "PULSE by Voxa House" (the product name), plus general SEO improvements so the service is easier to find in search results for its actual niche (social media scheduling/automation).
+
+Done looks like
+Page <title>, meta description/keywords, Open Graph (og:title, og:description), Twitter card, and Apple/Google meta tags no longer mention "QuickPost" anywhere — they reflect "PULSE by Voxa House" and its actual social-media-scheduling positioning.
+Other user-facing text that currently says "QuickPost" (policy pages, contact us page, login/register/auth pages, cookie consent banner) is updated to "PULSE by Voxa House" or "PULSE" as contextually appropriate.
+SEO keywords/description are rewritten to be accurate and effective for discoverability (relevant social-media-scheduling/automation search terms), not just a find-and-replace of the brand name.
+APP_NAME env var and any Laravel config fallback that surfaces the app name update to reflect the new brand, without breaking internal system references that depend on it (e.g. internal system['name'] = 'quickpost' used for licensing/system checks — do not touch functional/internal identifiers, only user-facing copy).
+email_from/sms_from sender identity fields in settings are reviewed and updated to match the new brand where they are user-visible (e.g. outgoing email "from name", SMS sender ID).
+No functional regressions: emails still send, SMS still send, login/auth pages still work, contact form still works.
+Out of scope
+Any visual/CSS redesign (already done in prior work).
+Changing the underlying domain, favicon, or logo image assets.
+Renaming internal code identifiers, table names, or the internal system['name'] value used for licensing/system checks.
+Steps
+Update SEO/meta content — Replace "QuickPost" in the SEO data record (title, description, keywords, social title/description) with "PULSE by Voxa House" branding, and rewrite the description/keywords to be genuinely effective for the product's real category (social media scheduling/automation) rather than a literal find-and-replace.
+Update remaining page copy — Replace "QuickPost" mentions in policy pages, contact-us page, authentication pages, and the cookie consent text with the new brand name, keeping the surrounding sentence structure natural.
+Update app-level naming — Change the env/config app name and any user-visible sender identity (email "from" name, SMS sender ID) to the new brand, while leaving internal-only identifiers (e.g. license/system check keys) untouched.
+Verify — Confirm rendered page <title>, meta tags, and OG tags on the homepage (and at least one other page) show the new branding, and that email/SMS sending and login/contact flows still function after the config change.
+Relevant files
+artifacts/quickpost/application/resources/views/includes/seo.blade.php
+artifacts/quickpost/application/app/Http/Controllers/Admin/FrontendController.php:44,53,137-138
+artifacts/quickpost/application/app/Providers/AppServiceProvider.php:119
+artifacts/quickpost/application/.env
+artifacts/quickpost/application/config/app.php:19
+artifacts/quickpost/application/app/Http/Helpers/helpers.php:49,448,456
+Database: frontends table rows with data_keys = seo.data, cookie.data, policy_pages.element, contact_us.element, authentication.element
+Database: general_settings table, site_name/email_from/sms_from columns
