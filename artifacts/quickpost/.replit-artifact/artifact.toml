@@ -14,3 +14,15 @@ BASE_PATH = "/quickpost"
 
 [services.development]
 run = "sh -c '(sh scheduler.sh &) ; exec php -S 0.0.0.0:8000 -t . router.php'"
+
+[services.production]
+
+[services.production.build]
+args = ["sh", "-c", "cd artifacts/quickpost/application && composer install --no-dev --optimize-autoloader --no-interaction"]
+
+[services.production.run]
+args = ["sh", "artifacts/quickpost/entrypoint-production.sh"]
+
+[services.production.run.env]
+PORT = "8000"
+BASE_PATH = "/quickpost"
