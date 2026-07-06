@@ -94,6 +94,10 @@
                     <div class="header__logo header__logo--center">
                         <a href="{{ route('home') }}"><img src="{{ siteLogo() }}" alt="@lang('Logo')"></a>
                     </div>
+                    <div class="header__pulse">
+                        <img class="header__pulse__word" src="{{ asset('assets/images/frontend/brand/pulse-wordmark.png') }}" alt="@lang('Pulse')">
+                        <img class="header__pulse__beat" src="{{ asset('assets/images/frontend/brand/pulse-heartbeat.png') }}" alt="">
+                    </div>
                     <div class="header__menu header__menu--right">
                         <ul>
                             @foreach($pagesRight as $data)

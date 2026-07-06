@@ -5,3 +5,4 @@
 - [CSS child-element color overrides](css-child-color-override.md) — a child's own explicit `color` (even without `!important`) beats an inherited parent `color`, `!important` or not; target the child selector directly.
 - [CSS visibility toggle specificity](css-toggle-selector-specificity.md) — a low-specificity display:none/block toggle can silently lose to a higher-specificity base rule; match its specificity and verify with a screenshot.
 - [Theme CSS variable can be a decoy](css-theme-variable-mismatch.md) — a plausibly-named theme variable (e.g. --body-bg) may not reflect the actual rendered color; grep for the literal hex already used on visible elements instead.
+- [Small-viewport screenshots can mislead](screenshot-viewport-vh-pitfall.md) — a very short screenshot viewport can visually "merge" unrelated sections when CSS uses vh-based min-height; verify apparent overlap bugs with a realistic full mobile viewport before treating them as real.

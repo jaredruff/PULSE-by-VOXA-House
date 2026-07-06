@@ -282,6 +282,12 @@
     }
 }
 
+@media screen and (max-width: 767px) {
+    .header__area .header__main {
+        padding: 14px 20px;
+    }
+}
+
 .header__area .header__logo a img {
     max-width: 116px;
 }
@@ -356,6 +362,10 @@
     }
 }
 
+.header__pulse {
+    display: none;
+}
+
 @media screen and (max-width: 991px) {
     .header__main--split .header__menu--left,
     .header__main--split .header__menu--right {
@@ -363,11 +373,92 @@
     }
 
     .header__main--split {
-        justify-content: space-between;
+        position: relative;
+        justify-content: flex-start;
+    }
+
+    .header__logo--center {
+        text-align: left;
+    }
+
+    .header__area .header__main--split .header__logo--center a img {
+        max-width: 210px;
+        width: 100%;
     }
 
     .header__widgets--split {
         flex: 0 0 auto;
+        margin-left: auto;
+    }
+
+    .header__widgets--split .header__social,
+    .header__widgets--split .header__lang {
+        display: none;
+    }
+
+    .header__pulse {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    .header__pulse__word {
+        display: block;
+        height: 30px;
+        width: auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .header__pulse__beat {
+        display: block;
+        height: 38px;
+        width: auto;
+        margin-top: -10px;
+        position: relative;
+        z-index: 1;
+        transform-origin: center;
+        animation: pulseHeartbeat 1.6s ease-in-out infinite;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .header__pulse__word {
+        height: 24px;
+    }
+
+    .header__pulse__beat {
+        height: 30px;
+        margin-top: -8px;
+    }
+}
+
+@keyframes pulseHeartbeat {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    15% {
+        transform: scale(1.22);
+        opacity: 1;
+    }
+    30% {
+        transform: scale(0.94);
+        opacity: 0.9;
+    }
+    45% {
+        transform: scale(1.12);
+        opacity: 1;
+    }
+    60% {
+        transform: scale(1);
+        opacity: 0.8;
     }
 }
 
