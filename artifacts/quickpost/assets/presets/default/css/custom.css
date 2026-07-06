@@ -6,10 +6,8 @@
    keeps its existing look.
    ========================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap');
-
 :root {
-    --display-font: "Cormorant Garamond", var(--heading-font), serif;
+    --display-font: var(--heading-font);
 }
 
 .hero__area--editorial {
@@ -40,6 +38,20 @@
     object-fit: cover;
     object-position: center 30%;
     display: block;
+}
+
+.hero__editorial__media img.hero__editorial__media--mobile {
+    display: none;
+}
+
+@media screen and (max-width: 767px) {
+    .hero__editorial__media img.hero__editorial__media--desktop {
+        display: none;
+    }
+
+    .hero__editorial__media img.hero__editorial__media--mobile {
+        display: block;
+    }
 }
 
 .hero__editorial__scrim {

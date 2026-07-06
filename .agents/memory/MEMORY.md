@@ -3,3 +3,4 @@
 - [Laravel behind Replit's reverse proxy](laravel-behind-reverse-proxy.md) — Laravel 11+ needs explicit `trustProxies()` in bootstrap/app.php or it generates mixed-content http:// URLs behind the https proxy.
 - [Theming vendor admin panels without editing the vendor stylesheet](vendor-admin-theme-overrides.md) — use the vendor's own (often empty) override stylesheet loaded last; watch for later-loading page-specific pushes; check CRLF before editing vendor CSS directly.
 - [CSS child-element color overrides](css-child-color-override.md) — a child's own explicit `color` (even without `!important`) beats an inherited parent `color`, `!important` or not; target the child selector directly.
+- [CSS visibility toggle specificity](css-toggle-selector-specificity.md) — a low-specificity display:none/block toggle can silently lose to a higher-specificity base rule; match its specificity and verify with a screenshot.
