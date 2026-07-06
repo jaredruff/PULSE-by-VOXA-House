@@ -429,12 +429,31 @@
         width: auto;
         position: relative;
         z-index: 2;
+        animation: header-pulse-beat 2.4s ease-in-out infinite;
+        transform-origin: center;
     }
 }
 
 @media screen and (max-width: 480px) {
     .header__pulse__word {
         height: 24px;
+    }
+}
+
+@keyframes header-pulse-beat {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.06);
+        opacity: 0.85;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header__pulse__word {
+        animation: none;
     }
 }
 
