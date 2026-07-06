@@ -223,3 +223,150 @@
     border-radius: 12px;
     box-shadow: 0 20px 45px hsl(0 0% 0% / 0.55);
 }
+
+/* ==========================================================
+   Voxa House — High-Fashion Header
+   Minimal editorial nav: thin tracked type, gold social icons.
+   ========================================================== */
+
+.header__area {
+    background-color: #0a0a0a;
+    border-bottom: 1px solid hsl(0 0% 100% / 0.08);
+}
+
+.header__area.fixed-header {
+    background-color: #0a0a0a !important;
+    box-shadow: 0 4px 30px hsl(0 0% 0% / 0.45);
+}
+
+.header__area .header__main {
+    padding: 22px 40px;
+    border: none;
+}
+
+@media screen and (max-width: 991px) {
+    .header__area .header__main {
+        padding: 16px 24px;
+    }
+}
+
+.header__area .header__logo a img {
+    max-width: 116px;
+}
+
+.header__area .header__menu ul {
+    gap: 34px;
+}
+
+.header__area .header__menu ul li a {
+    color: hsl(0 0% 90%);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.header__area .header__menu ul li a:hover,
+.header__area .header__menu ul li a.active {
+    color: hsl(var(--base));
+}
+
+.header__area .header__widgets {
+    gap: 22px;
+}
+
+.header__social {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.header__social li a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.85;
+    transition: 0.25s ease;
+}
+
+.header__social li a:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+}
+
+.header__social li a img {
+    height: 15px;
+    width: auto;
+    display: block;
+}
+
+.header__widgets .header__lang {
+    display: flex;
+    align-items: center;
+    padding-left: 22px;
+    border-left: 1px solid hsl(0 0% 100% / 0.15);
+}
+
+.header__widgets .header__lang .language__item img {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+}
+
+.header__widgets .header__login {
+    padding-left: 22px;
+    border-left: 1px solid hsl(0 0% 100% / 0.15);
+}
+
+.header__area .header__login a {
+    color: hsl(0 0% 90%);
+    font-size: 15px;
+}
+
+.header__area .header__login a:hover {
+    color: hsl(var(--base));
+}
+
+.header__area .header__main .menu__open {
+    color: hsl(0 0% 92%);
+}
+
+.offcanvas__area {
+    background-color: #0a0a0a;
+}
+
+.offcanvas__topbar {
+    border-bottom: 1px solid hsl(0 0% 100% / 0.1);
+}
+
+.offcanvas__topbar a img {
+    max-width: 110px;
+}
+
+.offcanvas__topbar .menu__close {
+    color: hsl(0 0% 92%);
+}
+
+.offcanvas__menu ul li a {
+    color: hsl(0 0% 90%);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.offcanvas__menu ul li a:hover,
+.offcanvas__menu ul li a.active {
+    color: hsl(var(--base));
+}
+
+.offcanvas__login a {
+    color: hsl(0 0% 90%);
+}
+
+.offcanvas__login a:hover {
+    color: hsl(var(--base));
+}
