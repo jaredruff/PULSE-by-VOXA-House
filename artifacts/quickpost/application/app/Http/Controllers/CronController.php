@@ -73,6 +73,10 @@ class CronController extends Controller
             $subscription->save();
 
             $user = $subscription->user;
+            if (!$user) {
+                Log::warning("Skipped subscription update: user not found for subscription ID {$subscription->id}.");
+                continue;
+            }
             $user->plan_id      = 0;
             $user->connected_profile   = 0;
             $user->post_count   = 0;
@@ -90,6 +94,12 @@ class CronController extends Controller
         $socialAccounts = SocialAccount::with('user')->where('expired_at', '<', now())->where('status', Status::ENABLE)->get();
         foreach ($socialAccounts as $account) {
             $user = $account->user;
+            if (!$user) {
+                Log::warning("Skipped social account update: user not found for social account ID {$account->id}.");
+                $account->status = Status::DISABLE;
+                $account->save();
+                continue;
+            }
             $user->connected_profile = max(0, $user->connected_profile - 1);
             $user->save();
             $account->status = Status::DISABLE;
