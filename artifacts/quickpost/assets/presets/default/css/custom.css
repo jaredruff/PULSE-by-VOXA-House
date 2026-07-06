@@ -513,27 +513,28 @@
     color: hsl(0 0% 92%);
 }
 
+.offcanvas__area .offcanvas__main .offcanvas__menu ul li a,
 .offcanvas__menu ul li a {
-    color: hsl(0 0% 98%);
+    color: hsl(0 0% 90%);
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 400;
     letter-spacing: 0.12em;
     text-transform: uppercase;
 }
 
+.offcanvas__area .offcanvas__main .offcanvas__menu ul li a:hover,
+.offcanvas__area .offcanvas__main .offcanvas__menu ul li a.active,
 .offcanvas__menu ul li a:hover,
 .offcanvas__menu ul li a.active {
-    color: hsl(var(--base-h) var(--base-s) calc(var(--base-l) + 8%));
-    font-weight: 700;
+    color: hsl(var(--base));
 }
 
 .offcanvas__login a {
-    color: hsl(0 0% 98%);
-    font-weight: 700;
+    color: hsl(0 0% 90%);
 }
 
 .offcanvas__login a:hover {
-    color: hsl(var(--base-h) var(--base-s) calc(var(--base-l) + 8%));
+    color: hsl(var(--base));
 }
 
 /* ==========================================================
