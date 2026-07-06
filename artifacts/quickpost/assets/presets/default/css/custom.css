@@ -116,6 +116,12 @@
     object-fit: contain;
 }
 
+@media screen and (min-width: 992px) {
+    .hero__editorial__social {
+        display: none;
+    }
+}
+
 @media screen and (max-width: 575px) {
     .hero__editorial__social {
         gap: 12px;
@@ -318,13 +324,22 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 48px;
+    gap: 24px;
+    position: relative;
 }
 
 .header__main--split .header__menu--left,
 .header__main--split .header__menu--right {
-    flex: 1 1 0;
+    flex: 0 0 auto;
     min-width: 0;
+}
+
+.header__main--split .header__menu--left {
+    margin-left: 220px;
+}
+
+.header__area .header__main--split .header__menu ul li a {
+    white-space: nowrap;
 }
 
 .header__main--split .header__menu--left ul {
@@ -337,11 +352,25 @@
 
 .header__logo--center {
     flex: 0 0 auto;
-    text-align: center;
+    text-align: left;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 190px;
 }
 
-.header__logo--center a img {
-    max-width: 100px;
+.header__logo--center a {
+    display: block;
+    width: 190px;
+}
+
+.header__area .header__logo--center a img {
+    max-width: 190px !important;
+    width: 190px !important;
+    height: auto !important;
+    display: block !important;
 }
 
 .header__widgets--split {
@@ -363,7 +392,18 @@
 }
 
 .header__pulse {
-    display: none;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.header__pulse__word {
+    display: block;
+    height: 36px;
+    width: auto;
+    animation: header-pulse-beat 2.4s ease-in-out infinite;
+    transform-origin: center;
 }
 
 @media screen and (max-width: 991px) {
@@ -384,6 +424,8 @@
     .header__logo--center {
         text-align: left;
         flex: 0 0 auto;
+        position: static;
+        transform: none;
         margin-right: auto;
         margin-left: calc(-0.5 * var(--bs-gutter-x, 1.5rem));
     }
@@ -458,7 +500,7 @@
 }
 
 .header__social {
-    display: flex;
+    display: none;
     align-items: center;
     gap: 16px;
     list-style: none;
