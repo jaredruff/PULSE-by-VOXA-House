@@ -244,7 +244,9 @@
 
   // ========================= Preloader Js Start =====================
   $(window).on("load", function () {
-    $(".preloader").fadeOut();
+    setTimeout(function () {
+      $(".preloader").fadeOut(700);
+    }, 500);
   })
   // ========================= Preloader Js End=====================
 
