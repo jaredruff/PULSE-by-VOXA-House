@@ -9,8 +9,8 @@
 <!--==========================  Hero Section Start  ==========================-->
 <section class="hero__area hero__area--editorial">
     <div class="hero__editorial__media">
-        <img class="hero__editorial__media--desktop" src="{{ asset('assets/images/frontend/hero/hero-banner.jpg') }}" alt="@lang('Voxa House')">
-        <img class="hero__editorial__media--mobile" src="{{ asset('assets/images/frontend/hero/hero-banner-mobile.png') }}" alt="@lang('Voxa House')">
+        <img class="hero__editorial__media--desktop" src="{{ asset('assets/images/frontend/hero/hero-banner.jpg') }}" alt="@lang('VOXA House')">
+        <img class="hero__editorial__media--mobile" src="{{ asset('assets/images/frontend/hero/hero-banner-mobile.png') }}" alt="@lang('VOXA House')">
         <div class="hero__editorial__scrim"></div>
     </div>
     <div class="container">
@@ -23,7 +23,7 @@
                 <li><a href="#" target="_blank" aria-label="LinkedIn"><img src="{{ asset('assets/images/frontend/social/linkedin.png') }}" alt="LinkedIn"></a></li>
                 <li><a href="#" target="_blank" aria-label="Snapchat"><img src="{{ asset('assets/images/frontend/social/snapchat.png') }}" alt="Snapchat"></a></li>
             </ul>
-            <span class="hero__editorial__eyebrow">{{ __($bannerContent->data_values->title ?? 'Voxa House') }}</span>
+            <span class="hero__editorial__eyebrow">{{ __($bannerContent->data_values->title ?? 'VOXA House') }}</span>
             <h1>{!! __($bannerContent->data_values->heading) !!}</h1>
             <div class="hero__btn">
                 <a href="{{ url($bannerContent->data_values->primary_button_url)}}" class="btn btn--base text-[#ffffff]">{{ __($bannerContent->data_values->primary_button_text) }}</a>
