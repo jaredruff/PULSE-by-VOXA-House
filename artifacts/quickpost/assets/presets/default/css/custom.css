@@ -426,12 +426,12 @@
         flex: 0 0 auto;
         position: static;
         transform: none;
-        margin-right: auto;
+        margin-right: 0;
         margin-left: 0;
     }
 
     .header__area .header__main--split .header__logo--center a img {
-        max-width: 55px;
+        max-width: 46px;
         width: 100%;
         margin-left: 0px;
         margin-right: 0px;
@@ -445,7 +445,7 @@
 
     .header__widgets--split {
         flex: 0 0 auto;
-        margin-left: auto;
+        margin-left: 0;
     }
 
     .header__widgets--split .header__social,
@@ -455,19 +455,22 @@
 
     .header__pulse {
         display: flex;
+        flex: 1 1 auto;
         flex-direction: column;
         align-items: center;
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
+        justify-content: center;
+        min-width: 0;
+        position: static;
+        transform: none;
+        overflow: hidden;
         pointer-events: none;
         z-index: 2;
     }
 
     .header__pulse__word {
         display: block;
-        height: 30px;
+        flex-shrink: 0;
+        height: 26px;
         width: auto;
         position: relative;
         z-index: 2;
@@ -478,7 +481,11 @@
 
 @media screen and (max-width: 480px) {
     .header__pulse__word {
-        height: 24px;
+        height: 20px;
+    }
+
+    .header__area .header__main--split .header__logo--center a img {
+        max-width: 40px;
     }
 }
 
