@@ -24,7 +24,7 @@ A pnpm monorepo hosting multiple independent artifacts (apps/services) behind a 
 
 - `artifacts/api-server/` — main Node/Express/Postgres API
 - `artifacts/mockup-sandbox/` — canvas component preview server
-- `artifacts/quickpost/` — standalone vendor PHP/Laravel 12 app ("QuickPost - Multiplatform Social Media Scheduler"), served via `php -S` with a custom `router.php`. Own SQLite DB at `artifacts/quickpost/application/database/database.sqlite`, isolated from the main Postgres DB. Preview path `/quickpost`; admin panel at `/quickpost/admin` (default creds `admin`/`admin` — change before any real use).
+- `artifacts/quickpost/` — standalone vendor PHP/Laravel 12 app ("QuickPost - Multiplatform Social Media Scheduler"), served via `php -S` with a custom `router.php`. Own SQLite DB at `artifacts/quickpost/application/database/database.sqlite`, isolated from the main Postgres DB. Preview path `/` (moved from `/quickpost` per user request — it's the only web artifact and now owns the root); admin panel at `/admin` (default creds `admin`/`admin` — change before any real use).
 
 ## Architecture decisions
 
@@ -40,7 +40,7 @@ A pnpm monorepo hosting multiple independent artifacts (apps/services) behind a 
 
 ## Product
 
-- **QuickPost** (`/quickpost`) — a multi-platform social media post scheduler (vendor app), admin-only dashboard for now; not integrated with the main app's nav/SSO by design (scoped out of initial install). Rebranded as "Voxa House" — a black-background, cream-text, warm-gold-accent editorial admin theme (matching voxahouse.com), extended to the public frontend header/hero. `general_settings.site_name` in the DB drives the displayed name; the dark color theme itself is CSS-only (see Architecture decisions below), not DB-driven.
+- **QuickPost** (`/`) — a multi-platform social media post scheduler (vendor app), admin-only dashboard for now; not integrated with the main app's nav/SSO by design (scoped out of initial install). Rebranded as "Voxa House" — a black-background, cream-text, warm-gold-accent editorial admin theme (matching voxahouse.com), extended to the public frontend header/hero. `general_settings.site_name` in the DB drives the displayed name; the dark color theme itself is CSS-only (see Architecture decisions below), not DB-driven.
 
 ## User preferences
 
