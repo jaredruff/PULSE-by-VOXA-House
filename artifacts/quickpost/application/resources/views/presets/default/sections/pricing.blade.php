@@ -37,8 +37,10 @@
                                         <img class="sparkle__sp" src="{{ asset($activeTemplateTrue . 'images/sparkle-outline.svg') }}" alt="image">
                                         <div class="pricing__topbar">
                                             <span class="bg--pink"><img src="{{ asset($activeTemplateTrue . 'images/sparkle.svg') }}" alt="image"></span>
-                                            <h5>@lang('Free Plan')</h5>
-                                            <p>{{ gs('featured_text') }}</p>
+                                            <div class="pricing__topbar__text">
+                                                <h5>@lang('Free Plan')</h5>
+                                                <p>{{ gs('featured_text') }}</p>
+                                            </div>
                                         </div>
                                         <div class="pricing__include">
                                             <span>@lang('What\'s Included')</span>
@@ -124,8 +126,10 @@
                                         <img class="sparkle__sp" src="{{ asset($activeTemplateTrue . 'images/sparkle-outline.svg') }}" alt="image">
                                         <div class="pricing__topbar">
                                             <span class="{{ $index  ? $dotClass : 'bg--info' }}"><img src="{{ asset($activeTemplateTrue . 'images/sparkle.svg') }}" alt="image"></span>
-                                            <h5>{{ __($plan->name) }}</h5>
-                                            <p>{{ __($plan->short_description) }}</p>
+                                            <div class="pricing__topbar__text">
+                                                <h5>{{ __($plan->name) }}</h5>
+                                                <p>{{ __($plan->short_description) }}</p>
+                                            </div>
                                             <h3>{{ __($general->cur_sym) }}{{ showAmount($plan->price, 2) }}<span>/{{ $plan->type == 1 ? trans('mon') : trans('yer') }}</span></h3>
                                         </div>
                                         <div class="pricing__include">
@@ -226,8 +230,10 @@
                                         <img class="sparkle__sp" src="{{ asset($activeTemplateTrue . 'images/sparkle-outline.svg') }}" alt="image">
                                         <div class="pricing__topbar">
                                             <span class="{{ $index  ? $dotClass : 'bg--info' }}"><img src="{{ asset($activeTemplateTrue . 'images/sparkle.svg') }}" alt="@lang('Image')"></span>
-                                            <h5>{{ __($plan->name) }}</h5>
-                                            <p>{{ __($plan->short_description) }}</p>
+                                            <div class="pricing__topbar__text">
+                                                <h5>{{ __($plan->name) }}</h5>
+                                                <p>{{ __($plan->short_description) }}</p>
+                                            </div>
                                             <h3>{{ __($general->cur_sym) }}{{ showAmount($plan->price, 2) }}<span>/{{ $plan->type == 1 ? trans('mon') : trans('yer') }}</span></h3>
                                         </div>
                                         <div class="pricing__include">

@@ -23,8 +23,10 @@
             <div class="col-md-4 col-sm-6">
                 <div class="key__feature__single">
                     <img src="{{ getImage(getFilePath('feature') . '/'. $item->data_values->image, getFileSize('feature')) }}" alt="@lang('Image')">
-                    <h4>{{ __($item->data_values->title) }}</h4>
-                    <p>{{ __($item->data_values->description) }}</p>
+                    <div class="key__feature__single__text">
+                        <h4>{{ __($item->data_values->title) }}</h4>
+                        <p>{{ __($item->data_values->description) }}</p>
+                    </div>
                 </div>
             </div>
             @empty

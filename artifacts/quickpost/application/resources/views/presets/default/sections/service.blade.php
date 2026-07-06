@@ -20,8 +20,10 @@
                     @forelse($elements as $index =>$item)
                     <div class="feature__single">
                         <span>@php echo $item->data_values->icon; @endphp</span>
-                        <h5>{{ __($item->data_values->title) }}</h5>
-                        <p>{{ __($item->data_values->description) }}</p>
+                        <div class="feature__single__text">
+                            <h5>{{ __($item->data_values->title) }}</h5>
+                            <p>{{ __($item->data_values->description) }}</p>
+                        </div>
                     </div>
                     @empty
 

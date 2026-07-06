@@ -466,3 +466,124 @@
 .offcanvas__login a:hover {
     color: hsl(var(--base));
 }
+
+/* ==========================================================
+   Voxa House — Mobile-First Homepage Pass (≤767px only)
+   Desktop layout/styling is untouched: everything below is
+   scoped inside a max-width:767px media query.
+   ========================================================== */
+
+@media screen and (max-width: 767px) {
+
+    /* -------------------- Section-to-section rhythm -------------------- */
+    /* Subtle background shade shift between sections instead of hard
+       divider lines. Hero keeps its own dark background; every other
+       top-level homepage section alternates two close, warm neutrals
+       so adjacent sections read as distinct blocks. */
+    main > section {
+        background-color: #ffffff;
+    }
+
+    main > section:nth-of-type(even) {
+        background-color: #faf8f4;
+    }
+
+    main > section.hero__area {
+        background-color: #0a0a0a;
+    }
+
+    /* -------------------- Key Feature: icon/image beside text -------------------- */
+    .key__feature__single {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        text-align: left;
+        max-width: none;
+        margin-inline: 0;
+    }
+
+    .key__feature__single img {
+        width: 76px;
+        height: 76px;
+        flex: 0 0 auto;
+        margin-bottom: 0;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    .key__feature__single__text h4 {
+        margin-bottom: 4px;
+    }
+
+    /* -------------------- Pricing card header: icon beside title -------------------- */
+    .pricing__topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .pricing__topbar > span {
+        margin-bottom: 0;
+        flex: 0 0 auto;
+        width: 44px;
+        height: 44px;
+    }
+
+    .pricing__topbar__text {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .pricing__topbar__text h5,
+    .pricing__topbar__text p {
+        margin-bottom: 0;
+    }
+
+    .pricing__topbar h3 {
+        flex: 0 0 100%;
+        margin-top: 8px;
+    }
+
+    /* -------------------- Feature/Service grid: icon beside title -------------------- */
+    .feature__single {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        text-align: left;
+    }
+
+    .feature__single span {
+        margin-bottom: 0;
+        flex: 0 0 auto;
+    }
+
+    .feature__single__text h5,
+    .feature__single__text p {
+        margin-bottom: 0;
+    }
+
+    /* -------------------- General mobile-first spacing/typography pass -------------------- */
+    .key__topbar {
+        gap: 20px;
+    }
+
+    .key__topbar .btn,
+    .cta__wrap .btn,
+    .faq__area .section__heading .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .about__wrap {
+        margin-bottom: 8px;
+    }
+
+    .pricing__card {
+        border-radius: 16px;
+    }
+
+    .testimonial__single {
+        padding-inline: 4px;
+    }
+}
