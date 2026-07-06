@@ -7,9 +7,6 @@
 <!--==========================  Offcanvas Section Start  ==========================-->
 <div class="offcanvas__area">
     <div class="offcanvas__topbar">
-        <a href="{{ route('home') }}">
-            <img src="{{ siteLogo() }}" alt="@lang('Logo')">
-        </a>
         <span class="menu__close"><i class="las la-times"></i></span>
     </div>
     <div class="offcanvas__main">
