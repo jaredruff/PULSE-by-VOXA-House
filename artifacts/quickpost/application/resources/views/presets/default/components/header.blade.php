@@ -14,26 +14,6 @@
     </div>
     <div class="offcanvas__main">
         <div class="offcanvas__widgets">
-            <div class="offcanvas__language">
-                <div class="dropdown">
-                    <div role="button" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                        <div class="language__item">
-                            <img src="{{ getImage(getFilePath('language') . '/' . $selectedLang->image) }}" alt="@lang('Flag')">
-                            <p>{{ __($selectedLang->name) }}</p>
-                        </div>
-                    </div>
-                    <ul class="dropdown-menu">
-                        @foreach ($language as $item)
-                        <li class="langSel" data-value="{{ $item->code }}">
-                            <div class="language__item dropdown-item">
-                                <img src="{{ getImage(getFilePath('language') . '/' . $item->image) }}" alt="@lang('Flag')">
-                                <p>{{ __($item->name) }}</p>
-                            </div>
-                        </li>
-                        @endforeach
-                    </ul>
-                </div>
-            </div>
             <div class="offcanvas__login">
                 @guest
                 <a href="{{ route('user.login') }}"><i class="fa-regular fa-user"></i> @lang('Login')</a>
@@ -121,23 +101,6 @@
                             <li><a href="#" target="_blank" aria-label="Facebook"><img src="{{ asset('assets/images/frontend/social/facebook.png') }}" alt="Facebook"></a></li>
                             <li><a href="#" target="_blank" aria-label="YouTube"><img src="{{ asset('assets/images/frontend/social/youtube.png') }}" alt="YouTube"></a></li>
                         </ul>
-                        <div class="dropdown header__lang">
-                            <div role="button" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                <div class="language__item">
-                                    <img src="{{ getImage(getFilePath('language') . '/' . $selectedLang->image) }}" alt="@lang('Flag')">
-                                </div>
-                            </div>
-                            <ul class="dropdown-menu">
-                                @foreach ($language as $item)
-                                <li class="langSel" data-value="{{ $item->code }}">
-                                    <div class="language__item dropdown-item">
-                                        <img src="{{ getImage(getFilePath('language') . '/' . $item->image) }}" alt="@lang('Flag')">
-                                        <p>{{ __($item->name) }}</p>
-                                    </div>
-                                </li>
-                                @endforeach
-                            </ul>
-                        </div>
                         <div class="header__login">
                             @guest
                                 <a href="{{ route('user.login') }}"><i class="fa-regular fa-user"></i></a>
