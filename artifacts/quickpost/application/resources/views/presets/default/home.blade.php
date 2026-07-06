@@ -10,7 +10,7 @@
 <section class="hero__area hero__area--editorial">
     <div class="hero__editorial__media">
         <img class="hero__editorial__media--desktop" src="{{ asset('assets/images/frontend/hero/hero-banner.jpg') }}" alt="@lang('Voxa House')">
-        <img class="hero__editorial__media--mobile" src="{{ asset('assets/images/frontend/hero/hero-banner-mobile.jpg') }}" alt="@lang('Voxa House')">
+        <img class="hero__editorial__media--mobile" src="{{ asset('assets/images/frontend/hero/hero-banner-mobile.png') }}" alt="@lang('Voxa House')">
         <div class="hero__editorial__scrim"></div>
     </div>
     <div class="container">
