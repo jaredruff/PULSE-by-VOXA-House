@@ -19,7 +19,7 @@
 </head>
 <body>
 
-    @includeIf('Template::components.preloader')
+    {{-- TEMP-DISABLED-FOR-SCREENSHOT: @includeIf('Template::components.preloader') --}}
     @includeIf('Template::components.cookie')
     @includeIf('Template::components.header')
     <main>
