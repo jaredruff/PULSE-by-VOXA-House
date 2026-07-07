@@ -21,6 +21,11 @@ Route::controller('TicketController')->prefix('ticket')->group(function () {
 
 Route::get('app/deposit/confirm/{hash}', 'Gateway\PaymentController@appDepositConfirm')->name('deposit.app.confirm');
 
+Route::controller('SitemapController')->group(function () {
+    Route::get('sitemap.xml', 'sitemap')->name('sitemap');
+    Route::get('robots.txt', 'robots')->name('robots');
+});
+
 Route::controller('SiteController')->group(function () {
     Route::get('/contact', 'contact')->name('contact');
     Route::post('/contact', 'contactSubmit')->name('contact.submit');
