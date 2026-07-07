@@ -47,3 +47,6 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# QuickPost runtime SQLite database (transient state, not source-controlled)
+artifacts/quickpost/application/database/database.sqlite
