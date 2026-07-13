@@ -700,15 +700,69 @@ textarea.form-control:focus {
 }
 
 /* ─── User profile banner & thumbnail ────────────────────────────────── */
-.user-profile--wrap .user-profile--banner {
-  background-color: hsl(var(--primary) / 0.10) !important;
+/* Wrapper: clip banner image to rounded corners */
+.user-profile--wrap {
+  background-color: var(--surface) !important;
   border: 1px solid var(--border-color) !important;
-  border-radius: 10px !important;
+  border-radius: 14px !important;
+  box-shadow: var(--shadow-card) !important;
+  overflow: hidden;
+  padding-bottom: 20px;
 }
 
+/* Banner: show the branded PNG; CSS gradient as fallback when image fails */
+.user-profile--wrap .user-profile--banner {
+  height: 160px !important;
+  background-color: #1e2234 !important;
+  background-image: linear-gradient(to right, #fc7038, #1e2234) !important;
+  border-radius: 0 !important;
+  border: none !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* When the blade sets background-image via inline style it overrides the CSS
+   gradient above (inline style wins), which is exactly what we want — the PNG
+   shows; the CSS gradient is the fallback. */
+
+/* Subtle dark scrim at the bottom of the banner so avatar sits cleanly */
+.user-profile--wrap .user-profile--banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(30, 34, 52, 0.35) 100%
+  );
+  pointer-events: none;
+}
+
+/* User-info wrap: pad so name/meta clears the overlapping avatar */
+.user-profile--wrap .user-info--wrap {
+  padding: 0 24px !important;
+}
+
+/* Avatar circle: thick white ring + orange accent ring + drop-shadow */
 .user-profile--wrap .user-info--wrap .user--thumb {
-  border: 3px solid var(--surface) !important;
-  box-shadow: 0 0 0 1px var(--border-color) !important;
+  border: 4px solid #ffffff !important;
+  box-shadow:
+    0 0 0 2px hsl(var(--primary) / 0.40),
+    0 8px 24px rgba(30, 34, 52, 0.20) !important;
+  background-color: var(--surface) !important;
+  position: relative;
+  z-index: 2;
+}
+
+/* Name / meta text inside the user-info area */
+.user-profile--wrap .user-info--wrap h6 {
+  color: hsl(var(--heading-color)) !important;
+  font-weight: 600 !important;
+}
+
+.user-profile--wrap .user-info--wrap i {
+  color: hsl(var(--primary)) !important;
+  font-size: 0.85rem;
 }
 
 /* ─── Image upload preview areas ──────────────────────────────────────── */
