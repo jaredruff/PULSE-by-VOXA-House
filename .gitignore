@@ -57,3 +57,6 @@ artifacts/quickpost/application/database/database.sqlite
 *.sqlite3
 .env
 .env.*
+
+# Local application database
+/artifacts/quickpost/application/database/database.sqlite
