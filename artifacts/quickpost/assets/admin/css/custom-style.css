@@ -735,8 +735,64 @@ textarea.form-control:focus {
   border-bottom: none !important;
 }
 
+/* ─── Gateway edit pages: block-item config card ─────────────────────── */
+/* The outer Configurations card (.block-item) on automatic/edit.blade.php */
+.payment-method-item.block-item {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+}
+
+/* ─── Gateway edit pages: sub-cards (Range / Charge / Currency) ─────── */
+/* card-header.bg--primary1: our generic .card-header rule already wins    */
+/* (custom-style.css loads after admin.css, equal specificity), but we add */
+/* a two-class rule to make the intent explicit and unambiguous.            */
+.card-header.bg--primary1 {
+  background-color: var(--surface-hover) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  color: hsl(var(--heading-color)) !important;
+}
+
+/* card-header.bg--dark is only used in the Configuration sub-section of   */
+/* the automatic gateway edit page. Override to light surface + dark text.  */
+.card-header.bg--dark {
+  background-color: var(--surface-hover) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  color: hsl(var(--heading-color)) !important;
+}
+
+/* ─── Gateway edit pages: child currency rows ───────────────────────── */
+/* Each existing currency row: .card.br--solid-dash.bg--white wraps a     */
+/* .payment-method-item.child--item. Ensure borders are visible.           */
+.payment-method-item.child--item {
+  border-bottom: none !important;
+}
+
+/* Configuration card inside a currency row (.card.border--primary)        */
+.card.border--primary {
+  border-color: hsl(var(--primary) / 0.35) !important;
+  background-color: var(--surface) !important;
+}
+
+/* ─── Gateway edit pages: manual gateway card container ─────────────── */
+/* Manual edit wraps everything in a plain .card; ensure it is white.      */
+.payment-method-item > .payment-method-body .card,
+.payment-method-item .card {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
 /* Copy-to-clipboard button next to input fields */
 .copyInput.input-group-text.bg--primary {
+  background-color: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
+  color: #ffffff !important;
+}
+
+/* input-group-text elements that carry bg--primary for currency labels     */
+/* (e.g. "USD", "%", "1 USD =") should use the primary accent colour to    */
+/* maintain the intended two-tone input appearance in the light theme.      */
+.input-group > .input-group-text.bg--primary {
   background-color: hsl(var(--primary)) !important;
   border-color: hsl(var(--primary)) !important;
   color: #ffffff !important;
