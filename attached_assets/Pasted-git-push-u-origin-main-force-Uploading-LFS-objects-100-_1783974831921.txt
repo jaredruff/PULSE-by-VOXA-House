@@ -1,0 +1,116 @@
+git push -u origin main --force
+Uploading LFS objects: 100% (1/1), 99 MB | 0 B/s, done.                                                                                                                                     
+Enumerating objects: 2030, done.
+Counting objects: 100% (2030/2030), done.
+Delta compression using up to 2 threads
+Compressing objects: 100% (1899/1899), done.
+Writing objects: 100% (2030/2030), 51.15 MiB | 21.82 MiB/s, done.
+Total 2030 (delta 976), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (976/976), done.
+remote: error: GH013: Repository rule violations found for refs/heads/main.
+remote: 
+remote: - GITHUB PUSH PROTECTION
+remote:   —————————————————————————————————————————
+remote:     Resolve the following violations before pushing again
+remote: 
+remote:     - Push cannot contain secrets
+remote: 
+remote:     
+remote:      (?) Learn how to resolve a blocked push
+remote:      https://docs.github.com/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/working-with-push-protection-from-the-command-line#resolving-a-blocked-push
+remote:     
+remote:     
+remote:       —— Stripe Test API Secret Key ————————————————————————
+remote:        locations:
+remote:          - commit: eba3fcc36fd676759cd775b99102c6e0ed3dd714
+remote:            path: artifacts/quickpost/application/database/database.sqlite:59
+remote:          - commit: 9904134dedc3be7054c6cd74499478c5e46e293e
+remote:            path: artifacts/quickpost/application/database/database.sqlite:59
+remote:          - commit: 13cf411fa4d6a1541730252dfa9910f6b730b06a
+remote:            path: artifacts/quickpost/application/database/database.sqlite:59
+remote:          - commit: a3d7ffbcb2eff80634762b5da4c5060c24ff8d59
+remote:            path: artifacts/quickpost/application/database/database.sqlite:59
+remote:          - commit: 526fc9559f865184768d072cf21ed3f112dce914
+remote:            path: artifacts/quickpost/application/database/database.sqlite:60
+remote:     
+remote:        (?) To push, remove secret from commit(s) or follow this URL to allow the secret.
+remote:        https://github.com/jaredruff/PULSE-by-VOXA-House/security/secret-scanning/unblock-secret/3GSkdcA7NlnERz7tc003FInPr6C
+remote:     
+remote:     
+remote:       —— Google OAuth Client ID ————————————————————————————
+remote:        locations:
+remote:          - commit: eba3fcc36fd676759cd775b99102c6e0ed3dd714
+remote:            path: artifacts/quickpost/application/database/database.sqlite:69
+remote:          - commit: 9904134dedc3be7054c6cd74499478c5e46e293e
+remote:            path: artifacts/quickpost/application/database/database.sqlite:69
+remote:          - commit: 13cf411fa4d6a1541730252dfa9910f6b730b06a
+remote:            path: artifacts/quickpost/application/database/database.sqlite:69
+remote:          - commit: a3d7ffbcb2eff80634762b5da4c5060c24ff8d59
+remote:            path: artifacts/quickpost/application/database/database.sqlite:69
+remote:          - commit: 526fc9559f865184768d072cf21ed3f112dce914
+remote:            path: artifacts/quickpost/application/database/database.sqlite:70
+remote:     
+remote:        (?) To push, remove secret from commit(s) or follow this URL to allow the secret.
+remote:        https://github.com/jaredruff/PULSE-by-VOXA-House/security/secret-scanning/unblock-secret/3GSkdaewgdwkpNIssRHwdShTg05
+remote:     
+remote:     
+remote:       —— Google OAuth Client Secret ————————————————————————
+remote:        locations:
+remote:          - commit: eba3fcc36fd676759cd775b99102c6e0ed3dd714
+remote:            path: artifacts/quickpost/application/database/database.sqlite:69
+remote:          - commit: 9904134dedc3be7054c6cd74499478c5e46e293e
+remote:            path: artifacts/quickpost/application/database/database.sqlite:69
+remote:          - commit: 13cf411fa4d6a1541730252dfa9910f6b730b06a
+remote:            path: artifacts/quickpost/application/database/database.sqlite:69
+remote:          - commit: a3d7ffbcb2eff80634762b5da4c5060c24ff8d59
+remote:            path: artifacts/quickpost/application/database/database.sqlite:69
+remote:          - commit: 526fc9559f865184768d072cf21ed3f112dce914
+remote:            path: artifacts/quickpost/application/database/database.sqlite:70
+remote:     
+remote:        (?) To push, remove secret from commit(s) or follow this URL to allow the secret.
+remote:        https://github.com/jaredruff/PULSE-by-VOXA-House/security/secret-scanning/unblock-secret/3GSkdXSkIh3PrAldRWcDhyL6H5v
+remote:     
+remote:     
+remote:       —— Google OAuth Client ID ————————————————————————————
+remote:        locations:
+remote:          - commit: eba3fcc36fd676759cd775b99102c6e0ed3dd714
+remote:            path: artifacts/quickpost/application/database/database.sqlite:69
+remote:          - commit: 9904134dedc3be7054c6cd74499478c5e46e293e
+remote:            path: artifacts/quickpost/application/database/database.sqlite:69
+remote:          - commit: 13cf411fa4d6a1541730252dfa9910f6b730b06a
+remote:            path: artifacts/quickpost/application/database/database.sqlite:69
+remote:          - commit: a3d7ffbcb2eff80634762b5da4c5060c24ff8d59
+remote:            path: artifacts/quickpost/application/database/database.sqlite:69
+remote:          - commit: 526fc9559f865184768d072cf21ed3f112dce914
+remote:            path: artifacts/quickpost/application/database/database.sqlite:70
+remote:     
+remote:        (?) To push, remove secret from commit(s) or follow this URL to allow the secret.
+remote:        https://github.com/jaredruff/PULSE-by-VOXA-House/security/secret-scanning/unblock-secret/3GSkdbScBtYIGePKAIKBdYbXbFe
+remote:     
+remote:     
+remote:       —— Google OAuth Client Secret ————————————————————————
+remote:        locations:
+remote:          - commit: eba3fcc36fd676759cd775b99102c6e0ed3dd714
+remote:            path: artifacts/quickpost/application/database/database.sqlite:69
+remote:          - commit: 9904134dedc3be7054c6cd74499478c5e46e293e
+remote:            path: artifacts/quickpost/application/database/database.sqlite:69
+remote:          - commit: 13cf411fa4d6a1541730252dfa9910f6b730b06a
+remote:            path: artifacts/quickpost/application/database/database.sqlite:69
+remote:          - commit: a3d7ffbcb2eff80634762b5da4c5060c24ff8d59
+remote:            path: artifacts/quickpost/application/database/database.sqlite:69
+remote:          - commit: 526fc9559f865184768d072cf21ed3f112dce914
+remote:            path: artifacts/quickpost/application/database/database.sqlite:70
+remote:     
+remote:        (?) To push, remove secret from commit(s) or follow this URL to allow the secret.
+remote:        https://github.com/jaredruff/PULSE-by-VOXA-House/security/secret-scanning/unblock-secret/3GSkdXRrBe249IK5cNkTDe1sYwc
+remote:     
+remote:     
+remote:     ——[ WARNING ]—————————————————————————————————————————
+remote:      2 more secrets detected. Remove each secret from your commit history to view more detections.
+remote:      https://docs.github.com/code-security/secret-scanning/using-advanced-secret-scanning-and-push-protection-features/excluding-folders-and-files-from-secret-scanning
+remote:     ——————————————————————————————————————————————————————
+remote: 
+remote: 
+To https://github.com/jaredruff/PULSE-by-VOXA-House.git
+ ! [remote rejected] main -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/jaredruff/PULSE-by-VOXA-House.git'

@@ -1,0 +1,2534 @@
+[33mcommit fd25fce38cb30fdb0ec2bbb72ccec780324fd28d[m
+Author: jruff1 <47671898-jruff1@users.noreply.replit.com>
+Date:   Tue Jul 7 15:49:27 2026 +0000
+
+    Git commit prior to merge
+
+[33mcommit f4c33fc2e40ccb24548954f5d912f821277c5d6e[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 19:15:00 2026 +0000
+
+    Saved your changes before starting work
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 3bfb4172-1843-4b57-a6cd-2325f7a799fa
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 1a7ca59a-61c9-49d1-a902-ce13c18b5485
+
+[33mcommit 526fc9559f865184768d072cf21ed3f112dce914[m[33m ([m[1;31mgitsafe-backup/main[m[33m)[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 19:15:39 2026 +0000
+
+    Published your App
+    
+    Replit-Commit-Author: Deployment
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: ac44bb78-7875-48db-8ffd-3ee1225bec80
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/BGAWvgs
+    Replit-Commit-Deployment-Build-Id: b703cc71-f31b-4f2c-b991-4ae5ac946460
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 521fca8bd6275aaca5fb09dd7663b238781cde49[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 19:12:34 2026 +0000
+
+    Update application branding and naming conventions throughout
+    
+    Update the application's branding and naming to reflect the new "PULSE by VOXA House" identity, replacing all instances of "Quickpost" and ensuring correct casing for "VOXA".
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 04219a8c-551d-4cd6-8ea0-c580194e10fe
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/BGAWvgs
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 4b9d64a88004515ac1d09cb5114e7491574f3baa[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 19:10:36 2026 +0000
+
+    Task #19: Rebrand QuickPost to PULSE sitewide + SEO
+    
+    - Replaced all user-facing "QuickPost" text with "PULSE" (full brand
+      "PULSE by VOXA House", VOXA always uppercase) across the QuickPost
+      artifact's public site, admin panel, and settings.
+    - Content lived in the SQLite `frontends` table (data_keys: seo.data,
+      cookie.data, policy_pages.element x2, contact_us.element,
+      authentication.element x4) — updated via direct PDO queries, not
+      blade edits, since the app stores this copy in the DB.
+    - Rewrote SEO fields (seo.data) for real discoverability instead of a
+      literal find/replace: new keyword list led by "PULSE by VOXA House"/
+      "PULSE social media scheduler"/"VOXA House" plus existing relevant
+      social-scheduling terms; description/social_title/social_description
+      rewritten around the new brand.
+    - Updated placeholder contact emails to match the new brand
+      (quickpost.com -> pulsebyvoxahouse.com domain, quickpost@gmail.com ->
+      pulsebyvoxahouse@gmail.com) for cookie policy, privacy policy, terms
+      of service, and the contact-us page.
+    - `general_settings`: site_name -> "PULSE by VOXA House", email_from ->
+      pulsebyvoxahouse@gmail.com, sms_from -> "PULSE".
+    - `.env`: APP_NAME=QuickPost -> APP_NAME="PULSE by VOXA House".
+    - `config/app.php`: fallback `env('APP_NAME', 'Laravel')` ->
+      `env('APP_NAME', 'PULSE by VOXA House')` (flagged by code review as
+      a missed fallback on the first pass; fixed and re-verified).
+    - `.env.production`: APP_NAME=QuickPost -> APP_NAME="PULSE by VOXA
+      House" (second review pass caught this file was missed alongside
+      `.env`).
+    - `resources/views/presets/default/home.blade.php`: fixed casing on
+      three "Voxa House" occurrences (hero image alt text x2, hero eyebrow
+      fallback) to "VOXA House" per the always-uppercase brand rule.
+    - Cleared Laravel config/view/cache after each of the above changes.
+    - Left untouched per task scope: internal `$system['name'] = 'quickpost'`
+      in helpers.php (licensing/system check, not user-facing), and
+      infra-level "quickpost" mentions that are just artifact/file-path
+      identifiers (entrypoint-production.sh, router.php, scheduler.sh
+      comments, and PATH comments in compiled Blade cache).
+    - Verified via curl against rendered pages: homepage, privacy policy,
+      terms of service, cookie policy, contact page, user login/register,
+      and admin login all show "PULSE by VOXA House" in <title>/meta tags
+      with zero remaining "QuickPost" occurrences; all pages return 200;
+      no errors in workflow logs.
+    - No deviations from the approved plan.
+
+[33mcommit 6a393ce34da12f21e3fe15b7ad3716fbacd7d783[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 19:08:05 2026 +0000
+
+    Task #19: Rebrand QuickPost to PULSE sitewide + SEO
+    
+    - Replaced all user-facing "QuickPost" text with "PULSE" (full brand
+      "PULSE by VOXA House", VOXA always uppercase) across the QuickPost
+      artifact's public site, admin panel, and settings.
+    - Content lived in the SQLite `frontends` table (data_keys: seo.data,
+      cookie.data, policy_pages.element x2, contact_us.element,
+      authentication.element x4) — updated via direct PDO queries, not
+      blade edits, since the app stores this copy in the DB.
+    - Rewrote SEO fields (seo.data) for real discoverability instead of a
+      literal find/replace: new keyword list led by "PULSE by VOXA House"/
+      "PULSE social media scheduler"/"VOXA House" plus existing relevant
+      social-scheduling terms; description/social_title/social_description
+      rewritten around the new brand.
+    - Updated placeholder contact emails to match the new brand
+      (quickpost.com -> pulsebyvoxahouse.com domain, quickpost@gmail.com ->
+      pulsebyvoxahouse@gmail.com) for cookie policy, privacy policy, terms
+      of service, and the contact-us page.
+    - `general_settings`: site_name -> "PULSE by VOXA House", email_from ->
+      pulsebyvoxahouse@gmail.com, sms_from -> "PULSE".
+    - `.env`: APP_NAME=QuickPost -> APP_NAME="PULSE by VOXA House".
+    - `config/app.php`: fallback `env('APP_NAME', 'Laravel')` ->
+      `env('APP_NAME', 'PULSE by VOXA House')` (flagged by code review as
+      a missed fallback on the first pass; fixed and re-verified).
+    - Cleared Laravel config/view/cache after each of the above changes.
+    - Left untouched per task scope: internal `$system['name'] = 'quickpost'`
+      in helpers.php (licensing/system check, not user-facing), and
+      infra-level "quickpost" mentions that are just artifact/file-path
+      identifiers (entrypoint-production.sh, router.php, scheduler.sh
+      comments, and PATH comments in compiled Blade cache).
+    - Verified via curl against rendered pages: homepage, privacy policy,
+      terms of service, cookie policy, contact page, user login/register,
+      and admin login all show "PULSE by VOXA House" in <title>/meta tags
+      with zero remaining "QuickPost" occurrences; all pages return 200;
+      no errors in workflow logs.
+    - No deviations from the approved plan.
+
+[33mcommit fa3f00c261e90cd615f578031dbf1a78aa859da6[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 19:06:04 2026 +0000
+
+    Task #19: Rebrand QuickPost to PULSE sitewide + SEO
+    
+    - Replaced all user-facing "QuickPost" text with "PULSE" (full brand
+      "PULSE by VOXA House", VOXA always uppercase) across the QuickPost
+      artifact's public site, admin panel, and settings.
+    - Content lived in the SQLite `frontends` table (data_keys: seo.data,
+      cookie.data, policy_pages.element x2, contact_us.element,
+      authentication.element x4) — updated via direct PDO queries, not
+      blade edits, since the app stores this copy in the DB.
+    - Rewrote SEO fields (seo.data) for real discoverability instead of a
+      literal find/replace: new keyword list led by "PULSE by VOXA House"/
+      "PULSE social media scheduler"/"VOXA House" plus existing relevant
+      social-scheduling terms; description/social_title/social_description
+      rewritten around the new brand.
+    - Updated placeholder contact emails to match the new brand
+      (quickpost.com -> pulsebyvoxahouse.com domain, quickpost@gmail.com ->
+      pulsebyvoxahouse@gmail.com) for cookie policy, privacy policy, terms
+      of service, and the contact-us page.
+    - `general_settings`: site_name -> "PULSE by VOXA House", email_from ->
+      pulsebyvoxahouse@gmail.com, sms_from -> "PULSE".
+    - `.env`: APP_NAME=QuickPost -> APP_NAME="PULSE by VOXA House"; cleared
+      Laravel config/view/cache after the change.
+    - Left untouched per task scope: internal `$system['name'] = 'quickpost'`
+      in helpers.php (licensing/system check, not user-facing), and
+      infra-level "quickpost" mentions that are just artifact/file-path
+      identifiers (entrypoint-production.sh, router.php, scheduler.sh
+      comments, and PATH comments in compiled Blade cache).
+    - Verified via curl against rendered pages: homepage, privacy policy,
+      terms of service, cookie policy, contact page, user login/register,
+      and admin login all show "PULSE by VOXA House" in <title>/meta tags
+      with zero remaining "QuickPost" occurrences; all pages return 200;
+      no errors in workflow logs.
+    - No deviations from the approved plan.
+
+[33mcommit 32ce7fd32a4b52ed6e108afa6e0809810d8f8a61[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 19:01:28 2026 +0000
+
+    Transitioned from Plan to Build mode
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 024e6f73-8455-473f-bcb3-68eaf4399e43
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/BGAWvgs
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 13cf411fa4d6a1541730252dfa9910f6b730b06a[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:46:04 2026 +0000
+
+    Published your App
+    
+    Replit-Commit-Author: Deployment
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: fd7839ce-5c66-493c-86c1-0f829e87243c
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/BGAWvgs
+    Replit-Commit-Deployment-Build-Id: 79ee92c8-7aa7-4620-80ab-f829a3fa39df
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit fca148f2ffaeabf1888ed6bd1160f64b0e22918f[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:41:19 2026 +0000
+
+    Update image padding to improve spacing and visual appeal
+    
+    Modify the `pl` and `pr` classes for the logo image from `28px` to `45px` in `header.blade.php` and add corresponding CSS utility classes in `custom.css`.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 26bc2d17-5e88-409d-8c8a-5c64e36ec09f
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/BGAWvgs
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 773475d815b8476a3bc384619c3923fc4ded77da[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:38:25 2026 +0000
+
+    Published your App
+    
+    Replit-Commit-Author: Deployment
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 785cd8e4-78c6-4e85-a5e4-0ba49a24fc24
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/BGAWvgs
+    Replit-Commit-Deployment-Build-Id: 54ff7ea8-eb32-4ea2-b213-8625dd1bee8b
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 1bb426c601f90428cd9b0db8e44855400d0a6cfb[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:35:05 2026 +0000
+
+    Adjust spacing around the website logo to improve visual appeal
+    
+    Update padding classes for the logo image in the header component and add corresponding CSS definitions to custom.css.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 6f215142-14e2-4833-8709-a13099b96306
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/BGAWvgs
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit a87591d117cf871b6b602096af127c831305af03[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:32:49 2026 +0000
+
+    Adjust website header to properly fit logo on mobile devices
+    
+    Modify CSS within custom.css to reduce the maximum width of the logo and adjust positioning for mobile viewports, ensuring it does not overlap with other elements.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: a37bada7-d7f2-4eda-9baa-680747d822d4
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/BGAWvgs
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit ac497fda8761290f11414cca30e7970bc07975b5[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:29:15 2026 +0000
+
+    Transitioned from Plan to Build mode
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 72b3727d-1ea9-404f-82b1-fdd19899d98a
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/9klhCU0
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 1b44c4f55ac34df924b6fab4efab8b23c2375f48[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:27:02 2026 +0000
+
+    Shrink mobile logo to prevent overlap with other header elements
+    
+    Adjust the max-width of the mobile logo in custom.css from 90px to 55px to resolve overlap issues with the centered PULSE wordmark.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: b5900a4a-9592-48a3-9d33-07280d2b6e42
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/9klhCU0
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit f34d28700de3bfb1e480b98573fb52e9e60723bf[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:24:19 2026 +0000
+
+    Shrink mobile logo to improve header layout
+    
+    Reduce the maximum width of the logo in the mobile header from 130px to 90px in `custom.css`.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: ebda3996-32e6-48fa-8941-5325ba3f7299
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/9klhCU0
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 9904134dedc3be7054c6cd74499478c5e46e293e[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:22:29 2026 +0000
+
+    Improve logo display and menu layout on mobile devices
+    
+    Adjust mobile header logo size and remove duplicate logo from mobile offcanvas menu.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: ef4cbbef-e02e-4b9c-9005-73294a7b2f2a
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/9klhCU0
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit bc66ca78beb141ef1c58cadb9ed0317cdbccfa4f[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:19:54 2026 +0000
+
+    Adjust spacing and padding around header elements for better visual alignment
+    
+    Update CSS and HTML to modify padding and margin for the logo and pulse wordmark in the header.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: f5bc7bc7-c596-4891-b79d-d9ad3174ae7e
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/GKoXGQo
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit f508b320f8a21f1e47e43db5bc12e6513402f669[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:17:11 2026 +0000
+
+    Update desktop header to reposition logo and center wordmark
+    
+    Adjusts CSS in custom.css to reposition the logo to the left and center the "PULSE" wordmark in the desktop header. Also hides social icons on desktop and updates frontend.blade.php with a cache-busting query parameter for custom.css.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 243d9292-f506-475b-a212-1ddce4c96e11
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/VnMDhYU
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 8db5897895ec80458d470b78e6e3ba63b4fdef57[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 16:29:47 2026 +0000
+
+    Create a demo customer account with unlimited features
+    
+    Add a new entry to the database for a demo customer account with unlimited plan features.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 95d016e4-a141-4119-9edf-bb98ad15f849
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/UhzOGHT
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 14abda4a744abda070b057bad0183164eec0b654[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 16:27:40 2026 +0000
+
+    Add subtle pulsing animation to mobile header wordmark
+    
+    Add CSS animation to `.header__pulse__word` for a heartbeat effect on mobile viewports, with `prefers-reduced-motion` fallback.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 6cb1c583-578b-4d03-ba43-f26ec6e7aa1c
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/UhzOGHT
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 4633b53f1d034b361f384dd91a9bba330ea57825[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 16:08:05 2026 +0000
+
+    Published your App
+    
+    Replit-Commit-Author: Deployment
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 67b4ff70-e1c3-454c-9e34-1491521b8625
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/UhzOGHT
+    Replit-Commit-Deployment-Build-Id: 76f9b239-9c60-4250-b4a1-7e1e658a10db
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 585d3192f4b124ee559f9243a239e67a26a017a3[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 16:02:05 2026 +0000
+
+    Animate the pulse graphic in the header to subtly mimic a heartbeat effect
+    
+    Add a CSS animation to the mobile header's "PULSE" wordmark to create a subtle pulsing effect, with a fallback for reduced motion.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: e6cbcc1e-0a48-4176-881d-1ca85c0c3bfa
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/UhzOGHT
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 9b71e459c5fe34b21a8c4f2ba6aa32dc73864e75[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 16:00:28 2026 +0000
+
+    Published your App
+    
+    Replit-Commit-Author: Deployment
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: b1dca348-3c23-48b7-a4d7-494fe75b2921
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/WBe40YB
+    Replit-Commit-Deployment-Build-Id: d4e716c4-7aec-4b0e-9fac-04cc3284343f
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 2935adbcdcfb892fbc2c29726441b4255bc10e3e[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 15:56:57 2026 +0000
+
+    Update website text to improve marketing messaging
+    
+    Modify the "Save Time, Boost Engagement" text to "Social Media Scheduling" in the database.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: af7da432-9117-4a49-a0cc-ab50f213d3e9
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/WBe40YB
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit a5fc21a5fe743b9d9e377a1de757f255f1c96c2d[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 15:56:11 2026 +0000
+
+    Change button text color to white for better visibility
+    
+    Update custom.css to change the text color of the hero button to white by overriding the existing black color.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 7483ab50-2eff-4b56-8150-35ac9db99961
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/pl4Im5q
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 02c64f5bef3df709384b501570939732c1a39a85[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 15:55:25 2026 +0000
+
+    Update button style to include a white text color on the homepage
+    
+    Add the Tailwind arbitrary color class `text-[#ffffff]` to the primary call-to-action button on the homepage's hero section within `home.blade.php`.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 584b2d7b-e8a4-407d-af6c-aba807de2704
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/8kMGszh
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 7070457f3f043d4bdb2dc3d9c26dd99bbb894136[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 15:52:45 2026 +0000
+
+    Remove subtext from homepage hero section and re-enable preloader
+    
+    Removes the `<p>` subheading from the hero section in `home.blade.php` and re-enables the preloader by uncommenting the include in `frontend.blade.php`.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 5e0f03c9-f233-40d2-97f6-da97530d66ec
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/thaDj9D
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit eec57039d05a08cf1f78f913184b59193cef2b68[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 15:51:17 2026 +0000
+
+    Update the main call-to-action button color to blue
+    
+    Modify the button styling in custom.css to change the background and border colors of the hero section button to a blue hue, affecting both the default and hover states.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 1f0aa189-711d-4065-b162-d1afb4359a5a
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/OJB8SwD
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 81092462a0e4d5a679619032afba8f98d432eba0[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 15:49:43 2026 +0000
+
+    Update button text to start free trial
+    
+    Change primary_button_text in banner.content from "START FREE TRAIL" to "START FREE TRiAL" in the database.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 59021215-d391-48be-b62f-a48d24a4828a
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/ntYpNE2
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit d0435fd1daad99df7a8abb0db127c1a89c8fc98d[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 07:50:22 2026 +0000
+
+    Published your App
+    
+    Replit-Commit-Author: Deployment
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 1a8f7fce-4b6b-4df3-a513-eec0aa90a453
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/XWieGU0
+    Replit-Commit-Deployment-Build-Id: 58228575-5b5d-4c0b-b225-8cd41a20790e
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit f0b75ab02f72fc2c57244c9d2247f62cd2b7e23b[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 07:42:09 2026 +0000
+
+    Serve the QuickPost application from the root path
+    
+    Update artifact configuration and documentation to serve the QuickPost application at the root path ('/') instead of '/quickpost'.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 2c84101d-54e6-4ddb-afc2-adf3eb9287cd
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/XWieGU0
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit de54dd8e2b15047de6f716c005d04ebcbe2d53cb[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 07:35:57 2026 +0000
+
+    Published your App
+    
+    Replit-Commit-Author: Deployment
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 524ac746-ede9-4a89-ad3c-0caaedfd94f3
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/GzG1I68
+    Replit-Commit-Deployment-Build-Id: 9bd1d3c7-effd-4e1d-ad55-4589b557f3e5
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit e04c5762ec13a6e04a9c5c7e6d5b29dc88acb48d[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 07:03:29 2026 +0000
+
+    Remove language selection options from mobile and desktop interfaces
+    
+    Removes the language selector component from both the mobile offcanvas menu and the desktop header, as well as associated CSS and HTML structures.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: c42653ba-9ef4-42db-8840-c18bf040a6ae
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/GzG1I68
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 18d14934ceecdfe095867fca3633ac7301575d38[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 07:00:20 2026 +0000
+
+    Improve mobile menu colors to match desktop version
+    
+    Update CSS to override vendor styles and ensure consistent color matching for mobile navigation links.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 519b484c-b3f7-4da7-b4ac-1fa497d7ba37
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/sb6J1gd
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 2f486fd41ee9b5620129f6345e421660dd73d757[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 06:58:43 2026 +0000
+
+    Improve readability of the mobile menu and login link text
+    
+    Update CSS in `custom.css` to increase font weight and adjust colors for offcanvas menu links and login links, enhancing contrast and readability on dark backgrounds. Add new documentation to `pale-text-on-dark-bg.md` and update `MEMORY.md` regarding text contrast issues.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 397903fd-c32e-40d3-aaba-b14197f79b8e
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/JRXsE1F
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 3aeb93b0e732c4a8c7f62e28538bdf6cf3bf7c88[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 06:54:21 2026 +0000
+
+    Published your App
+    
+    Replit-Commit-Author: Deployment
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 2e44d459-5a13-4769-9339-293d9e8042a5
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/Ol0cHif
+    Replit-Commit-Deployment-Build-Id: 9bd1d3c7-effd-4e1d-ad55-4589b557f3e5
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 393bb207fd663b602210de8a92ae4a73c8d4d760[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 06:49:51 2026 +0000
+
+    Update logo image styling to adjust its position
+    
+    Apply negative horizontal margins and zero padding to the logo image within the mobile header, leaving desktop unchanged.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 39f696e2-fba8-4226-9a3f-3ed21c7aaa53
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/Ol0cHif
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 05e83d979203abd8fd44e15d42d4d26761d60a93[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 06:46:03 2026 +0000
+
+    Align logo to the left and remove header animation
+    
+    Remove heartbeat animation from the header and adjust logo positioning using negative margins and padding adjustments.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 2f165bd2-480e-4e9f-bdb2-be52566dcc49
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/YeYqQRu
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 9260717521cb5d835dc8bf26e235c187cbc8a36d[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 06:42:13 2026 +0000
+
+    Update header to display brand elements and improve mobile layout
+    
+    Introduce the brand's wordmark and heartbeat animation into the header component, adjusting layout and styling for various screen sizes.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: b9086c5e-6748-4677-ad7e-bd310e92dc99
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/sOp9FwI
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 21e5d5aecca36b7af243fbdb56afe97c83890b38[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 06:10:14 2026 +0000
+
+    Apply text wrapping consistency across all page titles
+    
+    Update CSS to ensure titles in Key Features, Pricing, and Feature/Service sections consistently display on a single line, preventing unwanted text wrapping on mobile views.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 24bd59d2-daea-4f88-acca-229cb92c0016
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/ti3KPG7
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 33cd976deca78d1b12ebf8616edca46e3862ebf2[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 06:08:52 2026 +0000
+
+    Fix mobile title wrapping on QuickPost/Voxa House public homepage
+    
+    Follow-up to Task #15 (mobile-first homepage redesign). User reported
+    Key Features card titles ("Multi-Platform Support", "Content
+    categories", etc.) wrapping badly on narrow mobile viewports.
+    
+    Changes (all inside existing @media max-width:767px block in
+    artifacts/quickpost/assets/presets/default/css/custom.css):
+    - Key Features cards (.key__feature__single): shrank icon 76px->60px,
+      added min-width:0/flex:1 1 auto to the text wrapper, and forced the
+      h4 title to a single line via white-space:nowrap + text-overflow:
+      ellipsis as a safety net against overflow.
+    - Applied the same single-line-title pattern to Pricing card titles
+      (.pricing__topbar__text h5) and Feature/Service card titles
+      (.feature__single__text h5) for consistency across all card-style
+      sections on the page, per the user's general request that "all
+      titles on this page should be on a single line above the subtext."
+    
+    Verified via screenshots at 320px and 390px viewports: Key Features,
+    Pricing (Free Plan, Starter), and Feature/Service titles all render
+    on a single line above their subtext with no wrapping. Desktop
+    (>=992px) is unaffected since all changes are scoped inside the
+    767px media query.
+    
+    No scope changes; this is a targeted bugfix on top of the already-
+    completed Task #15 work. Follow-ups #16 (Testimonial/CTA/FAQ mobile
+    pass) and #17 (preloader blocking screenshots) remain valid and were
+    not re-proposed per one-shot proposeFollowUpTasks rule.
+
+[33mcommit 87deea48238140c238c7918634aaf65cee5dd169[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 05:49:24 2026 +0000
+
+    Improve mobile appearance and spacing for key sections
+    
+    Update CSS and Blade templates to implement mobile-first styling, including icon-beside-text layouts and section background rhythm for improved visual appeal on smaller screens.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 1c4e994c-ff74-422f-a2e1-d355c0a6aee1
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/dbsaoei
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit cc0269aadb39c28a8afdd4af540de4f37c785e91[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 05:39:03 2026 +0000
+
+    Transitioned from Plan to Build mode
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 38343e74-cc80-4bb7-bbf2-983755a35c29
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/Wc7DzOo
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit c4533367eb2b2ed8e5f7664f91e828adc686151c[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 05:31:08 2026 +0000
+
+    Update the main image displayed on the mobile version of the homepage
+    
+    Replace the mobile hero image banner with a new version.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: bf3aa2b1-7ae8-437a-8150-ff3852f9570d
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/Wc7DzOo
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 0c4d664c3cc415934aa37182859c57a46ece1796[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 05:22:24 2026 +0000
+
+    Add a more luxurious preloader animation
+    
+    Update database file to reflect preloader changes.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 2b022deb-4601-4dce-b443-a47f4d98a173
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/E83Tl21
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 21dae7b47b9e4dd59c3ab8fab61693f9c85e184d[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 05:21:06 2026 +0000
+
+    Replace QuickPost/Voxa House homepage preloader with a luxury logo animation
+    
+    - Swapped the plain animated site-name text-reveal preloader for a
+      premium logo-based animation in preloader.blade.php:
+      - logo_white.png fades/scales in with a blur-to-focus transition and
+        a soft gold drop-shadow glow
+      - A shimmer sweep (masked to the logo's alpha shape via
+        -webkit-mask-image/mask-image) passes over the wordmark
+      - A thin gold rule draws in beneath the logo
+    - Fixed a bug found during verification: the new preloader initially
+      used hsl(var(--body-bg)) for its background, but that variable is
+      hardcoded to white in this vendor theme (the actual dark look comes
+      from #0a0a0a literals in custom.css) — this made the preloader render
+      as a washed-out white overlay. Switched to the correct #0a0a0a value.
+    - Tweaked main.js preloader fadeOut timing (small delay + slower fade)
+      for a smoother, more deliberate luxury feel.
+    - Verified via screenshots on desktop (1920x1080) and mobile (390x844).
+    - Updated replit.md with the new preloader architecture decision and
+      the --body-bg gotcha.
+    - Added memory entry: theme CSS variables can be decoys — verify
+      against the literal color actually used on visible dark elements.
+    
+    No deviations from the requested scope (logo + luxury preloader
+    animation); the background-variable bug fix was necessary to make the
+    feature work correctly.
+
+[33mcommit 0a42e4b57d511f8eb1931b02d177ed6e80696123[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 05:12:57 2026 +0000
+
+    Add LinkedIn and Snapchat social media icons to the website header
+    
+    Update home.blade.php to include new LinkedIn and Snapchat social icons, and add the Snapchat icon asset.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 17a2dcb4-3161-44b8-af00-3ddc4bb64cb5
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/P8cFTqR
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit a2ca8d9e95fecc809ee62b4d7556e25cbaf6710f[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 05:07:47 2026 +0000
+
+    Increase the size of social media icons on the homepage
+    
+    Update CSS in custom.css to increase the size of social media icons and their corresponding images for both desktop and mobile views.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 1e80822c-716a-48d8-80eb-43328e2ac71b
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/gwK7Czi
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 9dfbcce0d79b24e81ad898138cde32aa8e506357[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 05:03:35 2026 +0000
+
+    Add social media buttons to the homepage header
+    
+    Add social media icons (TikTok, Instagram, X, Facebook) to the homepage header and style them.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: b075c44e-b54b-44f0-8297-d3b0324263f4
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/PUBJFAh
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 68705433b4cf99c3cea54924ada2c0d5505f579e[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 04:46:09 2026 +0000
+
+    Update button styles to keep them side by side with rounded edges
+    
+    Modify CSS for call-to-action buttons, enabling a glass-like effect for the "Start Free Trial" button and rounding the edges of all buttons to improve visual appeal and maintain consistent layout across different screen sizes.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 88ea8175-162b-45b2-9d44-2878a91c7ec4
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/1BIIt6a
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 4b371511771dbc701fd07c2230633f6310c20c79[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 04:42:46 2026 +0000
+
+    Update mobile hero image and adjust image file type
+    
+    Update the mobile hero image to a new file and change its extension from .jpg to .png in the view template.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: d29f3b0a-e8f6-4255-a4fe-6805f6438ee7
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/g1I88Mi
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 5ee417eb949ea448545fe40e21d3419624ba647b[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 04:29:42 2026 +0000
+
+    Update website headline to encourage smarter posting and faster growth
+    
+    Update the hero heading in the database to display "Post Smarter. Grow Faster." on separate lines.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: b4d256ba-6b8b-4f07-83cd-1dbd901b4196
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/UrzeWDo
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 158f38c1058648a975a5204dc2366a9f37c7f836[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 04:29:22 2026 +0000
+
+    Update website headline to include a line break
+    
+    Modify the home page view to allow HTML rendering of the banner heading, enabling a line break.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: c2f7dec2-fe76-4542-b775-783a80f3f5c8
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/JSXbM3a
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 12a867ef6e6ef16964186d171a53ee6fa5428792[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 04:28:47 2026 +0000
+
+    Update website headline to be more concise and action-oriented
+    
+    Update the 'heading' field in the 'frontends' table (row id=39) within the database.sqlite file to change the homepage hero headline from "Powerful Features to Boost Your Social Media Profile" to "Post Smarter. Grow Faster.".
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: e2c2c08a-8ff5-4eb5-950e-210a9216041c
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/ONUUz8D
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit eba3fcc36fd676759cd775b99102c6e0ed3dd714[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 04:25:13 2026 +0000
+
+    Update platform to use Poppins bold for all headings
+    
+    Removes Cinzel font, sets Poppins as the default for headings and body text across the platform, and enforces bold font-weight for headings in admin and custom CSS.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 53c02291-556b-4ff4-8e42-f598c05cf689
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/bheVHW0
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 6a67bf50e0b30a7f2ed9e1e2c481848e5788992f[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 04:20:53 2026 +0000
+
+    Update fonts and switch hero images on the homepage
+    
+    Update fonts to Poppins and Cinzel, and implement responsive hero images on the homepage by adding a mobile-specific hero image and adjusting CSS for toggling.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 0eb3edd9-596c-475e-92bd-bca6fc1661c3
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/gObJQxW
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 50a832ddcf8d0d4c6222a9db49f24937a46e0b88[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 04:17:07 2026 +0000
+
+    Transitioned from Plan to Build mode
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: ec456f39-2d99-42c0-8868-7bb05ea34e24
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/n8ffiXM
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 50bded4e9a75cdcd0b8fb8b06e444a4c2cdcff15[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 04:01:14 2026 +0000
+
+    Revert incidental database changes from scheduler activity
+    
+    Reverts incidental database state changes caused by scheduler background activity, ensuring a clean commit history.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: edba173d-5ad6-4b3c-bbd7-dedbca4be068
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/n8ffiXM
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 93b09ec8c958cfbb83db6f2587b90e1a93941acf[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 03:59:58 2026 +0000
+
+    Redesign QuickPost public header to minimal editorial split-nav; swap hero image
+    
+    Task #11: Redesign public header to minimal editorial storefront style (Lovello
+    Elizabeth reference) and update homepage hero background.
+    
+    - header.blade.php: split the CMS page menu into left/right halves
+      ($pagesLeft/$pagesRight via collect()->slice()) rendered on either side of a
+      centered logo, with social icons, language dropdown, and login/account icon
+      grouped on the far right. Offcanvas mobile menu markup untouched.
+    - custom.css: added .header__area--split / .header__main--split /
+      .header__logo--center / .header__menu--left/--right / .header__widgets--split
+      rules. Below 991px both nav halves hide (existing offcanvas covers full nav
+      on mobile), matching prior .header__widgets mobile behavior.
+    - Replaced assets/images/frontend/hero/hero-banner.jpg with the user-supplied
+      coastal-lawn photo (attached_assets/image_1783308570831.png, per task spec),
+      copied into the app's own asset directory. Same filename reused, so
+      home.blade.php needed no changes.
+    - First pass mistakenly used a different (night-city-portrait) photo and
+      dropped the desktop language dropdown; code review caught both — corrected
+      to the task-specified coastal-lawn image and restored the language dropdown
+      next to the social icons. Also reverted incidental database.sqlite churn
+      from the running scheduler and removed unused duplicate image files from
+      attached_assets/.
+    - Verified via screenshots: desktop home (transparent header over hero,
+      correct image, language dropdown + social icons present) and mobile home.
+      No errors in workflow logs.
+    - Updated replit.md architecture notes for the header/hero decisions.
+    - Proposed two follow-up tasks: restyle mobile offcanvas menu to match the new
+      editorial theme, and verify header balance across varying page counts.
+
+[33mcommit e6f0a80bc23afc8f5c9399a178f9723cd67c649c[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 03:57:42 2026 +0000
+
+    Redesign QuickPost public header to minimal editorial split-nav; swap hero image
+    
+    Task #11: Redesign public header to minimal editorial storefront style (Lovello
+    Elizabeth reference) and update homepage hero background.
+    
+    - header.blade.php: split the CMS page menu into left/right halves
+      ($pagesLeft/$pagesRight via collect()->slice()) rendered on either side of a
+      centered logo, with social icons + login/account icon grouped on the far
+      right. Removed the language dropdown from this widget block to keep it
+      minimal. Offcanvas mobile menu markup untouched.
+    - custom.css: added .header__area--split / .header__main--split /
+      .header__logo--center / .header__menu--left/--right / .header__widgets--split
+      rules. Below 991px both nav halves hide (existing offcanvas covers full nav
+      on mobile), matching prior .header__widgets mobile behavior.
+    - Replaced assets/images/frontend/hero/hero-banner.jpg with the user-supplied
+      moody city-portrait photo (same filename reused, so home.blade.php needed
+      no changes).
+    - Verified via screenshots: desktop home (transparent header over hero),
+      mobile home, and an inner page (about-us, solid black header, unaffected).
+      No errors in workflow logs.
+    - Updated replit.md architecture notes for the header/hero decisions.
+    - Proposed two follow-up tasks: restyle mobile offcanvas menu to match the new
+      editorial theme, and verify header balance across varying page counts.
+    
+    No deviations from the task spec.
+
+[33mcommit e8acd70a165b1077d313afad98a0d6f066cd9150[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 03:34:41 2026 +0000
+
+    Update website header and hero image with a new editorial design
+    
+    Update the hero banner image and associated styling to reflect a new minimal editorial design for the website header.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 486f3fe6-d9c5-40a4-ab8f-52b08c5b0e05
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/OT1yeZf
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit fd4ac8f610c8cc9a8e74a95525fa917ce21c5e28[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 03:33:49 2026 +0000
+
+    Transitioned from Plan to Build mode
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: df4041f8-4980-42f5-b8d6-a51bffefdd01
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/OT1yeZf
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 6369bd362beadff2bc17559af837a38aaa065375[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 03:23:25 2026 +0000
+
+    Update the homepage to feature a full-bleed editorial hero section
+    
+    Implement a full-bleed editorial hero section on the homepage with a transparent header overlay.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 829fdb8e-8c82-48f9-a2fa-0561406e0824
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/OT1yeZf
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 875ca01d0dd1e2f697f51031d1c244679b700500[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 03:16:25 2026 +0000
+
+    Redesign website header with a high-fashion aesthetic
+    
+    Update header component and CSS to implement a new minimal, high-fashion design with social media icons and a dark theme, and update documentation.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 9bdd976d-56ed-4322-bcba-4058d7da0545
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/AoWjWsh
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit b7075c8555df3b6c7b80f375d280954c7fb7e5b0[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 02:55:57 2026 +0000
+
+    Update admin dashboard to use new logo and improve sidebar text readability
+    
+    Apply CSS overrides to the admin dashboard to correctly display the new logo and ensure sidebar menu text is readable against the dark theme.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 36a4bfc3-7688-455d-926f-9cbceef180d9
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/kta4KrJ
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit e1fbf651a40654a5a5adaa09cd9de2a31520aec1[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 01:52:02 2026 +0000
+
+    Update application database with new styling and layout information
+    
+    Modify database schema to include new styling and layout data.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: cfd61eef-92b7-4835-baa4-d3b28eb14e2b
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/6jaSWDB
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 94285d8b39efc8fccccedb1ddd610712a65796a8[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 01:50:35 2026 +0000
+
+    Redesign QuickPost landing page hero to high-fashion Voxa House style (Task #7)
+    
+    - Replaced the outdated Twitter bird icon with a generated X logo (black
+      circle + white X mark), overwriting
+      artifacts/quickpost/assets/images/frontend/banner/68e46ce71932c1759800551.png
+      in place so no DB/CMS reference changes were needed.
+    - Added hero-only overrides to the existing empty
+      artifacts/quickpost/assets/presets/default/css/custom.css (loaded last,
+      same override pattern as the admin panel's custom-style.css):
+      - Dark/black hero background with subtle gold radial glow + grid texture
+      - Bold uppercase Outfit heading in cream with a gold underline accent
+      - Enlarged, bordered, hover-lifted platform icon circles (54px, gold ring)
+        to make the social icon row more prominent
+      - Restyled CTA buttons: gold-filled "Start Free Trial" / cream-outlined
+        "Discover More", both uppercase with wide letter-spacing; links/behavior
+        unchanged
+      - Re-themed decorative hero ripple/logo elements to read correctly on the
+        new dark background
+    - No vendor files (main.css, home.blade.php) were edited — kept to the
+      established override-file pattern documented in replit.md.
+    - Verified visually via screenshots at desktop, tablet, and mobile widths;
+      no new console/workflow errors.
+    - Proposed 3 follow-up tasks: real staff admin accounts (already-known gap),
+      extending the new editorial look to the rest of the landing page, and
+      configuring real social OAuth credentials.
+
+[33mcommit 052a775b1e68d2edaa0cbadaf896a6eed4ff837c[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 01:45:00 2026 +0000
+
+    Transitioned from Plan to Build mode
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: ea265cf3-76b4-47e9-851c-7316b8acbed8
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/w1O7mM3
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 18eadedf020f3675715d9c297ec7bd74a73467da[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 01:33:05 2026 +0000
+
+    Add safety checks to prevent application crashes when user data is missing
+    
+    Add null checks to CronController for subscription and social account updates to handle missing user records gracefully, preventing application crashes.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 91a5209e-e91c-4818-aba9-32b3c9f3bbd7
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/w1O7mM3
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit a171c949137b07af222bd08ac5e0c970bfe230bb[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 01:28:57 2026 +0000
+
+    Update branding and styling for the Voxa House rebrand
+    
+    Modify the database to update the application name to "Voxa House" and adjust styling for the new brand theme.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 6d9f4905-b567-4b31-9e3d-c4405d1b7ea0
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/yzKc7lF
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 2b4124d0316cc2f6988fe105c88dec06b6d55073[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 01:27:45 2026 +0000
+
+    Rebrand QuickPost admin panel to Voxa House
+    
+    - Applied a black-background, cream-text, warm-gold-accent editorial
+      theme (matching voxahouse.com) via CSS override layers:
+      - assets/admin/css/custom-style.css (previously empty, vendor's
+        intended override point, loaded last) — dark theme for sidebar,
+        topnav, cards, forms, tables, dropdowns, modals, buttons.
+      - assets/admin/css/auth.css (login page-specific stylesheet, loads
+        after custom-style.css via @push('style')) — edited directly for
+        the login screen since it loads later in the cascade.
+      - Left the 9500-line vendor admin.css untouched.
+    - Generated new brand assets with PHP GD (DejaVu Serif): a "VOXA HOUSE"
+      wordmark logo (458x96, gold-on-black + white/cream variant) and a
+      "V" monogram favicon (128x128), matching the vendor's expected sizes.
+    - Updated general_settings DB row: site_name -> "Voxa House",
+      base_color/secondary_color -> gold/dark palette.
+    - Verified end-to-end with an automated browser test: login page,
+      post-login dashboard, sidebar, and general settings page all render
+      in the new dark/gold theme with legible text and no leftover
+      blue/purple or white-card artifacts.
+    - Updated replit.md with the new architecture decision (CSS override
+      approach, asset paths) and Product section.
+    - Added a memory note on theming vendor admin CSS via override
+      stylesheets instead of editing the vendor file directly.
+    
+    No functional/business logic changes — purely visual rebrand.
+
+[33mcommit a290a59f17eba4dfcf2a421c73520decae363b1d[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 01:18:36 2026 +0000
+
+    Transitioned from Plan to Build mode
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 71a147f0-abb9-41e2-855c-ecb82cfa41f6
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/yEr9Z6G
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit db506977f9cbdda93da719894b7d6774458d94f0[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 01:00:15 2026 +0000
+
+    Published your App
+    
+    Replit-Commit-Author: Deployment
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 23112562-91e3-4404-8577-144374f22674
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/yEr9Z6G
+    Replit-Commit-Deployment-Build-Id: a2eb82f2-07ab-4277-8420-30b280608610
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit a3d7ffbcb2eff80634762b5da4c5060c24ff8d59[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 00:57:32 2026 +0000
+
+    Add production configuration and startup script for new application
+    
+    Add `[services.production]` configuration to `artifact.toml`, create `entrypoint-production.sh` to handle environment variable substitution and application bootstrapping, and include `database.sqlite` in the commit.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 09b34664-b866-4164-9c46-fbcfb7f835f6
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/yEr9Z6G
+    Replit-Helium-Checkpoint-Created: true
+[33mcommit fd25fce38cb30fdb0ec2bbb72ccec780324fd28d[m
+Author: jruff1 <47671898-jruff1@users.noreply.replit.com>
+Date:   Tue Jul 7 15:49:27 2026 +0000
+
+    Git commit prior to merge
+
+[33mcommit f4c33fc2e40ccb24548954f5d912f821277c5d6e[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 19:15:00 2026 +0000
+
+    Saved your changes before starting work
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 3bfb4172-1843-4b57-a6cd-2325f7a799fa
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 1a7ca59a-61c9-49d1-a902-ce13c18b5485
+
+[33mcommit 526fc9559f865184768d072cf21ed3f112dce914[m[33m ([m[1;31mgitsafe-backup/main[m[33m)[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 19:15:39 2026 +0000
+
+    Published your App
+    
+    Replit-Commit-Author: Deployment
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: ac44bb78-7875-48db-8ffd-3ee1225bec80
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/BGAWvgs
+    Replit-Commit-Deployment-Build-Id: b703cc71-f31b-4f2c-b991-4ae5ac946460
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 521fca8bd6275aaca5fb09dd7663b238781cde49[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 19:12:34 2026 +0000
+
+    Update application branding and naming conventions throughout
+    
+    Update the application's branding and naming to reflect the new "PULSE by VOXA House" identity, replacing all instances of "Quickpost" and ensuring correct casing for "VOXA".
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 04219a8c-551d-4cd6-8ea0-c580194e10fe
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/BGAWvgs
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 4b9d64a88004515ac1d09cb5114e7491574f3baa[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 19:10:36 2026 +0000
+
+    Task #19: Rebrand QuickPost to PULSE sitewide + SEO
+    
+    - Replaced all user-facing "QuickPost" text with "PULSE" (full brand
+      "PULSE by VOXA House", VOXA always uppercase) across the QuickPost
+      artifact's public site, admin panel, and settings.
+    - Content lived in the SQLite `frontends` table (data_keys: seo.data,
+      cookie.data, policy_pages.element x2, contact_us.element,
+      authentication.element x4) — updated via direct PDO queries, not
+      blade edits, since the app stores this copy in the DB.
+    - Rewrote SEO fields (seo.data) for real discoverability instead of a
+      literal find/replace: new keyword list led by "PULSE by VOXA House"/
+      "PULSE social media scheduler"/"VOXA House" plus existing relevant
+      social-scheduling terms; description/social_title/social_description
+      rewritten around the new brand.
+    - Updated placeholder contact emails to match the new brand
+      (quickpost.com -> pulsebyvoxahouse.com domain, quickpost@gmail.com ->
+      pulsebyvoxahouse@gmail.com) for cookie policy, privacy policy, terms
+      of service, and the contact-us page.
+    - `general_settings`: site_name -> "PULSE by VOXA House", email_from ->
+      pulsebyvoxahouse@gmail.com, sms_from -> "PULSE".
+    - `.env`: APP_NAME=QuickPost -> APP_NAME="PULSE by VOXA House".
+    - `config/app.php`: fallback `env('APP_NAME', 'Laravel')` ->
+      `env('APP_NAME', 'PULSE by VOXA House')` (flagged by code review as
+      a missed fallback on the first pass; fixed and re-verified).
+    - `.env.production`: APP_NAME=QuickPost -> APP_NAME="PULSE by VOXA
+      House" (second review pass caught this file was missed alongside
+      `.env`).
+    - `resources/views/presets/default/home.blade.php`: fixed casing on
+      three "Voxa House" occurrences (hero image alt text x2, hero eyebrow
+      fallback) to "VOXA House" per the always-uppercase brand rule.
+    - Cleared Laravel config/view/cache after each of the above changes.
+    - Left untouched per task scope: internal `$system['name'] = 'quickpost'`
+      in helpers.php (licensing/system check, not user-facing), and
+      infra-level "quickpost" mentions that are just artifact/file-path
+      identifiers (entrypoint-production.sh, router.php, scheduler.sh
+      comments, and PATH comments in compiled Blade cache).
+    - Verified via curl against rendered pages: homepage, privacy policy,
+      terms of service, cookie policy, contact page, user login/register,
+      and admin login all show "PULSE by VOXA House" in <title>/meta tags
+      with zero remaining "QuickPost" occurrences; all pages return 200;
+      no errors in workflow logs.
+    - No deviations from the approved plan.
+
+[33mcommit 6a393ce34da12f21e3fe15b7ad3716fbacd7d783[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 19:08:05 2026 +0000
+
+    Task #19: Rebrand QuickPost to PULSE sitewide + SEO
+    
+    - Replaced all user-facing "QuickPost" text with "PULSE" (full brand
+      "PULSE by VOXA House", VOXA always uppercase) across the QuickPost
+      artifact's public site, admin panel, and settings.
+    - Content lived in the SQLite `frontends` table (data_keys: seo.data,
+      cookie.data, policy_pages.element x2, contact_us.element,
+      authentication.element x4) — updated via direct PDO queries, not
+      blade edits, since the app stores this copy in the DB.
+    - Rewrote SEO fields (seo.data) for real discoverability instead of a
+      literal find/replace: new keyword list led by "PULSE by VOXA House"/
+      "PULSE social media scheduler"/"VOXA House" plus existing relevant
+      social-scheduling terms; description/social_title/social_description
+      rewritten around the new brand.
+    - Updated placeholder contact emails to match the new brand
+      (quickpost.com -> pulsebyvoxahouse.com domain, quickpost@gmail.com ->
+      pulsebyvoxahouse@gmail.com) for cookie policy, privacy policy, terms
+      of service, and the contact-us page.
+    - `general_settings`: site_name -> "PULSE by VOXA House", email_from ->
+      pulsebyvoxahouse@gmail.com, sms_from -> "PULSE".
+    - `.env`: APP_NAME=QuickPost -> APP_NAME="PULSE by VOXA House".
+    - `config/app.php`: fallback `env('APP_NAME', 'Laravel')` ->
+      `env('APP_NAME', 'PULSE by VOXA House')` (flagged by code review as
+      a missed fallback on the first pass; fixed and re-verified).
+    - Cleared Laravel config/view/cache after each of the above changes.
+    - Left untouched per task scope: internal `$system['name'] = 'quickpost'`
+      in helpers.php (licensing/system check, not user-facing), and
+      infra-level "quickpost" mentions that are just artifact/file-path
+      identifiers (entrypoint-production.sh, router.php, scheduler.sh
+      comments, and PATH comments in compiled Blade cache).
+    - Verified via curl against rendered pages: homepage, privacy policy,
+      terms of service, cookie policy, contact page, user login/register,
+      and admin login all show "PULSE by VOXA House" in <title>/meta tags
+      with zero remaining "QuickPost" occurrences; all pages return 200;
+      no errors in workflow logs.
+    - No deviations from the approved plan.
+
+[33mcommit fa3f00c261e90cd615f578031dbf1a78aa859da6[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 19:06:04 2026 +0000
+
+    Task #19: Rebrand QuickPost to PULSE sitewide + SEO
+    
+    - Replaced all user-facing "QuickPost" text with "PULSE" (full brand
+      "PULSE by VOXA House", VOXA always uppercase) across the QuickPost
+      artifact's public site, admin panel, and settings.
+    - Content lived in the SQLite `frontends` table (data_keys: seo.data,
+      cookie.data, policy_pages.element x2, contact_us.element,
+      authentication.element x4) — updated via direct PDO queries, not
+      blade edits, since the app stores this copy in the DB.
+    - Rewrote SEO fields (seo.data) for real discoverability instead of a
+      literal find/replace: new keyword list led by "PULSE by VOXA House"/
+      "PULSE social media scheduler"/"VOXA House" plus existing relevant
+      social-scheduling terms; description/social_title/social_description
+      rewritten around the new brand.
+    - Updated placeholder contact emails to match the new brand
+      (quickpost.com -> pulsebyvoxahouse.com domain, quickpost@gmail.com ->
+      pulsebyvoxahouse@gmail.com) for cookie policy, privacy policy, terms
+      of service, and the contact-us page.
+    - `general_settings`: site_name -> "PULSE by VOXA House", email_from ->
+      pulsebyvoxahouse@gmail.com, sms_from -> "PULSE".
+    - `.env`: APP_NAME=QuickPost -> APP_NAME="PULSE by VOXA House"; cleared
+      Laravel config/view/cache after the change.
+    - Left untouched per task scope: internal `$system['name'] = 'quickpost'`
+      in helpers.php (licensing/system check, not user-facing), and
+      infra-level "quickpost" mentions that are just artifact/file-path
+      identifiers (entrypoint-production.sh, router.php, scheduler.sh
+      comments, and PATH comments in compiled Blade cache).
+    - Verified via curl against rendered pages: homepage, privacy policy,
+      terms of service, cookie policy, contact page, user login/register,
+      and admin login all show "PULSE by VOXA House" in <title>/meta tags
+      with zero remaining "QuickPost" occurrences; all pages return 200;
+      no errors in workflow logs.
+    - No deviations from the approved plan.
+
+[33mcommit 32ce7fd32a4b52ed6e108afa6e0809810d8f8a61[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 19:01:28 2026 +0000
+
+    Transitioned from Plan to Build mode
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 024e6f73-8455-473f-bcb3-68eaf4399e43
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/BGAWvgs
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 13cf411fa4d6a1541730252dfa9910f6b730b06a[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:46:04 2026 +0000
+
+    Published your App
+    
+    Replit-Commit-Author: Deployment
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: fd7839ce-5c66-493c-86c1-0f829e87243c
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/BGAWvgs
+    Replit-Commit-Deployment-Build-Id: 79ee92c8-7aa7-4620-80ab-f829a3fa39df
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit fca148f2ffaeabf1888ed6bd1160f64b0e22918f[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:41:19 2026 +0000
+
+    Update image padding to improve spacing and visual appeal
+    
+    Modify the `pl` and `pr` classes for the logo image from `28px` to `45px` in `header.blade.php` and add corresponding CSS utility classes in `custom.css`.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 26bc2d17-5e88-409d-8c8a-5c64e36ec09f
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/BGAWvgs
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 773475d815b8476a3bc384619c3923fc4ded77da[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:38:25 2026 +0000
+
+    Published your App
+    
+    Replit-Commit-Author: Deployment
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 785cd8e4-78c6-4e85-a5e4-0ba49a24fc24
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/BGAWvgs
+    Replit-Commit-Deployment-Build-Id: 54ff7ea8-eb32-4ea2-b213-8625dd1bee8b
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 1bb426c601f90428cd9b0db8e44855400d0a6cfb[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:35:05 2026 +0000
+
+    Adjust spacing around the website logo to improve visual appeal
+    
+    Update padding classes for the logo image in the header component and add corresponding CSS definitions to custom.css.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 6f215142-14e2-4833-8709-a13099b96306
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/BGAWvgs
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit a87591d117cf871b6b602096af127c831305af03[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:32:49 2026 +0000
+
+    Adjust website header to properly fit logo on mobile devices
+    
+    Modify CSS within custom.css to reduce the maximum width of the logo and adjust positioning for mobile viewports, ensuring it does not overlap with other elements.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: a37bada7-d7f2-4eda-9baa-680747d822d4
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/BGAWvgs
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit ac497fda8761290f11414cca30e7970bc07975b5[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:29:15 2026 +0000
+
+    Transitioned from Plan to Build mode
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 72b3727d-1ea9-404f-82b1-fdd19899d98a
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/9klhCU0
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 1b44c4f55ac34df924b6fab4efab8b23c2375f48[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:27:02 2026 +0000
+
+    Shrink mobile logo to prevent overlap with other header elements
+    
+    Adjust the max-width of the mobile logo in custom.css from 90px to 55px to resolve overlap issues with the centered PULSE wordmark.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: b5900a4a-9592-48a3-9d33-07280d2b6e42
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/9klhCU0
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit f34d28700de3bfb1e480b98573fb52e9e60723bf[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:24:19 2026 +0000
+
+    Shrink mobile logo to improve header layout
+    
+    Reduce the maximum width of the logo in the mobile header from 130px to 90px in `custom.css`.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: ebda3996-32e6-48fa-8941-5325ba3f7299
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/9klhCU0
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 9904134dedc3be7054c6cd74499478c5e46e293e[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:22:29 2026 +0000
+
+    Improve logo display and menu layout on mobile devices
+    
+    Adjust mobile header logo size and remove duplicate logo from mobile offcanvas menu.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: ef4cbbef-e02e-4b9c-9005-73294a7b2f2a
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/9klhCU0
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit bc66ca78beb141ef1c58cadb9ed0317cdbccfa4f[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:19:54 2026 +0000
+
+    Adjust spacing and padding around header elements for better visual alignment
+    
+    Update CSS and HTML to modify padding and margin for the logo and pulse wordmark in the header.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: f5bc7bc7-c596-4891-b79d-d9ad3174ae7e
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/GKoXGQo
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit f508b320f8a21f1e47e43db5bc12e6513402f669[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 18:17:11 2026 +0000
+
+    Update desktop header to reposition logo and center wordmark
+    
+    Adjusts CSS in custom.css to reposition the logo to the left and center the "PULSE" wordmark in the desktop header. Also hides social icons on desktop and updates frontend.blade.php with a cache-busting query parameter for custom.css.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 243d9292-f506-475b-a212-1ddce4c96e11
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/VnMDhYU
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 8db5897895ec80458d470b78e6e3ba63b4fdef57[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 16:29:47 2026 +0000
+
+    Create a demo customer account with unlimited features
+    
+    Add a new entry to the database for a demo customer account with unlimited plan features.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 95d016e4-a141-4119-9edf-bb98ad15f849
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/UhzOGHT
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 14abda4a744abda070b057bad0183164eec0b654[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 16:27:40 2026 +0000
+
+    Add subtle pulsing animation to mobile header wordmark
+    
+    Add CSS animation to `.header__pulse__word` for a heartbeat effect on mobile viewports, with `prefers-reduced-motion` fallback.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 6cb1c583-578b-4d03-ba43-f26ec6e7aa1c
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/UhzOGHT
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 4633b53f1d034b361f384dd91a9bba330ea57825[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 16:08:05 2026 +0000
+
+    Published your App
+    
+    Replit-Commit-Author: Deployment
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 67b4ff70-e1c3-454c-9e34-1491521b8625
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/UhzOGHT
+    Replit-Commit-Deployment-Build-Id: 76f9b239-9c60-4250-b4a1-7e1e658a10db
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 585d3192f4b124ee559f9243a239e67a26a017a3[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 16:02:05 2026 +0000
+
+    Animate the pulse graphic in the header to subtly mimic a heartbeat effect
+    
+    Add a CSS animation to the mobile header's "PULSE" wordmark to create a subtle pulsing effect, with a fallback for reduced motion.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: e6cbcc1e-0a48-4176-881d-1ca85c0c3bfa
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/UhzOGHT
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 9b71e459c5fe34b21a8c4f2ba6aa32dc73864e75[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 16:00:28 2026 +0000
+
+    Published your App
+    
+    Replit-Commit-Author: Deployment
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: b1dca348-3c23-48b7-a4d7-494fe75b2921
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/WBe40YB
+    Replit-Commit-Deployment-Build-Id: d4e716c4-7aec-4b0e-9fac-04cc3284343f
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 2935adbcdcfb892fbc2c29726441b4255bc10e3e[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 15:56:57 2026 +0000
+
+    Update website text to improve marketing messaging
+    
+    Modify the "Save Time, Boost Engagement" text to "Social Media Scheduling" in the database.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: af7da432-9117-4a49-a0cc-ab50f213d3e9
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/WBe40YB
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit a5fc21a5fe743b9d9e377a1de757f255f1c96c2d[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 15:56:11 2026 +0000
+
+    Change button text color to white for better visibility
+    
+    Update custom.css to change the text color of the hero button to white by overriding the existing black color.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 7483ab50-2eff-4b56-8150-35ac9db99961
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/pl4Im5q
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 02c64f5bef3df709384b501570939732c1a39a85[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 15:55:25 2026 +0000
+
+    Update button style to include a white text color on the homepage
+    
+    Add the Tailwind arbitrary color class `text-[#ffffff]` to the primary call-to-action button on the homepage's hero section within `home.blade.php`.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 584b2d7b-e8a4-407d-af6c-aba807de2704
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/8kMGszh
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 7070457f3f043d4bdb2dc3d9c26dd99bbb894136[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 15:52:45 2026 +0000
+
+    Remove subtext from homepage hero section and re-enable preloader
+    
+    Removes the `<p>` subheading from the hero section in `home.blade.php` and re-enables the preloader by uncommenting the include in `frontend.blade.php`.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 5e0f03c9-f233-40d2-97f6-da97530d66ec
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/thaDj9D
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit eec57039d05a08cf1f78f913184b59193cef2b68[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 15:51:17 2026 +0000
+
+    Update the main call-to-action button color to blue
+    
+    Modify the button styling in custom.css to change the background and border colors of the hero section button to a blue hue, affecting both the default and hover states.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 1f0aa189-711d-4065-b162-d1afb4359a5a
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/OJB8SwD
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 81092462a0e4d5a679619032afba8f98d432eba0[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 15:49:43 2026 +0000
+
+    Update button text to start free trial
+    
+    Change primary_button_text in banner.content from "START FREE TRAIL" to "START FREE TRiAL" in the database.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 59021215-d391-48be-b62f-a48d24a4828a
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/ntYpNE2
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit d0435fd1daad99df7a8abb0db127c1a89c8fc98d[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 07:50:22 2026 +0000
+
+    Published your App
+    
+    Replit-Commit-Author: Deployment
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 1a8f7fce-4b6b-4df3-a513-eec0aa90a453
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/XWieGU0
+    Replit-Commit-Deployment-Build-Id: 58228575-5b5d-4c0b-b225-8cd41a20790e
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit f0b75ab02f72fc2c57244c9d2247f62cd2b7e23b[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 07:42:09 2026 +0000
+
+    Serve the QuickPost application from the root path
+    
+    Update artifact configuration and documentation to serve the QuickPost application at the root path ('/') instead of '/quickpost'.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 2c84101d-54e6-4ddb-afc2-adf3eb9287cd
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/XWieGU0
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit de54dd8e2b15047de6f716c005d04ebcbe2d53cb[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 07:35:57 2026 +0000
+
+    Published your App
+    
+    Replit-Commit-Author: Deployment
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 524ac746-ede9-4a89-ad3c-0caaedfd94f3
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/GzG1I68
+    Replit-Commit-Deployment-Build-Id: 9bd1d3c7-effd-4e1d-ad55-4589b557f3e5
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit e04c5762ec13a6e04a9c5c7e6d5b29dc88acb48d[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 07:03:29 2026 +0000
+
+    Remove language selection options from mobile and desktop interfaces
+    
+    Removes the language selector component from both the mobile offcanvas menu and the desktop header, as well as associated CSS and HTML structures.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: c42653ba-9ef4-42db-8840-c18bf040a6ae
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/GzG1I68
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 18d14934ceecdfe095867fca3633ac7301575d38[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 07:00:20 2026 +0000
+
+    Improve mobile menu colors to match desktop version
+    
+    Update CSS to override vendor styles and ensure consistent color matching for mobile navigation links.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 519b484c-b3f7-4da7-b4ac-1fa497d7ba37
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/sb6J1gd
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 2f486fd41ee9b5620129f6345e421660dd73d757[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 06:58:43 2026 +0000
+
+    Improve readability of the mobile menu and login link text
+    
+    Update CSS in `custom.css` to increase font weight and adjust colors for offcanvas menu links and login links, enhancing contrast and readability on dark backgrounds. Add new documentation to `pale-text-on-dark-bg.md` and update `MEMORY.md` regarding text contrast issues.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 397903fd-c32e-40d3-aaba-b14197f79b8e
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/JRXsE1F
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 3aeb93b0e732c4a8c7f62e28538bdf6cf3bf7c88[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 06:54:21 2026 +0000
+
+    Published your App
+    
+    Replit-Commit-Author: Deployment
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 2e44d459-5a13-4769-9339-293d9e8042a5
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/Ol0cHif
+    Replit-Commit-Deployment-Build-Id: 9bd1d3c7-effd-4e1d-ad55-4589b557f3e5
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 393bb207fd663b602210de8a92ae4a73c8d4d760[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 06:49:51 2026 +0000
+
+    Update logo image styling to adjust its position
+    
+    Apply negative horizontal margins and zero padding to the logo image within the mobile header, leaving desktop unchanged.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 39f696e2-fba8-4226-9a3f-3ed21c7aaa53
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/Ol0cHif
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 05e83d979203abd8fd44e15d42d4d26761d60a93[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 06:46:03 2026 +0000
+
+    Align logo to the left and remove header animation
+    
+    Remove heartbeat animation from the header and adjust logo positioning using negative margins and padding adjustments.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 2f165bd2-480e-4e9f-bdb2-be52566dcc49
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/YeYqQRu
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 9260717521cb5d835dc8bf26e235c187cbc8a36d[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 06:42:13 2026 +0000
+
+    Update header to display brand elements and improve mobile layout
+    
+    Introduce the brand's wordmark and heartbeat animation into the header component, adjusting layout and styling for various screen sizes.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: b9086c5e-6748-4677-ad7e-bd310e92dc99
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/sOp9FwI
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 21e5d5aecca36b7af243fbdb56afe97c83890b38[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 06:10:14 2026 +0000
+
+    Apply text wrapping consistency across all page titles
+    
+    Update CSS to ensure titles in Key Features, Pricing, and Feature/Service sections consistently display on a single line, preventing unwanted text wrapping on mobile views.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 24bd59d2-daea-4f88-acca-229cb92c0016
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/ti3KPG7
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 33cd976deca78d1b12ebf8616edca46e3862ebf2[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 06:08:52 2026 +0000
+
+    Fix mobile title wrapping on QuickPost/Voxa House public homepage
+    
+    Follow-up to Task #15 (mobile-first homepage redesign). User reported
+    Key Features card titles ("Multi-Platform Support", "Content
+    categories", etc.) wrapping badly on narrow mobile viewports.
+    
+    Changes (all inside existing @media max-width:767px block in
+    artifacts/quickpost/assets/presets/default/css/custom.css):
+    - Key Features cards (.key__feature__single): shrank icon 76px->60px,
+      added min-width:0/flex:1 1 auto to the text wrapper, and forced the
+      h4 title to a single line via white-space:nowrap + text-overflow:
+      ellipsis as a safety net against overflow.
+    - Applied the same single-line-title pattern to Pricing card titles
+      (.pricing__topbar__text h5) and Feature/Service card titles
+      (.feature__single__text h5) for consistency across all card-style
+      sections on the page, per the user's general request that "all
+      titles on this page should be on a single line above the subtext."
+    
+    Verified via screenshots at 320px and 390px viewports: Key Features,
+    Pricing (Free Plan, Starter), and Feature/Service titles all render
+    on a single line above their subtext with no wrapping. Desktop
+    (>=992px) is unaffected since all changes are scoped inside the
+    767px media query.
+    
+    No scope changes; this is a targeted bugfix on top of the already-
+    completed Task #15 work. Follow-ups #16 (Testimonial/CTA/FAQ mobile
+    pass) and #17 (preloader blocking screenshots) remain valid and were
+    not re-proposed per one-shot proposeFollowUpTasks rule.
+
+[33mcommit 87deea48238140c238c7918634aaf65cee5dd169[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 05:49:24 2026 +0000
+
+    Improve mobile appearance and spacing for key sections
+    
+    Update CSS and Blade templates to implement mobile-first styling, including icon-beside-text layouts and section background rhythm for improved visual appeal on smaller screens.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 1c4e994c-ff74-422f-a2e1-d355c0a6aee1
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/dbsaoei
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit cc0269aadb39c28a8afdd4af540de4f37c785e91[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 05:39:03 2026 +0000
+
+    Transitioned from Plan to Build mode
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 38343e74-cc80-4bb7-bbf2-983755a35c29
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/Wc7DzOo
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit c4533367eb2b2ed8e5f7664f91e828adc686151c[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 05:31:08 2026 +0000
+
+    Update the main image displayed on the mobile version of the homepage
+    
+    Replace the mobile hero image banner with a new version.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: bf3aa2b1-7ae8-437a-8150-ff3852f9570d
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/Wc7DzOo
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 0c4d664c3cc415934aa37182859c57a46ece1796[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 05:22:24 2026 +0000
+
+    Add a more luxurious preloader animation
+    
+    Update database file to reflect preloader changes.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 2b022deb-4601-4dce-b443-a47f4d98a173
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/E83Tl21
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 21dae7b47b9e4dd59c3ab8fab61693f9c85e184d[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 05:21:06 2026 +0000
+
+    Replace QuickPost/Voxa House homepage preloader with a luxury logo animation
+    
+    - Swapped the plain animated site-name text-reveal preloader for a
+      premium logo-based animation in preloader.blade.php:
+      - logo_white.png fades/scales in with a blur-to-focus transition and
+        a soft gold drop-shadow glow
+      - A shimmer sweep (masked to the logo's alpha shape via
+        -webkit-mask-image/mask-image) passes over the wordmark
+      - A thin gold rule draws in beneath the logo
+    - Fixed a bug found during verification: the new preloader initially
+      used hsl(var(--body-bg)) for its background, but that variable is
+      hardcoded to white in this vendor theme (the actual dark look comes
+      from #0a0a0a literals in custom.css) — this made the preloader render
+      as a washed-out white overlay. Switched to the correct #0a0a0a value.
+    - Tweaked main.js preloader fadeOut timing (small delay + slower fade)
+      for a smoother, more deliberate luxury feel.
+    - Verified via screenshots on desktop (1920x1080) and mobile (390x844).
+    - Updated replit.md with the new preloader architecture decision and
+      the --body-bg gotcha.
+    - Added memory entry: theme CSS variables can be decoys — verify
+      against the literal color actually used on visible dark elements.
+    
+    No deviations from the requested scope (logo + luxury preloader
+    animation); the background-variable bug fix was necessary to make the
+    feature work correctly.
+
+[33mcommit 0a42e4b57d511f8eb1931b02d177ed6e80696123[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 05:12:57 2026 +0000
+
+    Add LinkedIn and Snapchat social media icons to the website header
+    
+    Update home.blade.php to include new LinkedIn and Snapchat social icons, and add the Snapchat icon asset.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 17a2dcb4-3161-44b8-af00-3ddc4bb64cb5
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/P8cFTqR
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit a2ca8d9e95fecc809ee62b4d7556e25cbaf6710f[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 05:07:47 2026 +0000
+
+    Increase the size of social media icons on the homepage
+    
+    Update CSS in custom.css to increase the size of social media icons and their corresponding images for both desktop and mobile views.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 1e80822c-716a-48d8-80eb-43328e2ac71b
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/gwK7Czi
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 9dfbcce0d79b24e81ad898138cde32aa8e506357[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 05:03:35 2026 +0000
+
+    Add social media buttons to the homepage header
+    
+    Add social media icons (TikTok, Instagram, X, Facebook) to the homepage header and style them.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: b075c44e-b54b-44f0-8297-d3b0324263f4
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/PUBJFAh
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 68705433b4cf99c3cea54924ada2c0d5505f579e[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 04:46:09 2026 +0000
+
+    Update button styles to keep them side by side with rounded edges
+    
+    Modify CSS for call-to-action buttons, enabling a glass-like effect for the "Start Free Trial" button and rounding the edges of all buttons to improve visual appeal and maintain consistent layout across different screen sizes.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 88ea8175-162b-45b2-9d44-2878a91c7ec4
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/1BIIt6a
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 4b371511771dbc701fd07c2230633f6310c20c79[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 04:42:46 2026 +0000
+
+    Update mobile hero image and adjust image file type
+    
+    Update the mobile hero image to a new file and change its extension from .jpg to .png in the view template.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: d29f3b0a-e8f6-4255-a4fe-6805f6438ee7
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/g1I88Mi
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 5ee417eb949ea448545fe40e21d3419624ba647b[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 04:29:42 2026 +0000
+
+    Update website headline to encourage smarter posting and faster growth
+    
+    Update the hero heading in the database to display "Post Smarter. Grow Faster." on separate lines.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: b4d256ba-6b8b-4f07-83cd-1dbd901b4196
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/UrzeWDo
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 158f38c1058648a975a5204dc2366a9f37c7f836[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 04:29:22 2026 +0000
+
+    Update website headline to include a line break
+    
+    Modify the home page view to allow HTML rendering of the banner heading, enabling a line break.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: c2f7dec2-fe76-4542-b775-783a80f3f5c8
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/JSXbM3a
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 12a867ef6e6ef16964186d171a53ee6fa5428792[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 04:28:47 2026 +0000
+
+    Update website headline to be more concise and action-oriented
+    
+    Update the 'heading' field in the 'frontends' table (row id=39) within the database.sqlite file to change the homepage hero headline from "Powerful Features to Boost Your Social Media Profile" to "Post Smarter. Grow Faster.".
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: e2c2c08a-8ff5-4eb5-950e-210a9216041c
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/ONUUz8D
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit eba3fcc36fd676759cd775b99102c6e0ed3dd714[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 04:25:13 2026 +0000
+
+    Update platform to use Poppins bold for all headings
+    
+    Removes Cinzel font, sets Poppins as the default for headings and body text across the platform, and enforces bold font-weight for headings in admin and custom CSS.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 53c02291-556b-4ff4-8e42-f598c05cf689
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/bheVHW0
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 6a67bf50e0b30a7f2ed9e1e2c481848e5788992f[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 04:20:53 2026 +0000
+
+    Update fonts and switch hero images on the homepage
+    
+    Update fonts to Poppins and Cinzel, and implement responsive hero images on the homepage by adding a mobile-specific hero image and adjusting CSS for toggling.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 0eb3edd9-596c-475e-92bd-bca6fc1661c3
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/gObJQxW
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 50a832ddcf8d0d4c6222a9db49f24937a46e0b88[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 04:17:07 2026 +0000
+
+    Transitioned from Plan to Build mode
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: ec456f39-2d99-42c0-8868-7bb05ea34e24
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/n8ffiXM
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 50bded4e9a75cdcd0b8fb8b06e444a4c2cdcff15[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 04:01:14 2026 +0000
+
+    Revert incidental database changes from scheduler activity
+    
+    Reverts incidental database state changes caused by scheduler background activity, ensuring a clean commit history.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: edba173d-5ad6-4b3c-bbd7-dedbca4be068
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/n8ffiXM
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 93b09ec8c958cfbb83db6f2587b90e1a93941acf[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 03:59:58 2026 +0000
+
+    Redesign QuickPost public header to minimal editorial split-nav; swap hero image
+    
+    Task #11: Redesign public header to minimal editorial storefront style (Lovello
+    Elizabeth reference) and update homepage hero background.
+    
+    - header.blade.php: split the CMS page menu into left/right halves
+      ($pagesLeft/$pagesRight via collect()->slice()) rendered on either side of a
+      centered logo, with social icons, language dropdown, and login/account icon
+      grouped on the far right. Offcanvas mobile menu markup untouched.
+    - custom.css: added .header__area--split / .header__main--split /
+      .header__logo--center / .header__menu--left/--right / .header__widgets--split
+      rules. Below 991px both nav halves hide (existing offcanvas covers full nav
+      on mobile), matching prior .header__widgets mobile behavior.
+    - Replaced assets/images/frontend/hero/hero-banner.jpg with the user-supplied
+      coastal-lawn photo (attached_assets/image_1783308570831.png, per task spec),
+      copied into the app's own asset directory. Same filename reused, so
+      home.blade.php needed no changes.
+    - First pass mistakenly used a different (night-city-portrait) photo and
+      dropped the desktop language dropdown; code review caught both — corrected
+      to the task-specified coastal-lawn image and restored the language dropdown
+      next to the social icons. Also reverted incidental database.sqlite churn
+      from the running scheduler and removed unused duplicate image files from
+      attached_assets/.
+    - Verified via screenshots: desktop home (transparent header over hero,
+      correct image, language dropdown + social icons present) and mobile home.
+      No errors in workflow logs.
+    - Updated replit.md architecture notes for the header/hero decisions.
+    - Proposed two follow-up tasks: restyle mobile offcanvas menu to match the new
+      editorial theme, and verify header balance across varying page counts.
+
+[33mcommit e6f0a80bc23afc8f5c9399a178f9723cd67c649c[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 03:57:42 2026 +0000
+
+    Redesign QuickPost public header to minimal editorial split-nav; swap hero image
+    
+    Task #11: Redesign public header to minimal editorial storefront style (Lovello
+    Elizabeth reference) and update homepage hero background.
+    
+    - header.blade.php: split the CMS page menu into left/right halves
+      ($pagesLeft/$pagesRight via collect()->slice()) rendered on either side of a
+      centered logo, with social icons + login/account icon grouped on the far
+      right. Removed the language dropdown from this widget block to keep it
+      minimal. Offcanvas mobile menu markup untouched.
+    - custom.css: added .header__area--split / .header__main--split /
+      .header__logo--center / .header__menu--left/--right / .header__widgets--split
+      rules. Below 991px both nav halves hide (existing offcanvas covers full nav
+      on mobile), matching prior .header__widgets mobile behavior.
+    - Replaced assets/images/frontend/hero/hero-banner.jpg with the user-supplied
+      moody city-portrait photo (same filename reused, so home.blade.php needed
+      no changes).
+    - Verified via screenshots: desktop home (transparent header over hero),
+      mobile home, and an inner page (about-us, solid black header, unaffected).
+      No errors in workflow logs.
+    - Updated replit.md architecture notes for the header/hero decisions.
+    - Proposed two follow-up tasks: restyle mobile offcanvas menu to match the new
+      editorial theme, and verify header balance across varying page counts.
+    
+    No deviations from the task spec.
+
+[33mcommit e8acd70a165b1077d313afad98a0d6f066cd9150[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 03:34:41 2026 +0000
+
+    Update website header and hero image with a new editorial design
+    
+    Update the hero banner image and associated styling to reflect a new minimal editorial design for the website header.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 486f3fe6-d9c5-40a4-ab8f-52b08c5b0e05
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/OT1yeZf
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit fd4ac8f610c8cc9a8e74a95525fa917ce21c5e28[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 03:33:49 2026 +0000
+
+    Transitioned from Plan to Build mode
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: df4041f8-4980-42f5-b8d6-a51bffefdd01
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/OT1yeZf
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 6369bd362beadff2bc17559af837a38aaa065375[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 03:23:25 2026 +0000
+
+    Update the homepage to feature a full-bleed editorial hero section
+    
+    Implement a full-bleed editorial hero section on the homepage with a transparent header overlay.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 829fdb8e-8c82-48f9-a2fa-0561406e0824
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/OT1yeZf
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 875ca01d0dd1e2f697f51031d1c244679b700500[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 03:16:25 2026 +0000
+
+    Redesign website header with a high-fashion aesthetic
+    
+    Update header component and CSS to implement a new minimal, high-fashion design with social media icons and a dark theme, and update documentation.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 9bdd976d-56ed-4322-bcba-4058d7da0545
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/AoWjWsh
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit b7075c8555df3b6c7b80f375d280954c7fb7e5b0[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 02:55:57 2026 +0000
+
+    Update admin dashboard to use new logo and improve sidebar text readability
+    
+    Apply CSS overrides to the admin dashboard to correctly display the new logo and ensure sidebar menu text is readable against the dark theme.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 36a4bfc3-7688-455d-926f-9cbceef180d9
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/kta4KrJ
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit e1fbf651a40654a5a5adaa09cd9de2a31520aec1[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 01:52:02 2026 +0000
+
+    Update application database with new styling and layout information
+    
+    Modify database schema to include new styling and layout data.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: cfd61eef-92b7-4835-baa4-d3b28eb14e2b
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/6jaSWDB
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 94285d8b39efc8fccccedb1ddd610712a65796a8[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 01:50:35 2026 +0000
+
+    Redesign QuickPost landing page hero to high-fashion Voxa House style (Task #7)
+    
+    - Replaced the outdated Twitter bird icon with a generated X logo (black
+      circle + white X mark), overwriting
+      artifacts/quickpost/assets/images/frontend/banner/68e46ce71932c1759800551.png
+      in place so no DB/CMS reference changes were needed.
+    - Added hero-only overrides to the existing empty
+      artifacts/quickpost/assets/presets/default/css/custom.css (loaded last,
+      same override pattern as the admin panel's custom-style.css):
+      - Dark/black hero background with subtle gold radial glow + grid texture
+      - Bold uppercase Outfit heading in cream with a gold underline accent
+      - Enlarged, bordered, hover-lifted platform icon circles (54px, gold ring)
+        to make the social icon row more prominent
+      - Restyled CTA buttons: gold-filled "Start Free Trial" / cream-outlined
+        "Discover More", both uppercase with wide letter-spacing; links/behavior
+        unchanged
+      - Re-themed decorative hero ripple/logo elements to read correctly on the
+        new dark background
+    - No vendor files (main.css, home.blade.php) were edited — kept to the
+      established override-file pattern documented in replit.md.
+    - Verified visually via screenshots at desktop, tablet, and mobile widths;
+      no new console/workflow errors.
+    - Proposed 3 follow-up tasks: real staff admin accounts (already-known gap),
+      extending the new editorial look to the rest of the landing page, and
+      configuring real social OAuth credentials.
+
+[33mcommit 052a775b1e68d2edaa0cbadaf896a6eed4ff837c[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 01:45:00 2026 +0000
+
+    Transitioned from Plan to Build mode
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: ea265cf3-76b4-47e9-851c-7316b8acbed8
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/w1O7mM3
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 18eadedf020f3675715d9c297ec7bd74a73467da[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 01:33:05 2026 +0000
+
+    Add safety checks to prevent application crashes when user data is missing
+    
+    Add null checks to CronController for subscription and social account updates to handle missing user records gracefully, preventing application crashes.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 91a5209e-e91c-4818-aba9-32b3c9f3bbd7
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/w1O7mM3
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit a171c949137b07af222bd08ac5e0c970bfe230bb[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 01:28:57 2026 +0000
+
+    Update branding and styling for the Voxa House rebrand
+    
+    Modify the database to update the application name to "Voxa House" and adjust styling for the new brand theme.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 6d9f4905-b567-4b31-9e3d-c4405d1b7ea0
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/yzKc7lF
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit 2b4124d0316cc2f6988fe105c88dec06b6d55073[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 01:27:45 2026 +0000
+
+    Rebrand QuickPost admin panel to Voxa House
+    
+    - Applied a black-background, cream-text, warm-gold-accent editorial
+      theme (matching voxahouse.com) via CSS override layers:
+      - assets/admin/css/custom-style.css (previously empty, vendor's
+        intended override point, loaded last) — dark theme for sidebar,
+        topnav, cards, forms, tables, dropdowns, modals, buttons.
+      - assets/admin/css/auth.css (login page-specific stylesheet, loads
+        after custom-style.css via @push('style')) — edited directly for
+        the login screen since it loads later in the cascade.
+      - Left the 9500-line vendor admin.css untouched.
+    - Generated new brand assets with PHP GD (DejaVu Serif): a "VOXA HOUSE"
+      wordmark logo (458x96, gold-on-black + white/cream variant) and a
+      "V" monogram favicon (128x128), matching the vendor's expected sizes.
+    - Updated general_settings DB row: site_name -> "Voxa House",
+      base_color/secondary_color -> gold/dark palette.
+    - Verified end-to-end with an automated browser test: login page,
+      post-login dashboard, sidebar, and general settings page all render
+      in the new dark/gold theme with legible text and no leftover
+      blue/purple or white-card artifacts.
+    - Updated replit.md with the new architecture decision (CSS override
+      approach, asset paths) and Product section.
+    - Added a memory note on theming vendor admin CSS via override
+      stylesheets instead of editing the vendor file directly.
+    
+    No functional/business logic changes — purely visual rebrand.
+
+[33mcommit a290a59f17eba4dfcf2a421c73520decae363b1d[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 01:18:36 2026 +0000
+
+    Transitioned from Plan to Build mode
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 71a147f0-abb9-41e2-855c-ecb82cfa41f6
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/yEr9Z6G
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit db506977f9cbdda93da719894b7d6774458d94f0[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 01:00:15 2026 +0000
+
+    Published your App
+    
+    Replit-Commit-Author: Deployment
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 23112562-91e3-4404-8577-144374f22674
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/yEr9Z6G
+    Replit-Commit-Deployment-Build-Id: a2eb82f2-07ab-4277-8420-30b280608610
+    Replit-Helium-Checkpoint-Created: true
+
+[33mcommit a3d7ffbcb2eff80634762b5da4c5060c24ff8d59[m
+Author: Replit Agent <agent@replit.com>
+Date:   Mon Jul 6 00:57:32 2026 +0000
+
+    Add production configuration and startup script for new application
+    
+    Add `[services.production]` configuration to `artifact.toml`, create `entrypoint-production.sh` to handle environment variable substitution and application bootstrapping, and include `database.sqlite` in the commit.
+    
+    Replit-Commit-Author: Agent
+    Replit-Commit-Session-Id: 1e22c466-2f26-4ce8-98f2-cdc48550b209
+    Replit-Commit-Checkpoint-Type: full_checkpoint
+    Replit-Commit-Event-Id: 09b34664-b866-4164-9c46-fbcfb7f835f6
+    Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/1e22c466-2f26-4ce8-98f2-cdc48550b209/yEr9Z6G
+    Replit-Helium-Checkpoint-Created: true
