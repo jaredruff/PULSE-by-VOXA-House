@@ -2,6 +2,16 @@
 
 A pnpm monorepo hosting multiple independent artifacts (apps/services) behind a shared reverse proxy.
 
+## First-time setup (fresh clone)
+
+Run this once after cloning to activate the secret-scanning pre-commit hook:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+The hook (`.githooks/pre-commit`) blocks commits that contain common secret patterns (OpenAI keys, Stripe keys, Google OAuth secrets, AWS credentials, GitHub tokens, etc.). It checks only the staged diff, skips binary/generated files, and can be bypassed with `git commit --no-verify` when you are certain a match is a false positive.
+
 ## Run & Operate
 
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
