@@ -60,3 +60,6 @@ artifacts/quickpost/application/database/database.sqlite
 
 # Local application database
 /artifacts/quickpost/application/database/database.sqlite
+
+# Local application database
+/artifacts/quickpost/application/database/database.sqlite
