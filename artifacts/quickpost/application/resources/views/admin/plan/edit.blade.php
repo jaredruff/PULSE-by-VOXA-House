@@ -172,8 +172,8 @@
                                         <button type="button" class="btn btn--primary btn-sm"
                                             data-bs-toggle="modal"
                                             data-bs-target="#extendModal"
-                                            data-subid="{{ $sub->id }}"
-                                            data-username="{{ $sub->user?->username }}">
+                                            data-username="{{ $sub->user?->username }}"
+                                            data-action="{{ route('admin.plan.subscription.extend', $sub->id) }}">
                                             <i class="fa-solid fa-clock"></i> @lang('Extend')
                                         </button>
                                         <form action="{{ route('admin.plan.subscription.status', $sub->id) }}" method="POST" class="d-inline">
@@ -293,10 +293,10 @@
         // Extend subscription modal wiring
         $('#extendModal').on('show.bs.modal', function (e) {
             var btn = $(e.relatedTarget);
-            var subId = btn.data('subid');
             var username = btn.data('username');
+            var action = btn.data('action');
             $('#extendUsername').text('@' + username);
-            $('#extendForm').attr('action', '{{ route("admin.plan.subscription.extend", ":id") }}'.replace(':id', subId));
+            $('#extendForm').attr('action', action);
         });
 
     })(jQuery);

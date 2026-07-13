@@ -16,6 +16,7 @@ use App\Models\NotificationTemplate;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class ManageUsersController extends Controller
 {
@@ -266,7 +267,9 @@ class ManageUsersController extends Controller
 
     public function assignPlan(Request $request, $id)
     {
-        $request->validate(['plan_id' => 'required|exists:plans,id']);
+        $request->validate([
+            'plan_id' => ['required', Rule::exists('plans', 'id')->where('status', Status::ENABLE)],
+        ]);
 
         $user = User::findOrFail($id);
         $plan = Plan::findOrFail($request->plan_id);
@@ -327,12 +330,13 @@ class ManageUsersController extends Controller
         $user->save();
 
         $subscription = Subscription::where('user_id', $user->id)
-            ->where('status', Status::SUBSCRIPTION_RUNNING)
+            ->where('plan_id', $user->plan_id)
             ->latest()
             ->first();
 
         if ($subscription) {
             $subscription->expired_at = $newExpiry;
+            $subscription->status = Status::SUBSCRIPTION_RUNNING;
             $subscription->save();
         }
 
