@@ -50,3 +50,10 @@ Thumbs.db
 
 # QuickPost runtime SQLite database (transient state, not source-controlled)
 artifacts/quickpost/application/database/database.sqlite
+
+# Local databases and secrets
+artifacts/quickpost/application/database/database.sqlite
+*.sqlite
+*.sqlite3
+.env
+.env.*
