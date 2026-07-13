@@ -764,3 +764,301 @@
 .pl-\[45px\] { padding-left: 45px; }
 .pr-\[45px\] { padding-right: 45px; }
 
+
+
+/* ==========================================================
+   Voxa House — Paces Scale-Down (customer auth + dashboard)
+   Mirrors the compact density of the admin panel.
+   Scoped to .auth__area and .dashboard only — never touches
+   the public homepage or marketing sections.
+   ========================================================== */
+
+/* ── Auth pages ─────────────────────────────────────────── */
+
+.auth__area {
+    font-size: 0.8125rem;
+}
+
+/* Auth wrapper card: tighter padding */
+.auth__wrapper {
+    padding: 28px !important;
+}
+
+@media screen and (max-width: 1399px) {
+    .auth__wrapper {
+        padding: 24px 22px !important;
+    }
+}
+
+@media screen and (max-width: 575px) {
+    .auth__wrapper {
+        padding: 20px 16px !important;
+    }
+}
+
+/* Auth title */
+.auth__title {
+    margin-bottom: 18px !important;
+}
+
+.auth__title h3 {
+    font-size: 1.2rem !important;
+    margin-bottom: 0 !important;
+}
+
+/* Form labels */
+.auth__area .form-label {
+    font-size: 0.8125rem !important;
+    margin-bottom: 5px !important;
+}
+
+/* Form inputs */
+.auth__area .form-control {
+    font-size: 0.8125rem !important;
+    padding: 7px 12px !important;
+    min-height: 32px !important;
+    border-radius: 6px !important;
+    line-height: 1.4 !important;
+}
+
+.auth__area .form-select {
+    font-size: 0.8125rem !important;
+    padding: 7px 12px !important;
+    min-height: 32px !important;
+    border-radius: 6px !important;
+}
+
+/* Password eye icon needs to sit at the new smaller height */
+.auth__area .password__field {
+    position: relative;
+}
+
+.auth__area .password-show-hide {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    font-size: 14px !important;
+}
+
+/* Form check (remember me / agree) */
+.auth__area .form-check {
+    gap: 6px !important;
+}
+
+.auth__area .form-check .form-check-input {
+    width: 14px !important;
+    height: 14px !important;
+    margin-top: 0 !important;
+}
+
+.auth__area .form-check .form-check-label {
+    font-size: 0.8125rem !important;
+}
+
+/* Auth widgets row (remember me + forgot password) */
+.auth__area .auth__widgets {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.auth__area .auth__widgets a {
+    font-size: 0.8125rem !important;
+}
+
+/* Buttons */
+.auth__area .btn {
+    padding: 7px 16px !important;
+    font-size: 0.875rem !important;
+    min-height: 34px !important;
+    border-radius: 6px !important;
+}
+
+.auth__area .btn--lg {
+    padding: 7px 16px !important;
+}
+
+/* "Or" divider text */
+.auth__area .auth__or p {
+    font-size: 0.8125rem !important;
+}
+
+/* "Already have an account?" link row */
+.auth__area .auth__already {
+    margin-top: 10px !important;
+}
+
+.auth__area .auth__already p,
+.auth__area .auth__already p a {
+    font-size: 0.8125rem !important;
+}
+
+/* Row gap inside auth form — tighten the g-4 gutters */
+.auth__area .auth__form .row.g-4 {
+    --bs-gutter-y: 0.75rem !important;
+}
+
+/* ── User dashboard ──────────────────────────────────────── */
+
+.dashboard {
+    font-size: 0.8125rem;
+}
+
+/* Sidebar width: scale down from 275px to 220px */
+.dashboard__sidebar {
+    width: 220px !important;
+}
+
+.dashboard__wrap {
+    padding-left: 220px !important;
+}
+
+@media screen and (max-width: 991px) {
+    .dashboard__sidebar {
+        width: 275px !important;
+    }
+    .dashboard__wrap {
+        padding-left: 0 !important;
+    }
+}
+
+/* Sidebar logo */
+.dashboard__logo {
+    padding: 20px 18px !important;
+}
+
+.dashboard__logo a img {
+    max-width: 140px !important;
+}
+
+/* Sidebar menu items */
+.dashboard__menu ul li a {
+    padding: 11px 18px !important;
+    font-size: 0.8125rem !important;
+    gap: 9px !important;
+}
+
+/* Dashboard inner wrapper padding */
+.dashboard__wrapper {
+    padding: 16px 20px !important;
+}
+
+/* Dashboard header / topbar */
+.dashboard__topbar {
+    padding: 8px 20px !important;
+    min-height: 52px !important;
+}
+
+/* Cards inside dashboard */
+.dashboard .card {
+    border-radius: 8px !important;
+}
+
+.dashboard .card .card-body,
+.dashboard .card-body {
+    padding: 14px 16px !important;
+}
+
+/* Dashboard stat cards */
+.dashboard .dashboard__card {
+    padding: 16px !important;
+    border-radius: 8px !important;
+}
+
+.dashboard .dashboard__card .dc__account h4 {
+    font-size: 0.875rem !important;
+    margin-bottom: 2px !important;
+}
+
+.dashboard .dashboard__card .dc__account p {
+    font-size: 0.8125rem !important;
+}
+
+.dashboard .dashboard__card .dc__account span {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 1rem !important;
+}
+
+/* Chart section topbar */
+.dashboard .chart__topbar,
+.dashboard .dh__title {
+    padding: 12px 16px !important;
+    margin-bottom: 0 !important;
+}
+
+.dashboard .chart__topbar h5,
+.dashboard .dh__title h5 {
+    font-size: 0.875rem !important;
+    margin-bottom: 0 !important;
+}
+
+/* Post statistics blocks */
+.dashboard .post__statistics {
+    padding: 12px !important;
+    border-radius: 6px !important;
+}
+
+.dashboard .post__statistics h4 {
+    font-size: 1.15rem !important;
+    margin-bottom: 2px !important;
+}
+
+.dashboard .post__statistics p {
+    font-size: 0.8125rem !important;
+    margin-bottom: 2px !important;
+}
+
+.dashboard .post__statistics a {
+    font-size: 0.75rem !important;
+}
+
+/* Tables */
+.dashboard .table th,
+.dashboard .table td {
+    font-size: 0.8125rem !important;
+    padding: 7px 10px !important;
+    vertical-align: middle !important;
+}
+
+.dashboard .table thead th {
+    font-size: 0.75rem !important;
+    letter-spacing: 0.03em !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+}
+
+/* Form controls inside dashboard */
+.dashboard .form-label {
+    font-size: 0.8125rem !important;
+    margin-bottom: 5px !important;
+}
+
+.dashboard .form-control {
+    font-size: 0.8125rem !important;
+    padding: 7px 12px !important;
+    min-height: 32px !important;
+    border-radius: 6px !important;
+}
+
+.dashboard .form-select {
+    font-size: 0.8125rem !important;
+    padding: 7px 12px !important;
+    min-height: 32px !important;
+    border-radius: 6px !important;
+}
+
+/* Buttons inside dashboard */
+.dashboard .btn {
+    padding: 6px 14px !important;
+    font-size: 0.8125rem !important;
+    border-radius: 5px !important;
+}
+
+.dashboard .btn--lg {
+    padding: 7px 16px !important;
+}
+
+/* Badges */
+.dashboard .badge {
+    font-size: 0.7rem !important;
+    padding: 3px 7px !important;
+}
