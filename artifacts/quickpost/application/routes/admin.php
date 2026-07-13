@@ -70,6 +70,8 @@ Route::middleware(['admin'])->group(function () {
         Route::post('update/{id}', 'update')->name('update');
         Route::post('status/{id}', 'status')->name('status');
         Route::get('subscriptions', 'subscriptions')->name('subscriptions');
+        Route::post('subscription/extend/{id}', 'extendSubscription')->name('subscription.extend');
+        Route::post('subscription/status/{id}', 'subscriptionStatus')->name('subscription.status');
         Route::get('/{status?}', 'index')->name('index');
     });
 
@@ -93,6 +95,8 @@ Route::middleware(['admin'])->group(function () {
         Route::get('get', 'get')->name('get');
         Route::get('count-by-segment/{methodName}', 'countBySegment')->name('segment.count');
         Route::get('notification-log/{id}', 'notificationLog')->name('notification.log');
+        Route::post('assign-plan/{id}', 'assignPlan')->name('assign.plan');
+        Route::post('extend-subscription/{id}', 'extendSubscription')->name('extend.subscription');
 
     });
 

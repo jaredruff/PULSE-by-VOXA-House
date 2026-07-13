@@ -9,6 +9,8 @@ use App\Models\Plan;
 use App\Models\Platform;
 use App\Models\SocialPlatform;
 use App\Models\Subscription;
+use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Http;
@@ -109,7 +111,11 @@ class PlanController extends Controller
         $pageTitle = 'Update plan';
         $plan = Plan::findOrFail($id);
         $platforms = Platform::where('status', Status::ENABLE)->pluck('name', 'id');
-        return view('admin.plan.edit', compact('pageTitle', 'plan', 'platforms'));
+        $subscribers = Subscription::with('user')
+            ->where('plan_id', $id)
+            ->latest()
+            ->paginate(getPaginate());
+        return view('admin.plan.edit', compact('pageTitle', 'plan', 'platforms', 'subscribers'));
     }
 
 
@@ -177,6 +183,65 @@ class PlanController extends Controller
         $pageTitle = 'Subscriptions';
         $subscriptions = Subscription::searchable(['plan:name', 'user:username', 'user:firstname', 'user:lastname'])->with(['plan', 'user'])->latest()->paginate(getPaginate());
         return view('Admin::plan.subscriptions', compact('pageTitle', 'subscriptions'));
+    }
+
+    public function extendSubscription(Request $request, $id)
+    {
+        $request->validate([
+            'quantity' => 'required|integer|min:1|max:3650',
+            'unit'     => 'required|in:days,weeks,months,years',
+        ]);
+
+        $subscription = Subscription::with('user')->findOrFail($id);
+
+        $base = ($subscription->expired_at && Carbon::parse($subscription->expired_at)->isFuture())
+            ? Carbon::parse($subscription->expired_at)
+            : now();
+
+        $newExpiry = match($request->unit) {
+            'days'   => (clone $base)->addDays($request->quantity),
+            'weeks'  => (clone $base)->addWeeks($request->quantity),
+            'months' => (clone $base)->addMonths($request->quantity),
+            'years'  => (clone $base)->addYears($request->quantity),
+        };
+
+        $subscription->expired_at = $newExpiry;
+        $subscription->status = Status::SUBSCRIPTION_RUNNING;
+        $subscription->save();
+
+        $user = $subscription->user;
+        if ($user && $user->plan_id == $subscription->plan_id) {
+            $user->expired_at = $newExpiry;
+            $user->save();
+        }
+
+        $notify[] = ['success', 'Subscription extended successfully'];
+        return back()->withNotify($notify);
+    }
+
+    public function subscriptionStatus($id)
+    {
+        $subscription = Subscription::with('user')->findOrFail($id);
+
+        if ($subscription->status == Status::SUBSCRIPTION_RUNNING) {
+            $subscription->status = Status::SUBSCRIPTION_EXPIRED;
+        } else {
+            $subscription->status = Status::SUBSCRIPTION_RUNNING;
+        }
+        $subscription->save();
+
+        $user = $subscription->user;
+        if ($user && $user->plan_id == $subscription->plan_id) {
+            if ($subscription->status == Status::SUBSCRIPTION_EXPIRED) {
+                $user->expired_at = now()->subSecond();
+            } else {
+                $user->expired_at = $subscription->expired_at;
+            }
+            $user->save();
+        }
+
+        $notify[] = ['success', 'Status updated successfully'];
+        return back()->withNotify($notify);
     }
 
 }

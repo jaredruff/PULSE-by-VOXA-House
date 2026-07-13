@@ -2,10 +2,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\Post;
+use App\Models\Plan;
 use App\Models\User;
 use App\Models\Deposit;
 use App\Constants\Status;
+use App\Models\Subscription;
 use App\Models\Transaction;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Models\NotificationLog;
 use App\Http\Controllers\Controller;
@@ -253,7 +256,88 @@ class ManageUsersController extends Controller
         $totalTransaction = Transaction::where('user_id',$user->id)->count();
         $totalPosts = Post::where('user_id', $user->id)->count();
         $countries = json_decode(file_get_contents(resource_path('views/includes/country.json')));
-        return view('Admin::users.detail', compact('pageTitle', 'user','totalDeposit','totalTransaction','countries', 'totalPosts'));
+        $plans = Plan::where('status', Status::ENABLE)->orderBy('name')->get();
+        $activeSubscription = Subscription::where('user_id', $user->id)
+            ->where('status', Status::SUBSCRIPTION_RUNNING)
+            ->latest()
+            ->first();
+        return view('Admin::users.detail', compact('pageTitle', 'user','totalDeposit','totalTransaction','countries', 'totalPosts', 'plans', 'activeSubscription'));
+    }
+
+    public function assignPlan(Request $request, $id)
+    {
+        $request->validate(['plan_id' => 'required|exists:plans,id']);
+
+        $user = User::findOrFail($id);
+        $plan = Plan::findOrFail($request->plan_id);
+
+        $days = $plan->type == Status::PLAN_MONTHLY ? 30 : 365;
+
+        Subscription::where('user_id', $user->id)
+            ->where('status', Status::SUBSCRIPTION_RUNNING)
+            ->update(['status' => Status::SUBSCRIPTION_EXPIRED]);
+
+        $subscription = new Subscription();
+        $subscription->user_id = $user->id;
+        $subscription->plan_id = $plan->id;
+        $subscription->amount = 0;
+        $subscription->status = Status::SUBSCRIPTION_RUNNING;
+        $subscription->started_at = now();
+        $subscription->expired_at = now()->addDays($days);
+        $subscription->save();
+
+        $user->plan_id = $plan->id;
+        $user->post_count = $plan->schedule_post;
+        $user->connected_profile = $plan->connected_profile;
+        $user->started_at = now();
+        $user->expired_at = now()->addDays($days);
+        $user->schedule_status = $plan->schedule_status ? Status::YES : Status::NO;
+        $user->save();
+
+        $notify[] = ['success', 'Plan assigned successfully'];
+        return back()->withNotify($notify);
+    }
+
+    public function extendSubscription(Request $request, $id)
+    {
+        $request->validate([
+            'quantity' => 'required|integer|min:1|max:3650',
+            'unit'     => 'required|in:days,weeks,months,years',
+        ]);
+
+        $user = User::findOrFail($id);
+
+        if (!$user->plan_id) {
+            $notify[] = ['error', 'User has no active plan to extend'];
+            return back()->withNotify($notify);
+        }
+
+        $base = ($user->expired_at && Carbon::parse($user->expired_at)->isFuture())
+            ? Carbon::parse($user->expired_at)
+            : now();
+
+        $newExpiry = match($request->unit) {
+            'days'   => (clone $base)->addDays($request->quantity),
+            'weeks'  => (clone $base)->addWeeks($request->quantity),
+            'months' => (clone $base)->addMonths($request->quantity),
+            'years'  => (clone $base)->addYears($request->quantity),
+        };
+
+        $user->expired_at = $newExpiry;
+        $user->save();
+
+        $subscription = Subscription::where('user_id', $user->id)
+            ->where('status', Status::SUBSCRIPTION_RUNNING)
+            ->latest()
+            ->first();
+
+        if ($subscription) {
+            $subscription->expired_at = $newExpiry;
+            $subscription->save();
+        }
+
+        $notify[] = ['success', 'Subscription extended successfully'];
+        return back()->withNotify($notify);
     }
 
 

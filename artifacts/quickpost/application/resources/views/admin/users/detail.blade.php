@@ -321,6 +321,99 @@
         </div>
     </div>
 
+    {{-- Subscription Management --}}
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card br--solid radius--base bg--white p-16">
+                <h5 class="card-title mb-4"><i class="fa-solid fa-id-card me-2"></i>@lang('Subscription Management')</h5>
+                <div class="row gy-4">
+
+                    {{-- Current Subscription Info --}}
+                    <div class="col-xl-4">
+                        <div class="card bg--secondary-light p-16 radius--base h-100">
+                            <h6 class="mb-3 text--muted fw--600">@lang('Current Subscription')</h6>
+                            @if($user->plan_id && $user->plan)
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <i class="fa-solid fa-layer-group text--primary"></i>
+                                    <span class="fw--600">{{ $user->plan->name }}</span>
+                                    @if($activeSubscription)
+                                        {!! $activeSubscription->statusBadge !!}
+                                    @endif
+                                </div>
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <i class="fa-regular fa-calendar-check text--success"></i>
+                                    <span class="text--muted">@lang('Started'):</span>
+                                    <span>{{ $user->started_at ? \Carbon\Carbon::parse($user->started_at)->format('M d, Y') : '--' }}</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="fa-regular fa-calendar-xmark text--danger"></i>
+                                    <span class="text--muted">@lang('Expires'):</span>
+                                    <span class="{{ $user->expired_at && \Carbon\Carbon::parse($user->expired_at)->isPast() ? 'text--danger fw--600' : '' }}">
+                                        {{ $user->expired_at ? \Carbon\Carbon::parse($user->expired_at)->format('M d, Y') : '--' }}
+                                    </span>
+                                </div>
+                            @else
+                                <p class="text--muted mb-0"><i class="fa-solid fa-circle-exclamation me-1"></i>@lang('No active subscription')</p>
+                            @endif
+                        </div>
+                    </div>
+
+                    {{-- Assign Plan --}}
+                    <div class="col-xl-4">
+                        <div class="card bg--secondary-light p-16 radius--base h-100">
+                            <h6 class="mb-3 text--muted fw--600">@lang('Assign Plan')</h6>
+                            <form action="{{ route('admin.users.assign.plan', $user->id) }}" method="POST">
+                                @csrf
+                                <div class="form-group mb-3">
+                                    <label>@lang('Select Plan')</label>
+                                    <select name="plan_id" class="form-control form-select" required>
+                                        <option value="">-- @lang('Choose a plan') --</option>
+                                        @foreach($plans as $plan)
+                                            <option value="{{ $plan->id }}" {{ $user->plan_id == $plan->id ? 'selected' : '' }}>
+                                                {{ $plan->name }} ({{ $plan->type == \App\Constants\Status::PLAN_MONTHLY ? __('Monthly') : __('Yearly') }})
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <p class="text--muted small mb-3">@lang('Assigns plan from today. Previous subscription will be marked expired.')</p>
+                                <button type="submit" class="btn btn--primary w-100">
+                                    <i class="fa-solid fa-check me-1"></i>@lang('Assign Plan')
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    {{-- Extend Subscription --}}
+                    <div class="col-xl-4">
+                        <div class="card bg--secondary-light p-16 radius--base h-100">
+                            <h6 class="mb-3 text--muted fw--600">@lang('Extend Subscription')</h6>
+                            <form action="{{ route('admin.users.extend.subscription', $user->id) }}" method="POST">
+                                @csrf
+                                <div class="form-group mb-3">
+                                    <label>@lang('Add Time')</label>
+                                    <div class="input-group">
+                                        <input type="number" name="quantity" class="form-control" min="1" max="3650" value="1" required>
+                                        <select name="unit" class="form-control form-select" style="max-width:120px;">
+                                            <option value="days">@lang('Days')</option>
+                                            <option value="weeks">@lang('Weeks')</option>
+                                            <option value="months">@lang('Months')</option>
+                                            <option value="years">@lang('Years')</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <p class="text--muted small mb-3">@lang('Adds time to the current expiration date (or from today if already expired).')</p>
+                                <button type="submit" class="btn btn--success w-100" {{ !$user->plan_id ? 'disabled' : '' }}>
+                                    <i class="fa-solid fa-clock me-1"></i>@lang('Extend Subscription')
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
     {{-- Add Sub Balance MODAL --}}
     <div id="addSubModal" class="modal fade" tabindex="-1" role="dialog">
         <div class="modal-dialog" role="document">

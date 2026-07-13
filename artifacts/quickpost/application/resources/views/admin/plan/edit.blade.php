@@ -133,6 +133,110 @@
 </div>
 
 
+{{-- Subscribers Table --}}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card br--solid radius--base bg--white">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fa-solid fa-users me-2"></i>@lang('Subscribers') <span class="badge badge--primary ms-1">{{ $subscribers->total() }}</span></h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table--light style--two">
+                        <thead>
+                            <tr>
+                                <th>@lang('User')</th>
+                                <th>@lang('Started')</th>
+                                <th>@lang('Expires')</th>
+                                <th>@lang('Status')</th>
+                                <th>@lang('Actions')</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($subscribers as $sub)
+                                <tr>
+                                    <td>
+                                        <a href="{{ route('admin.users.detail', $sub->user_id) }}" class="fw--600">
+                                            {{ $sub->user?->username ?? '--' }}
+                                        </a>
+                                        @if($sub->user)
+                                            <br><small class="text--muted">{{ $sub->user->fullname }}</small>
+                                        @endif
+                                    </td>
+                                    <td>{{ $sub->started_at ? \Carbon\Carbon::parse($sub->started_at)->format('M d, Y') : '--' }}</td>
+                                    <td class="{{ $sub->expired_at && \Carbon\Carbon::parse($sub->expired_at)->isPast() ? 'text--danger' : '' }}">
+                                        {{ $sub->expired_at ? \Carbon\Carbon::parse($sub->expired_at)->format('M d, Y') : '--' }}
+                                    </td>
+                                    <td>{!! $sub->statusBadge !!}</td>
+                                    <td>
+                                        <button type="button" class="btn btn--primary btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#extendModal"
+                                            data-subid="{{ $sub->id }}"
+                                            data-username="{{ $sub->user?->username }}">
+                                            <i class="fa-solid fa-clock"></i> @lang('Extend')
+                                        </button>
+                                        <form action="{{ route('admin.plan.subscription.status', $sub->id) }}" method="POST" class="d-inline">
+                                            @csrf
+                                            <button type="submit" class="btn btn-sm {{ $sub->status == \App\Constants\Status::SUBSCRIPTION_RUNNING ? 'btn--danger' : 'btn--success' }}"
+                                                onclick="return confirm('@lang('Change subscription status?')')">
+                                                {{ $sub->status == \App\Constants\Status::SUBSCRIPTION_RUNNING ? __('Expire') : __('Activate') }}
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="5" class="text-center">@lang('No subscribers found for this plan.')</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+                @if($subscribers->hasPages())
+                    <div class="card-footer">
+                        {{ $subscribers->links() }}
+                    </div>
+                @endif
+            </div>
+        </div>
+    </div>
+</div>
+
+{{-- Extend Subscription Modal --}}
+<div class="modal fade" id="extendModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">@lang('Extend Subscription') — <span id="extendUsername"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="extendForm" method="POST" action="">
+                @csrf
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>@lang('Add Time')</label>
+                        <div class="input-group">
+                            <input type="number" name="quantity" class="form-control" min="1" max="3650" value="1" required>
+                            <select name="unit" class="form-control form-select" style="max-width:130px;">
+                                <option value="days">@lang('Days')</option>
+                                <option value="weeks">@lang('Weeks')</option>
+                                <option value="months">@lang('Months')</option>
+                                <option value="years">@lang('Years')</option>
+                            </select>
+                        </div>
+                    </div>
+                    <p class="text--muted small mt-2">@lang('Adds time to the current expiration date (or from today if already expired). Also updates the user\'s account expiry.')</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn--dark" data-bs-dismiss="modal">@lang('Cancel')</button>
+                    <button type="submit" class="btn btn--primary">@lang('Extend')</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 @endsection
 
 @push('breadcrumb-plugins')
@@ -185,6 +289,16 @@
             fileAdded--;
             $(this).closest('.row').remove();
         });
+
+        // Extend subscription modal wiring
+        $('#extendModal').on('show.bs.modal', function (e) {
+            var btn = $(e.relatedTarget);
+            var subId = btn.data('subid');
+            var username = btn.data('username');
+            $('#extendUsername').text('@' + username);
+            $('#extendForm').attr('action', '{{ route("admin.plan.subscription.extend", ":id") }}'.replace(':id', subId));
+        });
+
     })(jQuery);
 </script>
 
