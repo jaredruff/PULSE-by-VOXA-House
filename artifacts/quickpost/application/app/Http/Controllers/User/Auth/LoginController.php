@@ -31,21 +31,6 @@ class LoginController extends Controller
      * @var string
      */
 
-    protected $username;
-
-
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
-
-
-    public function __construct()
-    {
-        $this->username = $this->findUsername();
-    }
-
     public function showLoginForm()
     {
         $pageTitle = "Login";
@@ -88,18 +73,16 @@ class LoginController extends Controller
         return $this->sendFailedLoginResponse($request);
     }
 
-    public function findUsername()
-    {
-        $login = request()->input('username');
-
-        $fieldType = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
-        request()->merge([$fieldType => $login]);
-        return $fieldType;
-    }
-
     public function username()
     {
-        return $this->username;
+        return 'username';
+    }
+
+    protected function credentials(Request $request)
+    {
+        $login = $request->input('username');
+        $fieldType = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+        return [$fieldType => $login, 'password' => $request->input('password')];
     }
 
     protected function validateLogin(Request $request)
