@@ -1,3 +1,5 @@
+/* Login page — Paces light style */
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -5,26 +7,26 @@ body {
   background-size: cover;
   background-repeat: no-repeat;
   position: relative;
-  background-color: #0b0b0a;
+  background-color: #f4f7fc;
 }
 
 .login--logo {
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
-  background-color: hsl(var(--primary) / .12);
-  border: 1px solid hsl(var(--primary) / .35);
-  margin-bottom: 16px;
+  background-color: hsl(var(--primary) / .10);
+  border: 1px solid hsl(var(--primary) / .28);
+  margin-bottom: 18px;
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 10px;
+}
 
-  img {
-    width: 40px;
-    height: 40px;
-    object-fit: cover;
-  }
+.login--logo img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
 }
 
 .login_area {
@@ -38,11 +40,12 @@ body {
 }
 
 .login {
-  width: 380px;
-  background: #141311;
-  padding: 38px 30px;
-  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-  border-radius: 20px;
+  width: 400px;
+  background: #ffffff;
+  padding: 42px 38px;
+  box-shadow: 0 8px 40px rgba(30, 34, 52, 0.12);
+  border-radius: 16px;
+  border: 1px solid #edf0f7;
   position: relative;
   z-index: 99;
   display: flex;
@@ -52,33 +55,34 @@ body {
 }
 
 .login__header {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .login__header h2 {
-    font-size: 35px;
-    line-height: 40px;
-    font-weight: 700;
-    text-align: center;
-    color: #f2ebdc;
-    margin-bottom: 10px;
+  font-size: 26px;
+  line-height: 34px;
+  font-weight: 700;
+  text-align: center;
+  color: #1e2234;
+  margin-bottom: 8px;
 }
 
 .login__header .title-two {
-  font-size: 25px;
+  font-size: 22px;
 }
 
 .login__header p {
-  color: #a89f8d;
+  color: #6b7280;
   text-align: center;
-  font-size: 16px;
-  margin-bottom: 10px;
+  font-size: 15px;
+  margin-bottom: 8px;
 }
 
 .login__body h4 {
   text-align: center;
   padding: 15px 0;
   text-transform: uppercase;
+  color: #1e2234;
 }
 
 .login__body .field {
@@ -88,13 +92,25 @@ body {
 .login__body .field input {
   width: 100%;
   display: inline-block;
-  margin: 8px 0 0px 0;
-  border: 1px solid rgba(242, 235, 220, 0.18);
+  margin: 8px 0 0 0;
+  border: 1px solid #d8dde8;
   border-radius: 8px;
-  padding: 10px 15px;
+  padding: 11px 15px;
   padding-right: 60px;
-  background-color: transparent;
-  color: #f2ebdc;
+  background-color: #ffffff;
+  color: #1e2234;
+  font-size: 15px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.login__body .field input::placeholder {
+  color: rgba(30, 34, 52, 0.36);
+}
+
+.login__body .field input:focus {
+  outline: none;
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.15);
 }
 
 .login__body .field .show-pass {
@@ -102,66 +118,81 @@ body {
   right: 16px;
   top: 50%;
   transform: translateY(-50%);
+  color: #8b95a4;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.login__body .field .show-pass:hover {
+  color: hsl(var(--primary));
 }
 
 .remember {
-  color: #cfc8b8;
+  color: #3d4558;
   font-weight: 600;
 }
 
 #remember {
   position: relative;
   top: 1px;
-  accent-color: #00adad;
+  accent-color: hsl(var(--primary));
 }
 
 label {
-  color: #cfc8b8;
+  color: #3d4558;
   margin-bottom: 0 !important;
   font-weight: 600;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .login__footer {
-  padding: 15px 0;
+  padding: 14px 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
 .login__footer .remember_wrapper span {
-  color: rgba(217, 211, 199, 0.65);
+  color: #6b7280;
 }
 
 .login__footer a {
   color: hsl(var(--primary));
   font-weight: 500;
+  transition: color 0.15s ease;
 }
 
 .login__footer a:hover {
+  color: hsl(22 96% 43%);
   text-decoration: underline;
 }
 
 .sign-in {
   display: block;
   width: 100%;
-  width: 100%;
-  display: inline-block;
   border: 1px solid transparent;
   border-radius: 8px;
-  padding: 10px 15px;
-  font-size: 17px;
+  padding: 12px 15px;
+  font-size: 16px;
+  font-weight: 600;
   background: hsl(var(--primary));
-  color: #0b0b0a;
+  color: #ffffff;
+  text-align: center;
+  transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+  cursor: pointer;
 }
 
 .sign-in:hover {
-  background: hsl(var(--primary) / 0.8);
-  color: #0b0b0a;
-  transition: 0.3s ease-in-out;
-  border: 1px solid transparent;
+  background: hsl(22 96% 47%);
+  color: #ffffff;
+  box-shadow: 0 5px 16px hsl(var(--primary) / 0.38);
 }
 
+.sign-in:active {
+  transform: translateY(1px);
+}
+
+/* Autofill — keep white background and dark text */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
@@ -173,53 +204,50 @@ input:-webkit-autofill:active {
 input:-webkit-autofill,
 textarea:-webkit-autofill,
 select:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0px 1000px transparent inset;
-  -webkit-text-fill-color: #f2ebdc !important;
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset;
+  -webkit-text-fill-color: #1e2234 !important;
 }
 
-.form--check {
-  .form-check-input {
-    box-shadow: none;
-    background-color: transparent;
-    box-shadow: none !important;
-    border: 0;
-    position: relative;
-    border-radius: 5px;
-    width: 18px;
-    height: 18px;
-    border: 1px solid rgba(242, 235, 220, 0.18);
-    margin-top: 0px;
+/* Checkbox component */
+.form--check .form-check-input {
+  box-shadow: none !important;
+  background-color: #ffffff;
+  border: 1px solid #d8dde8;
+  border-radius: 5px;
+  width: 18px;
+  height: 18px;
+  margin-top: 0;
+  position: relative;
+}
 
-    &:checked {
-      background-color: hsl(var(--primary)) !important;
-      border-color: hsl(var(--primary)) !important;
-      box-shadow: none;
+.form--check .form-check-input:checked {
+  background-color: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
+  box-shadow: none;
+}
 
-      &[type="checkbox"] {
-        background-image: none;
-      }
+.form--check .form-check-input:checked[type="checkbox"] {
+  background-image: none;
+}
 
-      &::before {
-        position: absolute;
-        content: "\f00c";
-        font-family: "Font Awesome 5 Free";
-        font-weight: 900;
-        color: hsl(var(--white));
-        font-size: 12px;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-      }
-    }
-  }
+.form--check .form-check-input:checked::before {
+  position: absolute;
+  content: "\f00c";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  color: #ffffff;
+  font-size: 11px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
 
-  .form-check-label {
-    padding-left: 8px;
-    color: #cfc8b8;
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 29px;
-  }
+.form--check .form-check-label {
+  padding-left: 8px;
+  color: #3d4558;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 29px;
 }
 
 @media (max-width: 768px) {
@@ -238,8 +266,8 @@ select:-webkit-autofill {
 
 @media (max-width: 576px) {
   .login {
-    padding: 25px;
-    width: 85%;
+    padding: 28px 22px;
+    width: 90%;
   }
 
   .login::before {
@@ -248,11 +276,6 @@ select:-webkit-autofill {
 }
 
 @keyframes anim {
-  from {
-    transform: rotate(360deg);
-  }
-
-  to {
-    transform: rotate(0deg);
-  }
+  from { transform: rotate(360deg); }
+  to   { transform: rotate(0deg); }
 }
