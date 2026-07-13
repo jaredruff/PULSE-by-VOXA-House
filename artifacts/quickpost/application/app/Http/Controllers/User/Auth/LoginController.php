@@ -36,6 +36,8 @@ class LoginController extends Controller
     {
         $this->validateLogin($request);
 
+        $request->session()->regenerateToken();
+
         if(!verifyCaptcha()){
             $notify[] = ['error','Invalid captcha provided'];
             return back()->withNotify($notify);
