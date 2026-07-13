@@ -919,3 +919,321 @@ textarea.form-control {
 .table td .badge {
   vertical-align: middle;
 }
+
+/* =========================================================================
+   Paces scale-down — match compact proportions (~13 px body, ~215 px
+   sidebar, ~55 px topbar, tight card/table/form-control density).
+   All vendor defaults are overridden here; admin.css is never edited.
+   ======================================================================= */
+
+/* ─── Base typography ────────────────────────────────────────────────── */
+body {
+  font-size: 0.8125rem !important;   /* 13 px */
+}
+
+p {
+  font-size: 0.8125rem !important;
+  line-height: 1.55 !important;
+}
+
+h1 { font-size: 1.5rem    !important; }
+h2 { font-size: 1.25rem   !important; }
+h3 { font-size: 1.0625rem !important; }
+h4 { font-size: 0.9375rem !important; }
+h5 { font-size: 0.875rem  !important; }
+h6 { font-size: 0.8125rem !important; }
+
+/* Vendor sets margin-bottom: 20px on all headings by default */
+h1, h2, h3, h4, h5, h6 {
+  margin-bottom: 10px !important;
+}
+
+/* Vendor sets label font-size via admin.css utility; override globally */
+label,
+.label--text {
+  font-size: 0.8125rem !important;
+}
+
+small, .small {
+  font-size: 0.75rem !important;
+}
+
+/* ─── Sidebar width & logo area ──────────────────────────────────────── */
+.sidebar {
+  width: 215px !important;
+}
+
+.sidebar__menu {
+  width: 215px !important;
+  padding-bottom: 60px !important; /* vendor default is 200px — trim it */
+}
+
+/* Vendor logo padding is 58px 40px 45px — way too tall for compact layout */
+.sidebar__logo,
+.sidebar__logo-wrapper {
+  padding: 18px 16px 14px !important;
+}
+
+.sidebar__logo .sidebar__main-logo img {
+  max-height: 38px !important;
+}
+
+/* ─── Sidebar menu items ─────────────────────────────────────────────── */
+/* Vendor default: padding 16px 25px 16px 40px */
+.sidebar__menu .sidebar-menu-item > a {
+  padding: 8px 12px 8px 16px !important;
+}
+
+/* Vendor: font-size 20px */
+.sidebar__menu .menu-title {
+  font-size: 0.8125rem !important;
+  letter-spacing: 0 !important;
+  font-weight: 400 !important;
+}
+
+/* Vendor: font-size 1.125rem */
+.sidebar__menu .menu-icon {
+  font-size: 0.9375rem !important;
+  margin-right: 9px !important;
+}
+
+/* Dropdown caret: vendor sets font-size 18px on ::before pseudo */
+.sidebar__menu .sidebar-dropdown > a::before {
+  font-size: 0.6875rem !important;
+  right: 14px !important;
+}
+
+/* Vendor submenu item padding: 10px 20px 10px 38px */
+.sidebar__menu .sidebar-submenu .sidebar-menu-item a {
+  padding: 6px 12px 6px 24px !important;
+}
+
+/* Vendor submenu title: 16px */
+.sidebar__menu .sidebar-submenu .sidebar-menu-item a .menu-title,
+.sidebar__menu .sidebar-submenu .sidebar-menu-item a .menu-title {
+  font-size: 0.8125rem !important;
+}
+
+/* Vendor submenu outer padding-left: 30px */
+.sidebar__menu .sidebar-submenu {
+  padding-left: 14px !important;
+  padding-bottom: 8px !important;
+}
+
+/* Section label: vendor margin: 25px 0 8px 40px */
+.sidebar__menu-header {
+  margin: 14px 0 6px 16px !important;
+  font-size: 0.625rem !important;
+}
+
+/* Sidebar menu item top spacing */
+.sidebar__menu .sidebar-menu-item {
+  margin-top: 2px !important;
+}
+
+/* ─── Navbar (topbar) ────────────────────────────────────────────────── */
+/* Vendor: padding 15px 40px, margin-left 284px */
+.navbar-wrapper {
+  padding: 8px 20px !important;
+  margin-left: 215px !important;
+}
+
+.navbar-wrapper.active {
+  margin-left: 80px !important;
+}
+
+/* Topbar avatar & icon sizes */
+.navbar-wrapper .header-icon a i,
+.navbar-wrapper .navbar__right i {
+  font-size: 1rem !important;
+}
+
+.navbar-wrapper .navbar-user__img img {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+/* ─── Breadcrumb bar ─────────────────────────────────────────────────── */
+/* Vendor: margin-left 284px, padding 32px 40px */
+.breadcrumb-wrapper {
+  margin-left: 215px !important;
+  padding: 10px 20px !important;
+}
+
+.breadcrumb-wrapper.active {
+  margin-left: 80px !important;
+}
+
+.page-title {
+  font-size: 0.875rem !important;
+}
+
+.page-breadcrumb li,
+.page-breadcrumb li a,
+.page-breadcrumb .breadcrumb-item {
+  font-size: 0.75rem !important;
+}
+
+/* ─── Body wrapper ───────────────────────────────────────────────────── */
+/* Vendor: margin-left 284px, padding 0 40px 40px 40px */
+.body-wrapper {
+  margin-left: 215px !important;
+  padding: 0 20px 20px 20px !important;
+}
+
+.body-wrapper.active {
+  margin-left: 80px !important;
+}
+
+/* ─── Cards ──────────────────────────────────────────────────────────── */
+.card {
+  margin-bottom: 16px !important;
+}
+
+.card-header {
+  padding: 10px 16px !important;
+}
+
+.card-body {
+  padding: 16px !important;
+}
+
+.card-footer {
+  padding: 10px 16px !important;
+}
+
+/* ─── Tables ─────────────────────────────────────────────────────────── */
+.table th,
+.table--light thead th,
+.style--two thead th {
+  font-size: 0.75rem !important;
+  padding: 8px 12px !important;
+}
+
+.table td,
+.table--light tbody td,
+.style--two tbody td {
+  font-size: 0.8125rem !important;
+  padding: 7px 12px !important;
+}
+
+/* ─── Form controls ──────────────────────────────────────────────────── */
+.form-control,
+select.form-control,
+.form-select,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="url"],
+input[type="tel"],
+input[type="search"] {
+  padding: 5px 10px !important;
+  font-size: 0.8125rem !important;
+  height: auto !important;
+  min-height: 32px !important;
+}
+
+textarea.form-control {
+  padding: 6px 10px !important;
+  font-size: 0.8125rem !important;
+  min-height: 80px !important;
+}
+
+.input-group-text {
+  padding: 5px 10px !important;
+  font-size: 0.8125rem !important;
+}
+
+/* ─── Buttons ─────────────────────────────────────────────────────────── */
+.btn,
+[class*="btn--"] {
+  padding: 5px 12px !important;
+  font-size: 0.8125rem !important;
+}
+
+/* Keep small buttons small */
+.btn-sm,
+[class*="btn--"].btn-sm {
+  padding: 3px 8px !important;
+  font-size: 0.75rem !important;
+}
+
+/* ─── Select2 compact ────────────────────────────────────────────────── */
+.select2-container--default .select2-selection--single {
+  height: 32px !important;
+  line-height: 30px !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+  line-height: 30px !important;
+  font-size: 0.8125rem !important;
+  padding-left: 10px !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 30px !important;
+}
+
+.select2-container--default .select2-results__option {
+  font-size: 0.8125rem !important;
+  padding: 5px 10px !important;
+}
+
+/* ─── Dashboard widget cards: tighter ───────────────────────────────── */
+.dashboard-widget--card {
+  padding: 14px 16px !important;
+}
+
+/* ─── Page section gaps ──────────────────────────────────────────────── */
+.dashboard-header-wrap,
+.section-header {
+  margin-bottom: 14px !important;
+}
+
+/* ─── Dropdowns compact ──────────────────────────────────────────────── */
+.dropdown-menu .dropdown-item {
+  padding: 5px 12px !important;
+  font-size: 0.8125rem !important;
+}
+
+/* ─── Modals compact ─────────────────────────────────────────────────── */
+.modal-header {
+  padding: 12px 16px !important;
+}
+
+.modal-body {
+  padding: 16px !important;
+}
+
+.modal-footer {
+  padding: 10px 16px !important;
+}
+
+.modal-title {
+  font-size: 0.9375rem !important;
+}
+
+/* ─── Pagination compact ─────────────────────────────────────────────── */
+.pagination .page-link {
+  padding: 4px 9px !important;
+  font-size: 0.75rem !important;
+}
+
+/* ─── 1440 px breakpoint: vendor bumps sidebar to 246 px — keep 215 px ── */
+@media screen and (min-width: 1440px) {
+  .sidebar,
+  .sidebar__menu {
+    width: 215px !important;
+  }
+  .navbar-wrapper,
+  .breadcrumb-wrapper,
+  .body-wrapper {
+    margin-left: 215px !important;
+  }
+  .navbar-wrapper.active,
+  .breadcrumb-wrapper.active,
+  .body-wrapper.active {
+    margin-left: 80px !important;
+  }
+}
