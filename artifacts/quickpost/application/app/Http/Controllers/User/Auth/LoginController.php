@@ -25,12 +25,6 @@ class LoginController extends Controller
 
     use AuthenticatesUsers;
 
-    /**
-     * Where to redirect users after login.
-     *
-     * @var string
-     */
-
     public function showLoginForm()
     {
         $pageTitle = "Login";
@@ -40,22 +34,15 @@ class LoginController extends Controller
 
     public function login(Request $request)
     {
-
         $this->validateLogin($request);
-
-        $request->session()->regenerateToken();
 
         if(!verifyCaptcha()){
             $notify[] = ['error','Invalid captcha provided'];
             return back()->withNotify($notify);
         }
 
-        // If the class is using the ThrottlesLogins trait, we can automatically throttle
-        // the login attempts for this application. We'll key this by the username and
-        // the IP address of the client making these requests into this application.
         if ($this->hasTooManyLoginAttempts($request)) {
             $this->fireLockoutEvent($request);
-
             return $this->sendLockoutResponse($request);
         }
 
@@ -63,12 +50,8 @@ class LoginController extends Controller
             return $this->sendLoginResponse($request);
         }
 
-        // If the login attempt was unsuccessful we will increment the number of attempts
-        // to login and redirect the user back to the login form. Of course, when this
-        // user surpasses their maximum number of attempts they will get locked out.
         $this->incrementLoginAttempts($request);
         Intended::reAssignSession();
-
 
         return $this->sendFailedLoginResponse($request);
     }
@@ -96,7 +79,6 @@ class LoginController extends Controller
             Intended::reAssignSession();
             $validator->validate();
         }
-
     }
 
     public function logout()
@@ -108,10 +90,6 @@ class LoginController extends Controller
         $notify[] = ['success', 'You have been logged out.'];
         return to_route('user.login')->withNotify($notify);
     }
-
-
-
-
 
     public function authenticated(Request $request, $user)
     {
@@ -138,7 +116,6 @@ class LoginController extends Controller
         $userAgent = osBrowser();
         $userLogin->user_id = $user->id;
         $userLogin->user_ip =  $ip;
-
         $userLogin->browser = $userAgent['browser'];
         $userLogin->os = $userAgent['os_platform'];
         $userLogin->save();
@@ -147,6 +124,4 @@ class LoginController extends Controller
 
         return $redirection ? $redirection : to_route('user.home');
     }
-
-
 }
