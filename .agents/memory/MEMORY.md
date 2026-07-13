@@ -7,3 +7,4 @@
 - [Theme CSS variable can be a decoy](css-theme-variable-mismatch.md) — a plausibly-named theme variable (e.g. --body-bg) may not reflect the actual rendered color; grep for the literal hex already used on visible elements instead.
 - [Small-viewport screenshots can mislead](screenshot-viewport-vh-pitfall.md) — a very short screenshot viewport can visually "merge" unrelated sections when CSS uses vh-based min-height; verify apparent overlap bugs with a realistic full mobile viewport before treating them as real.
 - ["Too light" text complaints on dark themes](pale-text-on-dark-bg.md) — fix font-weight AND color together; thin weight + letter-spacing makes even mid-lightness colors read as washed out.
+- [Vendor sidebar submenu bg injection](vendor-sidebar-submenu-bg.md) — vendor admin.css injects var(--body-bg) into .sidebar-menu-item.active and .sidebar-submenu; must override all three + pseudo-element box-shadows when body-bg differs from sidebar-bg.

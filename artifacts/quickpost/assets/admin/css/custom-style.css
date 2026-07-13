@@ -201,6 +201,54 @@ small, .small {
   transition: transform 0.2s ease, border-color 0.18s ease !important;
 }
 
+/* ─── Sidebar submenu: vendor injects var(--body-bg) (light #f4f7fc) into  ─
+   the active parent item and the submenu container via background-color, and
+   into decorative curved-corner pseudo-elements via box-shadow. All of these
+   must be overridden so the submenu stays on the dark navy sidebar.        ─── */
+
+/* Active parent item — reset the light body-bg fill */
+.sidebar__menu .sidebar-menu-item.active {
+  background-color: transparent !important;
+}
+
+/* Kill the decorative curved-corner notches (box-shadow uses var(--body-bg)) */
+.sidebar__menu .sidebar-menu-item.active::before,
+.sidebar__menu .sidebar-menu-item.active::after {
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
+/* Submenu container and its inner ul — keep dark navy */
+.sidebar__menu .sidebar-submenu,
+.sidebar__menu .sidebar-submenu ul {
+  background-color: var(--sidebar-bg) !important;
+}
+
+/* Remove curved-corner box-shadows from the submenu ul too */
+.sidebar__menu .sidebar-submenu ul::before,
+.sidebar__menu .sidebar-submenu ul::after {
+  box-shadow: none !important;
+}
+
+/* Submenu item text — visible on dark background */
+.sidebar__menu .sidebar-submenu .sidebar-menu-item a .menu-title {
+  color: rgba(255, 255, 255, 0.72) !important;
+  font-size: 15px;
+}
+
+/* Submenu bullet icon — vendor defaults to hsl(var(--black)/0.6), override */
+.sidebar__menu .sidebar-submenu .sidebar-menu-item a .menu-icon {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+/* Active / hover submenu items stay orange */
+.sidebar__menu .sidebar-submenu .sidebar-menu-item.active a .menu-title,
+.sidebar__menu .sidebar-submenu .sidebar-menu-item.active a .menu-icon,
+.sidebar__menu .sidebar-submenu .sidebar-menu-item a:hover .menu-title,
+.sidebar__menu .sidebar-submenu .sidebar-menu-item a:hover .menu-icon {
+  color: var(--sidebar-active-text) !important;
+}
+
 /* ─── Topbar / Navbar ─────────────────────────────────────────────────── */
 .navbar-wrapper {
   background-color: var(--surface) !important;
