@@ -627,3 +627,295 @@ textarea.form-control:focus {
   transition: background 0.18s ease, border-color 0.18s ease,
               box-shadow 0.18s ease, transform 0.12s ease;
 }
+
+/* =========================================================================
+   Vendor-specific page overrides (not covered by generic Paces rules above)
+   Pages: dashboard widgets, plan/subscription, gateway config, user profile,
+          post composer, transaction history, platform connect, settings nav.
+   ======================================================================= */
+
+/* ─── Dashboard widget cards ──────────────────────────────────────────── */
+/* These are <a> tags, not .card elements, so the card rule above doesn't apply */
+.dashboard-widget--card {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--shadow-card) !important;
+  transition: box-shadow 0.2s ease, transform 0.15s ease !important;
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+.dashboard-widget--card:hover {
+  box-shadow: var(--shadow-card-hover) !important;
+  transform: translateY(-1px);
+  text-decoration: none !important;
+}
+
+.dashboard-widget--card .dashboard-widget__content .title {
+  color: #6b7280 !important;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dashboard-widget--card .dashboard-widget__content .number,
+.dashboard-widget--card .dashboard-widget__content h5 {
+  color: hsl(var(--heading-color)) !important;
+  font-weight: 700 !important;
+}
+
+.dashboard-widget--card .arrow--btn i {
+  color: var(--border-color-dark) !important;
+}
+
+/* ─── Settings navigate sidebar ──────────────────────────────────────── */
+.general-navigate--bar li a {
+  color: #3d4558 !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  transition: background 0.15s ease, color 0.15s ease,
+              border-color 0.15s ease !important;
+}
+
+.general-navigate--bar li a i,
+.general-navigate--bar li a h6 {
+  color: #3d4558 !important;
+  transition: color 0.15s ease !important;
+}
+
+.general-navigate--bar li a:hover,
+.general-navigate--bar li a.active {
+  background-color: hsl(var(--primary) / 0.08) !important;
+  border-color: hsl(var(--primary) / 0.30) !important;
+}
+
+.general-navigate--bar li a:hover i,
+.general-navigate--bar li a.active i,
+.general-navigate--bar li a:hover h6,
+.general-navigate--bar li a.active h6 {
+  color: hsl(var(--primary)) !important;
+}
+
+/* ─── User profile banner & thumbnail ────────────────────────────────── */
+.user-profile--wrap .user-profile--banner {
+  background-color: hsl(var(--primary) / 0.10) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 10px !important;
+}
+
+.user-profile--wrap .user-info--wrap .user--thumb {
+  border: 3px solid var(--surface) !important;
+  box-shadow: 0 0 0 1px var(--border-color) !important;
+}
+
+/* ─── Image upload preview areas ──────────────────────────────────────── */
+.image-upload .thumb .profilePicPreview {
+  border: 2px dashed var(--border-color-dark) !important;
+  background-color: var(--surface-hover) !important;
+}
+
+.payment-method-item .payment-method-header .thumb .profilePicPreview,
+.payment-method-item.child--item .payment-method-header .thumb .profilePicPreview {
+  border: 2px dashed var(--border-color-dark) !important;
+  background-color: var(--surface-hover) !important;
+  box-shadow: none !important;
+}
+
+/* ─── Payment method items (gateway configuration) ────────────────────── */
+.payment-method-item {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.payment-method-item:last-child {
+  border-bottom: none !important;
+}
+
+/* Copy-to-clipboard button next to input fields */
+.copyInput.input-group-text.bg--primary {
+  background-color: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
+  color: #ffffff !important;
+}
+
+/* ─── List group (deposit detail, user info blocks) ───────────────────── */
+.list-group-item {
+  background-color: var(--surface) !important;
+  color: #3d4558 !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.list-group-item:last-child {
+  border-bottom: none !important;
+}
+
+.list-group-item span.fw--500,
+.list-group-item strong {
+  color: #1e2234 !important;
+}
+
+/* ─── CKEditor rich-text editor ──────────────────────────────────────── */
+.ck.ck-editor__main > .ck-editor__editable {
+  background-color: var(--surface) !important;
+  border-color: var(--border-color) !important;
+  color: #1e2234 !important;
+  min-height: 200px;
+}
+
+.ck.ck-toolbar {
+  background-color: var(--surface-hover) !important;
+  border-color: var(--border-color) !important;
+}
+
+.ck.ck-button:not(.ck-disabled):hover,
+.ck.ck-button.ck-on {
+  background-color: hsl(var(--primary) / 0.10) !important;
+}
+
+/* ─── Toggle switch: focus ring ──────────────────────────────────────── */
+input:focus + .slider {
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.18) !important;
+}
+
+/* ─── User avatars and content in table rows ─────────────────────────── */
+.user--thumb-two {
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--border-color);
+}
+
+.user--thumb-two img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user--content a.text-dark {
+  color: #1e2234 !important;
+  font-weight: 600;
+}
+
+.user--content a.text-dark:hover {
+  color: hsl(var(--primary)) !important;
+}
+
+/* ─── Transaction amount colors ──────────────────────────────────────── */
+/* The vendor defines .text--success / .text--danger with bright legacy
+   hex colors; keep them but make them match the design-token palette */
+.text--success {
+  color: hsl(var(--success)) !important;
+}
+
+.text--danger {
+  color: hsl(var(--danger)) !important;
+}
+
+/* ─── Platform social badges (Posts page) ────────────────────────────── */
+/* The posts blade has inline @push('style') which loads AFTER this file
+   and will override these with the same specificity — add a wrapper so
+   our rules win cleanly without touching the blade. */
+.table .badge.bg--facebook {
+  background-color: rgba(24, 119, 242, 0.10) !important;
+  color: #1877f2 !important;
+}
+
+.table .badge.bg--instagram {
+  background-color: rgba(193, 53, 132, 0.10) !important;
+  color: #c13584 !important;
+}
+
+.table .badge.bg--linkedin {
+  background-color: rgba(0, 119, 181, 0.10) !important;
+  color: #0077b5 !important;
+}
+
+.table .badge.bg--twitter {
+  background-color: rgba(0, 0, 0, 0.07) !important;
+  color: #14171a !important;
+}
+
+.table .badge.bg--tiktok {
+  background-color: rgba(0, 0, 0, 0.07) !important;
+  color: #010101 !important;
+}
+
+.table .badge.bg--youtube {
+  background-color: rgba(255, 0, 0, 0.08) !important;
+  color: #ff0000 !important;
+}
+
+/* ─── Datepicker widget ──────────────────────────────────────────────── */
+.datepicker-here.form-control {
+  background-color: var(--surface) !important;
+}
+
+/* ─── Color picker (settings / general) ─────────────────────────────── */
+.color--select {
+  background-color: var(--surface-hover) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 8px !important;
+}
+
+.color--select .input-group input {
+  background-color: #e0e5ee !important;
+  border-color: var(--border-color) !important;
+  border-radius: 8px 0 0 8px !important;
+}
+
+/* ─── Responsive filter card (Reports / Transactions) ────────────────── */
+.responsive-filter-card {
+  background-color: var(--surface) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* ─── Plan create / edit — feature toggle label text ─────────────────── */
+.fw--500.text--dark {
+  color: #1e2234 !important;
+  font-weight: 500;
+  margin-right: 8px;
+}
+
+/* ─── API method display (gateway read-only URLs) ────────────────────── */
+.api--methods {
+  border-color: var(--border-color) !important;
+}
+
+/* ─── btn-sm edit/help icon buttons in tables ────────────────────────── */
+.btn.btn-sm.editBtn,
+.btn.btn-sm.helpBtn {
+  background-color: hsl(var(--primary) / 0.08);
+  color: hsl(var(--primary));
+  border: 1px solid hsl(var(--primary) / 0.20);
+  border-radius: 6px;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn.btn-sm.editBtn:hover,
+.btn.btn-sm.helpBtn:hover {
+  background-color: hsl(var(--primary) / 0.15);
+  box-shadow: 0 2px 8px hsl(var(--primary) / 0.20);
+}
+
+/* ─── Plan content add/delete row buttons ────────────────────────────── */
+.btn.btn--danger.planContentDelete {
+  border-radius: 6px;
+}
+
+/* ─── Post composer textarea (admin-side preview) ────────────────────── */
+.post-compose-area textarea,
+.post--content textarea,
+textarea.form-control {
+  resize: vertical;
+  min-height: 100px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* ─── Subscription / plan table badge alignment ──────────────────────── */
+.table td .badge {
+  vertical-align: middle;
+}
