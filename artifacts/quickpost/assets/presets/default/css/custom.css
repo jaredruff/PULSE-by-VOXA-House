@@ -641,6 +641,14 @@
    scoped inside a max-width:767px media query.
    ========================================================== */
 
+/* ── Pricing cards — slate surface ── */
+.pricing__card {
+    background: var(--pulse-slate) !important;
+    border: 1px solid rgba(255,255,255,0.08) !important;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.16) !important;
+    border-radius: 16px;
+}
+
 @media screen and (max-width: 767px) {
 
     /* -------------------- Section-to-section rhythm -------------------- */
@@ -2925,12 +2933,13 @@
 }
 
 .home__steps__item {
-    background: hsl(0 0% 9%);
-    border: 1px solid hsl(0 0% 15%);
+    background: var(--pulse-slate);
+    border: 1px solid rgba(255,255,255,0.08);
     border-radius: 8px;
     padding: 40px 32px;
     text-align: center;
     position: relative;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.16);
     transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
@@ -4521,6 +4530,14 @@
     margin: 0;
 }
 
+.footer__v2__copyright p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--pulse-text-muted);
+    opacity: 0.75;
+    line-height: 1.5;
+}
+
 .footer__v2__copyright a {
     color: inherit;
     text-decoration: none;
@@ -4544,7 +4561,7 @@
     gap: 8px;
 }
 
-/* ── Large desktop squeeze (1200–1440px) ── */
+/* ── Large desktop squeeze ── */
 @media screen and (max-width: 1280px) {
     .footer__v2__main {
         grid-template-columns: 1.8fr 1fr 1fr 1fr 1fr 1fr;
@@ -4556,7 +4573,7 @@
     }
 }
 
-/* ── Tablet: collapse to 3 columns (brand spans all 3) ── */
+/* ── Tablet: 3-column grid, headings remain visible, no accordion ── */
 @media screen and (max-width: 991px) {
     .footer__v2 {
         padding-top: 56px;
@@ -4564,27 +4581,49 @@
 
     .footer__v2__main {
         grid-template-columns: repeat(3, 1fr);
-        gap: 0;
-        padding-bottom: 0;
-        border-bottom: none;
+        gap: 32px 24px;
+        padding-bottom: 48px;
     }
 
     .footer__v2__brand {
-        grid-column: 1 / -1;         /* spans all 3 columns */
+        grid-column: 1 / -1;
         padding-bottom: 32px;
         border-bottom: 1px solid var(--pulse-border-subtle);
-        margin-bottom: 8px;
     }
 
     .footer__v2__brand__tagline {
         max-width: 100%;
     }
 
+    /* Bottom bar stacks on tablet */
+    .footer__v2__bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-top: 20px;
+    }
+
+    .footer__v2__bottom__left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+}
+
+/* ── Mobile: accordion, single column ── */
+@media screen and (max-width: 575px) {
+    .footer__v2__main {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
     .footer__v2__col {
         border-bottom: 1px solid var(--pulse-border-subtle);
     }
 
-    /* Show accordion toggle, hide static heading */
+    /* Show accordion toggle, hide static title */
     .footer__v2__acc-btn {
         display: flex;
     }
@@ -4603,26 +4642,5 @@
     .footer__v2__col--open .footer__v2__acc-content {
         max-height: 400px;
         padding-bottom: 16px;
-    }
-
-    /* Bottom bar */
-    .footer__v2__bottom {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-        padding-top: 20px;
-    }
-
-    .footer__v2__bottom__left {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-    }
-}
-
-/* ── Mobile: single column ── */
-@media screen and (max-width: 575px) {
-    .footer__v2__main {
-        grid-template-columns: 1fr;
     }
 }

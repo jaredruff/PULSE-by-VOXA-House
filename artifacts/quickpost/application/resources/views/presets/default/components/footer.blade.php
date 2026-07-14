@@ -154,9 +154,9 @@
             {{-- ── Bottom bar: copyright + tagline + social icons ── --}}
             <div class="footer__v2__bottom">
                 <div class="footer__v2__bottom__left">
-                    <p class="footer__v2__copyright">
-                        &copy; {{ date('Y') }} PULSE by VOXA House. All rights reserved.
-                    </p>
+                    <div class="footer__v2__copyright">
+                        {!! $contact->data_values->website_footer ?? '<p>&copy; '.date('Y').' PULSE by VOXA House. All rights reserved.</p>' !!}
+                    </div>
                     <p class="footer__v2__tagline">A VOXA House digital service.</p>
                 </div>
                 <div class="footer__v2__bottom__social">
