@@ -1347,3 +1347,140 @@ textarea.form-control {
     margin-left: 80px !important;
   }
 }
+
+/* =========================================================================
+   Plan & Subscription management page overrides
+   Vendor admin.css sets transparent bg on search inputs and orange on plain
+   table.dataTable headers; override both for the Paces light theme.
+   ======================================================================= */
+
+/* ─── Search widget (plan list / subscription list filter bar) ────────── */
+/* Vendor uses `background-color: transparent !important` inside
+   .search-input--wrap input. Override so it reads as a proper white input. */
+.search-input--wrap input.form-control {
+  background-color: var(--surface) !important;
+  border: 1px solid #d8dde8 !important;
+  color: #1e2234 !important;
+  padding-left: 40px !important;
+}
+
+.search-input--wrap input.form-control:focus {
+  border-color: hsl(var(--primary)) !important;
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.12) !important;
+}
+
+.search-input--wrap .search--btn {
+  color: #8b95a4;
+  background-color: transparent;
+  border: none;
+}
+
+.search-input--wrap .search--btn:hover {
+  color: hsl(var(--primary));
+}
+
+/* ─── Plan list page: status filter dropdown ─────────────────────────── */
+/* .form-select.bg--transparent.outline loses the white bg from the vendor's
+   `bg--transparent { background: transparent !important }`.  Re-apply white
+   so the dropdown matches the rest of the light-theme form controls.       */
+select.form-control.bg--transparent {
+  background-color: var(--surface) !important;
+  border: 1px solid #d8dde8 !important;
+  color: #1e2234 !important;
+}
+
+/* ─── Plan list & subscription list: table cell contrast helpers ──────── */
+/* Plan price cell — ensure currency text is dark */
+.table td:nth-child(3) {
+  color: #1e2234;
+  font-weight: 500;
+}
+
+/* Plan type / feature / schedule badge cells — already handled by badge
+   classes, but make sure the surrounding td text isn't washed out          */
+.table .badge--success,
+.table .badge--warning,
+.table .badge--danger,
+.table .badge--primary {
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+}
+
+/* ─── Plan edit form: Content section label ──────────────────────────── */
+/* Vendor .font-weight-bold alone doesn't specify color in light theme.    */
+.card-body .row .col-12 > .form-group > p.font-weight-bold,
+.card-body .row .col-12 > p.font-weight-bold {
+  color: hsl(var(--heading-color)) !important;
+  font-weight: 600 !important;
+}
+
+/* ─── Plan edit: toggle-label alignment (Feature Plan / Schedule Post) ── */
+/* Ensure the label <span> and the switch <label> sit on the same baseline */
+.form-group.mb-0.d-flex.justify-content-start.align-items-center {
+  gap: 10px;
+}
+
+.form-group.mb-0.d-flex.justify-content-start.align-items-center .fw--500.text--dark {
+  margin-bottom: 0 !important;
+  line-height: 1.4;
+}
+
+/* ─── Plan edit: subscriber sub-table card header ────────────────────── */
+/* The card-header in the subscribers section uses default .card-header
+   which our rule already sets to var(--surface).  This comment documents
+   that no additional override is needed — the generic .card-header rule
+   in Paces (lines 103-106) covers it.                                     */
+
+/* ─── Plan edit: expired-date danger text ────────────────────────────── */
+/* edit.blade.php marks expired subscription rows with class text--danger. */
+.table td.text--danger {
+  color: hsl(var(--danger)) !important;
+  font-weight: 500;
+}
+
+/* ─── Subscription list: user avatar column ─────────────────────────── */
+/* .user--td contains a flex layout with avatar + name/username links.
+   Ensure the fullname link and username are readable on white row bg.     */
+.table .user--td .user--content a.text-dark {
+  color: #1e2234 !important;
+  font-weight: 600;
+}
+
+.table .user--td .user--content a:not(.text-dark) {
+  color: hsl(var(--primary)) !important;
+  font-size: 0.75rem;
+}
+
+/* ─── Subscription status badges: explicit contrast on white rows ─────── */
+/* badge--success (Running): green pill. badge--danger (Expired): red pill.
+   The vendor hsl vars already produce readable colors; this rule makes the
+   intent explicit and guards against any future var redefinition.          */
+.table td .badge--success {
+  background-color: hsl(160 100% 31% / 0.10) !important;
+  color: hsl(160, 100%, 27%) !important;
+}
+
+.table td .badge--danger {
+  background-color: hsl(1 77% 55% / 0.10) !important;
+  color: hsl(1, 77%, 45%) !important;
+}
+
+.table td .badge--warning {
+  background-color: hsl(29 100% 68% / 0.12) !important;
+  color: hsl(29, 100%, 40%) !important;
+}
+
+/* ─── Extend subscription modal: ensure form controls are light ────────── */
+/* The modal body uses standard .form-control which is already themed, but
+   the inline select for unit (days/weeks/months/years) uses .form-select
+   with a max-width inline style — make sure it's also white.              */
+#extendModal .modal-body .input-group select.form-control {
+  background-color: var(--surface) !important;
+  border: 1px solid #d8dde8 !important;
+  color: #1e2234 !important;
+}
+
+/* ─── Plan subscription (admin/plan/subscriptions) no-data row ─────────── */
+.table td[data-label] {
+  color: #6b7280;
+}
