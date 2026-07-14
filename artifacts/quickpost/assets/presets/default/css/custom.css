@@ -4645,542 +4645,488 @@
     }
 }
 
-/* =========================================================================
-   VOXA HOUSE LUXURY DARK — Customer Dashboard Palette
-   Scoped under .dashboard or the dashboard-specific selectors.
-   Appended after all scale-down rules; these win via cascade order.
-   ========================================================================= */
+/* ==========================================================================
+   PACES LIGHT + DARK THEME  —  Customer Dashboard
+   Default is light; dark activates when <html data-theme="dark">.
+   Sidebar stays dark-navy in both modes.
+   ========================================================================== */
 
-/* ── Global page shell when inside the dashboard layout ───────────────── */
-/* The vendor's default theme is already dark; these rules apply the
-   exact Voxa House tokens so every surface maps to our palette.            */
-body.dashboard__page,
-.dashboard__page {
-    background-color: var(--pulse-black) !important;
-    color: var(--pulse-text-primary) !important;
+/* ── Design tokens ────────────────────────────────────────────────────────── */
+:root {
+  --dash-body-bg:      #f4f7fc;
+  --dash-card-bg:      #ffffff;
+  --dash-topbar-bg:    #ffffff;
+  --dash-border:       #e8edf3;
+  --dash-text:         #3d4a5c;
+  --dash-text-muted:   #6c7a8d;
+  --dash-heading:      #1e2234;
+  --dash-sidebar-bg:   #1e2234;
+  --dash-sidebar-text: rgba(255,255,255,0.70);
+  --dash-sidebar-act:  #438eff;
+  --dash-sidebar-act-bg: rgba(67,142,255,0.18);
+  --dash-primary:      #438eff;
+  --dash-primary-rgb:  67,142,255;
 }
 
-/* ── Sidebar shell ────────────────────────────────────────────────────── */
+[data-theme="dark"] {
+  --dash-body-bg:      #17181e;
+  --dash-card-bg:      #1e1f27;
+  --dash-topbar-bg:    #1e1f27;
+  --dash-border:       #2d3748;
+  --dash-text:         #c9d1d9;
+  --dash-text-muted:   #8b95a1;
+  --dash-heading:      #e6edf3;
+  --dash-sidebar-bg:   #15161d;
+  --dash-sidebar-text: rgba(255,255,255,0.65);
+}
+
+/* ── Page shell ─────────────────────────────────────────────────────────── */
+body.dashboard__page,
+.dashboard__page {
+  background-color: var(--dash-body-bg) !important;
+  color: var(--dash-text) !important;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────────────── */
 .dashboard__sidebar {
-    background-color: var(--pulse-black) !important;
-    border-right: 1px solid var(--pulse-border-subtle) !important;
+  background-color: var(--dash-sidebar-bg) !important;
+  border-right: none !important;
+  transition: background-color 0.25s;
 }
 
 .dashboard__logo {
-    border-bottom: 1px solid var(--pulse-border-subtle) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
 }
 
-/* ── Sidebar navigation links ─────────────────────────────────────────── */
 .dashboard__menu ul li a {
-    color: var(--pulse-text-secondary) !important;
-    transition: color 0.18s ease, background 0.18s ease !important;
-    border-radius: 6px !important;
+  color: var(--dash-sidebar-text) !important;
+  transition: color 0.18s ease, background 0.18s ease !important;
+  border-radius: 6px !important;
 }
 
 .dashboard__menu ul li a:hover {
-    color: var(--pulse-text-primary) !important;
-    background: rgba(255,255,255,0.05) !important;
+  color: #ffffff !important;
+  background: rgba(255,255,255,0.06) !important;
 }
 
 .dashboard__menu ul li a.active {
-    color: var(--pulse-gold) !important;
-    background: rgba(87,70,58,0.30) !important;
-    font-weight: 600 !important;
+  color: var(--dash-sidebar-act) !important;
+  background: var(--dash-sidebar-act-bg) !important;
+  font-weight: 600 !important;
 }
 
 .dashboard__menu ul li a i {
-    color: inherit !important;
+  color: inherit !important;
 }
 
-/* Dropdown chevron */
 .dashboard__menu ul li a .dropdown__arrow i {
-    color: var(--pulse-text-muted) !important;
-    transition: color 0.18s ease !important;
+  color: rgba(255,255,255,0.40) !important;
 }
 
 .dashboard__menu ul li a.active .dropdown__arrow i,
 .dashboard__menu ul li a:hover .dropdown__arrow i {
-    color: var(--pulse-gold) !important;
+  color: var(--dash-sidebar-act) !important;
 }
 
-/* ── Submenu / collapsible dropdown ───────────────────────────────────── */
+/* ── Submenu ─────────────────────────────────────────────────────────────── */
 .sidebar__dropdown {
-    background: rgba(255,255,255,0.02) !important;
-    border-left: 1px solid rgba(255,255,255,0.07) !important;
-    border-radius: 0 0 6px 6px !important;
+  background: rgba(255,255,255,0.03) !important;
+  border-left: 2px solid rgba(255,255,255,0.08) !important;
+  border-radius: 0 0 6px 6px !important;
+  margin-left: 12px !important;
 }
 
 .sidebar__dropdown ul li a {
-    color: var(--pulse-text-muted) !important;
-    font-size: 0.8125rem !important;
+  color: rgba(255,255,255,0.55) !important;
+  font-size: 0.8125rem !important;
 }
 
 .sidebar__dropdown ul li a:hover {
-    color: var(--pulse-text-primary) !important;
-    background: rgba(255,255,255,0.05) !important;
+  color: #ffffff !important;
+  background: rgba(255,255,255,0.05) !important;
 }
 
 .sidebar__dropdown ul li a.active {
-    color: var(--pulse-gold) !important;
-    background: transparent !important;
+  color: var(--dash-sidebar-act) !important;
 }
 
-/* Mobile close button */
 .sidebar__close {
-    color: var(--pulse-text-muted) !important;
+  color: rgba(255,255,255,0.45) !important;
 }
 
-.sidebar__close:hover {
-    color: var(--pulse-gold) !important;
-}
-
-/* Mobile sidebar open trigger */
 .sidebar__open i {
-    color: var(--pulse-text-muted) !important;
+  color: var(--dash-text-muted) !important;
 }
 
-/* ── Topbar / header ──────────────────────────────────────────────────── */
+/* ── Topbar ─────────────────────────────────────────────────────────────── */
 .dashboard__header {
-    background-color: var(--pulse-slate) !important;
-    border-bottom: 1px solid rgba(255,255,255,0.07) !important;
+  background-color: var(--dash-topbar-bg) !important;
+  border-bottom: 1px solid var(--dash-border) !important;
+  transition: background-color 0.25s, border-color 0.25s;
 }
 
-/* Balance display */
 .current__balance h4,
 .current__balance p {
-    color: var(--pulse-text-secondary) !important;
+  color: var(--dash-text) !important;
 }
 
 .current__balance h4 span,
 .current__balance strong {
-    color: var(--pulse-gold) !important;
+  color: var(--dash-primary) !important;
 }
 
-/* Header action icons */
 .ds__home {
-    color: var(--pulse-text-muted) !important;
+  color: var(--dash-text-muted) !important;
 }
 
 .ds__home:hover {
-    color: var(--pulse-gold) !important;
+  color: var(--dash-primary) !important;
 }
 
 .notification__btn {
-    color: var(--pulse-text-muted) !important;
-    background: transparent !important;
-    border: none !important;
+  color: var(--dash-text-muted) !important;
+  background: transparent !important;
+  border: none !important;
 }
 
 .notification__btn:hover {
-    color: var(--pulse-gold) !important;
+  color: var(--dash-primary) !important;
 }
 
-/* Profile button */
 .dashboard__header__widgets .dropdown-toggle {
-    color: var(--pulse-text-secondary) !important;
-    background: transparent !important;
-    border: none !important;
+  color: var(--dash-text) !important;
+  background: transparent !important;
+  border: none !important;
 }
 
-.dashboard__header__widgets .dropdown-toggle:hover {
-    color: var(--pulse-text-primary) !important;
+.profile__dropdown span {
+  color: var(--dash-text) !important;
 }
 
-.profile__dropdown {
-    color: var(--pulse-text-secondary) !important;
-}
-
-/* ── Notification dropdown ────────────────────────────────────────────── */
+/* ── Notification dropdown ──────────────────────────────────────────────── */
 .notification__wrap {
-    background: var(--pulse-slate) !important;
+  background: var(--dash-card-bg) !important;
+  border: 1px solid var(--dash-border) !important;
 }
 
 .notification__header {
-    border-bottom: 1px solid var(--pulse-border-subtle) !important;
+  border-bottom: 1px solid var(--dash-border) !important;
 }
 
-.notification__header h4,
-.notification__header h5,
-.notification__header h6 {
-    color: var(--pulse-text-primary) !important;
+.notification__header h4, .notification__header h5, .notification__header h6 {
+  color: var(--dash-heading) !important;
 }
 
-/* Unread count badge */
 .notification__count,
 .notification__header .badge--base {
-    background: rgba(184,154,104,0.18) !important;
-    color: var(--pulse-gold) !important;
+  background: rgba(var(--dash-primary-rgb), 0.12) !important;
+  color: var(--dash-primary) !important;
 }
 
 .notification__body a {
-    color: var(--pulse-text-secondary) !important;
-    border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+  color: var(--dash-text) !important;
+  border-bottom: 1px solid var(--dash-border) !important;
 }
 
 .notification__body a:hover {
-    background: rgba(255,255,255,0.04) !important;
-    color: var(--pulse-gold) !important;
+  background: var(--dash-body-bg) !important;
+  color: var(--dash-primary) !important;
 }
 
 .notification__body a p {
-    color: var(--pulse-text-secondary) !important;
+  color: var(--dash-text) !important;
 }
 
 .notification__body a span {
-    color: var(--pulse-text-muted) !important;
+  color: var(--dash-text-muted) !important;
 }
 
 .notification__footer {
-    border-top: 1px solid var(--pulse-border-subtle) !important;
+  border-top: 1px solid var(--dash-border) !important;
+  background: var(--dash-body-bg) !important;
 }
 
-/* ── Dropdown menus ───────────────────────────────────────────────────── */
+/* ── Dropdown menus ─────────────────────────────────────────────────────── */
 .dashboard .dropdown-menu,
 .dashboard__header .dropdown-menu {
-    background-color: var(--pulse-slate) !important;
-    border: 1px solid var(--pulse-border-neutral) !important;
-    box-shadow: 0 12px 36px rgba(0,0,0,0.35) !important;
+  background-color: var(--dash-card-bg) !important;
+  border: 1px solid var(--dash-border) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12) !important;
 }
 
 .dashboard .dropdown-menu .dropdown-item,
 .dashboard__header .dropdown-menu .dropdown-item {
-    color: var(--pulse-text-secondary) !important;
+  color: var(--dash-text) !important;
 }
 
 .dashboard .dropdown-menu .dropdown-item:hover,
 .dashboard__header .dropdown-menu .dropdown-item:hover {
-    background: rgba(184,154,104,0.10) !important;
-    color: var(--pulse-gold) !important;
+  background: var(--dash-body-bg) !important;
+  color: var(--dash-primary) !important;
 }
 
-/* ── Cards and surface panels inside dashboard ────────────────────────── */
+/* ── Cards ──────────────────────────────────────────────────────────────── */
 .dashboard .card {
-    background-color: var(--pulse-slate) !important;
-    border: 1px solid rgba(255,255,255,0.08) !important;
-    box-shadow: 0 18px 50px rgba(0,0,0,0.16) !important;
+  background-color: var(--dash-card-bg) !important;
+  border: 1px solid var(--dash-border) !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05) !important;
+  transition: background-color 0.25s, border-color 0.25s;
 }
 
 .dashboard .card .card-body,
 .dashboard .card-body {
-    background-color: var(--pulse-slate) !important;
-    color: var(--pulse-text-secondary) !important;
+  background-color: var(--dash-card-bg) !important;
+  color: var(--dash-text) !important;
 }
 
 .dashboard .card .card-header,
 .dashboard .card-header {
-    background-color: rgba(255,255,255,0.04) !important;
-    border-bottom: 1px solid var(--pulse-border-subtle) !important;
-    color: var(--pulse-text-primary) !important;
+  background-color: var(--dash-body-bg) !important;
+  border-bottom: 1px solid var(--dash-border) !important;
+  color: var(--dash-heading) !important;
 }
 
 .dashboard .card .card-footer,
 .dashboard .card-footer {
-    background-color: rgba(255,255,255,0.03) !important;
-    border-top: 1px solid var(--pulse-border-subtle) !important;
+  background-color: var(--dash-body-bg) !important;
+  border-top: 1px solid var(--dash-border) !important;
 }
 
-/* ── Dashboard stat cards ─────────────────────────────────────────────── */
+/* ── Stat cards ─────────────────────────────────────────────────────────── */
 .dashboard .dashboard__card {
-    background-color: var(--pulse-slate) !important;
-    border: 1px solid rgba(255,255,255,0.08) !important;
-    box-shadow: 0 18px 50px rgba(0,0,0,0.16) !important;
+  background-color: var(--dash-card-bg) !important;
+  border: 1px solid var(--dash-border) !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05) !important;
 }
 
 .dashboard .dashboard__card h4,
 .dashboard .dashboard__card h5,
 .dashboard .dashboard__card h6 {
-    color: var(--pulse-text-primary) !important;
+  color: var(--dash-heading) !important;
 }
 
 .dashboard .dashboard__card p {
-    color: var(--pulse-text-secondary) !important;
+  color: var(--dash-text) !important;
 }
 
-/* Icon bubble in stat card */
 .dashboard .dashboard__card .dc__account span {
-    background: rgba(184,154,104,0.15) !important;
-    color: var(--pulse-gold) !important;
+  background: rgba(var(--dash-primary-rgb), 0.12) !important;
+  color: var(--dash-primary) !important;
 }
 
-/* ── Post statistics blocks ───────────────────────────────────────────── */
+/* ── Post statistics ─────────────────────────────────────────────────────── */
 .dashboard .post__statistics {
-    background: rgba(255,255,255,0.04) !important;
-    border: 1px solid rgba(255,255,255,0.07) !important;
+  background: var(--dash-body-bg) !important;
+  border: 1px solid var(--dash-border) !important;
 }
 
-.dashboard .post__statistics h4 {
-    color: var(--pulse-text-primary) !important;
-}
+.dashboard .post__statistics h4 { color: var(--dash-heading) !important; }
+.dashboard .post__statistics p  { color: var(--dash-text-muted) !important; }
+.dashboard .post__statistics a  { color: var(--dash-primary) !important; }
 
-.dashboard .post__statistics p {
-    color: var(--pulse-text-muted) !important;
-}
-
-.dashboard .post__statistics a {
-    color: var(--pulse-gold) !important;
-}
-
-/* ── Chart / widget section headers ───────────────────────────────────── */
+/* ── Chart / section headers ─────────────────────────────────────────────── */
 .dashboard .chart__topbar,
 .dashboard .dh__title {
-    border-bottom: 1px solid var(--pulse-border-subtle) !important;
+  border-bottom: 1px solid var(--dash-border) !important;
 }
 
 .dashboard .chart__topbar h5,
 .dashboard .dh__title h5 {
-    color: var(--pulse-text-primary) !important;
+  color: var(--dash-heading) !important;
 }
 
-/* ── Tables inside dashboard ──────────────────────────────────────────── */
+/* ── Tables ─────────────────────────────────────────────────────────────── */
 .dashboard .table {
-    color: var(--pulse-text-secondary) !important;
-    border-color: var(--pulse-border-subtle) !important;
+  color: var(--dash-text) !important;
+  border-color: var(--dash-border) !important;
 }
 
 .dashboard .table th,
 .dashboard .table thead th {
-    background-color: rgba(255,255,255,0.05) !important;
-    color: var(--pulse-gold) !important;
-    border-bottom: 1px solid var(--pulse-border-neutral) !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.04em !important;
+  background-color: var(--dash-body-bg) !important;
+  color: var(--dash-heading) !important;
+  border-bottom: 2px solid var(--dash-border) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.03em !important;
 }
 
 .dashboard .table td {
-    color: var(--pulse-text-secondary) !important;
-    border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+  color: var(--dash-text) !important;
+  border-bottom: 1px solid var(--dash-border) !important;
 }
 
 .dashboard .table tbody tr:hover td {
-    background-color: rgba(255,255,255,0.04) !important;
+  background-color: rgba(var(--dash-primary-rgb), 0.04) !important;
 }
 
-/* ── Form controls inside dashboard ──────────────────────────────────── */
+/* ── Form controls ───────────────────────────────────────────────────────── */
 .dashboard .form-control {
-    background-color: var(--pulse-charcoal) !important;
-    border: 1px solid rgba(255,255,255,0.12) !important;
-    color: var(--pulse-text-primary) !important;
+  background-color: var(--dash-card-bg) !important;
+  border: 1px solid var(--dash-border) !important;
+  color: var(--dash-text) !important;
 }
 
 .dashboard .form-control::placeholder {
-    color: var(--pulse-text-muted) !important;
-    opacity: 0.8;
+  color: var(--dash-text-muted) !important;
 }
 
 .dashboard .form-control:focus {
-    background-color: var(--pulse-charcoal) !important;
-    border-color: var(--pulse-gold) !important;
-    box-shadow: 0 0 0 3px rgba(184,154,104,0.15) !important;
-    color: var(--pulse-text-primary) !important;
+  background-color: var(--dash-card-bg) !important;
+  border-color: var(--dash-primary) !important;
+  box-shadow: 0 0 0 3px rgba(var(--dash-primary-rgb), 0.15) !important;
+  color: var(--dash-text) !important;
 }
 
 .dashboard .form-select {
-    background-color: var(--pulse-charcoal) !important;
-    border: 1px solid rgba(255,255,255,0.12) !important;
-    color: var(--pulse-text-primary) !important;
+  background-color: var(--dash-card-bg) !important;
+  border: 1px solid var(--dash-border) !important;
+  color: var(--dash-text) !important;
 }
 
 .dashboard .form-select:focus {
-    border-color: var(--pulse-gold) !important;
-    box-shadow: 0 0 0 3px rgba(184,154,104,0.15) !important;
+  border-color: var(--dash-primary) !important;
+  box-shadow: 0 0 0 3px rgba(var(--dash-primary-rgb), 0.15) !important;
 }
 
 .dashboard .form-label {
-    color: var(--pulse-text-secondary) !important;
+  color: var(--dash-text) !important;
 }
 
-/* Autofill dark override */
-.dashboard input:-webkit-autofill,
-.dashboard input:-webkit-autofill:hover,
-.dashboard input:-webkit-autofill:focus {
-    -webkit-box-shadow: 0 0 0 1000px var(--pulse-charcoal) inset !important;
-    -webkit-text-fill-color: var(--pulse-text-primary) !important;
-    caret-color: var(--pulse-gold) !important;
+[data-theme="dark"] .dashboard input:-webkit-autofill,
+[data-theme="dark"] .dashboard input:-webkit-autofill:hover,
+[data-theme="dark"] .dashboard input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--dash-card-bg) inset !important;
+  -webkit-text-fill-color: var(--dash-text) !important;
 }
 
-/* ── Primary button inside dashboard ─────────────────────────────────── */
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
 .dashboard .btn--base {
-    background-color: var(--pulse-gold) !important;
-    border-color: var(--pulse-gold) !important;
-    color: var(--pulse-black) !important;
-    font-weight: 600 !important;
+  background-color: var(--dash-primary) !important;
+  border-color: var(--dash-primary) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
 }
 
 .dashboard .btn--base:hover {
-    background-color: var(--pulse-gold-mid) !important;
-    border-color: var(--pulse-gold-mid) !important;
+  background-color: #2e7eff !important;
+  border-color: #2e7eff !important;
 }
 
-/* ── Badges inside dashboard ─────────────────────────────────────────── */
+/* ── Badges ─────────────────────────────────────────────────────────────── */
 .dashboard .badge--base {
-    background: rgba(184,154,104,0.18) !important;
-    color: var(--pulse-gold) !important;
+  background: rgba(var(--dash-primary-rgb), 0.12) !important;
+  color: var(--dash-primary) !important;
 }
 
-.dashboard .badge--success {
-    background: rgba(16,185,129,0.15) !important;
-    color: #6ee7b7 !important;
-}
+[data-theme="dark"] .dashboard .badge--success { background: rgba(16,185,129,0.18) !important; color: #6ee7b7 !important; }
+[data-theme="dark"] .dashboard .badge--danger  { background: rgba(220,38,38,0.18)  !important; color: #fca5a5 !important; }
+[data-theme="dark"] .dashboard .badge--warning { background: rgba(245,158,11,0.18) !important; color: #fcd34d !important; }
 
-.dashboard .badge--danger {
-    background: rgba(220,38,38,0.15) !important;
-    color: #fca5a5 !important;
-}
-
-.dashboard .badge--warning {
-    background: rgba(245,158,11,0.15) !important;
-    color: #fcd34d !important;
-}
-
-/* ── Empty state messages ────────────────────────────────────────────── */
+/* ── Empty states ────────────────────────────────────────────────────────── */
 .dashboard .empty--message,
 .dashboard .empty__state,
 .dashboard .no--data {
-    color: var(--pulse-gray) !important;
+  color: var(--dash-text-muted) !important;
 }
 
 .dashboard .empty--message i,
 .dashboard .empty__state i {
-    color: rgba(184,154,104,0.45) !important;
+  color: rgba(var(--dash-primary-rgb), 0.35) !important;
 }
 
-/* ── Heading and text defaults inside dashboard scope ────────────────── */
+/* ── Headings ────────────────────────────────────────────────────────────── */
 .dashboard h1, .dashboard h2, .dashboard h3,
 .dashboard h4, .dashboard h5, .dashboard h6 {
-    color: var(--pulse-text-primary) !important;
+  color: var(--dash-heading) !important;
 }
 
-/* ── Post scheduling calendar (FullCalendar) ─────────────────────────── */
-.dashboard .fc-toolbar-title {
-    color: var(--pulse-text-primary) !important;
-}
+/* ── FullCalendar ────────────────────────────────────────────────────────── */
+.dashboard .fc-toolbar-title { color: var(--dash-heading) !important; }
 
 .dashboard .fc-button,
 .dashboard .fc-button-primary {
-    background-color: var(--pulse-slate) !important;
-    border-color: rgba(255,255,255,0.12) !important;
-    color: var(--pulse-text-secondary) !important;
+  background-color: var(--dash-card-bg) !important;
+  border-color: var(--dash-border) !important;
+  color: var(--dash-text) !important;
 }
 
 .dashboard .fc-button:hover,
 .dashboard .fc-button-primary:hover {
-    background-color: var(--pulse-surface-hover) !important;
-    border-color: rgba(255,255,255,0.18) !important;
-    color: var(--pulse-text-primary) !important;
+  background-color: var(--dash-body-bg) !important;
+  color: var(--dash-primary) !important;
 }
 
 .dashboard .fc-button-primary:not(:disabled).fc-button-active,
 .dashboard .fc-button-primary:not(:disabled):active {
-    background-color: rgba(184,154,104,0.20) !important;
-    border-color: var(--pulse-gold) !important;
-    color: var(--pulse-gold) !important;
+  background-color: rgba(var(--dash-primary-rgb), 0.15) !important;
+  border-color: var(--dash-primary) !important;
+  color: var(--dash-primary) !important;
 }
 
 .dashboard .fc-day-today {
-    background-color: rgba(184,154,104,0.08) !important;
+  background-color: rgba(var(--dash-primary-rgb), 0.07) !important;
 }
 
 .dashboard .fc-event {
-    background-color: var(--pulse-brown) !important;
-    border-color: var(--pulse-gold) !important;
-    color: var(--pulse-text-primary) !important;
+  background-color: var(--dash-primary) !important;
+  border-color: var(--dash-primary) !important;
+  color: #ffffff !important;
 }
 
-/* ── Scrollbar inside dashboard panels ───────────────────────────────── */
-.dashboard ::-webkit-scrollbar-track {
-    background: var(--pulse-black) !important;
-}
-
-.dashboard ::-webkit-scrollbar-thumb {
-    background: rgba(255,255,255,0.14) !important;
-}
-
-.dashboard ::-webkit-scrollbar-thumb:hover {
-    background: var(--pulse-gold) !important;
-}
-
-/* ── Dashboard modals ─────────────────────────────────────────────────── */
-/* Bootstrap's default modal surfaces are light; these rules guarantee
-   no white leaks inside the customer dashboard modal dialogs.             */
+/* ── Modals ─────────────────────────────────────────────────────────────── */
 .dashboard .modal-content {
-    background-color: var(--pulse-slate) !important;
-    border: 1px solid var(--pulse-border-neutral) !important;
-    box-shadow: 0 24px 64px rgba(0,0,0,0.45) !important;
-    color: var(--pulse-text-secondary) !important;
+  background-color: var(--dash-card-bg) !important;
+  border: 1px solid var(--dash-border) !important;
+  color: var(--dash-text) !important;
 }
 
 .dashboard .modal-header {
-    background-color: var(--pulse-black) !important;
-    border-bottom: 1px solid var(--pulse-border-subtle) !important;
-    color: var(--pulse-text-primary) !important;
+  background-color: var(--dash-body-bg) !important;
+  border-bottom: 1px solid var(--dash-border) !important;
+  color: var(--dash-heading) !important;
 }
 
 .dashboard .modal-title {
-    color: var(--pulse-text-primary) !important;
-    font-weight: 600 !important;
+  color: var(--dash-heading) !important;
+  font-weight: 600 !important;
 }
 
-.dashboard .modal-header .btn-close {
-    filter: invert(1) opacity(0.55) !important;
-}
-
-.dashboard .modal-header .btn-close:hover {
-    filter: invert(1) opacity(0.85) !important;
-}
-
-/* Vendor sometimes uses a generic × button */
-.dashboard .modal-header button[data-bs-dismiss],
-.dashboard .modal-header [class*="close"] {
-    color: var(--pulse-text-muted) !important;
-    opacity: 1 !important;
-}
-
-.dashboard .modal-header button[data-bs-dismiss]:hover,
-.dashboard .modal-header [class*="close"]:hover {
-    color: var(--pulse-gold) !important;
+[data-theme="dark"] .dashboard .modal-header .btn-close {
+  filter: invert(1) opacity(0.55) !important;
 }
 
 .dashboard .modal-body {
-    background-color: var(--pulse-slate) !important;
-    color: var(--pulse-text-secondary) !important;
+  background-color: var(--dash-card-bg) !important;
+  color: var(--dash-text) !important;
 }
 
 .dashboard .modal-footer {
-    background-color: rgba(255,255,255,0.03) !important;
-    border-top: 1px solid var(--pulse-border-subtle) !important;
+  background-color: var(--dash-body-bg) !important;
+  border-top: 1px solid var(--dash-border) !important;
 }
 
-/* Form controls inside dashboard modals */
-.dashboard .modal-body .form-control {
-    background-color: var(--pulse-charcoal) !important;
-    border: 1px solid rgba(255,255,255,0.12) !important;
-    color: var(--pulse-text-primary) !important;
+/* ── Scrollbars ─────────────────────────────────────────────────────────── */
+[data-theme="dark"] .dashboard ::-webkit-scrollbar-track { background: var(--dash-body-bg); }
+[data-theme="dark"] .dashboard ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+[data-theme="dark"] .dashboard ::-webkit-scrollbar-thumb:hover { background: var(--dash-primary); }
+
+/* ── Theme toggle button in topbar ──────────────────────────────────────── */
+.dash-theme-toggle {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  color: var(--dash-text-muted);
+  font-size: 1rem;
+  line-height: 1;
+  border-radius: 6px;
+  transition: color 0.18s, background 0.18s;
+  display: inline-flex;
+  align-items: center;
 }
 
-.dashboard .modal-body .form-control:focus {
-    border-color: var(--pulse-gold) !important;
-    box-shadow: 0 0 0 3px rgba(184,154,104,0.15) !important;
-}
-
-.dashboard .modal-body .form-control::placeholder {
-    color: var(--pulse-text-muted) !important;
-    opacity: 0.8;
-}
-
-.dashboard .modal-body .form-label,
-.dashboard .modal-body label {
-    color: var(--pulse-text-secondary) !important;
-}
-
-.dashboard .modal-body h4,
-.dashboard .modal-body h5,
-.dashboard .modal-body h6,
-.dashboard .modal-body p {
-    color: var(--pulse-text-secondary) !important;
-}
-
-.dashboard .modal-body .form-select {
-    background-color: var(--pulse-charcoal) !important;
-    border: 1px solid rgba(255,255,255,0.12) !important;
-    color: var(--pulse-text-primary) !important;
+.dash-theme-toggle:hover {
+  color: var(--dash-primary);
+  background: rgba(var(--dash-primary-rgb), 0.08);
 }

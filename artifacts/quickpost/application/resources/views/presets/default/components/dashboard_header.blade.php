@@ -12,6 +12,9 @@
     </div>
     <div class="dashboard__header__widgets">
         <a href="{{ route('home') }}" class="ds__home"><i class="fa-solid fa-house"></i></a>
+        <button class="dash-theme-toggle" id="dash-theme-toggle" title="@lang('Toggle dark mode')">
+            <i id="dash-theme-icon" class="fa-solid fa-moon"></i>
+        </button>
         <div class="dropdown">
             <button type="button" data-bs-toggle="dropdown" aria-expanded="false">
                 <span class="notification__btn">

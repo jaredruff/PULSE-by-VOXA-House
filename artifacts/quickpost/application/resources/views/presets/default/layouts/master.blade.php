@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="{{ config('app.locale') }}" itemscope itemtype="http://schema.org/WebPage">
 <head>
+    <script>
+        (function(){var t=localStorage.getItem('vx_theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());
+    </script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -42,6 +45,30 @@
     <script src="{{ asset($activeTemplateTrue.'js/main.js') }}"></script>
     <script src="{{ asset($activeTemplateTrue.'js/footer.js') }}"></script>
     @stack('script')
+
+    <script>
+    (function(){
+        var KEY = 'vx_theme';
+        var html = document.documentElement;
+        var btn  = document.getElementById('dash-theme-toggle');
+        var icon = document.getElementById('dash-theme-icon');
+        function applyTheme(dark) {
+            if (dark) {
+                html.setAttribute('data-theme', 'dark');
+                if (icon) icon.className = 'fa-solid fa-sun';
+                localStorage.setItem(KEY, 'dark');
+            } else {
+                html.removeAttribute('data-theme');
+                if (icon) icon.className = 'fa-solid fa-moon';
+                localStorage.setItem(KEY, 'light');
+            }
+        }
+        applyTheme(html.getAttribute('data-theme') === 'dark');
+        if (btn) btn.addEventListener('click', function(){
+            applyTheme(html.getAttribute('data-theme') !== 'dark');
+        });
+    })();
+    </script>
 
     @include('includes.plugins')
 

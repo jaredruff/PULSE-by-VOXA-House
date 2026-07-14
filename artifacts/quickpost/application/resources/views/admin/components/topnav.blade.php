@@ -26,6 +26,12 @@
                 <a title="@lang('Clear Cache')" href="{{ route('admin.clear.cache') }}" class="btn btn-sm"><i class="menu-icon fa-solid fa-broom"></i></a>
             </li>
 
+            <li>
+                <button id="admin-theme-toggle" title="@lang('Toggle dark mode')">
+                    <i id="admin-theme-icon" class="fa-solid fa-moon"></i>
+                </button>
+            </li>
+
             @adminHas('admin-notification')
             <li class="dropdown">
                 <button type="button" class="primary--layer" data-bs-toggle="dropdown" data-display="static"

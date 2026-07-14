@@ -3,6 +3,9 @@
 <html lang="en">
 
 <head>
+    <script>
+        (function(){var t=localStorage.getItem('vx_theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $general->siteName($pageTitle ?? '') }}</title>
@@ -39,6 +42,30 @@
     <script src="{{asset('assets/admin/js/admin.js')}}"></script>
 
     @stack('script')
+
+    <script>
+    (function(){
+        var KEY = 'vx_theme';
+        var html = document.documentElement;
+        var btn  = document.getElementById('admin-theme-toggle');
+        var icon = document.getElementById('admin-theme-icon');
+        function applyTheme(dark) {
+            if (dark) {
+                html.setAttribute('data-theme', 'dark');
+                if (icon) icon.className = 'fa-solid fa-sun';
+                localStorage.setItem(KEY, 'dark');
+            } else {
+                html.removeAttribute('data-theme');
+                if (icon) icon.className = 'fa-solid fa-moon';
+                localStorage.setItem(KEY, 'light');
+            }
+        }
+        applyTheme(html.getAttribute('data-theme') === 'dark');
+        if (btn) btn.addEventListener('click', function(){
+            applyTheme(html.getAttribute('data-theme') !== 'dark');
+        });
+    })();
+    </script>
 
 </body>
 
