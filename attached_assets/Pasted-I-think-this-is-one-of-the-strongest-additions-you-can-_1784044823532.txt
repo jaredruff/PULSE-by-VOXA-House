@@ -1,0 +1,392 @@
+I think this is one of the strongest additions you can make to **PULSE by VOXA House** because it changes the conversation from:
+
+> "We manage social media."
+
+to
+
+> "We'll analyze your business and give you a customized roadmap before you ever become a client."
+
+That's a much higher-value offer.
+
+Instead of selling social media management, you're selling **clarity**.
+
+I would actually make this the primary lead magnet on the homepage.
+
+---
+
+# New Homepage Banner
+
+Position this immediately below the hero.
+
+---
+
+## SOCIAL MEDIA ACTION PLAN
+
+### Discover the roadmap to growing your business online.
+
+Answer five quick voice-guided questions and receive a personalized Social Media Action Plan tailored to your business, audience, content strategy, and growth goals.
+
+No meetings.
+No lengthy forms.
+Just a customized strategy delivered straight to your inbox.
+
+**[ Create My Free Action Plan ]**
+
+*Average completion time: Under 3 minutes.*
+
+---
+
+The section should feel premium.
+
+Imagine lots of whitespace.
+
+Black background.
+
+Minimal typography.
+
+White text.
+
+One accent color.
+
+No unnecessary icons.
+
+---
+
+# Complete Workflow
+
+I would mirror Freelancer's experience almost exactly, but improve it.
+
+```
+Homepage
+
+↓
+
+Social Media Action Plan Landing Page
+
+↓
+
+Introduction
+
+↓
+
+Five Voice Questions
+
+↓
+
+AI Generates Report
+
+↓
+
+Action Plan PDF
+
+↓
+
+Email Sent
+
+↓
+
+Thank You Page
+
+↓
+
+Optional Consultation
+```
+
+---
+
+# Landing Page
+
+## Hero
+
+# SOCIAL MEDIA ACTION PLAN
+
+### A personalized roadmap for growing your business on social media.
+
+Understand exactly what you should post, where to post, how often to post, and how to turn your content into measurable business growth.
+
+Create your personalized strategy in under three minutes.
+
+Button
+
+Create My Action Plan
+
+---
+
+# Section Two
+
+## What You'll Receive
+
+Beautiful icons.
+
+Personalized Posting Schedule
+
+Platform Recommendations
+
+Content Strategy
+
+Audience Analysis
+
+Growth Opportunities
+
+Brand Voice
+
+Hashtag Strategy
+
+Content Pillars
+
+Competitive Review
+
+90 Day Roadmap
+
+Monthly Recommendations
+
+Priority Checklist
+
+---
+
+# Section Three
+
+## How It Works
+
+Large numbers.
+
+### 1
+
+Answer five quick questions using your voice.
+
+↓
+
+### 2
+
+Our AI analyzes your responses.
+
+↓
+
+### 3
+
+Receive your customized Social Media Action Plan.
+
+↓
+
+### 4
+
+Start implementing your strategy immediately.
+
+---
+
+# Voice Questionnaire
+
+Instead of typing.
+
+Huge microphone.
+
+Just like ChatGPT Voice.
+
+Very premium.
+
+---
+
+### Question 1
+
+Tell us about your business.
+
+Example
+
+"I'm a restaurant in Sacramento."
+
+or
+
+"I'm a real estate broker."
+
+Voice button.
+
+Continue.
+
+---
+
+### Question 2
+
+Who is your ideal customer?
+
+Voice response.
+
+Continue.
+
+---
+
+### Question 3
+
+What are your biggest marketing goals?
+
+Examples
+
+More customers
+
+Brand awareness
+
+Sales
+
+Followers
+
+Website traffic
+
+Voice response.
+
+---
+
+### Question 4
+
+What social platforms are you currently using?
+
+Instagram
+
+Facebook
+
+TikTok
+
+LinkedIn
+
+Pinterest
+
+YouTube
+
+Threads
+
+Voice response.
+
+---
+
+### Question 5
+
+If social media was working perfectly, what would success look like one year from now?
+
+Voice response.
+
+Done.
+
+---
+
+# Processing Screen
+
+Beautiful.
+
+Minimal.
+
+Black background.
+
+Animated line.
+
+---
+
+Creating Your Action Plan
+
+Analyzing your business...
+
+Researching your industry...
+
+Identifying opportunities...
+
+Building your roadmap...
+
+Almost finished...
+
+---
+
+About 20–30 seconds.
+
+---
+
+# Delivery Screen
+
+Congratulations.
+
+Your personalized strategy is complete.
+
+Enter your email.
+
+Receive PDF
+
+or
+
+Download Now
+
+---
+
+# Email
+
+Subject
+
+Your Personalized Social Media Action Plan
+
+Include
+
+PDF
+
+Summary
+
+Implementation Checklist
+
+Recommended Services
+
+CTA
+
+Book Strategy Session
+
+---
+
+# The PDF
+
+Instead of Freelancer's AI report, create a branded VOXA House report modeled after their structure, but focused entirely on social media strategy. The report would include:
+
+1. Cover Page – Social Media Action Plan with business name and date.
+2. Executive Summary – Overview of the business and the opportunity.
+3. Current Digital Presence – Analysis of existing platforms and positioning.
+4. Target Audience – Ideal customer profile and messaging direction.
+5. Recommended Platforms – Where to focus based on the business.
+6. Content Strategy – Core content pillars and posting recommendations.
+7. Posting Schedule – Weekly cadence and platform-specific frequency.
+8. Brand Voice & Visual Identity – Tone, messaging, and aesthetic recommendations.
+9. Competitive Opportunities – Key differentiators and areas to stand out.
+10. 90-Day Action Plan – A phased roadmap with immediate, short-term, and longer-term priorities.
+11. Recommended VOXA House Services – Services that align with the business's needs.
+12. Next Steps – Call to action to begin implementation.
+
+This gives prospects something that feels genuinely valuable while naturally introducing your services.
+
+---
+
+# AI Prompt Behind the Scenes
+
+After the user answers the five questions, the system prompt could instruct the AI to:
+
+> "You are a senior social media strategist at VOXA House. Using the client's responses, create a professional Social Media Action Plan for a small business. Include an executive summary, target audience, recommended platforms, content pillars, posting frequency, visual branding recommendations, engagement strategy, growth opportunities, a phased 90-day implementation plan, measurable KPIs, and service recommendations. Write in a polished consulting style suitable for direct delivery as a client report."
+
+---
+
+# Homepage Placement
+
+On the PULSE homepage, I would feature this immediately after the hero in a full-width section:
+
+---
+
+## Not Sure Where to Start?
+
+### Get Your Free Social Media Action Plan
+
+Answer five quick voice-guided questions and receive a customized roadmap for growing your business online.
+
+✓ Personalized for your business
+
+✓ Voice guided in under 3 minutes
+
+✓ Delivered instantly as a professional PDF
+
+✓ Includes a 90-day content strategy
+
+**Create My Free Action Plan**
+
+---
+
+## Why I think this is a great fit for PULSE
+
+This transforms PULSE from a scheduling tool into a **consultative platform**. Instead of asking visitors to commit to a service immediately, you're offering immediate value through a personalized strategy. That lowers friction, increases trust, and gives VOXA House a natural way to recommend PULSE and related services based on each business's specific needs. It also creates a scalable lead generation system where every completed action plan becomes a qualified prospect with meaningful context before your team ever reaches out. The Freelancer AI Action Plan report provides a useful structural model for this experience, but your version becomes focused entirely on social media growth and client success. 
