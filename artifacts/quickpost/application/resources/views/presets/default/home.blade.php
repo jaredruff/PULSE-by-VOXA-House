@@ -89,35 +89,35 @@
     <div class="container">
         <div class="home__steps__head">
             <span class="home__eyebrow">Simple Process</span>
-            <h2 class="home__steps__title">Three Simple Steps</h2>
-            <p class="home__steps__sub">From content to consistent posting in minutes — no technical knowledge required.</p>
+            <h2 class="home__steps__title">Up and Running in Three Steps</h2>
+            <p class="home__steps__sub">No technical setup. No agency fees. No guesswork — just a consistent social presence from day one.</p>
         </div>
         <div class="home__steps__grid">
             <div class="home__steps__item">
                 <span class="home__steps__num">01</span>
                 <div class="home__steps__icon">
-                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <i class="fa-solid fa-plug-circle-check"></i>
                 </div>
-                <h3 class="home__steps__name">Upload Your Content</h3>
-                <p class="home__steps__desc">Share your photos, videos, captions, and links. We take it from there and handle the rest.</p>
+                <h3 class="home__steps__name">Connect Your Platforms</h3>
+                <p class="home__steps__desc">Link Instagram, TikTok, Facebook, X, LinkedIn and more in minutes. One-time setup — all your channels in a single dashboard.</p>
             </div>
             <div class="home__steps__arrow" aria-hidden="true">&#8594;</div>
             <div class="home__steps__item">
                 <span class="home__steps__num">02</span>
                 <div class="home__steps__icon">
-                    <i class="fa-solid fa-calendar-check"></i>
+                    <i class="fa-solid fa-calendar-plus"></i>
                 </div>
-                <h3 class="home__steps__name">We Schedule Everything</h3>
-                <p class="home__steps__desc">PULSE distributes your content across all platforms at the optimal times for maximum reach.</p>
+                <h3 class="home__steps__name">Schedule Your Content</h3>
+                <p class="home__steps__desc">Compose once, publish everywhere. Queue posts at peak engagement times across every platform — weeks in advance.</p>
             </div>
             <div class="home__steps__arrow" aria-hidden="true">&#8594;</div>
             <div class="home__steps__item">
                 <span class="home__steps__num">03</span>
                 <div class="home__steps__icon">
-                    <i class="fa-solid fa-chart-line"></i>
+                    <i class="fa-solid fa-arrow-trend-up"></i>
                 </div>
-                <h3 class="home__steps__name">Stay Consistent. Grow.</h3>
-                <p class="home__steps__desc">Focus on your business while your audience grows from a steady, professional presence.</p>
+                <h3 class="home__steps__name">Grow on Autopilot</h3>
+                <p class="home__steps__desc">Your brand posts every day without you lifting a finger. Build trust, reach new audiences, and grow while you focus on your business.</p>
             </div>
         </div>
     </div>
@@ -176,7 +176,7 @@
     <div class="container">
         <div class="home__beforeafter__head">
             <span class="home__eyebrow">The Difference</span>
-            <h2 class="home__beforeafter__title">Life Before &amp; After PULSE</h2>
+            <h2 class="home__beforeafter__title">Your Social Media — Before &amp; After PULSE</h2>
         </div>
         <div class="home__beforeafter__grid">
             <div class="home__beforeafter__col home__beforeafter__col--before">
@@ -184,12 +184,12 @@
                     <span class="home__beforeafter__badge home__beforeafter__badge--before">Without PULSE</span>
                 </div>
                 <ul class="home__beforeafter__list">
-                    <li><span class="home__beforeafter__x">&#10005;</span> Missed posting deadlines</li>
-                    <li><span class="home__beforeafter__x">&#10005;</span> Inconsistent branding across platforms</li>
-                    <li><span class="home__beforeafter__x">&#10005;</span> Logging in to every platform manually</li>
-                    <li><span class="home__beforeafter__x">&#10005;</span> No content plan or calendar</li>
-                    <li><span class="home__beforeafter__x">&#10005;</span> Losing followers from inactivity</li>
-                    <li><span class="home__beforeafter__x">&#10005;</span> Hours wasted on repetitive posting</li>
+                    <li><span class="home__beforeafter__x">&#10005;</span> Logging into five different apps every single day</li>
+                    <li><span class="home__beforeafter__x">&#10005;</span> Going quiet for weeks and losing your audience</li>
+                    <li><span class="home__beforeafter__x">&#10005;</span> Inconsistent tone and branding across platforms</li>
+                    <li><span class="home__beforeafter__x">&#10005;</span> No strategy — just winging it and hoping for the best</li>
+                    <li><span class="home__beforeafter__x">&#10005;</span> Watching competitors grow while you fall behind</li>
+                    <li><span class="home__beforeafter__x">&#10005;</span> Wasting 10+ hours a week on repetitive tasks</li>
                 </ul>
             </div>
             <div class="home__beforeafter__col home__beforeafter__col--after">
@@ -197,12 +197,12 @@
                     <span class="home__beforeafter__badge home__beforeafter__badge--after">With PULSE</span>
                 </div>
                 <ul class="home__beforeafter__list">
-                    <li><span class="home__beforeafter__check">&#10003;</span> Organised content calendar, weeks ahead</li>
-                    <li><span class="home__beforeafter__check">&#10003;</span> Consistent branding on every channel</li>
-                    <li><span class="home__beforeafter__check">&#10003;</span> One dashboard for all platforms</li>
-                    <li><span class="home__beforeafter__check">&#10003;</span> Posts scheduled and publishing automatically</li>
-                    <li><span class="home__beforeafter__check">&#10003;</span> Growing audience on autopilot</li>
-                    <li><span class="home__beforeafter__check">&#10003;</span> Hours saved every single week</li>
+                    <li><span class="home__beforeafter__check">&#10003;</span> Every platform managed from one clean dashboard</li>
+                    <li><span class="home__beforeafter__check">&#10003;</span> Content scheduled weeks ahead — never go quiet again</li>
+                    <li><span class="home__beforeafter__check">&#10003;</span> Consistent brand voice and visuals on every channel</li>
+                    <li><span class="home__beforeafter__check">&#10003;</span> A professional posting strategy delivering results daily</li>
+                    <li><span class="home__beforeafter__check">&#10003;</span> Growing audience and engagement while you run your business</li>
+                    <li><span class="home__beforeafter__check">&#10003;</span> Hours reclaimed each week — time back in your day</li>
                 </ul>
             </div>
         </div>
@@ -355,17 +355,15 @@
 
 <!--==========================  Final CTA  ==========================-->
 <section class="home__finalcta">
-    <div class="home__finalcta__media">
-        <img src="{{ asset('assets/images/frontend/hero/hero-banner.jpg') }}" alt="@lang('VOXA House')" class="home__finalcta__bg">
-        <div class="home__finalcta__scrim"></div>
-    </div>
+    <div class="home__finalcta__glow" aria-hidden="true"></div>
     <div class="container">
         <div class="home__finalcta__content">
-            <h2 class="home__finalcta__title">Ready to Build the Pulse<br>of Your Business?</h2>
-            <p class="home__finalcta__sub">Your audience is online every day.<br>Let's make sure your business is too.</p>
+            <span class="home__finalcta__eyebrow">Start Today</span>
+            <h2 class="home__finalcta__title">Your Audience Is Online.<br>Is Your Business?</h2>
+            <p class="home__finalcta__sub">Every day you're not posting consistently is a day a competitor earns that attention.<br>PULSE makes sure your brand never goes quiet again.</p>
             <div class="home__finalcta__btns">
                 <a href="{{ url('/user/register') }}" class="btn--industries-primary btn--industries-lg">Start Posting Smarter</a>
-                <a href="{{ route('pricing') }}" class="btn--industries-ghost">View Pricing</a>
+                <a href="{{ route('pricing') }}" class="btn--industries-ghost">View Plans</a>
             </div>
         </div>
     </div>
