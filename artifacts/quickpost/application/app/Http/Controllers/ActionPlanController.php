@@ -203,8 +203,6 @@ class ActionPlanController extends Controller
             ? base64_encode(file_get_contents($logoPath))
             : '';
 
-        config(['dompdf.public_path' => $appRoot]);
-
         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('Template::action_plan_pdf', [
             'plan'         => $planData,
             'businessName' => $businessName,

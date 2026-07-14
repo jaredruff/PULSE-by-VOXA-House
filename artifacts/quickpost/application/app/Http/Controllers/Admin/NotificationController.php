@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\ActionPlanMail;
 use App\Models\GeneralSetting;
 use App\Models\NotificationTemplate;
 use App\Notify\Sms;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class NotificationController extends Controller
 {
@@ -134,6 +136,58 @@ class NotificationController extends Controller
 
        return back()->withNotify($notify);
    }
+
+    public function testActionPlanEmail(Request $request)
+    {
+        $request->validate(['email' => 'required|email']);
+
+        $dummyPlan = [
+            'executive_summary'         => 'This is a test delivery of the VOXA House Social Media Action Plan email. Your real plan will include a full strategic overview of your business.',
+            'target_audience'           => 'Your target audience profile will be detailed here based on your questionnaire answers.',
+            'recommended_platforms'     => [['platform' => 'Instagram', 'reason' => 'High visual engagement for your industry.']],
+            'content_pillars'           => [['pillar' => 'Behind the Scenes', 'description' => 'Show your process and team culture.']],
+            'posting_schedule'          => [['platform' => 'Instagram', 'frequency' => '4x per week', 'best_times' => '9am, 12pm, 6pm']],
+            'brand_voice'               => 'Professional yet approachable, with a warm editorial tone.',
+            'competitive_opportunities' => 'Short-form video content is under-utilised in your sector.',
+            'ninety_day_plan'           => [
+                'phase1' => ['label' => 'Days 1–30: Foundation', 'actions' => ['Set up profile bios', 'Define content pillars']],
+                'phase2' => ['label' => 'Days 31–60: Growth',    'actions' => ['Launch first campaign', 'Begin weekly posting cadence']],
+                'phase3' => ['label' => 'Days 61–90: Optimise',  'actions' => ['Analyse top content', 'Double down on what works']],
+            ],
+            'kpis'                 => ['Follower growth', 'Engagement rate', 'Link clicks'],
+            'recommended_services' => [['service' => 'Full Management', 'reason' => 'Delegates all content creation and posting.']],
+            'next_steps'           => ['Book a strategy session', 'Share your brand assets', 'Review your 90-day plan'],
+        ];
+
+        $tmpDir = storage_path('app/action-plans');
+        if (!is_dir($tmpDir)) {
+            mkdir($tmpDir, 0755, true);
+        }
+        $pdfPath = $tmpDir . '/test-action-plan.pdf';
+
+        try {
+            $appRoot = dirname(base_path());
+            $logoPath = $appRoot . '/assets/images/general/logo_white.png';
+            $logoB64  = file_exists($logoPath) ? base64_encode(file_get_contents($logoPath)) : '';
+
+            $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('Template::action_plan_pdf', [
+                'plan'         => $dummyPlan,
+                'businessName' => 'Test Business',
+                'date'         => now()->format('F Y'),
+                'logoB64'      => $logoB64,
+            ]);
+            $pdf->setPaper('A4', 'portrait');
+            file_put_contents($pdfPath, $pdf->output());
+
+            Mail::to($request->email)->send(new ActionPlanMail($pdfPath, 'Test Business'));
+
+            $notify[] = ['success', 'Test action plan email sent to ' . $request->email . ' — check your inbox.'];
+        } catch (\Throwable $e) {
+            $notify[] = ['error', 'Failed to send: ' . $e->getMessage()];
+        }
+
+        return back()->withNotify($notify);
+    }
 
    public  function smsSetting(){
         $pageTitle = 'SMS Notification Settings';

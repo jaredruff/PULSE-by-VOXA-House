@@ -112,6 +112,31 @@
     </div>
 
 
+    {{-- TEST ACTION PLAN MAIL MODAL --}}
+    <div id="testActionPlanMailModal" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">@lang('Send Test Action Plan Email')</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="{{ route('admin.setting.notification.email.test.action_plan') }}" method="POST">
+                    @csrf
+                    <div class="modal-body">
+                        <p class="text-muted small mb-3">Sends a real email with a sample PDF attached using your current SMTP configuration. Use this to verify Resend (or any SMTP) delivery is working end-to-end.</p>
+                        <div class="form-group">
+                            <label>@lang('Send to')</label>
+                            <input type="email" name="email" class="form-control" placeholder="you@example.com" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn--primary">@lang('Send Test')</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     {{-- TEST MAIL MODAL --}}
     <div id="testMailModal" class="modal fade" tabindex="-1" role="dialog">
         <div class="modal-dialog" role="document">
@@ -146,6 +171,7 @@
 
 @push('breadcrumb-plugins')
     <button type="button" data-bs-target="#testMailModal" data-bs-toggle="modal" class="btn btn-sm btn--primary">@lang('Test Mail')</button>
+    <button type="button" data-bs-target="#testActionPlanMailModal" data-bs-toggle="modal" class="btn btn-sm btn--secondary ms-2">@lang('Test Action Plan Email')</button>
 @endpush
 
 @push('script')

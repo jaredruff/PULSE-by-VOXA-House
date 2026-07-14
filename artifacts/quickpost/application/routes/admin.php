@@ -276,6 +276,7 @@ Route::middleware(['admin'])->group(function () {
         Route::get('email/setting','emailSetting')->name('email');
         Route::post('email/setting','emailSettingUpdate');
         Route::post('email/test','emailTest')->name('email.test');
+        Route::post('email/test-action-plan','testActionPlanEmail')->name('email.test.action_plan');
 
         //SMS Setting
         Route::get('sms/setting','smsSetting')->name('sms');
