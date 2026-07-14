@@ -104,7 +104,7 @@ body {
 /* ── Form panel (right 40%) ──────────────────────────────── */
 .admin__auth__form {
   flex: 0 0 40%;
-  background-color: #111111;
+  background-color: #0a0a0a;
   display: flex;
   align-items: center;
   justify-content: center;

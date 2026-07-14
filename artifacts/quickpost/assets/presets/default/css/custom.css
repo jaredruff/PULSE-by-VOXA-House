@@ -2340,7 +2340,7 @@
 /* ── Form panel (right 40%) ──────────────────────────────── */
 .auth__split__form {
     flex: 0 0 40%;
-    background-color: var(--pulse-charcoal);
+    background-color: #0a0a0a;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2455,7 +2455,7 @@
 .auth__split input:-webkit-autofill:hover,
 .auth__split input:-webkit-autofill:focus,
 .auth__split input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 1000px var(--pulse-charcoal) inset !important;
+    -webkit-box-shadow: 0 0 0 1000px #0a0a0a inset !important;
     -webkit-text-fill-color: hsl(0 0% 92%) !important;
     caret-color: var(--pulse-gold) !important;
     transition: background-color 5000s ease-in-out 0s;
