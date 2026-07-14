@@ -216,7 +216,213 @@
     interval: 100,
     origin: 'bottom',
   })
+
+  // ========================= Homepage Section Reveals Start ===================
+  if ($('.home__trust').length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+
+    // Action Plan Promo — slide in from sides
+    sr.reveal('.home__action-plan-promo__text', {
+      origin: 'left',
+      distance: '48px',
+      duration: 750,
+      delay: 0,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+    });
+    sr.reveal('.home__action-plan-promo__cta', {
+      origin: 'right',
+      distance: '48px',
+      duration: 750,
+      delay: 120,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+    });
+
+    // Trust Bar — items stagger up
+    sr.reveal('.home__trust__list li', {
+      origin: 'bottom',
+      distance: '32px',
+      duration: 650,
+      delay: 0,
+      interval: 110,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+    });
+
+    // How It Works — heading then cards stagger
+    sr.reveal('.home__steps__head', {
+      origin: 'bottom',
+      distance: '32px',
+      duration: 700,
+      delay: 0,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+    });
+    sr.reveal('.home__steps__item', {
+      origin: 'bottom',
+      distance: '44px',
+      duration: 700,
+      delay: 0,
+      interval: 180,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+    });
+
+    // Industries — heading then card cascade
+    sr.reveal('.home__industries__head', {
+      origin: 'bottom',
+      distance: '32px',
+      duration: 700,
+      delay: 0,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+    });
+    sr.reveal('.home__industries__card', {
+      origin: 'bottom',
+      distance: '40px',
+      duration: 600,
+      delay: 0,
+      interval: 75,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+    });
+    sr.reveal('.home__industries__cta', {
+      origin: 'bottom',
+      distance: '24px',
+      duration: 600,
+      delay: 200,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+    });
+
+    // Before / After — slide columns in from opposite sides
+    sr.reveal('.home__beforeafter__head', {
+      origin: 'bottom',
+      distance: '32px',
+      duration: 700,
+      delay: 0,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+    });
+    sr.reveal('.home__beforeafter__col--before', {
+      origin: 'left',
+      distance: '56px',
+      duration: 700,
+      delay: 80,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+    });
+    sr.reveal('.home__beforeafter__col--after', {
+      origin: 'right',
+      distance: '56px',
+      duration: 700,
+      delay: 160,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+    });
+
+    // Calendar — heading then day cards stagger
+    sr.reveal('.home__calendar__head', {
+      origin: 'bottom',
+      distance: '32px',
+      duration: 700,
+      delay: 0,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+    });
+    sr.reveal('.home__calendar__day', {
+      origin: 'bottom',
+      distance: '36px',
+      duration: 600,
+      delay: 0,
+      interval: 80,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+    });
+    sr.reveal('.home__calendar__note', {
+      origin: 'bottom',
+      distance: '20px',
+      duration: 600,
+      delay: 200,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+    });
+
+    // Dashboard Showcase — prose from left, mock from right
+    sr.reveal('.home__showcase__prose', {
+      origin: 'left',
+      distance: '56px',
+      duration: 750,
+      delay: 0,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+    });
+    sr.reveal('.home__showcase__mock', {
+      origin: 'right',
+      distance: '56px',
+      duration: 750,
+      delay: 140,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+    });
+
+    // Final CTA
+    sr.reveal('.home__finalcta__content', {
+      origin: 'bottom',
+      distance: '40px',
+      duration: 750,
+      delay: 0,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+    });
+
+    // Footer columns stagger
+    sr.reveal('.footer__v2__brand, .footer__v2__col', {
+      origin: 'bottom',
+      distance: '32px',
+      duration: 650,
+      delay: 0,
+      interval: 100,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+    });
+  }
+  // ========================= Homepage Section Reveals End ===================
   // ========================= Scroll Reveal Js End ===================
+
+
+  // ========================= Trust Bar Count-Up Start ===================
+  (function () {
+    var nums = document.querySelectorAll('.home__trust__num');
+    if (!nums.length) return;
+
+    // Honour prefers-reduced-motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    nums.forEach(function (el) {
+      var raw = el.textContent.trim(); // e.g. "500+", "10M+", "8"
+      var match = raw.match(/^(\d+)(M)?(\+)?$/);
+      if (!match) return;
+
+      var target = parseInt(match[1], 10);
+      var midfix = match[2] || '';   // "M" if present
+      var suffix = match[3] || '';   // "+" if present
+
+      var started = false;
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && !started) {
+            started = true;
+            observer.disconnect();
+            var startTime = null;
+            var duration = 1300;
+
+            function step(timestamp) {
+              if (!startTime) startTime = timestamp;
+              var progress = Math.min((timestamp - startTime) / duration, 1);
+              // Ease-out cubic
+              var eased = 1 - Math.pow(1 - progress, 3);
+              var current = Math.round(eased * target);
+              el.textContent = current + midfix + suffix;
+              if (progress < 1) {
+                requestAnimationFrame(step);
+              } else {
+                el.textContent = raw; // restore original exactly
+              }
+            }
+
+            requestAnimationFrame(step);
+          }
+        });
+      }, { threshold: 0.6 });
+
+      observer.observe(el);
+    });
+  })();
+  // ========================= Trust Bar Count-Up End ===================
 
 
   // ========================== Table Data Label Js Start =====================
