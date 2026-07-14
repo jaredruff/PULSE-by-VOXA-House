@@ -89,7 +89,7 @@
     <div class="container">
         <div class="home__steps__head">
             <span class="home__eyebrow">Simple Process</span>
-            <h2 class="home__steps__title">Up and Running in Three Steps</h2>
+            <h2 class="home__steps__title">Up and Running in Four Steps</h2>
             <p class="home__steps__sub">No technical setup. No agency fees. No guesswork — just a consistent social presence from day one.</p>
         </div>
         <div class="home__steps__grid">
@@ -98,26 +98,35 @@
                 <div class="home__steps__icon">
                     <i class="fa-solid fa-plug-circle-check"></i>
                 </div>
-                <h3 class="home__steps__name">Connect Your Platforms</h3>
-                <p class="home__steps__desc">Link Instagram, TikTok, Facebook, X, LinkedIn and more in minutes. One-time setup — all your channels in a single dashboard.</p>
+                <h3 class="home__steps__name">Connect Your Accounts</h3>
+                <p class="home__steps__desc">Link Instagram, TikTok, Facebook, X, LinkedIn and more in minutes. One-time setup — every channel in a single dashboard.</p>
             </div>
             <div class="home__steps__arrow" aria-hidden="true">&#8594;</div>
             <div class="home__steps__item">
                 <span class="home__steps__num">02</span>
                 <div class="home__steps__icon">
-                    <i class="fa-solid fa-calendar-plus"></i>
+                    <i class="fa-solid fa-pen-nib"></i>
                 </div>
-                <h3 class="home__steps__name">Schedule Your Content</h3>
-                <p class="home__steps__desc">Compose once, publish everywhere. Queue posts at peak engagement times across every platform — weeks in advance.</p>
+                <h3 class="home__steps__name">Compose Your Content</h3>
+                <p class="home__steps__desc">Write once in the PULSE composer and tailor captions per platform. Upload images, add hashtags, and preview every post before it goes live.</p>
             </div>
             <div class="home__steps__arrow" aria-hidden="true">&#8594;</div>
             <div class="home__steps__item">
                 <span class="home__steps__num">03</span>
                 <div class="home__steps__icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <h3 class="home__steps__name">Schedule &amp; Queue</h3>
+                <p class="home__steps__desc">Pick the date and time — or let PULSE suggest peak engagement windows. Queue weeks of content in an afternoon and never scramble again.</p>
+            </div>
+            <div class="home__steps__arrow" aria-hidden="true">&#8594;</div>
+            <div class="home__steps__item">
+                <span class="home__steps__num">04</span>
+                <div class="home__steps__icon">
                     <i class="fa-solid fa-arrow-trend-up"></i>
                 </div>
-                <h3 class="home__steps__name">Grow on Autopilot</h3>
-                <p class="home__steps__desc">Your brand posts every day without you lifting a finger. Build trust, reach new audiences, and grow while you focus on your business.</p>
+                <h3 class="home__steps__name">Auto-Publish &amp; Grow</h3>
+                <p class="home__steps__desc">PULSE fires every post at the right moment across every platform — automatically. Your brand stays visible while you focus on running your business.</p>
             </div>
         </div>
     </div>
@@ -177,11 +186,14 @@
         <div class="home__beforeafter__head">
             <span class="home__eyebrow">The Difference</span>
             <h2 class="home__beforeafter__title">Your Social Media — Before &amp; After PULSE</h2>
+            <p class="home__beforeafter__strapline">Two realities. One decision.</p>
         </div>
         <div class="home__beforeafter__grid">
             <div class="home__beforeafter__col home__beforeafter__col--before">
                 <div class="home__beforeafter__col__header">
-                    <span class="home__beforeafter__badge home__beforeafter__badge--before">Without PULSE</span>
+                    <span class="home__beforeafter__badge home__beforeafter__badge--before">
+                        <i class="fa-solid fa-triangle-exclamation"></i>&ensp;Without PULSE
+                    </span>
                 </div>
                 <ul class="home__beforeafter__list">
                     <li><span class="home__beforeafter__x">&#10005;</span> Logging into five different apps every single day</li>
@@ -190,21 +202,39 @@
                     <li><span class="home__beforeafter__x">&#10005;</span> No strategy — just winging it and hoping for the best</li>
                     <li><span class="home__beforeafter__x">&#10005;</span> Watching competitors grow while you fall behind</li>
                     <li><span class="home__beforeafter__x">&#10005;</span> Wasting 10+ hours a week on repetitive tasks</li>
+                    <li><span class="home__beforeafter__x">&#10005;</span> Analytics scattered across dashboards you never check</li>
                 </ul>
             </div>
             <div class="home__beforeafter__col home__beforeafter__col--after">
                 <div class="home__beforeafter__col__header">
-                    <span class="home__beforeafter__badge home__beforeafter__badge--after">With PULSE</span>
+                    <span class="home__beforeafter__badge home__beforeafter__badge--after">
+                        <i class="fa-solid fa-bolt"></i>&ensp;With PULSE
+                    </span>
                 </div>
                 <ul class="home__beforeafter__list">
                     <li><span class="home__beforeafter__check">&#10003;</span> Every platform managed from one clean dashboard</li>
                     <li><span class="home__beforeafter__check">&#10003;</span> Content scheduled weeks ahead — never go quiet again</li>
                     <li><span class="home__beforeafter__check">&#10003;</span> Consistent brand voice and visuals on every channel</li>
-                    <li><span class="home__beforeafter__check">&#10003;</span> A professional posting strategy delivering results daily</li>
+                    <li><span class="home__beforeafter__check">&#10003;</span> A professional posting strategy delivering real results</li>
                     <li><span class="home__beforeafter__check">&#10003;</span> Growing audience and engagement while you run your business</li>
                     <li><span class="home__beforeafter__check">&#10003;</span> Hours reclaimed each week — time back in your day</li>
+                    <li><span class="home__beforeafter__check">&#10003;</span> Unified analytics across all platforms in one view</li>
                 </ul>
             </div>
+        </div>
+        <figure class="home__beforeafter__testimonial">
+            <svg class="home__beforeafter__quote-mark" aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 20C14 14.477 18.477 10 24 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M6 26C6 20.477 10.477 16 16 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M6 26C6 31.523 10.477 36 16 36C19.866 36 23.247 33.975 25.124 30.938" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M14 20C14 25.523 18.477 30 24 30C27.866 30 31.247 27.975 33.124 24.938" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M32 16C32 10.477 36.477 6 42 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M32 16C32 21.523 36.477 26 42 26C43.105 26 44 25.105 44 24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            <blockquote class="home__beforeafter__blockquote">
+                Before PULSE I was spending two hours every morning just deciding what to post and logging in and out of apps. Now the whole week is planned by Sunday evening and I've added 40% more enquiries without touching social media once it's scheduled.
+            </blockquote>
+            <figcaption class="home__beforeafter__figcaption">
+                <span class="home__beforeafter__author">Sarah M.</span>
+                <span class="home__beforeafter__role">Interior Designer &mdash; PULSE member since 2024</span>
+            </figcaption>
+        </figure>
+        <div class="home__beforeafter__bottom-cta">
+            <a href="{{ url('/user/register') }}" class="btn--industries-primary">Start Your Free Trial</a>
+            <span class="home__beforeafter__bottom-note">No credit card required &middot; Cancel any time</span>
         </div>
     </div>
 </section>
