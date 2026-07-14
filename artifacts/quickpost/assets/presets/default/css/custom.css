@@ -3682,3 +3682,576 @@
     border-top: 1px solid hsl(0 0% 14%);
 }
 
+
+/* ===========================================================
+   Action Plan — Homepage Promo Banner
+   =========================================================== */
+.home__action-plan-promo {
+    background: #0c0c0c;
+    border-top: 1px solid hsl(var(--base) / 0.3);
+    border-bottom: 1px solid hsl(0 0% 12%);
+}
+.home__action-plan-promo__inner {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+    padding: 72px 0;
+}
+.home__action-plan-promo__text {
+    flex: 1 1 0;
+    min-width: 0;
+}
+.home__action-plan-promo__title {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    font-size: clamp(26px, 3vw, 36px);
+    color: hsl(var(--cream));
+    line-height: 1.2;
+    margin: 12px 0 16px;
+}
+.home__action-plan-promo__sub {
+    font-size: 16px;
+    color: hsl(var(--cream) / 0.72);
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+.home__action-plan-promo__checks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.home__action-plan-promo__checks li {
+    font-size: 14px;
+    font-weight: 600;
+    color: hsl(var(--cream) / 0.85);
+    padding-left: 22px;
+    position: relative;
+}
+.home__action-plan-promo__checks li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 13px;
+    height: 13px;
+    background: hsl(var(--base));
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E");
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+.home__action-plan-promo__cta {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+}
+.home__action-plan-promo__note {
+    font-size: 12px;
+    color: hsl(var(--cream) / 0.45);
+    letter-spacing: 0.03em;
+}
+@media (max-width: 768px) {
+    .home__action-plan-promo__inner {
+        flex-direction: column;
+        gap: 40px;
+        padding: 56px 0;
+    }
+    .home__action-plan-promo__cta {
+        width: 100%;
+    }
+    .home__action-plan-promo__cta .btn--industries-primary {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* ===========================================================
+   Action Plan — Landing Page
+   =========================================================== */
+
+/* Hero */
+.ap-lp__hero {
+    background: #0a0a0a;
+    padding: clamp(80px, 10vw, 140px) 0 clamp(64px, 8vw, 100px);
+    text-align: center;
+    border-bottom: 1px solid hsl(0 0% 12%);
+}
+.ap-lp__hero__inner {
+    max-width: 740px;
+    margin: 0 auto;
+}
+.ap-lp__hero__title {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    font-size: clamp(32px, 4.5vw, 56px);
+    color: hsl(var(--cream));
+    line-height: 1.15;
+    margin: 14px 0 24px;
+}
+.ap-lp__hero__sub {
+    font-size: clamp(15px, 1.5vw, 18px);
+    color: hsl(var(--cream) / 0.72);
+    line-height: 1.75;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.ap-lp__hero__note {
+    font-size: 12px;
+    color: hsl(var(--cream) / 0.4);
+    margin-top: 16px;
+    letter-spacing: 0.04em;
+}
+
+/* Section shared */
+.ap-lp__section-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 56px;
+}
+.ap-lp__section-title {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    font-size: clamp(26px, 3vw, 40px);
+    color: hsl(var(--cream));
+    margin: 12px 0 16px;
+}
+.ap-lp__section-sub {
+    font-size: 16px;
+    color: hsl(var(--cream) / 0.68);
+    line-height: 1.7;
+}
+
+/* What You'll Receive */
+.ap-lp__receive {
+    background: #0a0a0a;
+    padding: clamp(64px, 8vw, 100px) 0;
+}
+.ap-lp__receive__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+.ap-lp__receive__item {
+    background: hsl(0 0% 6%);
+    border: 1px solid hsl(0 0% 14%);
+    border-radius: 12px;
+    padding: 32px 28px;
+    transition: border-color 0.25s ease;
+}
+.ap-lp__receive__item:hover {
+    border-color: hsl(var(--base) / 0.4);
+}
+.ap-lp__receive__icon {
+    font-size: 22px;
+    color: hsl(var(--base));
+    margin-bottom: 14px;
+}
+.ap-lp__receive__label {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    font-size: 15px;
+    color: hsl(var(--cream));
+    margin: 0 0 8px;
+}
+.ap-lp__receive__item p {
+    font-size: 13px;
+    color: hsl(var(--cream) / 0.6);
+    line-height: 1.65;
+    margin: 0;
+}
+@media (max-width: 991px) {
+    .ap-lp__receive__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 575px) {
+    .ap-lp__receive__grid { grid-template-columns: 1fr; }
+}
+
+/* How It Works */
+.ap-lp__how {
+    background: #0c0c0c;
+    padding: clamp(64px, 8vw, 100px) 0;
+    border-top: 1px solid hsl(0 0% 12%);
+}
+.ap-lp__how__cta {
+    text-align: center;
+    margin-top: 56px;
+}
+
+/* ===========================================================
+   Action Plan — Voice Questionnaire Overlay
+   =========================================================== */
+.ap-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(10, 10, 10, 0.97);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow-y: auto;
+}
+.ap-overlay[hidden] {
+    display: none;
+}
+.ap-overlay__inner {
+    position: relative;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+/* Progress */
+.ap-progress {
+    height: 3px;
+    background: hsl(0 0% 16%);
+    border-radius: 2px;
+    margin-bottom: 32px;
+    overflow: hidden;
+}
+.ap-progress__bar {
+    height: 100%;
+    background: hsl(var(--base));
+    border-radius: 2px;
+    transition: width 0.45s ease;
+    width: 0%;
+}
+
+/* Step label */
+.ap-step-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: hsl(var(--base));
+    margin-bottom: 20px;
+}
+
+/* Question */
+.ap-question {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    font-size: clamp(22px, 3vw, 32px);
+    color: hsl(var(--cream));
+    line-height: 1.25;
+    margin-bottom: 12px;
+}
+.ap-hint {
+    font-size: 14px;
+    color: hsl(var(--cream) / 0.5);
+    line-height: 1.6;
+    margin-bottom: 32px;
+}
+
+/* Mic button */
+.ap-mic-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+.ap-mic-btn {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: transparent;
+    border: 2px solid hsl(var(--base) / 0.6);
+    color: hsl(var(--base));
+    font-size: 28px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.ap-mic-btn:hover {
+    border-color: hsl(var(--base));
+    background: hsl(var(--base) / 0.08);
+}
+.ap-mic-btn.listening {
+    border-color: #e53e3e;
+    color: #e53e3e;
+    background: rgba(229, 62, 62, 0.08);
+    animation: ap-mic-pulse 1.2s ease-in-out infinite;
+}
+@keyframes ap-mic-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.35); }
+    50%       { box-shadow: 0 0 0 14px rgba(229, 62, 62, 0); }
+}
+.ap-mic-label {
+    font-size: 12px;
+    color: hsl(var(--cream) / 0.45);
+    letter-spacing: 0.06em;
+}
+
+/* OR divider */
+.ap-or {
+    font-size: 12px;
+    color: hsl(var(--cream) / 0.35);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    position: relative;
+}
+.ap-or::before, .ap-or::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 30%;
+    height: 1px;
+    background: hsl(0 0% 20%);
+}
+.ap-or::before { right: calc(50% + 60px); }
+.ap-or::after  { left:  calc(50% + 60px); }
+
+/* Textarea */
+.ap-textarea {
+    width: 100%;
+    background: hsl(0 0% 6%);
+    border: 1px solid hsl(0 0% 20%);
+    border-radius: 10px;
+    color: hsl(var(--cream));
+    font-family: var(--body-font);
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 16px;
+    resize: vertical;
+    min-height: 90px;
+    transition: border-color 0.2s;
+    margin-bottom: 20px;
+}
+.ap-textarea:focus {
+    outline: none;
+    border-color: hsl(var(--base) / 0.7);
+}
+.ap-textarea--error {
+    border-color: #e53e3e !important;
+    animation: ap-shake 0.35s ease;
+}
+@keyframes ap-shake {
+    0%, 100% { transform: translateX(0); }
+    25%       { transform: translateX(-6px); }
+    75%       { transform: translateX(6px); }
+}
+
+/* Platform checkboxes */
+.ap-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+.ap-platform-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid hsl(0 0% 22%);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: hsl(var(--cream) / 0.7);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+    user-select: none;
+}
+.ap-platform-item input[type=checkbox] {
+    display: none;
+}
+.ap-platform-item.checked,
+.ap-platform-item:hover {
+    border-color: hsl(var(--base));
+    color: hsl(var(--base));
+    background: hsl(var(--base) / 0.06);
+}
+
+/* Nav */
+.ap-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    gap: 16px;
+}
+.ap-btn-back {
+    background: transparent;
+    border: 1px solid hsl(0 0% 22%);
+    color: hsl(var(--cream) / 0.5);
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+}
+.ap-btn-back:hover {
+    border-color: hsl(0 0% 40%);
+    color: hsl(var(--cream));
+}
+.ap-btn-next {
+    flex: 1;
+    background: hsl(var(--base));
+    border: none;
+    border-radius: 8px;
+    padding: 14px 32px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: var(--heading-font);
+    color: #0a0a0a;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+.ap-btn-next:hover { opacity: 0.88; }
+
+/* Close */
+.ap-close {
+    position: absolute;
+    top: -16px;
+    right: 0;
+    background: transparent;
+    border: none;
+    color: hsl(var(--cream) / 0.35);
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+    padding: 4px 8px;
+}
+.ap-close:hover { color: hsl(var(--cream)); }
+
+/* Processing screen */
+#ap-processing-screen {
+    padding: 40px 0;
+}
+.ap-processing__spinner {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 32px;
+}
+.ap-spinner-ring {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 3px solid hsl(0 0% 16%);
+    border-top-color: hsl(var(--base));
+    animation: ap-spin 0.9s linear infinite;
+}
+@keyframes ap-spin {
+    to { transform: rotate(360deg); }
+}
+.ap-processing__msg {
+    font-size: 18px;
+    font-weight: 600;
+    color: hsl(var(--cream));
+    margin-bottom: 8px;
+    min-height: 1.5em;
+}
+.ap-processing__sub {
+    font-size: 13px;
+    color: hsl(var(--cream) / 0.4);
+}
+
+/* Email screen */
+#ap-email-screen {
+    padding: 16px 0;
+}
+.ap-email__icon {
+    font-size: 44px;
+    color: hsl(var(--base));
+    margin-bottom: 20px;
+}
+.ap-email__title {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    font-size: clamp(22px, 3vw, 30px);
+    color: hsl(var(--cream));
+    margin-bottom: 12px;
+}
+.ap-email__sub {
+    font-size: 15px;
+    color: hsl(var(--cream) / 0.65);
+    line-height: 1.65;
+    margin-bottom: 28px;
+}
+.ap-email__input {
+    width: 100%;
+    background: hsl(0 0% 6%);
+    border: 1px solid hsl(0 0% 22%);
+    border-radius: 10px;
+    color: hsl(var(--cream));
+    font-family: var(--body-font);
+    font-size: 16px;
+    padding: 16px;
+    text-align: center;
+    transition: border-color 0.2s;
+    margin-bottom: 16px;
+}
+.ap-email__input:focus {
+    outline: none;
+    border-color: hsl(var(--base) / 0.7);
+}
+.ap-email__input--error {
+    border-color: #e53e3e !important;
+}
+.ap-email__submit {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+.ap-email__submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.ap-email__note {
+    font-size: 12px;
+    color: hsl(var(--cream) / 0.3);
+}
+.ap-error-msg {
+    font-size: 13px;
+    color: #fc8181;
+    margin-bottom: 12px;
+}
+
+/* Thank-you screen */
+#ap-thankyou-screen {
+    padding: 40px 0;
+}
+.ap-thankyou__check {
+    font-size: 52px;
+    color: hsl(var(--base));
+    margin-bottom: 24px;
+}
+.ap-thankyou__title {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    font-size: clamp(22px, 3vw, 30px);
+    color: hsl(var(--cream));
+    margin-bottom: 14px;
+}
+.ap-thankyou__sub {
+    font-size: 15px;
+    color: hsl(var(--cream) / 0.65);
+    line-height: 1.7;
+    margin-bottom: 36px;
+}
+.ap-thankyou__btn {
+    display: inline-block;
+}

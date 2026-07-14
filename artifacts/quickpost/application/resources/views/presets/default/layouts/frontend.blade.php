@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title> {{ $general->siteName(__($pageTitle)) }}</title>
     @include('includes.seo')
     <link rel="shortcut icon" href="{{ siteFavicon() }}">
@@ -23,7 +24,7 @@
     @includeIf('Template::components.cookie')
     @includeIf('Template::components.header')
     <main>
-        @if(!in_array(Route::currentRouteName(), ['home', 'industries']))
+        @if(!in_array(Route::currentRouteName(), ['home', 'industries', 'action-plan']))
             @includeIf('Template::components.frontend_breadcrumb')
         @endif
         @yield('content')

@@ -26,6 +26,11 @@ Route::controller('SitemapController')->group(function () {
     Route::get('robots.txt', 'robots')->name('robots');
 });
 
+Route::controller('ActionPlanController')->prefix('action-plan')->group(function () {
+    Route::get('/', 'landing')->name('action-plan');
+    Route::post('/submit', 'submit')->name('action-plan.submit');
+});
+
 Route::controller('SiteController')->group(function () {
     Route::get('/contact', 'contact')->name('contact');
     Route::post('/contact', 'contactSubmit')->name('contact.submit');

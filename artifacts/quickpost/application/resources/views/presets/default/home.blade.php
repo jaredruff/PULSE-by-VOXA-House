@@ -33,6 +33,32 @@
 </section>
 <!--==========================  Hero Section End  ==========================-->
 
+<!--==========================  Action Plan Promo  ==========================-->
+<section class="home__action-plan-promo">
+    <div class="container">
+        <div class="home__action-plan-promo__inner">
+            <div class="home__action-plan-promo__text">
+                <span class="home__eyebrow">Free Strategy Tool</span>
+                <h2 class="home__action-plan-promo__title">Get Your Free Social Media Action Plan</h2>
+                <p class="home__action-plan-promo__sub">Answer five quick voice-guided questions and receive a customised roadmap for growing your business online — delivered as a professional PDF.</p>
+                <ul class="home__action-plan-promo__checks">
+                    <li>Personalised for your business</li>
+                    <li>Voice guided in under 3 minutes</li>
+                    <li>Delivered instantly as a professional PDF</li>
+                    <li>Includes a 90-day content strategy</li>
+                </ul>
+            </div>
+            <div class="home__action-plan-promo__cta">
+                <a href="{{ route('action-plan') }}" class="btn--industries-primary btn--industries-lg">
+                    Create My Free Action Plan
+                </a>
+                <span class="home__action-plan-promo__note">Average completion time: Under 3 minutes.</span>
+            </div>
+        </div>
+    </div>
+</section>
+<!--==========================  Action Plan Promo End  ==========================-->
+
 <!--==========================  Trust Bar  ==========================-->
 <section class="home__trust">
     <div class="container">
