@@ -335,12 +335,35 @@
             // Sidebar collapse toggle
             var SIDEBAR_KEY = 'qp_sidebar_collapsed';
 
+            function enableSidebarTooltips() {
+                $('.sidebar__menu > li > a').each(function() {
+                    var label = $(this).find('.menu-title').text().trim();
+                    if (!label) return;
+                    $(this).attr('data-bs-title', label).attr('data-bs-placement', 'right');
+                    var tip = new bootstrap.Tooltip(this, { placement: 'right', trigger: 'hover' });
+                    $(this).data('qp-sidebar-tip', tip);
+                });
+            }
+
+            function disableSidebarTooltips() {
+                $('.sidebar__menu > li > a').each(function() {
+                    var tip = $(this).data('qp-sidebar-tip');
+                    if (tip) {
+                        tip.dispose();
+                        $(this).removeData('qp-sidebar-tip');
+                    }
+                    $(this).removeAttr('data-bs-title').removeAttr('data-bs-placement');
+                });
+            }
+
             function applySidebarState(collapsed) {
                 if (collapsed) {
                     $('.sidebar').addClass('active');
                     $('.navbar-wrapper, .breadcrumb-wrapper, .body-wrapper').addClass('active');
                     $('#sidebar-collapse-btn').addClass('active');
+                    enableSidebarTooltips();
                 } else {
+                    disableSidebarTooltips();
                     $('.sidebar').removeClass('active');
                     $('.navbar-wrapper, .breadcrumb-wrapper, .body-wrapper').removeClass('active');
                     $('#sidebar-collapse-btn').removeClass('active');
