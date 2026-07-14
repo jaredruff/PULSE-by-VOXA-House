@@ -50,21 +50,14 @@
             <div
                 class="col-xl-3 col-md-4 col-6 d-flex justify-content-start justify-content-sm-center  justify-content-xl-start">
                 <div class="footer__single">
-                    <h5>@lang('Useful Links')</h5>
+                    <h5>@lang('Industries')</h5>
                     <ul>
-                        @if($usefulLinks)
-                            @foreach($usefulLinks as $k => $data)
-                                @if($data->link_type == 2)
-                                    <li>
-                                       <a href="{{ $data->url ?? '' }}" target="_blank"><i class="fa-solid fa-angle-right"></i> {{__($data->title)}}</a>
-                                    </li>
-                                @else
-                                    <li>
-                                       <a href="{{route('pages',[$data->url])}}"><i class="fa-solid fa-angle-right"></i> {{__($data->title)}}</a>
-                                    </li>
-                                @endif
-                            @endforeach
-                        @endif
+                        <li><a href="{{ route('industries') }}"><i class="fa-solid fa-angle-right"></i> @lang('Restaurants')</a></li>
+                        <li><a href="{{ route('industries') }}"><i class="fa-solid fa-angle-right"></i> @lang('Real Estate')</a></li>
+                        <li><a href="{{ route('industries') }}"><i class="fa-solid fa-angle-right"></i> @lang('Hotels')</a></li>
+                        <li><a href="{{ route('industries') }}"><i class="fa-solid fa-angle-right"></i> @lang('Contractors')</a></li>
+                        <li><a href="{{ route('industries') }}"><i class="fa-solid fa-angle-right"></i> @lang('Content Creators')</a></li>
+                        <li><a href="{{ route('industries') }}"><i class="fa-solid fa-angle-right"></i> @lang('Small Business')</a></li>
                     </ul>
                 </div>
             </div>
