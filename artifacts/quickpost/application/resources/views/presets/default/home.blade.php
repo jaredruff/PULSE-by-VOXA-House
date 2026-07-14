@@ -339,6 +339,121 @@
 </section>
 <!--==========================  Dashboard Showcase End  ==========================-->
 
+<!--==========================  Testimonials  ==========================-->
+<section class="home__testimonials">
+    <div class="container">
+        <div class="home__testimonials__head">
+            <span class="home__eyebrow">Real Results</span>
+            <h2 class="home__testimonials__title">Trusted Across Every Industry</h2>
+            <p class="home__testimonials__sub">Businesses of every size use PULSE to stay consistent, grow their audience, and reclaim their time.</p>
+        </div>
+        <div class="home__testimonials__grid">
+
+            <div class="home__testimonials__card">
+                <div class="home__testimonials__stars" aria-label="5 stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <blockquote class="home__testimonials__quote">
+                    "We went from posting twice a week to every single day across four platforms — and our table bookings jumped 35% in the first two months. PULSE just works."
+                </blockquote>
+                <div class="home__testimonials__author">
+                    <div class="home__testimonials__avatar">SC</div>
+                    <div class="home__testimonials__meta">
+                        <span class="home__testimonials__name">Sofia C.</span>
+                        <span class="home__testimonials__role">Restaurant Owner &mdash; Hospitality</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="home__testimonials__card">
+                <div class="home__testimonials__stars" aria-label="5 stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <blockquote class="home__testimonials__quote">
+                    "I list more properties now because I'm not buried in content creation. My LinkedIn reach tripled in 90 days and referrals are coming in through Instagram for the first time."
+                </blockquote>
+                <div class="home__testimonials__author">
+                    <div class="home__testimonials__avatar">DM</div>
+                    <div class="home__testimonials__meta">
+                        <span class="home__testimonials__name">Daniel M.</span>
+                        <span class="home__testimonials__role">Estate Agent &mdash; Real Estate</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="home__testimonials__card">
+                <div class="home__testimonials__stars" aria-label="5 stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <blockquote class="home__testimonials__quote">
+                    "As a solo creator managing TikTok, YouTube, and Instagram, PULSE is a lifeline. I batch content once a week and the rest runs itself. My subscriber count hit 50K last month."
+                </blockquote>
+                <div class="home__testimonials__author">
+                    <div class="home__testimonials__avatar">AJ</div>
+                    <div class="home__testimonials__meta">
+                        <span class="home__testimonials__name">Ava J.</span>
+                        <span class="home__testimonials__role">Content Creator &mdash; PULSE member since 2023</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="home__testimonials__card">
+                <div class="home__testimonials__stars" aria-label="5 stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <blockquote class="home__testimonials__quote">
+                    "Our clinic couldn't justify a social media manager on staff. PULSE gives us the presence of a full-time hire at a fraction of the cost. Patient enquiries through Instagram are up 40%."
+                </blockquote>
+                <div class="home__testimonials__author">
+                    <div class="home__testimonials__avatar">PR</div>
+                    <div class="home__testimonials__meta">
+                        <span class="home__testimonials__name">Dr. Priya R.</span>
+                        <span class="home__testimonials__role">Practice Director &mdash; Medical</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="home__testimonials__card">
+                <div class="home__testimonials__stars" aria-label="5 stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <blockquote class="home__testimonials__quote">
+                    "Before PULSE we'd go dark for weeks on end during busy project seasons. Now our brand is visible 365 days a year — leads come in even when we're flat out on site."
+                </blockquote>
+                <div class="home__testimonials__author">
+                    <div class="home__testimonials__avatar">TH</div>
+                    <div class="home__testimonials__meta">
+                        <span class="home__testimonials__name">Tom H.</span>
+                        <span class="home__testimonials__role">Managing Director &mdash; Contractors</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!--==========================  Testimonials End  ==========================-->
+
 <!--==========================  Final CTA  ==========================-->
 <section class="home__finalcta">
     <div class="home__finalcta__glow" aria-hidden="true"></div>
