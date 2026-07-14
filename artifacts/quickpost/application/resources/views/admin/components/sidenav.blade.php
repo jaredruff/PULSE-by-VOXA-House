@@ -236,6 +236,15 @@
                     </li>
                 @endadminHas
 
+                @adminHas('action-plan-management')
+                <li class="sidebar-menu-item {{ menuActive(['admin.action-plan.*']) }}">
+                    <a href="{{ route('admin.action-plan.index') }}" class="nav-link">
+                        <i class="menu-icon fa-solid fa-file-invoice"></i>
+                        <span class="menu-title">@lang('Action Plans')</span>
+                    </a>
+                </li>
+                @endadminHas
+
                 @adminHasAny(['website-menu-management', 'section-management', 'page-management'])
                     <li
                         class="sidebar-menu-item sidebar-dropdown {{ menuActive(['admin.menu.*', 'admin.frontend.sections*', 'admin.custom.section.index', 'admin.frontend.manage.*']) }}">

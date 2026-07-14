@@ -297,6 +297,13 @@ Route::middleware(['admin'])->group(function () {
     Route::middleware('admin.permission:settings')->get('seo', 'FrontendController@seoEdit')->name('seo');
 
 
+    // Action Plan Submissions
+    Route::middleware('admin.permission:action-plan-management')->controller('AdminActionPlanController')->prefix('action-plan')->name('action-plan.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/{id}', 'detail')->name('detail');
+        Route::get('/{id}/download', 'download')->name('download');
+    });
+
     // Frontend
     Route::name('frontend.')->prefix('frontend')->group(function () {
         Route::middleware('admin.permission:section-management')->controller('FrontendController')->group(function(){

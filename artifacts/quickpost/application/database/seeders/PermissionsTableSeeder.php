@@ -148,6 +148,13 @@ class PermissionsTableSeeder extends Seeder
                 'type' => 1,
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now(),
+            ],[
+                'name' => 'Action Plan Management',
+                'slug' => 'action-plan-management',
+                'groupby' => 'Action Plan Management',
+                'type' => 1,
+                'created_at' => Carbon::now(),
+                'updated_at' => Carbon::now(),
             ]
         ]);
     }
