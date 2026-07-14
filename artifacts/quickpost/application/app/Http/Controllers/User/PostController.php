@@ -260,19 +260,20 @@ class PostController extends Controller
         $timezones = timezone_identifiers_list();
         $currentTimezone = config('app.timezone') ?? 'UTC';
 
-        $posts = Post::with(['socialAccount', 'mediaAssets', 'socialAccount.platform', 'user'])
+        $posts = Post::with(['socialAccounts', 'mediaAssets', 'socialAccounts.platform', 'user'])
                     ->where('user_id', $user->id)
                     ->where('is_schedule', Status::ENABLE)
                     ->where('schedule_time', '>', now())
                     ->get()
                     ->map(function ($post) {
+                        $primaryAccount = $post->socialAccounts->first();
                         return [
                             'id' => $post->id,
                             'title' => $post->title,
                             'schedule_time' => $post->schedule_time,
                             'post_description' => $post->post_content,
                             'post_tags' => $post->tags,
-                            'platform_image' => $post->socialAccount ? getFilePath('platform') . '/' . $post->socialAccount->platform->image : null,
+                            'platform_image' => $primaryAccount ? getFilePath('platform') . '/' . $primaryAccount->platform->image : null,
                             'media_videos' => $post->mediaAssets->where('type', 2)->map(function($file)  {
                                 return [
                                     'id' => $file->id,
@@ -295,8 +296,8 @@ class PostController extends Controller
                                     'updated_at' => $file->updated_at,
                                 ];
                             }),
-                            'social_profile_image' => $post->socialAccount->profile_image,
-                            'social_profile_name' => $post->socialAccount->profile_name,
+                            'social_profile_image' => $primaryAccount ? $primaryAccount->profile_image : null,
+                            'social_profile_name' => $primaryAccount ? $primaryAccount->profile_name : null,
                         ];
                     });
 
