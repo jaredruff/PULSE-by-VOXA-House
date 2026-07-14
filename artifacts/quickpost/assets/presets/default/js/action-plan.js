@@ -337,6 +337,19 @@
                     dlBtn.removeAttribute('hidden');
                 }
 
+                var emailNote = document.getElementById('ap-thankyou-sub');
+                if (emailNote) {
+                    if (data.email_sent) {
+                        emailNote.textContent =
+                            'Your personalised Social Media Action Plan has been generated and a copy has been sent to ' +
+                            data.email + '. Download it below too.';
+                    } else {
+                        emailNote.textContent =
+                            'Your personalised Social Media Action Plan is ready to download below. ' +
+                            '(Email delivery was not available — please use the download button.)';
+                    }
+                }
+
                 showScreen('thankyou');
             } else {
                 showEmailScreenWithError(data.message || 'Something went wrong — please try again.');

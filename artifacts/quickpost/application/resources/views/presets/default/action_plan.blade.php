@@ -200,7 +200,7 @@
         <div id="ap-thankyou-screen" hidden>
             <div class="ap-thankyou__check"><i class="fa-solid fa-circle-check"></i></div>
             <h2 class="ap-thankyou__title">Your Action Plan Is Ready</h2>
-            <p class="ap-thankyou__sub">Your personalised Social Media Action Plan has been generated for <strong id="ap-thankyou-email"></strong> and is on its way to your inbox.</p>
+            <p id="ap-thankyou-sub" class="ap-thankyou__sub">Your personalised Social Media Action Plan has been generated for <strong id="ap-thankyou-email"></strong> and is on its way to your inbox.</p>
             <a id="ap-download-btn" href="#" class="btn--industries-primary btn--industries-lg ap-thankyou__btn" hidden>
                 Download Your PDF &darr;
             </a>

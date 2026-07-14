@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 
 class ActionPlanController extends Controller
@@ -45,37 +46,42 @@ class ActionPlanController extends Controller
 
             Log::info('Action plan: starting PDF generation');
             $pdfPath = $this->generatePdf($planData, $businessName);
-            Log::info('Action plan: PDF generated at ' . $pdfPath);
+            Log::info('Action plan: PDF generated');
             $submission->update(['pdf_path' => $pdfPath]);
 
+            $emailSent = false;
             try {
                 Mail::to($data['email'])->send(new ActionPlanMail($pdfPath, $businessName));
                 $submission->update(['email_sent' => true]);
+                $emailSent = true;
             } catch (\Throwable $mailError) {
-                Log::warning('Action plan email failed (PDF still generated): ' . $mailError->getMessage());
+                Log::warning('Action plan email failed (PDF still available for download): ' . $mailError->getMessage());
             }
 
+            $downloadUrl = URL::signedRoute('action-plan.download', ['id' => $submission->id]);
+
             return response()->json([
-                'status'   => 'ok',
-                'email'    => $data['email'],
-                'download' => route('action-plan.download', $submission->id),
+                'status'     => 'ok',
+                'email'      => $data['email'],
+                'email_sent' => $emailSent,
+                'download'   => $downloadUrl,
             ]);
 
         } catch (\RuntimeException $e) {
             if (str_contains($e->getMessage(), 'API key') || str_contains($e->getMessage(), 'not configured')) {
-                Log::error('Action plan: OpenAI not configured — ' . $e->getMessage());
+                Log::error('Action plan: AI not configured — ' . $e->getMessage());
                 return response()->json([
                     'status'  => 'error',
                     'message' => 'Configuration error — please try again later.',
                 ], 500);
             }
-            Log::error('Action plan generation failed [' . get_class($e) . ']: ' . $e->getMessage() . ' at ' . $e->getFile() . ':' . $e->getLine());
+            Log::error('Action plan generation failed: ' . $e->getMessage());
             return response()->json([
                 'status'  => 'error',
                 'message' => 'Generation failed — please try again.',
             ], 500);
         } catch (\Throwable $e) {
-            Log::error('Action plan unexpected error [' . get_class($e) . ']: ' . $e->getMessage() . ' at ' . $e->getFile() . ':' . $e->getLine());
+            Log::error('Action plan unexpected error: ' . $e->getMessage());
             return response()->json([
                 'status'  => 'error',
                 'message' => 'An unexpected error occurred — please try again.',
@@ -83,8 +89,12 @@ class ActionPlanController extends Controller
         }
     }
 
-    public function download(int $id)
+    public function download(Request $request, int $id)
     {
+        if (!$request->hasValidSignature()) {
+            abort(403, 'Download link is invalid or has expired.');
+        }
+
         $submission = ActionPlanSubmission::findOrFail($id);
 
         if (!$submission->pdf_path || !file_exists($submission->pdf_path)) {
@@ -101,10 +111,13 @@ class ActionPlanController extends Controller
 
     private function generateActionPlan(array $answers): string
     {
-        $baseUrl = env('AI_INTEGRATIONS_OPENAI_BASE_URL');
-        $apiKey  = env('AI_INTEGRATIONS_OPENAI_API_KEY');
+        $useReplitProxy = false;
+        $baseUrl        = env('AI_INTEGRATIONS_OPENAI_BASE_URL');
+        $apiKey         = env('AI_INTEGRATIONS_OPENAI_API_KEY');
 
-        if (!$baseUrl || !$apiKey) {
+        if ($baseUrl && $apiKey) {
+            $useReplitProxy = true;
+        } else {
             $apiKey  = env('OPENAI_API_KEY');
             $baseUrl = 'https://api.openai.com/v1';
             if (!$apiKey) {
@@ -114,20 +127,28 @@ class ActionPlanController extends Controller
 
         $endpoint = rtrim($baseUrl, '/') . '/chat/completions';
 
-        $response = Http::withHeaders([
-            'Authorization' => 'Bearer ' . $apiKey,
-            'Content-Type'  => 'application/json',
-        ])->timeout(90)->post($endpoint, [
-            'model'                  => 'gpt-5.4-mini',
-            'max_completion_tokens'  => 3000,
-            'messages'               => [
+        $payload = [
+            'messages' => [
                 ['role' => 'system', 'content' => $this->systemPrompt()],
                 ['role' => 'user',   'content' => $this->buildPrompt($answers)],
             ],
-        ]);
+        ];
+
+        if ($useReplitProxy) {
+            $payload['model']                 = 'gpt-5.4-mini';
+            $payload['max_completion_tokens'] = 3000;
+        } else {
+            $payload['model']      = 'gpt-4o-mini';
+            $payload['max_tokens'] = 3000;
+        }
+
+        $response = Http::withHeaders([
+            'Authorization' => 'Bearer ' . $apiKey,
+            'Content-Type'  => 'application/json',
+        ])->timeout(90)->post($endpoint, $payload);
 
         if (!$response->successful()) {
-            throw new \RuntimeException('OpenAI API error (' . $response->status() . '): ' . $response->body());
+            throw new \RuntimeException('OpenAI API error (' . $response->status() . '): ' . substr($response->body(), 0, 300));
         }
 
         $content = $response->json('choices.0.message.content');
