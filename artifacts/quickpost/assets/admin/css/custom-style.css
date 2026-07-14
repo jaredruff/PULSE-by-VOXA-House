@@ -1,12 +1,12 @@
 /* ==========================================================================
    Paces – light admin theme override
-   Light body, deep-navy sidebar, warm-orange accent.
+   Light body, deep-navy sidebar, Paces blue accent.
    Loaded after admin.css; these rules win the cascade.
    ========================================================================== */
 
 /* ─── Design tokens ────────────────────────────────────────────────────── */
 :root {
-  /* Primary: warm orange  (≈ #fc7038 at hsl 22 96% 55%) */
+  /* Primary: Paces blue (≈ #438eff at hsl 219 100% 62%) */
   --primary-h: 219;
   --primary-s: 100%;
   --primary-l: 62%;
@@ -333,8 +333,8 @@ textarea.form-control:focus {
 }
 
 .btn--primary:hover {
-  background-color: hsl(22 96% 47%) !important;
-  border-color: hsl(22 96% 47%) !important;
+  background-color: hsl(219 100% 52%) !important;
+  border-color: hsl(219 100% 52%) !important;
   color: #ffffff !important;
   box-shadow: 0 4px 14px hsl(var(--primary) / 0.38) !important;
 }
@@ -715,7 +715,7 @@ textarea.form-control:focus {
 .user-profile--wrap .user-profile--banner {
   height: 160px !important;
   background-color: #1e2234 !important;
-  background-image: linear-gradient(to right, #fc7038, #1e2234) !important;
+  background-image: linear-gradient(to right, #438eff, #1e2234) !important;
   border-radius: 0 !important;
   border: none !important;
   position: relative !important;
@@ -2221,4 +2221,113 @@ select.form-control.bg--transparent {
 
 [data-bs-theme="dark"] .new-not {
   background: var(--adm-primary) !important;
+}
+
+/* ── Select2 dark mode ────────────────────────────────────────────────────── */
+[data-bs-theme="dark"] .select2-container--default .select2-selection--single,
+[data-bs-theme="dark"] .select2-container--default .select2-selection--multiple {
+  background-color: var(--adm-card-bg) !important;
+  border-color: var(--adm-border) !important;
+  color: var(--adm-text) !important;
+}
+
+[data-bs-theme="dark"] .select2-container--default .select2-selection--single .select2-selection__rendered {
+  color: var(--adm-text) !important;
+}
+
+[data-bs-theme="dark"] .select2-container--default .select2-selection--single .select2-selection__arrow b {
+  border-color: var(--adm-text-muted) transparent transparent !important;
+}
+
+[data-bs-theme="dark"] .select2-dropdown {
+  background-color: var(--adm-card-bg) !important;
+  border-color: var(--adm-border) !important;
+  color: var(--adm-text) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35) !important;
+}
+
+[data-bs-theme="dark"] .select2-container--default .select2-results__option {
+  background-color: var(--adm-card-bg) !important;
+  color: var(--adm-text) !important;
+}
+
+[data-bs-theme="dark"] .select2-container--default .select2-results__option:hover,
+[data-bs-theme="dark"] .select2-container--default .select2-results__option--highlighted {
+  background-color: var(--adm-primary) !important;
+  color: #ffffff !important;
+}
+
+[data-bs-theme="dark"] .select2-search--dropdown .select2-search__field {
+  background-color: var(--adm-tertiary-bg) !important;
+  border-color: var(--adm-border) !important;
+  color: var(--adm-text) !important;
+}
+
+[data-bs-theme="dark"] .select2-container--default .select2-selection--multiple .select2-selection__choice {
+  background-color: rgba(67,142,255,0.18) !important;
+  border-color: rgba(67,142,255,0.30) !important;
+  color: var(--adm-primary) !important;
+}
+
+/* ── Pagination dark mode ─────────────────────────────────────────────────── */
+[data-bs-theme="dark"] .pagination .page-link {
+  background-color: var(--adm-card-bg) !important;
+  border-color: var(--adm-border) !important;
+  color: var(--adm-text) !important;
+}
+
+[data-bs-theme="dark"] .pagination .page-link:hover {
+  background-color: rgba(var(--adm-primary-rgb), 0.12) !important;
+  color: var(--adm-primary) !important;
+  border-color: rgba(var(--adm-primary-rgb), 0.30) !important;
+}
+
+[data-bs-theme="dark"] .pagination .page-item.active .page-link {
+  background-color: var(--adm-primary) !important;
+  border-color: var(--adm-primary) !important;
+  color: #ffffff !important;
+}
+
+[data-bs-theme="dark"] .pagination .page-item.disabled .page-link {
+  background-color: var(--adm-tertiary-bg) !important;
+  border-color: var(--adm-border) !important;
+  color: var(--adm-text-muted) !important;
+}
+
+/* ── Nav tabs dark mode ───────────────────────────────────────────────────── */
+[data-bs-theme="dark"] .nav-tabs {
+  border-bottom-color: var(--adm-border) !important;
+}
+
+[data-bs-theme="dark"] .nav-tabs .nav-link {
+  color: var(--adm-text-muted) !important;
+}
+
+[data-bs-theme="dark"] .nav-tabs .nav-link:hover {
+  color: var(--adm-primary) !important;
+}
+
+[data-bs-theme="dark"] .nav-tabs .nav-link.active {
+  color: var(--adm-primary) !important;
+  background-color: var(--adm-card-bg) !important;
+  border-color: var(--adm-border) var(--adm-border) var(--adm-card-bg) !important;
+}
+
+/* ── Breadcrumb dark mode ─────────────────────────────────────────────────── */
+[data-bs-theme="dark"] .breadcrumb-wrapper {
+  background-color: var(--adm-card-bg) !important;
+  border-bottom-color: var(--adm-border) !important;
+}
+
+[data-bs-theme="dark"] .breadcrumb-item a {
+  color: var(--adm-primary) !important;
+}
+
+[data-bs-theme="dark"] .breadcrumb-item.active {
+  color: var(--adm-text-muted) !important;
+}
+
+/* ── Profile banner dark ──────────────────────────────────────────────────── */
+[data-bs-theme="dark"] .user-profile--wrap .user-profile--banner {
+  background-image: linear-gradient(to right, #2e7eff, var(--adm-sidebar-bg)) !important;
 }
