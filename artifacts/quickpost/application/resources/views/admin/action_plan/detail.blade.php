@@ -31,6 +31,14 @@
                                     class="btn btn--primary btn--sm">
                                     <i class="fa-solid fa-download me-1"></i>@lang('Download PDF')
                                 </a>
+                                <form method="POST"
+                                    action="{{ route('admin.action-plan.resend-email', $submission->id) }}"
+                                    class="d-inline">
+                                    @csrf
+                                    <button type="submit" class="btn btn--secondary btn--sm">
+                                        <i class="fa-solid fa-paper-plane me-1"></i>@lang('Resend Email')
+                                    </button>
+                                </form>
                             @else
                                 <span class="badge badge--danger px-3 py-2">
                                     <i class="fa-solid fa-file-circle-xmark me-1"></i>@lang('PDF Not Available')

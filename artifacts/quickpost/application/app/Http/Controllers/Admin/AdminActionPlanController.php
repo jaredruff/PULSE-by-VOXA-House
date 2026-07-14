@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\ActionPlanMail;
 use App\Models\ActionPlanSubmission;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class AdminActionPlanController extends Controller
 {
@@ -79,6 +81,27 @@ class AdminActionPlanController extends Controller
         $submission->update(['lead_status' => $request->lead_status]);
 
         $notify[] = ['success', 'Lead status updated successfully.'];
+        return back()->withNotify($notify);
+    }
+
+    public function resendEmail($id)
+    {
+        $submission = ActionPlanSubmission::findOrFail($id);
+
+        if (!$submission->pdf_path || !file_exists($submission->pdf_path)) {
+            $notify[] = ['error', 'PDF not found — cannot send email.'];
+            return back()->withNotify($notify);
+        }
+
+        try {
+            $businessName = \Illuminate\Support\Str::limit($submission->q1, 80);
+            Mail::to($submission->email)->send(new ActionPlanMail($submission->pdf_path, $businessName));
+            $submission->update(['email_sent' => true]);
+            $notify[] = ['success', 'Action plan email re-sent successfully.'];
+        } catch (\Exception $e) {
+            $notify[] = ['error', 'Failed to send email: ' . $e->getMessage()];
+        }
+
         return back()->withNotify($notify);
     }
 
