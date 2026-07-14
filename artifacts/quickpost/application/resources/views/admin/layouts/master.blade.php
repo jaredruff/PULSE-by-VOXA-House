@@ -3,15 +3,7 @@
 <html lang="en">
 
 <head>
-    <script>
-        (function(){
-            var t=localStorage.getItem('vx_theme');
-            var isAuthPage=window.location.pathname.indexOf('/admin/auth')!==-1;
-            if(!isAuthPage){
-                document.documentElement.setAttribute('data-bs-theme',t==='dark'?'dark':'light');
-            }
-        }());
-    </script>
+    @stack('head-script')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $general->siteName($pageTitle ?? '') }}</title>
@@ -51,9 +43,13 @@
 
     <script>
     (function(){
-        var KEY = 'vx_theme';
+        /* Guard: only apply theme on pages that have the toggle button.
+           Auth pages (login, password reset) share this layout but never
+           include topnav.blade.php, so btn will be null there. */
+        var btn = document.getElementById('admin-theme-toggle');
+        if (!btn) return;
+        var KEY  = 'vx_theme';
         var html = document.documentElement;
-        var btn  = document.getElementById('admin-theme-toggle');
         var icon = document.getElementById('admin-theme-icon');
         function applyTheme(dark) {
             html.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
@@ -61,7 +57,7 @@
             localStorage.setItem(KEY, dark ? 'dark' : 'light');
         }
         applyTheme(html.getAttribute('data-bs-theme') === 'dark');
-        if (btn) btn.addEventListener('click', function(){
+        btn.addEventListener('click', function(){
             applyTheme(html.getAttribute('data-bs-theme') !== 'dark');
         });
     })();
