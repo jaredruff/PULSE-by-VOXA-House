@@ -5,9 +5,15 @@
         <div class="col-12">
             <div class="row mb-5">
                 <div class="user-profile--wrap">
-                    <div class="user-profile--banner bg--img"
-                        style="background-image: url({{ getImage('assets/images/general/user-banner.png') }})">
-
+                    <form action="{{ route('admin.users.banner', $user->id) }}" method="POST" enctype="multipart/form-data" id="adminBannerForm">
+                        @csrf
+                        <input type="file" id="admin__banner__change" name="banner" class="d-none" accept=".png,.jpeg,.jpg" onchange="document.getElementById('adminBannerForm').submit()">
+                    </form>
+                    <div class="user-profile--banner bg--img position-relative"
+                        style="background-image: url({{ $user->banner ? getImage(getFilePath('userBanner') . '/' . $user->banner) : getImage('assets/images/general/user-banner.png') }})">
+                        <label for="admin__banner__change" class="position-absolute bottom-0 end-0 m-2 btn btn--primary btn--sm" style="cursor:pointer;opacity:0.85;">
+                            <i class="fa-solid fa-image me-1"></i>@lang('Change Banner')
+                        </label>
                     </div>
 
                     <div class="user-info--wrap">

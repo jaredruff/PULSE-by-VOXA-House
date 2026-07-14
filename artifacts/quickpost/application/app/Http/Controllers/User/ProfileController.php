@@ -96,8 +96,27 @@ class ProfileController extends Controller
         }
         $user->save();
 
-
         $notify[] = ['success', 'Profile image has been updated successfully'];
+        return back()->withNotify($notify);
+    }
+
+    public function bannerUpdate(Request $request)
+    {
+        $request->validate([
+            'banner' => ['required','image',new FileTypeValidate(['jpg','jpeg','png'])]
+        ]);
+
+        $user = auth()->user();
+        try {
+            $old = $user->banner;
+            $user->banner = fileUploader($request->banner, getFilePath('userBanner'), getFileSize('userBanner'), $old);
+        } catch (\Exception $exp) {
+            $notify[] = ['error', 'Couldn\'t upload your banner'];
+            return back()->withNotify($notify);
+        }
+        $user->save();
+
+        $notify[] = ['success', 'Profile banner has been updated successfully'];
         return back()->withNotify($notify);
     }
 }

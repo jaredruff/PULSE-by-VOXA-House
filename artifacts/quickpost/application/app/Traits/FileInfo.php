@@ -49,6 +49,10 @@ trait FileInfo
             'path'      =>'assets/images/user/profile',
             'size'      =>'300x300',
         ];
+        $data['userBanner'] = [
+            'path'      =>'assets/images/user/banner',
+            'size'      =>'1200x300',
+        ];
         $data['adminProfile'] = [
             'path'      =>'assets/admin/images/profile',
             'size'      =>'400x400',
@@ -99,6 +103,6 @@ trait FileInfo
             'path'      =>'assets/images/posts/media',
         ];
         return $data;
-	}
+        }
 
 }

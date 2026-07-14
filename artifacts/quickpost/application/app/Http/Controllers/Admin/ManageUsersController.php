@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 use App\Models\NotificationLog;
 use App\Http\Controllers\Controller;
 use App\Models\NotificationTemplate;
+use App\Rules\FileTypeValidate;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -445,6 +446,26 @@ class ManageUsersController extends Controller
             'post_balance' => showAmount($user->balance)
         ]);
 
+        return back()->withNotify($notify);
+    }
+
+    public function updateBanner(Request $request, $id)
+    {
+        $request->validate([
+            'banner' => ['required', 'image', new FileTypeValidate(['jpg', 'jpeg', 'png'])],
+        ]);
+
+        $user = User::findOrFail($id);
+        try {
+            $old = $user->banner;
+            $user->banner = fileUploader($request->banner, getFilePath('userBanner'), getFileSize('userBanner'), $old);
+            $user->save();
+        } catch (\Exception $exp) {
+            $notify[] = ['error', 'Couldn\'t upload the banner'];
+            return back()->withNotify($notify);
+        }
+
+        $notify[] = ['success', 'User banner updated successfully'];
         return back()->withNotify($notify);
     }
 

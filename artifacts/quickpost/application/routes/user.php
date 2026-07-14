@@ -137,6 +137,7 @@ Route::middleware('auth')->name('user.')->group(function () {
                 Route::get('change-password', 'changePassword')->name('change.password');
                 Route::post('change-password', 'submitPassword')->name('password.update');
                 Route::post('profile-image', 'profileUpdate')->name('profile.image.update');
+                Route::post('profile-banner', 'bannerUpdate')->name('profile.banner.update');
             });
 
         });

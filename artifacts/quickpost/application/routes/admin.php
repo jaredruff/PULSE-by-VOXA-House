@@ -97,6 +97,7 @@ Route::middleware(['admin'])->group(function () {
         Route::get('notification-log/{id}', 'notificationLog')->name('notification.log');
         Route::post('assign-plan/{id}', 'assignPlan')->name('assign.plan');
         Route::post('extend-subscription/{id}', 'extendSubscription')->name('extend.subscription');
+        Route::post('banner/{id}', 'updateBanner')->name('banner');
 
     });
 

@@ -16,6 +16,18 @@
                         <h4>{{ $user->fullname }}</h4>
                     </div>
                 </form>
+
+                <div class="mt-3 pt-3 border-top">
+                    <p class="mb-2 fw-semibold">@lang('Profile Banner')</p>
+                    <div class="profile__banner--preview mb-2" style="background: url({{ $user->banner ? getImage(getFilePath('userBanner') . '/' . $user->banner) : getImage('assets/images/general/user-banner.png') }}) center/cover no-repeat; height: 80px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1);"></div>
+                    <form action="{{ route('user.profile.banner.update') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        <label for="banner__change" class="btn btn--base btn--sm w-100" style="cursor:pointer;">
+                            <i class="fa-solid fa-image me-1"></i>@lang('Upload Banner')
+                        </label>
+                        <input type="file" id="banner__change" name="banner" onchange="this.form.submit()" accept=".png, .jpeg, .jpg" class="d-none">
+                    </form>
+                </div>
                 <ul>
                     <li>
                         <div class="profile__contact">
