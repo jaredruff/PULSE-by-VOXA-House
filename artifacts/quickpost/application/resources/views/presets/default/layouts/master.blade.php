@@ -3,8 +3,12 @@
 <head>
     <script>
         (function(){
-            var t=localStorage.getItem('vx_theme');
-            document.documentElement.setAttribute('data-bs-theme',t==='dark'?'dark':'light');
+            /* Only apply theme on authenticated user-dashboard routes (/user/*).
+               Public pages (homepage, plans, auth) are never affected. */
+            if(window.location.pathname.indexOf('/user')===0){
+                var t=localStorage.getItem('vx_theme');
+                document.documentElement.setAttribute('data-bs-theme',t==='dark'?'dark':'light');
+            }
         }());
     </script>
     <meta charset="utf-8">
@@ -51,9 +55,13 @@
 
     <script>
     (function(){
-        var KEY = 'vx_theme';
+        /* Guard: only run the toggle on authenticated user-dashboard pages.
+           The layout is shared; this prevents accidental theme mutation on
+           any public page that might ever be routed through this layout. */
+        var btn = document.getElementById('dash-theme-toggle');
+        if (!btn) return;
+        var KEY  = 'vx_theme';
         var html = document.documentElement;
-        var btn  = document.getElementById('dash-theme-toggle');
         var icon = document.getElementById('dash-theme-icon');
         function applyTheme(dark) {
             html.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
@@ -61,7 +69,7 @@
             localStorage.setItem(KEY, dark ? 'dark' : 'light');
         }
         applyTheme(html.getAttribute('data-bs-theme') === 'dark');
-        if (btn) btn.addEventListener('click', function(){
+        btn.addEventListener('click', function(){
             applyTheme(html.getAttribute('data-bs-theme') !== 'dark');
         });
     })();
