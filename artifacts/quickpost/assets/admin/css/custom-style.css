@@ -1010,6 +1010,23 @@ input:focus + .slider {
   box-shadow: 0 2px 8px hsl(var(--primary) / 0.20);
 }
 
+/* ─── Deposit table "Details" icon button (btn btn-sm ms-1, no color class) */
+/* The deposit log table action link has no btn--* color modifier, so it
+   renders as a transparent anchor. Give it the same tinted-primary treatment
+   used elsewhere for table icon actions.                                    */
+.table td a.btn.btn-sm:not([class*="btn--"]):not(.editBtn):not(.helpBtn) {
+  background-color: hsl(var(--primary) / 0.08);
+  color: hsl(var(--primary));
+  border: 1px solid hsl(var(--primary) / 0.20);
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+
+.table td a.btn.btn-sm:not([class*="btn--"]):not(.editBtn):not(.helpBtn):hover {
+  background-color: hsl(var(--primary) / 0.15);
+  box-shadow: 0 2px 8px hsl(var(--primary) / 0.20);
+}
+
 /* ─── Plan content add/delete row buttons ────────────────────────────── */
 .btn.btn--danger.planContentDelete {
   border-radius: 6px;
@@ -1406,6 +1423,8 @@ textarea.form-control {
 }
 
 .modal-body {
+  background-color: var(--surface) !important;
+  color: #3d4558 !important;
   padding: 16px !important;
 }
 
