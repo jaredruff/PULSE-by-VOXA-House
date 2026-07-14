@@ -1,83 +1,156 @@
 @php
-    $imenu = App\Models\Menu::where('code', 'useful_links')->latest()->first();
-    $usefulLinks = $imenu ? $imenu->items()->get() : [];
-    $qmenu = App\Models\Menu::where('code', 'quick_links')->latest()->first();
-    $quickLinks = $qmenu ? $qmenu->items()->get() : [];
-    $socialLinks = getContent('social_icon.element', false, 4);
-    $contact = getContent('contact_us.content', true);
-    $newsletter = getContent('subscribe.content', true);
+    $socialLinks    = getContent('social_icon.element', false, 6);
+    $contact        = getContent('contact_us.content', true);
+    $newsletter     = getContent('subscribe.content', true);
+    $footerPolicies = App\Models\Frontend::where('data_keys', 'policy_pages.element')->get();
 @endphp
-<!--==========================  Footer Section Start  ==========================-->
-<section class="footer__area bg-img pt-120" data-background-image="{{ getImage($activeTemplateTrue . 'images/footer-dot.svg') }}">
-    <div class="footer__dots">
-        <img src="{{ getImage($activeTemplateTrue . 'images/footer-dots.svg') }}" alt="image">
-    </div>
-    <div class="container">
-        <div class="row g-4 justify-content-center">
-            <div class="col-xl-3 col-md-5">
-                <div class="footer__about">
-                    <a href="{{ route('home') }}"><img src="{{ siteLogo('white') }}" alt="@lang('Image')"></a>
-                    <p>{{ __($contact->data_values->short_details) }} </p>
-                    <ul class="social__icon dark__social">
-                        @forelse($socialLinks as $item)
-                        <li><a href="{{ $item->data_values->url }}">@php echo $item->data_values->social_icon @endphp</a></li>
-                        @empty
+<!--== Footer V2 — Voxa House Editorial ==-->
+<footer class="footer__area">
+    <div class="footer__v2">
+        <div class="container">
 
+            <div class="footer__v2__main">
+
+                {{-- ── Brand column ── --}}
+                <div class="footer__v2__brand">
+                    <a href="{{ route('home') }}" class="footer__v2__brand__logo">
+                        <img src="{{ siteLogo('white') }}" alt="Voxa House">
+                    </a>
+                    <p class="footer__v2__brand__tagline">
+                        {{ __($contact->data_values->short_details ?? 'The creator network for modern brands.') }}
+                    </p>
+                    <div class="footer__v2__brand__social">
+                        @forelse($socialLinks as $item)
+                            <a href="{{ $item->data_values->url }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="footer__v2__social__link">
+                                @php echo $item->data_values->social_icon @endphp
+                            </a>
+                        @empty
                         @endforelse
-                    </ul>
+                    </div>
                 </div>
-            </div>
-            <div class="col-xl-3 col-md-3 col-6 d-flex justify-content-start justify-content-sm-center">
-                <div class="footer__single">
-                    <h5>@lang('Quick Links')</h5>
-                    <ul>
-                        @if($quickLinks)
-                            @foreach($quickLinks as $k => $data)
-                                @if($data->link_type == 2)
-                                    <li>
-                                        <a href="{{ $data->url ?? '' }}" target="_blank"><i class="fa-solid fa-angle-right"></i> {{__($data->title)}}</a>
-                                    </li>
-                                @else
-                                    <li>
-                                        <a href="{{route('pages',[$data->url])}}"><i class="fa-solid fa-angle-right"></i> {{__($data->title)}}</a>
-                                    </li>
-                                @endif
-                            @endforeach
-                        @endif
-                    </ul>
+
+                {{-- ── PULSE Links ── --}}
+                <div class="footer__v2__col" id="footer-col-pulse">
+                    <button class="footer__v2__acc-btn" aria-expanded="false" aria-controls="footer-acc-pulse">
+                        <span>PULSE</span>
+                        <i class="fa-solid fa-chevron-down footer__v2__acc-icon"></i>
+                    </button>
+                    <p class="footer__v2__col__title">PULSE</p>
+                    <div class="footer__v2__acc-content" id="footer-acc-pulse">
+                        <ul class="footer__v2__col__list">
+                            <li><a href="{{ route('home') }}">Home</a></li>
+                            <li><a href="{{ route('features') }}">Features</a></li>
+                            <li><a href="{{ route('pricing') }}">Pricing</a></li>
+                            <li><a href="{{ route('industries') }}">Industries</a></li>
+                            <li><a href="{{ route('faq') }}">FAQ</a></li>
+                            <li><a href="{{ route('contact') }}">Contact</a></li>
+                            <li><a href="{{ route('action-plan') }}">Action Plan</a></li>
+                        </ul>
+                    </div>
                 </div>
-            </div>
-            <div
-                class="col-xl-3 col-md-4 col-6 d-flex justify-content-start justify-content-sm-center  justify-content-xl-start">
-                <div class="footer__single">
-                    <h5>@lang('Industries')</h5>
-                    <ul>
-                        <li><a href="{{ route('industries') }}"><i class="fa-solid fa-angle-right"></i> @lang('Restaurants')</a></li>
-                        <li><a href="{{ route('industries') }}"><i class="fa-solid fa-angle-right"></i> @lang('Real Estate')</a></li>
-                        <li><a href="{{ route('industries') }}"><i class="fa-solid fa-angle-right"></i> @lang('Hotels')</a></li>
-                        <li><a href="{{ route('industries') }}"><i class="fa-solid fa-angle-right"></i> @lang('Contractors')</a></li>
-                        <li><a href="{{ route('industries') }}"><i class="fa-solid fa-angle-right"></i> @lang('Content Creators')</a></li>
-                        <li><a href="{{ route('industries') }}"><i class="fa-solid fa-angle-right"></i> @lang('Small Business')</a></li>
-                    </ul>
+
+                {{-- ── VOXA House Services ── --}}
+                <div class="footer__v2__col" id="footer-col-services">
+                    <button class="footer__v2__acc-btn" aria-expanded="false" aria-controls="footer-acc-services">
+                        <span>Services</span>
+                        <i class="fa-solid fa-chevron-down footer__v2__acc-icon"></i>
+                    </button>
+                    <p class="footer__v2__col__title">Services</p>
+                    <div class="footer__v2__acc-content" id="footer-acc-services">
+                        <ul class="footer__v2__col__list">
+                            <li><a href="{{ route('action-plan') }}">Social Media Action Plan</a></li>
+                            <li><a href="{{ route('features') }}">Content Strategy</a></li>
+                            <li><a href="{{ route('features') }}">Platform Management</a></li>
+                            <li><a href="{{ route('features') }}">Community Growth</a></li>
+                            <li><a href="{{ route('features') }}">Analytics &amp; Reporting</a></li>
+                            <li><a href="{{ route('features') }}">Multi-Platform Publishing</a></li>
+                        </ul>
+                    </div>
                 </div>
-            </div>
-            <div class="col-xl-3 col-md-6 col-sm-7">
-                <div class="footer__single">
-                    <h5>@lang('Newsletter')</h5>
-                    <p>{{ __($newsletter->data_values->subheading) }}</p>
-                    <form action="{{ route('subscribers') }}" method="POST">
-                        @csrf
-                        <div class="footer__newsletter">
-                            <input type="email" name="email" class="form-control" placeholder="@lang('Email address')">
-                            <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
-                        </div>
-                    </form>
+
+                {{-- ── Industries ── --}}
+                <div class="footer__v2__col" id="footer-col-industries">
+                    <button class="footer__v2__acc-btn" aria-expanded="false" aria-controls="footer-acc-industries">
+                        <span>Industries</span>
+                        <i class="fa-solid fa-chevron-down footer__v2__acc-icon"></i>
+                    </button>
+                    <p class="footer__v2__col__title">Industries</p>
+                    <div class="footer__v2__acc-content" id="footer-acc-industries">
+                        <ul class="footer__v2__col__list">
+                            <li><a href="{{ route('industries') }}">Restaurants</a></li>
+                            <li><a href="{{ route('industries') }}">Real Estate</a></li>
+                            <li><a href="{{ route('industries') }}">Hotels &amp; Hospitality</a></li>
+                            <li><a href="{{ route('industries') }}">Contractors</a></li>
+                            <li><a href="{{ route('industries') }}">Content Creators</a></li>
+                            <li><a href="{{ route('industries') }}">Small Business</a></li>
+                        </ul>
+                    </div>
                 </div>
+
+                {{-- ── Company ── --}}
+                <div class="footer__v2__col" id="footer-col-company">
+                    <button class="footer__v2__acc-btn" aria-expanded="false" aria-controls="footer-acc-company">
+                        <span>Company</span>
+                        <i class="fa-solid fa-chevron-down footer__v2__acc-icon"></i>
+                    </button>
+                    <p class="footer__v2__col__title">Company</p>
+                    <div class="footer__v2__acc-content" id="footer-acc-company">
+                        <ul class="footer__v2__col__list">
+                            <li><a href="{{ route('contact') }}">About</a></li>
+                            <li><a href="{{ route('contact') }}">Careers</a></li>
+                            <li><a href="{{ route('contact') }}">Blog</a></li>
+                            <li><a href="{{ route('contact') }}">Press</a></li>
+                            <li><a href="{{ route('contact') }}">Partners</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                {{-- ── Legal ── --}}
+                <div class="footer__v2__col" id="footer-col-legal">
+                    <button class="footer__v2__acc-btn" aria-expanded="false" aria-controls="footer-acc-legal">
+                        <span>Legal</span>
+                        <i class="fa-solid fa-chevron-down footer__v2__acc-icon"></i>
+                    </button>
+                    <p class="footer__v2__col__title">Legal</p>
+                    <div class="footer__v2__acc-content" id="footer-acc-legal">
+                        <ul class="footer__v2__col__list">
+                            @forelse($footerPolicies as $policy)
+                                <li>
+                                    <a href="{{ route('policy.pages', [slug($policy->data_values->title ?? 'policy'), $policy->id]) }}">
+                                        {{ __($policy->data_values->title ?? 'Policy') }}
+                                    </a>
+                                </li>
+                            @empty
+                                <li><a href="#">Privacy Policy</a></li>
+                                <li><a href="#">Terms of Service</a></li>
+                            @endforelse
+                            <li><a href="{{ route('cookie.policy') }}">Cookie Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>{{-- /.footer__v2__main --}}
+
+            {{-- ── Bottom bar: copyright + newsletter ── --}}
+            <div class="footer__v2__bottom">
+                <div class="footer__v2__copyright">
+                    @php echo $contact->data_values->website_footer ?? '&copy; ' . date('Y') . ' Voxa House. All rights reserved.'; @endphp
+                </div>
+                <form action="{{ route('subscribers') }}" method="POST" class="footer__v2__newsletter">
+                    @csrf
+                    <input type="email"
+                           name="email"
+                           class="footer__v2__newsletter__input"
+                           placeholder="Your email address"
+                           required>
+                    <button type="submit" class="footer__v2__newsletter__btn">Subscribe</button>
+                </form>
             </div>
-        </div>
-    </div>
-    <div class="footer__copyright">
-        @php echo $contact->data_values->website_footer; @endphp
-    </div>
-</section>
-<!--==========================  Footer Section End  ==========================-->
+
+        </div>{{-- /.container --}}
+    </div>{{-- /.footer__v2 --}}
+</footer>
+<!--== / Footer V2 ==-->

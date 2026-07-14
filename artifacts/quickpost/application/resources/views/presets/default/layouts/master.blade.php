@@ -40,6 +40,7 @@
     <script src="{{ asset($activeTemplateTrue.'js/scrollreveal.min.js') }}"></script>
     <script src="{{ asset($activeTemplateTrue.'js/swiper-bundle.min.js') }}"></script>
     <script src="{{ asset($activeTemplateTrue.'js/main.js') }}"></script>
+    <script src="{{ asset($activeTemplateTrue.'js/footer.js') }}"></script>
     @stack('script')
 
     @include('includes.plugins')
