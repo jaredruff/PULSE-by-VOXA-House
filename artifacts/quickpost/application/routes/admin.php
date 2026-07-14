@@ -302,6 +302,8 @@ Route::middleware(['admin'])->group(function () {
         Route::get('/', 'index')->name('index');
         Route::get('/{id}', 'detail')->name('detail');
         Route::get('/{id}/download', 'download')->name('download');
+        Route::post('/{id}/lead-status', 'updateLeadStatus')->name('lead-status');
+        Route::post('/{id}/delete', 'destroy')->name('delete');
     });
 
     // Frontend

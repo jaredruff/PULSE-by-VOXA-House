@@ -6,6 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class ActionPlanSubmission extends Model
 {
+    const LEAD_STATUS_NEW       = 'new';
+    const LEAD_STATUS_CONTACTED = 'contacted';
+    const LEAD_STATUS_CLOSED    = 'closed';
+
     protected $fillable = [
         'email',
         'q1',
@@ -16,6 +20,7 @@ class ActionPlanSubmission extends Model
         'pdf_path',
         'email_sent',
         'status',
+        'lead_status',
     ];
 
     protected $casts = [
@@ -27,5 +32,14 @@ class ActionPlanSubmission extends Model
         return $this->status === 'pending'
             && !$this->pdf_path
             && $this->created_at->lt(now()->subHour());
+    }
+
+    public static function leadStatuses(): array
+    {
+        return [
+            self::LEAD_STATUS_NEW       => 'New',
+            self::LEAD_STATUS_CONTACTED => 'Contacted',
+            self::LEAD_STATUS_CLOSED    => 'Closed',
+        ];
     }
 }

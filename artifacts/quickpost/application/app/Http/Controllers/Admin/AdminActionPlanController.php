@@ -33,9 +33,14 @@ class AdminActionPlanController extends Controller
             }
         }
 
-        $submissions = $query->paginate(getPaginate())->withQueryString();
+        if ($request->filled('lead_status')) {
+            $query->where('lead_status', $request->lead_status);
+        }
 
-        return view('admin.action_plan.list', compact('pageTitle', 'submissions'));
+        $submissions  = $query->paginate(getPaginate())->withQueryString();
+        $leadStatuses = ActionPlanSubmission::leadStatuses();
+
+        return view('admin.action_plan.list', compact('pageTitle', 'submissions', 'leadStatuses'));
     }
 
     public function detail($id)
@@ -61,5 +66,33 @@ class AdminActionPlanController extends Controller
         return response()->download($submission->pdf_path, $filename, [
             'Content-Type' => 'application/pdf',
         ]);
+    }
+
+    public function updateLeadStatus(Request $request, $id)
+    {
+        $submission = ActionPlanSubmission::findOrFail($id);
+
+        $request->validate([
+            'lead_status' => 'required|in:new,contacted,closed',
+        ]);
+
+        $submission->update(['lead_status' => $request->lead_status]);
+
+        $notify[] = ['success', 'Lead status updated successfully.'];
+        return back()->withNotify($notify);
+    }
+
+    public function destroy($id)
+    {
+        $submission = ActionPlanSubmission::findOrFail($id);
+
+        if ($submission->pdf_path && file_exists($submission->pdf_path)) {
+            @unlink($submission->pdf_path);
+        }
+
+        $submission->delete();
+
+        $notify[] = ['success', 'Submission deleted successfully.'];
+        return back()->withNotify($notify);
     }
 }
