@@ -765,6 +765,54 @@ textarea.form-control:focus {
   font-size: 0.85rem;
 }
 
+/* ─── User profile: tablet & mobile responsive fixes ─────────────────── */
+
+/* Tablet (≤991px): vendor switches avatar to position:absolute; top:-100px.
+   Without top padding the text row starts right at avatar bottom — cramped.
+   60px of padding-top gives the avatar a proper overlap zone over the banner. */
+@media (max-width: 991px) {
+  .user-profile--wrap .user-info--wrap {
+    padding-top: 60px !important;
+  }
+
+  /* Thin the border slightly so the ring doesn't eat into the 100px avatar */
+  .user-profile--wrap .user-info--wrap .user--thumb {
+    border-width: 3px !important;
+  }
+}
+
+/* Mobile (≤575px): narrower viewport — reduce side padding so the avatar
+   ring doesn't sit awkwardly close to the wrapper edge, and realign avatar
+   left to match the tighter padding. */
+@media (max-width: 575px) {
+  .user-profile--wrap .user-info--wrap {
+    padding-top: 64px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  /* Shift avatar left to match reduced side padding (was 30px vs 24px base) */
+  .user-profile--wrap .user-info--wrap .user--thumb {
+    left: 16px !important;
+  }
+}
+
+/* Small phones (≤375px): trim the avatar a touch so it reads well at full
+   width and the name/meta row has horizontal breathing room. */
+@media (max-width: 375px) {
+  .user-profile--wrap .user-info--wrap .user--thumb {
+    width: 84px !important;
+    height: 84px !important;
+    left: 16px !important;
+  }
+
+  /* Compensate padding-top: avatar is now 84px tall, still top: -100px so
+     it peeks 16px above its containing col — reduce top padding slightly. */
+  .user-profile--wrap .user-info--wrap {
+    padding-top: 52px !important;
+  }
+}
+
 /* ─── Image upload preview areas ──────────────────────────────────────── */
 .image-upload .thumb .profilePicPreview {
   border: 2px dashed var(--border-color-dark) !important;
