@@ -1,0 +1,545 @@
+Use this prompt in Replit with the two reference images attached:
+
+---
+
+## Replit Prompt: PULSE Sitewide Luxury Visual Update and Footer Redesign
+
+Update the entire **PULSE website**, including all public pages, customer dashboards, and admin dashboards, so the visual system feels more refined, luxurious, cohesive, and consistent with the attached brand palette.
+
+### Reference Images
+
+Use the attached images as follows:
+
+**Image 1**
+Use this as the structural reference for the footer. The footer should feel expansive, organized, professional, and information-rich, with multiple navigation columns and a clearly separated lower section.
+
+**Image 2**
+Use this as the visual reference for the sitewide color palette and luxury aesthetic.
+
+The official palette is:
+
+* `#2E2B26` — deep warm charcoal
+* `#57463A` — rich brown
+* `#656772` — muted blue gray
+* `#33363F` — dark slate
+* `#1D1E23` — near black
+
+These colors should become the primary visual system throughout the project.
+
+---
+
+# 1. Sitewide Color System
+
+Replace the current bright, generic, or inconsistent colors with the new luxury palette.
+
+Use the colors intentionally:
+
+* `#1D1E23` for the darkest backgrounds, navigation, footer, modal backgrounds, and premium sections
+* `#33363F` for cards, elevated panels, dashboards, tables, and secondary dark surfaces
+* `#656772` for muted interface elements, borders, secondary backgrounds, labels, and inactive states
+* `#57463A` for warm accents, premium highlights, selected states, and subtle emphasis
+* `#2E2B26` for supporting dark sections, form backgrounds, and transitional surfaces
+
+The site should feel dark, sophisticated, editorial, and high fashion.
+
+Avoid making every section the same shade. Use the five colors to create depth and hierarchy.
+
+Do not introduce bright colors unless required for status indicators, alerts, success messages, or accessibility.
+
+---
+
+# 2. Accent Treatment
+
+Use a restrained champagne gold or muted bronze accent only where needed.
+
+Suggested accent range:
+
+* `#B89A68`
+* `#C3A978`
+* `#D1B887`
+
+Use the accent sparingly for:
+
+* Primary buttons
+* Active navigation items
+* Hover states
+* Section labels
+* Small borders
+* Selected dashboard controls
+* Premium badges
+* Dividers
+* Important icons
+
+Do not use excessive metallic gradients or bright yellow gold.
+
+The result should feel understated and premium, not flashy.
+
+---
+
+# 3. Remove Existing Footer Pattern
+
+Remove the current background pattern, dots, decorative texture, or graphic treatment behind the footer.
+
+The footer should use a clean solid background, preferably:
+
+```css
+background: #1D1E23;
+```
+
+A very subtle top border may be used:
+
+```css
+border-top: 1px solid rgba(255, 255, 255, 0.08);
+```
+
+Do not use repeating patterns, gradients, or visual noise behind the footer content.
+
+---
+
+# 4. Extend and Redesign the Footer
+
+Expand the footer so it has the scale and organization of the first reference image.
+
+The footer should be full width and include:
+
+### Brand Column
+
+Include:
+
+* PULSE by VOXA House logo
+* Brief brand statement
+* Social media icons
+* Contact or support link
+* Optional newsletter signup
+
+Suggested brand statement:
+
+> Consistent social media management, scheduling, strategy, and digital support for growing brands and businesses.
+
+### PULSE Links
+
+Include:
+
+* Home
+* Features
+* Pricing
+* Social Media Action Plan
+* Supported Platforms
+* How It Works
+* Frequently Asked Questions
+* Customer Login
+
+### VOXA House Services
+
+Bring over key service links from the VOXA House ecosystem, including:
+
+* Social Media Management
+* Content Creation
+* Video Production
+* Web Development
+* Brand Development
+* Digital Marketing
+* Creator Services
+* Business Services
+
+These should point to the appropriate pages on `voxahouse.com`.
+
+Use external-link behavior where appropriate.
+
+### Industries
+
+Include:
+
+* Content Creators
+* Real Estate
+* Restaurants
+* Hotels and Hospitality
+* Contractors
+* Small Businesses
+* Professional Services
+* Retail and E-commerce
+
+### Company
+
+Include:
+
+* About VOXA House
+* Contact
+* Careers
+* Partnerships
+* Resources
+* Blog
+* Support
+
+### Legal
+
+Include:
+
+* Privacy Policy
+* Terms of Service
+* Accessibility
+* Cookie Policy
+* Acceptable Use Policy
+
+---
+
+# 5. Footer Bottom Bar
+
+Add a clearly separated lower footer section similar to the first reference image.
+
+Include:
+
+* Copyright
+* VOXA House ownership or relationship statement
+* Privacy and terms links
+* Social icons
+* Optional platform statistics or service indicators
+
+Suggested copy:
+
+> © 2026 PULSE by VOXA House. All rights reserved.
+
+Optional supporting line:
+
+> A VOXA House digital service.
+
+Do not invent user counts, customer counts, or performance statistics.
+
+---
+
+# 6. Footer Layout
+
+### Desktop
+
+Use a wide grid layout with approximately five or six columns.
+
+Example:
+
+```css
+grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr;
+```
+
+Use generous spacing.
+
+The footer should feel substantial and premium, not compressed.
+
+Recommended spacing:
+
+* Top and bottom padding: 72px to 96px
+* Column gap: 40px to 64px
+* Link spacing: 12px to 16px
+* Maximum content width: 1400px
+
+### Tablet
+
+Reduce to three columns.
+
+### Mobile
+
+Stack the brand column first.
+
+Convert navigation groups into accessible accordion sections.
+
+Do not display six narrow columns on mobile.
+
+Each accordion header should have a minimum height of 48px.
+
+---
+
+# 7. Typography
+
+Maintain the current PULSE font system where appropriate, using Poppins Bold and Poppins Regular.
+
+Use:
+
+* Bold uppercase or strong sentence case for major headlines
+* Smaller uppercase labels with increased letter spacing
+* Clean, readable body text
+* Muted gray text for secondary information
+
+Suggested footer hierarchy:
+
+* Column headings: 14px to 16px, semibold
+* Links: 15px to 16px
+* Legal text: 12px to 14px
+* Brand statement: 15px to 17px
+
+Avoid extremely small text.
+
+---
+
+# 8. Buttons and Calls to Action
+
+Update buttons across the entire project to reflect the new design system.
+
+### Primary Button
+
+* Champagne or bronze background
+* Dark text
+* Minimal border radius
+* Strong contrast
+* Subtle hover movement
+
+### Secondary Button
+
+* Transparent or dark background
+* Muted border
+* White or light text
+
+### Hover Behavior
+
+Use subtle transitions only:
+
+* Slight background shift
+* One or two pixel upward movement
+* Soft border highlight
+* No aggressive glow effects
+
+---
+
+# 9. Customer Dashboard Update
+
+Apply the same palette and design language to the customer dashboard.
+
+Update:
+
+* Sidebar
+* Header
+* Dashboard cards
+* Tables
+* Forms
+* Buttons
+* Tabs
+* Charts
+* Notifications
+* Empty states
+* Profile menus
+* Billing screens
+* Content scheduling interfaces
+
+The dashboard should feel related to the public website, not like a separate template.
+
+Use:
+
+* `#1D1E23` for the sidebar or outer shell
+* `#33363F` for cards and panels
+* `#656772` for secondary controls and muted elements
+* `#57463A` for selected items and premium accents
+* Champagne gold for active states and primary actions
+
+Maintain strong readability and accessibility.
+
+---
+
+# 10. Admin Dashboard Update
+
+Apply the same design system to the admin area while preserving usability.
+
+Admin pages should remain practical and information-dense, but visually polished.
+
+Update:
+
+* Navigation
+* Data tables
+* Filters
+* Search bars
+* User records
+* Status badges
+* Analytics cards
+* Modal windows
+* Forms
+* Settings
+* Action menus
+* Pagination
+* Confirmation dialogs
+
+Do not reduce usability for the sake of aesthetics.
+
+Important admin actions should remain easy to identify.
+
+Destructive actions should continue using an accessible red tone rather than the brand accent.
+
+---
+
+# 11. Cards and Panels
+
+Replace bright white cards where possible with layered dark surfaces.
+
+Use subtle separation through:
+
+* Slight background variation
+* Thin borders
+* Soft shadows
+* Increased padding
+* Clear typography hierarchy
+
+Suggested card style:
+
+```css
+background: #33363F;
+border: 1px solid rgba(255, 255, 255, 0.08);
+box-shadow: 0 18px 50px rgba(0, 0, 0, 0.16);
+```
+
+Do not overuse rounded corners.
+
+Use a controlled radius between 8px and 14px.
+
+---
+
+# 12. Forms
+
+Update forms to match the palette.
+
+Inputs should use:
+
+* Dark background
+* Light text
+* Clear labels
+* Muted borders
+* Gold or warm brown focus state
+* Large mobile touch targets
+
+Suggested input style:
+
+```css
+background: #2E2B26;
+border: 1px solid rgba(255, 255, 255, 0.12);
+color: #FFFFFF;
+```
+
+On focus:
+
+```css
+border-color: #B89A68;
+box-shadow: 0 0 0 3px rgba(184, 154, 104, 0.14);
+```
+
+---
+
+# 13. Mobile Requirements
+
+The new footer and color system must work cleanly on mobile.
+
+Make sure:
+
+* There is no horizontal scrolling
+* Footer columns become accordions
+* Buttons are full width where appropriate
+* Touch targets are at least 48px high
+* Text remains readable
+* Dashboard tables become cards or horizontally scroll within a contained area
+* Sidebar becomes a mobile drawer
+* Modals fit within the viewport
+* Forms use properly sized inputs
+* The footer does not become excessively long or difficult to navigate
+* Social and legal links remain accessible
+
+Test at:
+
+* 375px
+* 390px
+* 430px
+* 768px
+* 1024px
+* 1440px
+
+---
+
+# 14. Accessibility
+
+Maintain strong contrast throughout the dark interface.
+
+Ensure:
+
+* Body text passes WCAG contrast requirements
+* Focus states remain visible
+* Keyboard navigation works
+* Accordion controls have proper ARIA attributes
+* Icons have accessible labels
+* Footer links are not too small
+* Color is not the only method used to communicate status
+
+---
+
+# 15. Reusable Theme Tokens
+
+Create centralized design tokens rather than hardcoding colors throughout individual components.
+
+Example:
+
+```css
+:root {
+  --pulse-black: #1D1E23;
+  --pulse-slate: #33363F;
+  --pulse-gray: #656772;
+  --pulse-brown: #57463A;
+  --pulse-charcoal: #2E2B26;
+
+  --pulse-gold: #B89A68;
+  --pulse-gold-light: #C3A978;
+
+  --pulse-text-primary: #F7F5F1;
+  --pulse-text-secondary: #C7C8CC;
+  --pulse-text-muted: #9698A1;
+
+  --pulse-border: rgba(255, 255, 255, 0.09);
+  --pulse-surface-hover: rgba(255, 255, 255, 0.05);
+}
+```
+
+Use these tokens across:
+
+* Public pages
+* Dashboard
+* Admin
+* Modals
+* Forms
+* Footer
+* Buttons
+* Navigation
+* Cards
+* Tables
+
+---
+
+# 16. Preserve Existing Functionality
+
+Do not remove or break:
+
+* Authentication
+* Customer dashboard functionality
+* Admin functionality
+* Forms
+* Pricing
+* Checkout
+* Scheduling tools
+* Existing links
+* Responsive behavior
+* Action Plan workflow
+* Analytics
+* User management
+* Email functionality
+
+This is a visual and structural update, not a complete functional rewrite.
+
+---
+
+# Final Result
+
+The entire PULSE platform should feel like one connected luxury digital product.
+
+The public site, footer, customer dashboard, and admin dashboard should all use the same palette, typography, spacing, interaction patterns, and visual hierarchy.
+
+The final design should feel:
+
+* Luxurious
+* High fashion
+* Modern
+* Minimal
+* Professional
+* Dark and refined
+* Easy to navigate
+* Consistent across desktop and mobile
+
+Use the second attached image as the definitive palette reference and the first attached image as the footer structure reference.
