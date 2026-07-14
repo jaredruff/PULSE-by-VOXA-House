@@ -7,12 +7,12 @@ use Illuminate\Support\Facades\DB;
  * Seeds the primary nav and footer quick links for the Industries update.
  *
  * What this does:
- *  - Ensures the five core menu items exist in menu_items
- *    (Home, Features, Industries, Pricing, Blog)
- *  - Resets the header_menu pivot to exactly those five in the correct order
+ *  - Ensures the six core header menu items exist in menu_items
+ *    (Home, Features, Industries, Pricing, FAQ, Blog)
+ *  - Resets the header_menu pivot to exactly those six in the correct order
  *  - Adds Contact to quick_links (footer) if not already there
  *
- * Idempotent: safe to run multiple times; uses upsert-style lookups.
+ * Idempotent: safe to run multiple times; uses upsert-style lookups by url+link_type.
  */
 return new class extends Migration
 {
@@ -26,6 +26,7 @@ return new class extends Migration
             ['title' => 'Features',   'url' => 'features',   'link_type' => 3],
             ['title' => 'Industries', 'url' => 'industries', 'link_type' => 3],
             ['title' => 'Pricing',    'url' => 'pricing',    'link_type' => 3],
+            ['title' => 'FAQ',        'url' => 'faq',        'link_type' => 3],
             ['title' => 'Blog',       'url' => 'blog',       'link_type' => 3],
         ];
 

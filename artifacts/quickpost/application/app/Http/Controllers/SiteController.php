@@ -53,6 +53,12 @@ class SiteController extends Controller
         return view('Template::industries', compact('pageTitle'));
     }
 
+    public function faq(){
+        $pageTitle = 'FAQ';
+        $sections = Page::where('slug', 'contact')->first();
+        return view('Template::contact', compact('pageTitle', 'sections'));
+    }
+
 
     public function features(){
         $pageTitle = 'Features';
