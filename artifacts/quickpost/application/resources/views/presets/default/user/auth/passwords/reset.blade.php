@@ -1,52 +1,71 @@
 @extends('Template::layouts.auth')
 @section('content')
-@includeIf('Template::components.auth_content')
-<div class="auth__main">
-    <div class="auth__wrapper">
-        <div class="auth__title">
-            <h3>@lang('Reset Password')</h3>
-            <p>@lang('Your account is verified successfully. Now you can change your password. Please enter a strong password and don\'t share it with anyone.')</p>
-        </div>
-        <form method="POST" action="{{ route('user.password.update') }}">
-            @csrf
-            <input type="hidden" name="email" value="{{ $email }}">
-            <input type="hidden" name="token" value="{{ $token }}">
 
-            <div class="auth__form">
-                <div class="row g-4">
-                    <div class="col-xl-12">
-                        <div class="auth__form__single">
-                            <label class="form-label">@lang('Password')</label>
-                            <div class="password__field">
-                                <input type="password" class="form-control" name="password" required>
-                                <div class="password-show-hide">
-                                    <i class="fa-solid fa-eye close-eye-icon"></i>
-                                    <i class="fa-solid fa-eye-slash open-eye-icon"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-12">
-                        <div class="auth__form__single">
-                            <label class="form-label">@lang('Confirm Password')</label>
-                            <div class="password__field">
-                                <input type="password" class="form-control" name="password_confirmation" required>
-                                <div class="password-show-hide">
-                                    <i class="fa-solid fa-eye close-eye-icon"></i>
-                                    <i class="fa-solid fa-eye-slash open-eye-icon"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-12">
-                        <div class="auth__form__single">
-                            <button type="submit" class="btn btn--base w-100">@lang('Save')</button>
+<div class="auth__split">
+
+    {{-- ── Left panel: fashion photo ─────────────────────────── --}}
+    <div class="auth__split__photo">
+        <img src="{{ asset('assets/presets/default/images/auth-fashion-desktop.png') }}"
+             class="auth__split__photo--desktop" alt="">
+        <img src="{{ asset('assets/presets/default/images/auth-fashion-mobile.png') }}"
+             class="auth__split__photo--mobile" alt="">
+        <div class="auth__split__scrim"></div>
+        <div class="auth__split__logo">
+            <a href="{{ route('home') }}">
+                <img src="{{ asset('assets/images/general/logo_white.png') }}" alt="@lang('Logo')">
+            </a>
+        </div>
+        <div class="auth__split__tagline">
+            <p>Creator<br><em>Network</em></p>
+        </div>
+    </div>
+
+    {{-- ── Right panel: form ───────────────────────────────────── --}}
+    <div class="auth__split__form">
+        <div class="auth__split__form__inner">
+
+            <div class="login__header">
+                <h2>@lang('Reset Password')</h2>
+                <p>@lang('Choose a strong password and don\'t share it with anyone.')</p>
+            </div>
+
+            <form method="POST" action="{{ route('user.password.update') }}">
+                @csrf
+                <input type="hidden" name="email" value="{{ $email }}">
+                <input type="hidden" name="token" value="{{ $token }}">
+
+                <div class="auth__field mb-3">
+                    <label>@lang('Password')</label>
+                    <div class="position-relative password__field">
+                        <input type="password" name="password"
+                               placeholder="@lang('Enter new password')" required>
+                        <div class="password-show-hide">
+                            <i class="fa-solid fa-eye-slash open-eye-icon"></i>
+                            <i class="fa-solid fa-eye close-eye-icon"></i>
                         </div>
                     </div>
                 </div>
-            </div>
-        </form>
+
+                <div class="auth__field mb-3">
+                    <label>@lang('Confirm Password')</label>
+                    <div class="position-relative password__field">
+                        <input type="password" name="password_confirmation"
+                               placeholder="@lang('Confirm new password')" required>
+                        <div class="password-show-hide">
+                            <i class="fa-solid fa-eye-slash open-eye-icon"></i>
+                            <i class="fa-solid fa-eye close-eye-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="auth__field">
+                    <button type="submit" class="btn--auth-submit">@lang('Save Password')</button>
+                </div>
+
+            </form>
+        </div>
     </div>
+
 </div>
 @endsection
 
