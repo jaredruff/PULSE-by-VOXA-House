@@ -220,17 +220,23 @@
   // ========================= Homepage Section Reveals Start ===================
   if ($('.home__trust').length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
-    // Action Plan Promo — slide in from sides
+    // Breakpoint helpers — evaluated once at page load, matched to CSS media queries
+    var _isMobile      = window.matchMedia('(max-width: 767px)').matches;  // before/after stacks at 767px
+    var _isPromoMobile = window.matchMedia('(max-width: 768px)').matches;  // action-plan-promo stacks at 768px (CSS uses max-width:768px)
+    var _isTablet      = window.matchMedia('(max-width: 1023px)').matches; // showcase stacks at 1023px
+
+    // Action Plan Promo — slide from sides on desktop, bottom on mobile (stacked layout)
+    // CSS stacks this section at max-width:768px, so use _isPromoMobile here (not _isMobile)
     sr.reveal('.home__action-plan-promo__text', {
-      origin: 'left',
-      distance: '48px',
+      origin: _isPromoMobile ? 'bottom' : 'left',
+      distance: _isPromoMobile ? '32px' : '48px',
       duration: 750,
       delay: 0,
       easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
     });
     sr.reveal('.home__action-plan-promo__cta', {
-      origin: 'right',
-      distance: '48px',
+      origin: _isPromoMobile ? 'bottom' : 'right',
+      distance: _isPromoMobile ? '32px' : '48px',
       duration: 750,
       delay: 120,
       easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
@@ -287,7 +293,8 @@
       easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
     });
 
-    // Before / After — slide columns in from opposite sides
+    // Before / After — slide columns in from opposite sides on desktop;
+    // on mobile the grid stacks to a single column so use bottom to avoid horizontal overflow
     sr.reveal('.home__beforeafter__head', {
       origin: 'bottom',
       distance: '32px',
@@ -296,15 +303,15 @@
       easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
     });
     sr.reveal('.home__beforeafter__col--before', {
-      origin: 'left',
-      distance: '56px',
+      origin: _isMobile ? 'bottom' : 'left',
+      distance: _isMobile ? '28px' : '56px',
       duration: 700,
       delay: 80,
       easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
     });
     sr.reveal('.home__beforeafter__col--after', {
-      origin: 'right',
-      distance: '56px',
+      origin: _isMobile ? 'bottom' : 'right',
+      distance: _isMobile ? '28px' : '56px',
       duration: 700,
       delay: 160,
       easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
@@ -334,17 +341,18 @@
       easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
     });
 
-    // Dashboard Showcase — prose from left, mock from right
+    // Dashboard Showcase — prose from left, mock from right on desktop;
+    // on tablet/mobile the grid stacks so use bottom to avoid horizontal overflow
     sr.reveal('.home__showcase__prose', {
-      origin: 'left',
-      distance: '56px',
+      origin: _isTablet ? 'bottom' : 'left',
+      distance: _isTablet ? '32px' : '56px',
       duration: 750,
       delay: 0,
       easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
     });
     sr.reveal('.home__showcase__mock', {
-      origin: 'right',
-      distance: '56px',
+      origin: _isTablet ? 'bottom' : 'right',
+      distance: _isTablet ? '32px' : '56px',
       duration: 750,
       delay: 140,
       easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',

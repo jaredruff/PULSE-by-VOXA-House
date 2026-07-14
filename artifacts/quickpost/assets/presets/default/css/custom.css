@@ -1,5 +1,8 @@
 /* Write your css codes here  */
 
+/* Prevent horizontal scrollbar during side-slide scroll-reveal animations */
+body { overflow-x: hidden; }
+
 /* ==========================================================
    Voxa House — High-Fashion Hero Redesign
    Overrides only the hero/header section; rest of the site
