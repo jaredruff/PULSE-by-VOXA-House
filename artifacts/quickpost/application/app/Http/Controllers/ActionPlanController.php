@@ -13,6 +13,8 @@ use Illuminate\Support\Str;
 
 class ActionPlanController extends Controller
 {
+    private const MAX_RETRIES = 2;
+
     public function landing()
     {
         $pageTitle = 'Social Media Action Plan';
@@ -30,24 +32,22 @@ class ActionPlanController extends Controller
             'q5'    => 'required|string|max:2000',
         ]);
 
-        $submission = ActionPlanSubmission::create($data);
+        $submission = ActionPlanSubmission::create(array_merge($data, ['status' => 'pending']));
 
         try {
-            Log::info('Action plan: starting AI generation');
-            $planJson = $this->generateActionPlan($data);
-            Log::info('Action plan: AI generation complete, parsing JSON');
-            $planData = json_decode($planJson, true);
-
-            if (!$planData || !is_array($planData)) {
-                throw new \RuntimeException('Invalid JSON from AI: ' . substr($planJson, 0, 200));
-            }
+            Log::info('Action plan: starting AI generation', ['submission_id' => $submission->id]);
+            $planData = $this->generateWithRetry($data, $submission->id);
 
             $businessName = Str::limit($data['q1'], 60);
 
-            Log::info('Action plan: starting PDF generation');
+            Log::info('Action plan: starting PDF generation', ['submission_id' => $submission->id]);
             $pdfPath = $this->generatePdf($planData, $businessName);
-            Log::info('Action plan: PDF generated');
-            $submission->update(['pdf_path' => $pdfPath]);
+            Log::info('Action plan: PDF generated', ['submission_id' => $submission->id]);
+
+            $submission->update([
+                'pdf_path' => $pdfPath,
+                'status'   => 'complete',
+            ]);
 
             $emailSent = false;
             try {
@@ -69,22 +69,27 @@ class ActionPlanController extends Controller
 
         } catch (\RuntimeException $e) {
             if (str_contains($e->getMessage(), 'API key') || str_contains($e->getMessage(), 'not configured')) {
-                Log::error('Action plan: AI not configured — ' . $e->getMessage());
+                Log::error('Action plan: AI not configured — ' . $e->getMessage(), ['submission_id' => $submission->id]);
+                $submission->update(['status' => 'failed']);
                 return response()->json([
                     'status'  => 'error',
                     'message' => 'Configuration error — please try again later.',
                 ], 500);
             }
-            Log::error('Action plan generation failed: ' . $e->getMessage());
+
+            Log::error('Action plan generation failed after retries: ' . $e->getMessage(), ['submission_id' => $submission->id]);
+            $submission->update(['status' => 'failed']);
             return response()->json([
                 'status'  => 'error',
-                'message' => 'Generation failed — please try again.',
+                'message' => 'We couldn\'t generate your action plan right now. Our team has been notified — please try again in a few minutes.',
             ], 500);
+
         } catch (\Throwable $e) {
-            Log::error('Action plan unexpected error: ' . $e->getMessage());
+            Log::error('Action plan unexpected error: ' . $e->getMessage(), ['submission_id' => $submission->id]);
+            $submission->update(['status' => 'failed']);
             return response()->json([
                 'status'  => 'error',
-                'message' => 'An unexpected error occurred — please try again.',
+                'message' => 'An unexpected error occurred — please try again in a few minutes.',
             ], 500);
         }
     }
@@ -108,6 +113,53 @@ class ActionPlanController extends Controller
     }
 
     /* ─── Private helpers ─────────────────────────────────────────────── */
+
+    /**
+     * Attempt AI generation up to MAX_RETRIES times.
+     * Retries on connection/timeout errors and malformed JSON.
+     * Throws on the last failure so the caller can mark the submission failed.
+     */
+    private function generateWithRetry(array $data, int $submissionId): array
+    {
+        $lastException = null;
+
+        for ($attempt = 1; $attempt <= self::MAX_RETRIES; $attempt++) {
+            try {
+                Log::info("Action plan: AI attempt {$attempt}", ['submission_id' => $submissionId]);
+                $planJson = $this->generateActionPlan($data);
+                $planData = json_decode($planJson, true);
+
+                if (!$planData || !is_array($planData)) {
+                    throw new \RuntimeException('Invalid JSON from AI: ' . substr($planJson, 0, 200));
+                }
+
+                return $planData;
+
+            } catch (\Illuminate\Http\Client\ConnectionException $e) {
+                $lastException = $e;
+                Log::warning("Action plan: AI timeout/connection error on attempt {$attempt}: " . $e->getMessage(), ['submission_id' => $submissionId]);
+
+            } catch (\RuntimeException $e) {
+                $lastException = $e;
+                // Only retry on malformed/empty JSON responses; propagate config errors immediately
+                if (str_contains($e->getMessage(), 'API key') || str_contains($e->getMessage(), 'not configured')) {
+                    throw $e;
+                }
+                Log::warning("Action plan: AI returned bad response on attempt {$attempt}: " . $e->getMessage(), ['submission_id' => $submissionId]);
+            }
+
+            // Brief pause before retry (skip after the last attempt)
+            if ($attempt < self::MAX_RETRIES) {
+                sleep(2);
+            }
+        }
+
+        throw new \RuntimeException(
+            'AI generation failed after ' . self::MAX_RETRIES . ' attempts. Last error: ' . ($lastException ? $lastException->getMessage() : 'unknown'),
+            0,
+            $lastException
+        );
+    }
 
     private function generateActionPlan(array $answers): string
     {

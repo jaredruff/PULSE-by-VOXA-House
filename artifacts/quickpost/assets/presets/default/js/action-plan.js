@@ -324,8 +324,16 @@
                 q5:    answers[4] || ''
             })
         })
-        .then(function (res) { return res.json(); })
+        .then(function (res) {
+            if (res.status === 429) {
+                stopProcessingAnimation();
+                showEmailScreenWithError('You\'ve submitted too many requests — please wait a few minutes before trying again.');
+                return null;
+            }
+            return res.json();
+        })
         .then(function (data) {
+            if (!data) return;
             stopProcessingAnimation();
             if (data.status === 'ok') {
                 progressBar.style.width = '100%';

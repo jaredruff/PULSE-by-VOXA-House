@@ -44,14 +44,17 @@
                                     <th>@lang('Email')</th>
                                     <th>@lang('Business / Description')</th>
                                     <th>@lang('Submitted')</th>
-                                    <th>@lang('PDF')</th>
+                                    <th>@lang('Status')</th>
                                     <th>@lang('Email Sent')</th>
                                     <th>@lang('Action')</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @forelse($submissions as $submission)
-                                    <tr>
+                                    @php
+                                        $orphaned = $submission->isOrphaned();
+                                    @endphp
+                                    <tr @if($orphaned) class="table-warning" @endif>
                                         <td>{{ $submission->email }}</td>
                                         <td class="text-truncate" style="max-width:260px;" title="{{ $submission->q1 }}">
                                             {{ \Illuminate\Support\Str::limit($submission->q1, 60) }}
@@ -62,10 +65,15 @@
                                             <small class="text--muted">{{ diffForHumans($submission->created_at) }}</small>
                                         </td>
                                         <td>
-                                            @if($submission->pdf_path && file_exists($submission->pdf_path))
-                                                <span class="badge badge--success">@lang('Ready')</span>
+                                            @if($submission->status === 'complete' && $submission->pdf_path && file_exists($submission->pdf_path))
+                                                <span class="badge badge--success">@lang('Complete')</span>
+                                            @elseif($submission->status === 'failed')
+                                                <span class="badge badge--danger">@lang('Failed')</span>
+                                            @elseif($orphaned)
+                                                <span class="badge badge--danger">@lang('Orphaned')</span>
+                                                <br><small class="text--muted">@lang('No PDF after 1 hour')</small>
                                             @else
-                                                <span class="badge badge--danger">@lang('Missing')</span>
+                                                <span class="badge badge--warning">@lang('Pending')</span>
                                             @endif
                                         </td>
                                         <td>

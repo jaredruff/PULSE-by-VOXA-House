@@ -15,9 +15,17 @@ class ActionPlanSubmission extends Model
         'q5',
         'pdf_path',
         'email_sent',
+        'status',
     ];
 
     protected $casts = [
         'email_sent' => 'boolean',
     ];
+
+    public function isOrphaned(): bool
+    {
+        return $this->status === 'pending'
+            && !$this->pdf_path
+            && $this->created_at->lt(now()->subHour());
+    }
 }

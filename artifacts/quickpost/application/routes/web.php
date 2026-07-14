@@ -28,7 +28,7 @@ Route::controller('SitemapController')->group(function () {
 
 Route::controller('ActionPlanController')->prefix('action-plan')->group(function () {
     Route::get('/', 'landing')->name('action-plan');
-    Route::post('/submit', 'submit')->name('action-plan.submit');
+    Route::post('/submit', 'submit')->middleware('throttle:3,60')->name('action-plan.submit');
     Route::get('/download/{id}', 'download')->name('action-plan.download');
 });
 
