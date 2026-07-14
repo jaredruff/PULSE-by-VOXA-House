@@ -1062,3 +1062,332 @@
     font-size: 0.7rem !important;
     padding: 3px 7px !important;
 }
+
+/* ==========================================================
+   Voxa House — Editorial Auth Layout (Login / Register)
+   Full-viewport split: fashion photo left (60%) / dark form right (40%)
+   Appended last so these rules beat the earlier Paces scale-down block.
+   ========================================================== */
+
+/* ── Layout shell ────────────────────────────────────────── */
+.auth__area {
+    display: flex !important;
+    flex-direction: row !important;
+    min-height: 100vh !important;
+    background-color: #0a0a0a !important;
+    font-size: inherit !important;
+}
+
+/* ── Photo panel (left 60%) ──────────────────────────────── */
+.auth__editorial__photo {
+    flex: 0 0 60%;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+.auth__editorial__photo--desktop,
+.auth__editorial__photo--mobile {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.auth__editorial__photo--mobile {
+    display: none;
+}
+
+.auth__editorial__photo__scrim {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            180deg,
+            hsl(0 0% 0% / 0.52) 0%,
+            hsl(0 0% 0% / 0.05) 40%,
+            hsl(0 0% 0% / 0.65) 100%
+        ),
+        linear-gradient(
+            90deg,
+            hsl(0 0% 0% / 0.28) 0%,
+            transparent 60%
+        );
+    z-index: 1;
+}
+
+.auth__editorial__photo__logo {
+    position: absolute;
+    top: 44px;
+    left: 52px;
+    z-index: 2;
+}
+
+.auth__editorial__photo__logo img {
+    height: 34px;
+    width: auto;
+    display: block;
+}
+
+.auth__editorial__photo__tagline {
+    position: absolute;
+    bottom: 60px;
+    left: 52px;
+    right: 52px;
+    z-index: 2;
+}
+
+.auth__editorial__photo__tagline p {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    font-size: 3rem;
+    line-height: 1.1;
+    color: hsl(0 0% 96%) !important;
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+.auth__editorial__photo__tagline p em {
+    font-style: normal;
+    color: hsl(var(--base)) !important;
+}
+
+/* ── Form panel (right 40%) ──────────────────────────────── */
+.auth__main {
+    flex: 0 0 40% !important;
+    background-color: #111111 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 100vh !important;
+    overflow-y: auto !important;
+    padding: 56px 52px !important;
+    width: auto !important;
+}
+
+.auth__wrapper {
+    width: 100% !important;
+    max-width: 380px !important;
+    padding: 0 !important;
+}
+
+.signup__wrapper {
+    max-width: 400px !important;
+}
+
+/* ── Auth title ──────────────────────────────────────────── */
+.auth__title {
+    margin-bottom: 40px !important;
+}
+
+.auth__title h3 {
+    font-size: 1.75rem !important;
+    font-weight: 700 !important;
+    color: hsl(0 0% 95%) !important;
+    margin-bottom: 0 !important;
+    line-height: 1.2 !important;
+}
+
+/* ── Form labels ─────────────────────────────────────────── */
+.auth__area .form-label {
+    color: hsl(0 0% 52%) !important;
+    font-size: 0.6875rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    margin-bottom: 8px !important;
+}
+
+/* ── Underline-only inputs ───────────────────────────────── */
+.auth__area .form-control {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid hsl(0 0% 28%) !important;
+    border-radius: 0 !important;
+    color: hsl(0 0% 92%) !important;
+    font-size: 0.9375rem !important;
+    padding: 10px 0 !important;
+    min-height: auto !important;
+    box-shadow: none !important;
+    transition: border-bottom-color 0.2s ease !important;
+    caret-color: hsl(var(--base));
+}
+
+.auth__area .form-control::placeholder {
+    color: hsl(0 0% 35%) !important;
+}
+
+.auth__area .form-control:focus {
+    border-bottom-color: hsl(var(--base)) !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    outline: none !important;
+}
+
+/* Autofill — dark theme */
+.auth__area input:-webkit-autofill,
+.auth__area input:-webkit-autofill:hover,
+.auth__area input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #111111 inset !important;
+    -webkit-text-fill-color: hsl(0 0% 92%) !important;
+    caret-color: hsl(var(--base)) !important;
+    transition: background-color 5000s ease-in-out 0s !important;
+}
+
+/* ── Password eye toggle ─────────────────────────────────── */
+.auth__area .password__field {
+    position: relative;
+}
+
+.auth__area .password-show-hide {
+    color: hsl(0 0% 42%) !important;
+    right: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    font-size: 14px !important;
+}
+
+.auth__area .password-show-hide:hover {
+    color: hsl(var(--base)) !important;
+}
+
+/* ── Widgets row (remember + forgot password) ────────────── */
+.auth__area .auth__widgets {
+    margin-top: 4px !important;
+    margin-bottom: 0 !important;
+}
+
+.auth__area .auth__widgets .form-check-label,
+.auth__area .auth__widgets a {
+    font-size: 0.8125rem !important;
+    color: hsl(0 0% 52%) !important;
+}
+
+.auth__area .auth__widgets a:hover {
+    color: hsl(var(--base)) !important;
+}
+
+/* Checkbox */
+.auth__area .form-check-input {
+    border-color: hsl(0 0% 38%) !important;
+    background-color: transparent !important;
+    width: 14px !important;
+    height: 14px !important;
+    margin-top: 0 !important;
+}
+
+.auth__area .form-check-input:checked {
+    background-color: hsl(var(--base)) !important;
+    border-color: hsl(var(--base)) !important;
+}
+
+/* ── Submit button ───────────────────────────────────────── */
+.auth__area .btn--base {
+    background-color: hsl(var(--base)) !important;
+    color: #0a0a0a !important;
+    border: none !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    font-size: 0.8125rem !important;
+    padding: 14px 24px !important;
+    border-radius: 0 !important;
+    min-height: auto !important;
+    transition: opacity 0.2s ease !important;
+    width: 100%;
+}
+
+.auth__area .btn--base:hover,
+.auth__area .btn--base:focus {
+    opacity: 0.88 !important;
+    color: #0a0a0a !important;
+    background-color: hsl(var(--base)) !important;
+}
+
+/* ── "Already have an account?" row ─────────────────────── */
+.auth__area .auth__already {
+    margin-top: 16px !important;
+}
+
+.auth__area .auth__already p,
+.auth__area .auth__already p a {
+    color: hsl(0 0% 50%) !important;
+    font-size: 0.875rem !important;
+}
+
+.auth__area .auth__already p a:hover {
+    color: hsl(var(--base)) !important;
+}
+
+/* ── Social login / OR divider ───────────────────────────── */
+.auth__area .auth__or p {
+    color: hsl(0 0% 38%) !important;
+    font-size: 0.8125rem !important;
+}
+
+/* Row gap inside auth form */
+.auth__area .auth__form .row.g-4 {
+    --bs-gutter-y: 1.25rem !important;
+}
+
+/* ── Mobile: photo strip on top, form below ──────────────── */
+@media screen and (max-width: 768px) {
+    .auth__area {
+        flex-direction: column !important;
+    }
+
+    .auth__editorial__photo {
+        flex: 0 0 auto;
+        min-height: 44vh;
+        height: 44vh;
+    }
+
+    .auth__editorial__photo--desktop {
+        display: none;
+    }
+
+    .auth__editorial__photo--mobile {
+        display: block;
+    }
+
+    .auth__editorial__photo__logo {
+        top: 24px;
+        left: 24px;
+    }
+
+    .auth__editorial__photo__logo img {
+        height: 26px;
+    }
+
+    .auth__editorial__photo__tagline {
+        bottom: 28px;
+        left: 24px;
+        right: 24px;
+    }
+
+    .auth__editorial__photo__tagline p {
+        font-size: 1.875rem;
+    }
+
+    .auth__main {
+        flex: 1 1 auto !important;
+        min-height: auto !important;
+        padding: 40px 28px !important;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .auth__main {
+        padding: 32px 20px !important;
+    }
+
+    .auth__title h3 {
+        font-size: 1.4rem !important;
+    }
+
+    .auth__editorial__photo__tagline p {
+        font-size: 1.5rem;
+    }
+}

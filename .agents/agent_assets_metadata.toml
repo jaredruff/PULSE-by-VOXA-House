@@ -12,3 +12,15 @@ id = "kqTPEAAzjJJICmV8N3VPX"
 uri = "file://attached_assets/social_icons/snapchat_gold.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "azIotoHMhqSJORa3q0KrO"
+uri = "file://artifacts/quickpost/assets/presets/default/images/auth-fashion-desktop.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "kDmerCWtb6E_JsBlCIs41"
+uri = "file://artifacts/quickpost/assets/presets/default/images/auth-fashion-mobile.png"
+type = "image"
+title = "generated_image"
