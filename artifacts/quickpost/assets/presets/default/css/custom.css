@@ -5371,12 +5371,68 @@ body.dashboard__page,
   color: var(--dash-text-muted) !important;
 }
 
-/* ── Search box in dashboard breadcrumb / topbar ─────────────────────────── */
+/* ── Search box — Paces style (icon left, pill shape) ────────────────────── */
+
+/* Move submit button from right → left so icon sits inside the input */
+.search__box button {
+  position: absolute !important;
+  left: 12px !important;
+  right: auto !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: #9aa3b0 !important;
+  font-size: 0.8rem !important;
+  z-index: 2 !important;
+  cursor: pointer !important;
+}
+
+/* Input: pill shape, left padding clears the icon */
+.search__box .form-control,
+.search__box input {
+  border-radius: 20px !important;
+  padding-left: 36px !important;
+  padding-right: 14px !important;
+  height: 36px !important;
+  background-color: #eef2f9 !important;
+  border: 1px solid transparent !important;
+  color: #3d4558 !important;
+  font-size: 0.8125rem !important;
+  transition: background-color 0.18s, border-color 0.18s, box-shadow 0.18s !important;
+}
+
+.search__box .form-control::placeholder,
+.search__box input::placeholder {
+  color: #9aa3b0 !important;
+}
+
+.search__box .form-control:focus,
+.search__box input:focus {
+  background-color: #ffffff !important;
+  border-color: var(--dash-primary, #438eff) !important;
+  box-shadow: 0 0 0 3px rgba(67, 142, 255, 0.12) !important;
+}
+
+/* Dark mode */
 [data-bs-theme="dark"] .search__box .form-control,
 [data-bs-theme="dark"] .search__box input {
-  background-color: var(--dash-card-bg) !important;
-  border-color: var(--dash-border) !important;
+  background-color: var(--dash-tertiary-bg) !important;
+  border-color: transparent !important;
   color: var(--dash-text) !important;
+}
+
+[data-bs-theme="dark"] .search__box .form-control::placeholder,
+[data-bs-theme="dark"] .search__box input::placeholder {
+  color: var(--dash-text-muted) !important;
+}
+
+[data-bs-theme="dark"] .search__box .form-control:focus,
+[data-bs-theme="dark"] .search__box input:focus {
+  background-color: var(--dash-card-bg) !important;
+  border-color: var(--dash-primary) !important;
+  box-shadow: 0 0 0 3px rgba(67, 142, 255, 0.18) !important;
 }
 
 [data-bs-theme="dark"] .search__box button {

@@ -1951,13 +1951,63 @@ select.form-control.bg--transparent {
   transition: background-color 0.25s, border-color 0.25s;
 }
 
-.navbar-wrapper .navbar-search-field {
-  background: var(--adm-body-bg) !important;
-  border-color: var(--adm-border) !important;
+/* ─── Topnav search bar — Paces style ──────────────────────────────────── */
+.navbar-search {
+  width: 260px !important;
+}
+
+.navbar-search .navbar-search-field {
+  border-radius: 20px !important;
+  padding-left: 36px !important;
+  padding-right: 14px !important;
+  height: 36px !important;
+  background-color: #eef2f9 !important;
+  border: 1px solid transparent !important;
+  color: #3d4558 !important;
+  font-size: 0.8125rem !important;
+  transition: background-color 0.18s, border-color 0.18s, box-shadow 0.18s !important;
+}
+
+.navbar-search .navbar-search-field::placeholder {
+  color: #9aa3b0 !important;
+}
+
+.navbar-search .navbar-search-field:focus {
+  background-color: #ffffff !important;
+  border-color: hsl(var(--primary)) !important;
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.12) !important;
+}
+
+/* Icon sits inside the pill on the left */
+.navbar-search > i {
+  position: absolute !important;
+  left: 12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  color: #9aa3b0 !important;
+  font-size: 0.75rem !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+/* Dark mode search bar */
+[data-bs-theme="dark"] .navbar-search .navbar-search-field {
+  background-color: var(--adm-tertiary-bg) !important;
+  border-color: transparent !important;
   color: var(--adm-text) !important;
 }
 
-.navbar-wrapper .navbar-search-field::placeholder {
+[data-bs-theme="dark"] .navbar-search .navbar-search-field::placeholder {
+  color: var(--adm-text-muted) !important;
+}
+
+[data-bs-theme="dark"] .navbar-search .navbar-search-field:focus {
+  background-color: var(--adm-card-bg) !important;
+  border-color: var(--adm-primary) !important;
+  box-shadow: 0 0 0 3px rgba(67, 142, 255, 0.18) !important;
+}
+
+[data-bs-theme="dark"] .navbar-search > i {
   color: var(--adm-text-muted) !important;
 }
 
