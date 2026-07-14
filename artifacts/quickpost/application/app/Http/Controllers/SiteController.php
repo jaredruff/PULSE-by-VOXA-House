@@ -55,8 +55,7 @@ class SiteController extends Controller
 
     public function faq(){
         $pageTitle = 'FAQ';
-        $sections = Page::where('slug', 'contact')->first();
-        return view('Template::contact', compact('pageTitle', 'sections'));
+        return view('Template::faq', compact('pageTitle'));
     }
 
 
