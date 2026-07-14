@@ -1141,6 +1141,99 @@ small, .small {
   margin-top: 2px !important;
 }
 
+/* ─── Collapsed sidebar (icon-only, 80px) ────────────────────────────── */
+/* Toggle button (.sidebar-desktop-toggle) lives in the topnav (always    */
+/* visible regardless of sidebar state). JS adds/removes .active on       */
+/* .sidebar and all wrapper elements; state persists via localStorage.    */
+
+/* Desktop sidebar collapse toggle — lives in the topnav, always accessible */
+.sidebar-desktop-toggle {
+  display: none; /* hidden on mobile (mobile uses .res-sidebar-open-btn instead) */
+  background: transparent;
+  border: none;
+  padding: 0 4px;
+  cursor: pointer;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+@media (min-width: 992px) {
+  .sidebar-desktop-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Sidebar itself shrinks to 80px */
+.sidebar.active {
+  width: 80px !important;
+}
+
+.sidebar.active .sidebar__menu {
+  width: 80px !important;
+}
+
+/* Logo area: hide wordmark, show centered favicon */
+.sidebar.active .sidebar__logo {
+  padding: 14px 8px !important;
+  justify-content: center !important;
+  gap: 0 !important;
+}
+
+.sidebar__favicon-logo {
+  display: none;
+}
+
+.sidebar.active .sidebar__main-logo {
+  display: none !important;
+}
+
+.sidebar.active .sidebar__favicon-logo {
+  display: block !important;
+}
+
+.sidebar__favicon-logo img {
+  max-height: 32px;
+  width: auto;
+  display: block;
+}
+
+/* Menu items: center icon, hide text */
+.sidebar.active .sidebar__menu .sidebar-menu-item > a {
+  padding: 10px 0 !important;
+  justify-content: center !important;
+}
+
+.sidebar.active .sidebar__menu .menu-icon {
+  margin-right: 0 !important;
+  font-size: 1.0625rem !important;
+}
+
+.sidebar.active .sidebar__menu .menu-title {
+  display: none !important;
+}
+
+/* Hide dropdown caret (no submenu visible when collapsed) */
+.sidebar.active .sidebar__menu .sidebar-dropdown > a::before {
+  display: none !important;
+}
+
+/* Collapse all submenus */
+.sidebar.active .sidebar-submenu {
+  display: none !important;
+}
+
+/* Hide section header labels */
+.sidebar.active .sidebar__menu-header {
+  display: none !important;
+}
+
+/* Hide admin version row */
+.sidebar.active .admin__version {
+  display: none !important;
+}
+
 /* ─── Navbar (topbar) ────────────────────────────────────────────────── */
 /* Vendor: padding 15px 40px, margin-left 284px */
 .navbar-wrapper {

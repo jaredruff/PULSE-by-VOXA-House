@@ -4,6 +4,8 @@
         <div class="sidebar__logo">
             <a href="{{ route('admin.dashboard') }}" class="sidebar__main-logo"><img
                     src="{{ siteLogo() }}" alt="@lang('image')"></a>
+            <a href="{{ route('admin.dashboard') }}" class="sidebar__favicon-logo"><img
+                    src="{{ getImage(getFilePath('logoIcon') . '/favicon.png') }}" alt="@lang('image')"></a>
         </div>
 
         <div class="sidebar__menu-wrapper">
@@ -321,6 +323,30 @@
                 $scroll.animate({
                     scrollTop: itemPosition
                 }, 500);
+            });
+
+            // Sidebar collapse toggle
+            var SIDEBAR_KEY = 'qp_sidebar_collapsed';
+
+            function applySidebarState(collapsed) {
+                if (collapsed) {
+                    $('.sidebar').addClass('active');
+                    $('.navbar-wrapper, .breadcrumb-wrapper, .body-wrapper').addClass('active');
+                    $('#sidebar-collapse-btn').addClass('active');
+                } else {
+                    $('.sidebar').removeClass('active');
+                    $('.navbar-wrapper, .breadcrumb-wrapper, .body-wrapper').removeClass('active');
+                    $('#sidebar-collapse-btn').removeClass('active');
+                }
+            }
+
+            // Restore persisted state
+            applySidebarState(localStorage.getItem(SIDEBAR_KEY) === '1');
+
+            $('#sidebar-collapse-btn').on('click', function() {
+                var isNowCollapsed = !$('.sidebar').hasClass('active');
+                applySidebarState(isNowCollapsed);
+                localStorage.setItem(SIDEBAR_KEY, isNowCollapsed ? '1' : '0');
             });
         })(jQuery);
     </script>

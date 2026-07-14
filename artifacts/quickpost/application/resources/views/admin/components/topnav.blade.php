@@ -1,6 +1,7 @@
 <nav class="navbar-wrapper">
     <div class="navbar__left">
         <button type="button" class="res-sidebar-open-btn me-3"><i class="fa-solid fa-bars"></i></button>
+        <button type="button" id="sidebar-collapse-btn" class="sidebar-desktop-toggle me-2" title="@lang('Toggle sidebar')"><i class="fa-solid fa-bars-staggered"></i></button>
 
         <div class="header-favicon--wrap">
             <img src="{{ getImage(getFilePath('logoIcon') . '/favicon.png') }}" alt="...">
