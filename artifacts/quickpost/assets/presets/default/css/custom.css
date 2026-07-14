@@ -4255,3 +4255,21 @@
 .ap-thankyou__btn {
     display: inline-block;
 }
+
+/* Action Plan — thank-you back link */
+.ap-thankyou__back {
+    display: block;
+    margin-top: 20px;
+    font-size: 13px;
+    color: hsl(var(--cream) / 0.45);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.ap-thankyou__back:hover {
+    color: hsl(var(--cream));
+}
+/* Action Plan — download button spacing */
+.ap-thankyou__btn {
+    display: inline-block;
+    margin-top: 8px;
+}

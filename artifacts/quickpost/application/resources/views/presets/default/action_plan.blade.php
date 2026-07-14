@@ -199,10 +199,13 @@
         <!-- Thank you screen -->
         <div id="ap-thankyou-screen" hidden>
             <div class="ap-thankyou__check"><i class="fa-solid fa-circle-check"></i></div>
-            <h2 class="ap-thankyou__title">Your Action Plan Is On Its Way</h2>
-            <p class="ap-thankyou__sub">We've sent your personalised Social Media Action Plan to <strong id="ap-thankyou-email"></strong>. Check your inbox in the next few minutes.</p>
-            <a href="{{ route('home') }}" class="btn--industries-primary btn--industries-lg ap-thankyou__btn">
-                Back to PULSE &rarr;
+            <h2 class="ap-thankyou__title">Your Action Plan Is Ready</h2>
+            <p class="ap-thankyou__sub">Your personalised Social Media Action Plan has been generated for <strong id="ap-thankyou-email"></strong> and is on its way to your inbox.</p>
+            <a id="ap-download-btn" href="#" class="btn--industries-primary btn--industries-lg ap-thankyou__btn" hidden>
+                Download Your PDF &darr;
+            </a>
+            <a href="{{ route('home') }}" class="ap-thankyou__back">
+                &larr; Back to PULSE
             </a>
         </div>
 

@@ -45,19 +45,19 @@
     var speechEnabled = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
 
     /* ── DOM refs ───────────────────────────────────────────────────────── */
-    var overlay      = document.getElementById('ap-overlay');
-    var progressBar  = document.getElementById('ap-progress-bar');
-    var stepLabel    = document.getElementById('ap-step-label');
-    var questionText = document.getElementById('ap-question-text');
-    var hintText     = document.getElementById('ap-hint-text');
-    var micBtn       = document.getElementById('ap-mic-btn');
-    var micLabel     = document.getElementById('ap-mic-label');
-    var micWrap      = document.getElementById('ap-mic-wrap');
-    var textarea     = document.getElementById('ap-textarea');
-    var platformsWrap= document.getElementById('ap-platforms');
-    var btnBack      = document.getElementById('ap-btn-back');
-    var btnNext      = document.getElementById('ap-btn-next');
-    var closeBtn     = document.getElementById('ap-close');
+    var overlay         = document.getElementById('ap-overlay');
+    var progressBar     = document.getElementById('ap-progress-bar');
+    var stepLabel       = document.getElementById('ap-step-label');
+    var questionText    = document.getElementById('ap-question-text');
+    var hintText        = document.getElementById('ap-hint-text');
+    var micBtn          = document.getElementById('ap-mic-btn');
+    var micLabel        = document.getElementById('ap-mic-label');
+    var micWrap         = document.getElementById('ap-mic-wrap');
+    var textarea        = document.getElementById('ap-textarea');
+    var platformsWrap   = document.getElementById('ap-platforms');
+    var btnBack         = document.getElementById('ap-btn-back');
+    var btnNext         = document.getElementById('ap-btn-next');
+    var closeBtn        = document.getElementById('ap-close');
 
     var questionScreen   = document.getElementById('ap-question-screen');
     var processingScreen = document.getElementById('ap-processing-screen');
@@ -65,14 +65,14 @@
     var thankyouScreen   = document.getElementById('ap-thankyou-screen');
     var errorMsg         = document.getElementById('ap-error-msg');
 
-    var emailInput  = document.getElementById('ap-email-input');
-    var emailSubmit = document.getElementById('ap-email-submit');
-    var processingMsg = document.getElementById('ap-processing-msg');
+    var emailInput      = document.getElementById('ap-email-input');
+    var emailSubmit     = document.getElementById('ap-email-submit');
+    var processingMsg   = document.getElementById('ap-processing-msg');
 
     /* ── Open / close ───────────────────────────────────────────────────── */
     function openOverlay() {
         currentStep = 0;
-        answers = [];
+        answers     = [];
         overlay.removeAttribute('hidden');
         document.body.style.overflow = 'hidden';
         showStep(0);
@@ -88,17 +88,14 @@
     function showStep(idx) {
         var q = questions[idx];
 
-        /* progress */
         progressBar.style.width = ((idx / questions.length) * 100) + '%';
         stepLabel.textContent   = 'Question ' + (idx + 1) + ' of ' + questions.length;
 
-        /* content */
         questionText.textContent = q.question;
         hintText.textContent     = q.hint;
         textarea.placeholder     = q.placeholder;
         textarea.value           = answers[idx] || '';
 
-        /* platforms */
         if (q.showPlatforms) {
             platformsWrap.removeAttribute('hidden');
             renderPlatforms(answers[idx] || '');
@@ -106,14 +103,12 @@
             platformsWrap.setAttribute('hidden', '');
         }
 
-        /* mic availability */
         if (speechEnabled) {
             micWrap.removeAttribute('hidden');
         } else {
             micWrap.setAttribute('hidden', '');
         }
 
-        /* back button */
         btnBack.style.visibility = idx === 0 ? 'hidden' : 'visible';
 
         stopListening();
@@ -124,7 +119,7 @@
         platformsWrap.innerHTML = '';
         PLATFORMS.forEach(function (p) {
             var checked = savedAnswer.indexOf(p) !== -1;
-            var label = document.createElement('label');
+            var label   = document.createElement('label');
             label.className = 'ap-platform-item' + (checked ? ' checked' : '');
             label.innerHTML =
                 '<input type="checkbox" value="' + p + '"' + (checked ? ' checked' : '') + '>' +
@@ -172,7 +167,7 @@
     /* ── Voice recognition ──────────────────────────────────────────────── */
     function startListening() {
         if (!speechEnabled || isListening) return;
-        var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        var SR    = window.SpeechRecognition || window.webkitSpeechRecognition;
         recognition = new SR();
         recognition.continuous    = false;
         recognition.interimResults = true;
@@ -183,7 +178,6 @@
             micBtn.classList.add('listening');
             micLabel.textContent = 'Listening…';
         };
-
         recognition.onresult = function (e) {
             var transcript = '';
             for (var i = e.resultIndex; i < e.results.length; i++) {
@@ -191,13 +185,11 @@
             }
             textarea.value = transcript;
         };
-
         recognition.onend = function () {
             isListening = false;
             micBtn.classList.remove('listening');
             micLabel.textContent = 'Tap to speak';
         };
-
         recognition.onerror = function () {
             isListening = false;
             micBtn.classList.remove('listening');
@@ -212,7 +204,7 @@
             recognition.stop();
         }
         isListening = false;
-        if (micBtn) micBtn.classList.remove('listening');
+        if (micBtn)   micBtn.classList.remove('listening');
         if (micLabel) micLabel.textContent = 'Tap to speak';
     }
 
@@ -232,7 +224,10 @@
             currentStep++;
             showStep(currentStep);
         } else {
-            startProcessing();
+            /* All 5 questions answered — jump straight to email capture */
+            progressBar.style.width = '95%';
+            showScreen('email');
+            if (emailInput) emailInput.focus();
         }
     });
 
@@ -246,58 +241,52 @@
     });
 
     closeBtn.addEventListener('click', closeOverlay);
-
     overlay.addEventListener('click', function (e) {
         if (e.target === overlay) closeOverlay();
     });
-
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && !overlay.hasAttribute('hidden')) closeOverlay();
     });
 
     if (micBtn) {
         micBtn.addEventListener('click', function () {
-            if (isListening) {
-                stopListening();
-            } else {
-                startListening();
-            }
+            if (isListening) { stopListening(); } else { startListening(); }
         });
     }
 
-    /* ── Processing screen ──────────────────────────────────────────────── */
+    /* ── Email submit + real AI call ─────────────────────────────────────── */
     var processingMessages = [
         'Analysing your business…',
         'Researching your industry…',
         'Identifying growth opportunities…',
-        'Building your content roadmap…',
+        'Mapping your target audience…',
+        'Building your content pillars…',
+        'Designing your posting schedule…',
+        'Crafting your brand voice guide…',
+        'Creating your 90-day roadmap…',
+        'Compiling your action plan…',
+        'Generating your PDF report…',
         'Almost finished…'
     ];
+    var processingInterval = null;
 
-    function startProcessing() {
-        showScreen('processing');
-        progressBar.style.width = '90%';
+    function startProcessingAnimation() {
         var msgIdx = 0;
         processingMsg.textContent = processingMessages[0];
-        var interval = setInterval(function () {
+        processingInterval = setInterval(function () {
             msgIdx = (msgIdx + 1) % processingMessages.length;
             processingMsg.textContent = processingMessages[msgIdx];
-        }, 1200);
-        setTimeout(function () {
-            clearInterval(interval);
-            showEmailScreen();
-        }, 5000);
+        }, 2500);
     }
 
-    /* ── Email screen ───────────────────────────────────────────────────── */
-    function showEmailScreen() {
-        showScreen('email');
-        progressBar.style.width = '95%';
-        if (emailInput) emailInput.focus();
+    function stopProcessingAnimation() {
+        if (processingInterval) {
+            clearInterval(processingInterval);
+            processingInterval = null;
+        }
     }
 
     emailSubmit.addEventListener('click', submitForm);
-
     emailInput.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') submitForm();
     });
@@ -310,8 +299,11 @@
             return;
         }
 
-        emailSubmit.disabled = true;
-        emailSubmit.textContent = 'Sending…';
+        /* Show processing screen immediately while the real API call runs */
+        showScreen('processing');
+        startProcessingAnimation();
+        progressBar.style.width = '97%';
+
         if (errorMsg) errorMsg.setAttribute('hidden', '');
 
         var csrfToken = document.querySelector('meta[name="csrf-token"]');
@@ -334,30 +326,37 @@
         })
         .then(function (res) { return res.json(); })
         .then(function (data) {
+            stopProcessingAnimation();
             if (data.status === 'ok') {
                 progressBar.style.width = '100%';
                 document.getElementById('ap-thankyou-email').textContent = data.email;
+
+                var dlBtn = document.getElementById('ap-download-btn');
+                if (dlBtn && data.download) {
+                    dlBtn.href = data.download;
+                    dlBtn.removeAttribute('hidden');
+                }
+
                 showScreen('thankyou');
             } else {
-                showError('Something went wrong. Please try again.');
+                showEmailScreenWithError(data.message || 'Something went wrong — please try again.');
             }
         })
         .catch(function () {
-            showError('Connection error. Please try again.');
-        })
-        .finally(function () {
-            emailSubmit.disabled = false;
-            emailSubmit.textContent = 'Receive My Action Plan →';
+            stopProcessingAnimation();
+            showEmailScreenWithError('Connection error — please try again.');
         });
     }
 
-    function showError(msg) {
+    function showEmailScreenWithError(msg) {
+        showScreen('email');
+        progressBar.style.width = '95%';
+        emailSubmit.disabled    = false;
+        emailSubmit.textContent = 'Receive My Action Plan →';
         if (errorMsg) {
             errorMsg.textContent = msg;
             errorMsg.removeAttribute('hidden');
         }
-        emailSubmit.disabled = false;
-        emailSubmit.textContent = 'Receive My Action Plan →';
     }
 
     /* ── Bind trigger buttons ───────────────────────────────────────────── */
