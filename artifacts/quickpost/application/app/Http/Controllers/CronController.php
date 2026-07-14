@@ -115,48 +115,62 @@ class CronController extends Controller
 
         foreach ($postSchedules as $postSchedule) {
             if ($postSchedule->status == Status::POST_SCHEDULE) {
+                $anySuccess = false;
+
                 foreach ($postSchedule->socialAccounts as $account) {
                     $platform = $account->platform;
 
-                    $response = match ($platform->id) {
-                        1 => (new \App\Services\Platform\Facebook())->publishPost($postSchedule, $account),
-                        2 => (new \App\Services\Platform\Instagram())->publishPost($postSchedule, $account),
-                        3 => (new \App\Services\Platform\Linkedin())->publishPost($postSchedule, $account),
-                        4 => (new \App\Services\Platform\Twitter())->publishPost($postSchedule, $account),
-                        5 => (new \App\Services\Platform\Tiktok())->publishPost($postSchedule, $account),
-                        6 => (new \App\Services\Platform\Youtube())->publishPost($postSchedule, $account),
-                        default => ['status' => 'error', 'message' => 'Unsupported platform']
-                    };
+                    try {
+                        $response = match ($platform->id) {
+                            1 => (new \App\Services\Platform\Facebook())->publishPost($postSchedule, $account),
+                            2 => (new \App\Services\Platform\Instagram())->publishPost($postSchedule, $account),
+                            3 => (new \App\Services\Platform\Linkedin())->publishPost($postSchedule, $account),
+                            4 => (new \App\Services\Platform\Twitter())->publishPost($postSchedule, $account),
+                            5 => (new \App\Services\Platform\Tiktok())->publishPost($postSchedule, $account),
+                            6 => (new \App\Services\Platform\Youtube())->publishPost($postSchedule, $account),
+                            default => ['status' => 'error', 'message' => 'Unsupported platform']
+                        };
+                    } catch (\Throwable $e) {
+                        Log::error("Publish exception for post {$postSchedule->id} on platform {$platform->name}: {$e->getMessage()}");
+                        $response = ['status' => 'error', 'message' => 'Publish error: ' . $e->getMessage()];
+                    }
+
+                    $succeeded = $response['status'] === 'success';
 
                     $postSchedule->socialAccounts()->updateExistingPivot($account->id,
                         [
-                            'status' => $response['status'] === 'success' ? 1 : 0,
+                            'status'  => $succeeded ? 1 : 0,
                             'message' => $response['message'] ?? null,
                         ]
                     );
 
                     $user = $postSchedule->user;
-                    if ($response['status'] == 'error') {
-                        userNotification($postSchedule->user_id, $response['message'], urlPath('user.posts.index'));
+                    if (!$succeeded) {
+                        userNotification($postSchedule->user_id, "Post \"{$postSchedule->title}\" failed to publish on {$platform->name}: " . ($response['message'] ?? 'Unknown error'), urlPath('user.posts.index'));
                     }
 
-                    if ($response['status'] == 'success') {
+                    if ($succeeded) {
+                        $anySuccess = true;
                         userNotification($postSchedule->user_id, "Scheduled post has been published successfully.", urlPath('user.posts.index'));
 
                         notify($user, 'SCHEDULE_POST', [
-                            'post_title'        => $postSchedule->title,
-                            'platform'        => $account->platform->name,
-                            'profile_name'       => $account->profile_name,
-                            'publish_time'   => now(),
+                            'post_title'   => $postSchedule->title,
+                            'platform'     => $account->platform->name,
+                            'profile_name' => $account->profile_name,
+                            'publish_time' => now(),
                         ]);
                     }
                 }
 
                 $postSchedule->publish_date = now();
-                $postSchedule->status = Status::POST_PUBLISHED;
+                $postSchedule->status      = $anySuccess ? Status::POST_PUBLISHED : Status::POST_FAILED;
                 $postSchedule->is_schedule = Status::DISABLE;
                 $postSchedule->schedule_time = null;
                 $postSchedule->save();
+
+                if (!$anySuccess) {
+                    Log::warning("Post {$postSchedule->id} (\"{$postSchedule->title}\") marked Failed — all platform publish attempts returned errors.");
+                }
             }
         }
 

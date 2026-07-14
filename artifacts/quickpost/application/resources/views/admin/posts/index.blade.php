@@ -71,7 +71,18 @@
                                     </td>
 
 
-                                    <td>@php echo $post->statusBadge; @endphp</td>
+                                    <td>
+                                        @php echo $post->statusBadge; @endphp
+                                        @if($post->status == \App\Constants\Status::POST_FAILED)
+                                            @php
+                                                $firstFailed = $post->socialAccounts->first(fn($a) => $a->pivot->status == 0 && $a->pivot->message);
+                                                $failureHint = $firstFailed ? $firstFailed->platform->name . ': ' . $firstFailed->pivot->message : null;
+                                            @endphp
+                                            @if($failureHint)
+                                                <small class="d-block text-danger mt-1" style="max-width:200px;word-break:break-word;">{{ Str::limit($failureHint, 90) }}</small>
+                                            @endif
+                                        @endif
+                                    </td>
                                 </tr>
                                 @empty
 

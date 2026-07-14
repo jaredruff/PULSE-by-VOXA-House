@@ -70,7 +70,10 @@
                                         @if($account->pivot->status == 1)
                                             <span class="badge badge--success">@lang('Published')</span>
                                         @else
-                                            <span class="badge badge--warning">@lang('Unpublished')</span>
+                                            <span class="badge badge--danger">@lang('Failed')</span>
+                                            @if($account->pivot->message)
+                                                <small class="d-block text-danger mt-1" style="max-width:220px;word-break:break-word;">{{ $account->pivot->message }}</small>
+                                            @endif
                                         @endif
                                     </td>
 

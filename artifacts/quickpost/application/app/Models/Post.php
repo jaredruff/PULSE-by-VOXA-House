@@ -20,7 +20,7 @@ class Post extends Model
 
     public function socialAccounts()
     {
-        return $this->belongsToMany(SocialAccount::class, 'post_social_account', 'post_id', 'social_account_id')->withPivot('status')->withTimestamps();
+        return $this->belongsToMany(SocialAccount::class, 'post_social_account', 'post_id', 'social_account_id')->withPivot('status', 'message')->withTimestamps();
     }
 
 
@@ -55,8 +55,9 @@ class Post extends Model
             $html = '<span class="badge badge--warning">'.trans("Draft").'</span>';
         }elseif($this->status == Status::POST_PUBLISHED){
             $html = '<span class="badge badge--success">'.trans("Published").'</span>';
-        }
-        else{
+        }elseif($this->status == Status::POST_FAILED){
+            $html = '<span class="badge badge--danger">'.trans("Failed").'</span>';
+        }else{
             $html = '<span class="badge badge--warning">'.trans("Scheduled").'</span>';
         }
 

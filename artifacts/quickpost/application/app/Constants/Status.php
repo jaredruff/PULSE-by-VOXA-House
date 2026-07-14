@@ -57,6 +57,7 @@ class Status{
     const POST_DRAFT = 0;
     const POST_PUBLISHED = 1;
     const POST_SCHEDULE = 2;
+    const POST_FAILED = 3;
 
     const FACEBOOK = 1;
     const INSTAGRAM = 2;
