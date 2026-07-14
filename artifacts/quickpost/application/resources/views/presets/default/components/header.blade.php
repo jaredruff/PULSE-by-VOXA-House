@@ -3,6 +3,24 @@
     $pages = $hmenu ? $hmenu->items()->get() : [];
 
     $selectedLang = App\Models\Language::where('code', session('lang'))->first();
+
+    /**
+     * Resolve the href and active-state class for a menu item.
+     * Items with url='/' link to route('home'); all others use route('pages', [url]).
+     * Items with link_type=2 use the url directly (external / absolute).
+     */
+    function menuItemHref($data): string {
+        if ($data->link_type == 2) return $data->url ?? '';
+        if ($data->url === '/')   return route('home');
+        return route('pages', [$data->url]);
+    }
+    function menuItemActive($data): ?string {
+        if ($data->link_type == 2) return null;
+        if ($data->url === '/') return Route::currentRouteName() === 'home' ? 'active' : null;
+        $href = route('pages', [$data->url]);
+        // Also mark active for named routes that share the same URL (e.g. industries, faq)
+        return $href == url()->current() ? 'active' : null;
+    }
 @endphp
 <!--==========================  Offcanvas Section Start  ==========================-->
 <div class="offcanvas__area">
@@ -22,16 +40,14 @@
         <div class="offcanvas__menu">
             <ul>
                 @if($pages)
-                    @foreach($pages as $k => $data)
-                        @if($data->link_type == 2)
-                            <li>
+                    @foreach($pages as $data)
+                        <li>
+                            @if($data->link_type == 2)
                                 <a href="{{ $data->url ?? '' }}" target="_blank">{{__($data->title)}}</a>
-                            </li>
-                        @else
-                            <li>
-                                <a href="{{route('pages',[$data->url])}}" class="{{ route('pages',[$data->url]) == url()->current() ? 'active' : null }}">{{__($data->title)}}</a>
-                            </li>
-                        @endif
+                            @else
+                                <a href="{{ menuItemHref($data) }}" class="{{ menuItemActive($data) }}">{{__($data->title)}}</a>
+                            @endif
+                        </li>
                     @endforeach
                 @endif
             </ul>
@@ -56,15 +72,13 @@
                     <div class="header__menu header__menu--left">
                         <ul>
                             @foreach($pagesLeft as $data)
-                                @if($data->link_type == 2)
-                                    <li>
+                                <li>
+                                    @if($data->link_type == 2)
                                         <a href="{{ $data->url ?? '' }}" target="_blank">{{__($data->title)}}</a>
-                                    </li>
-                                @else
-                                    <li>
-                                        <a href="{{route('pages',[$data->url])}}" class="{{ route('pages',[$data->url]) == url()->current() ? 'active' : null }}">{{__($data->title)}}</a>
-                                    </li>
-                                @endif
+                                    @else
+                                        <a href="{{ menuItemHref($data) }}" class="{{ menuItemActive($data) }}">{{__($data->title)}}</a>
+                                    @endif
+                                </li>
                             @endforeach
                         </ul>
                     </div>
@@ -77,15 +91,13 @@
                     <div class="header__menu header__menu--right">
                         <ul>
                             @foreach($pagesRight as $data)
-                                @if($data->link_type == 2)
-                                    <li>
+                                <li>
+                                    @if($data->link_type == 2)
                                         <a href="{{ $data->url ?? '' }}" target="_blank">{{__($data->title)}}</a>
-                                    </li>
-                                @else
-                                    <li>
-                                        <a href="{{route('pages',[$data->url])}}" class="{{ route('pages',[$data->url]) == url()->current() ? 'active' : null }}">{{__($data->title)}}</a>
-                                    </li>
-                                @endif
+                                    @else
+                                        <a href="{{ menuItemHref($data) }}" class="{{ menuItemActive($data) }}">{{__($data->title)}}</a>
+                                    @endif
+                                </li>
                             @endforeach
                         </ul>
                     </div>
