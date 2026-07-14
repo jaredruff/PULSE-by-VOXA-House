@@ -169,15 +169,18 @@ function osBrowser()
 
 function getTemplates()
 {
-    $param['purchasecode'] = env("PURCHASECODE");
-    $param['website'] = $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'] . ' - ' . env("APP_URL");
-    $url = 'https://license.wstacks.com/updates/templates/' . sysInfo()['name'];
-    $response = CurlRequest::curlPostContent($url, $param);
-    if ($response) {
-        return $response;
-    } else {
-        return null;
+    try {
+        $param['purchasecode'] = env("PURCHASECODE");
+        $param['website'] = $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'] . ' - ' . env("APP_URL");
+        $url = 'https://license.wstacks.com/updates/templates/' . sysInfo()['name'];
+        $response = CurlRequest::curlPostContent($url, $param);
+        if ($response) {
+            return $response;
+        }
+    } catch (\Exception $e) {
+        // External license server is unreachable in this environment; skip extra templates gracefully.
     }
+    return null;
 }
 
 
