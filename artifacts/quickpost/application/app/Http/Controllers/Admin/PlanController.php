@@ -198,11 +198,12 @@ class PlanController extends Controller
             ? Carbon::parse($subscription->expired_at)
             : now();
 
+        $qty = (int) $request->quantity;
         $newExpiry = match($request->unit) {
-            'days'   => (clone $base)->addDays($request->quantity),
-            'weeks'  => (clone $base)->addWeeks($request->quantity),
-            'months' => (clone $base)->addMonths($request->quantity),
-            'years'  => (clone $base)->addYears($request->quantity),
+            'days'   => (clone $base)->addDays($qty),
+            'weeks'  => (clone $base)->addWeeks($qty),
+            'months' => (clone $base)->addMonths($qty),
+            'years'  => (clone $base)->addYears($qty),
         };
 
         $subscription->expired_at = $newExpiry;
