@@ -3,12 +3,11 @@
 <head>
     <script>
         (function(){
-            /* Only apply theme on authenticated user-dashboard routes (/user/*).
-               Public pages (homepage, plans, auth) are never affected. */
-            if(window.location.pathname.indexOf('/user')===0){
-                var t=localStorage.getItem('vx_theme');
-                document.documentElement.setAttribute('data-bs-theme',t==='dark'?'dark':'light');
-            }
+            /* Restore saved theme on every authenticated dashboard page.
+               This layout is only loaded for authenticated users; public pages
+               use frontend.blade.php and are never affected by this script. */
+            var t=localStorage.getItem('vx_theme');
+            document.documentElement.setAttribute('data-bs-theme',t==='dark'?'dark':'light');
         }());
     </script>
     <meta charset="utf-8">

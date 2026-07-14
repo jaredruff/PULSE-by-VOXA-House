@@ -4688,11 +4688,22 @@
 }
 
 /* ── Page shell ─────────────────────────────────────────────────────────── */
+/* light mode: --dash-body-bg is #f4f7fc (defined in :root above) */
 body.dashboard__page,
 .dashboard__page {
   background-color: var(--dash-body-bg) !important;
   color: var(--dash-text) !important;
   transition: background-color 0.25s, color 0.25s;
+}
+
+/* Dark mode: the master.blade.php shell uses <div class="dashboard"> /
+   <div class="dashboard__wrap"> — extend the bg to those selectors only when
+   dark is active so the content area behind cards is never left light-grey. */
+[data-bs-theme="dark"] body,
+[data-bs-theme="dark"] .dashboard,
+[data-bs-theme="dark"] .dashboard__wrap {
+  background-color: var(--dash-body-bg) !important;
+  color: var(--dash-text) !important;
 }
 
 /* ── Sidebar ────────────────────────────────────────────────────────────── */
@@ -5136,4 +5147,304 @@ body.dashboard__page,
 .dash-theme-toggle:hover {
   color: var(--dash-primary);
   background: rgba(var(--dash-primary-rgb), 0.08);
+}
+
+/* ==========================================================================
+   Dark-mode overrides — vendor components not covered by the generic
+   .dashboard block above. Activated when <html data-bs-theme="dark">.
+   ========================================================================== */
+
+/* ── Bootstrap utility class: .text-dark must not render black on dark bg ── */
+[data-bs-theme="dark"] .text-dark,
+[data-bs-theme="dark"] a.text-dark {
+  color: var(--dash-heading) !important;
+}
+
+/* ── .add__account — social platform connect cards (white bg in vendor) ──── */
+[data-bs-theme="dark"] .add__account {
+  background-color: var(--dash-card-bg) !important;
+  border: 1px solid var(--dash-border) !important;
+}
+
+[data-bs-theme="dark"] .add__account__topbar h4 {
+  color: var(--dash-heading) !important;
+}
+
+[data-bs-theme="dark"] .add__account__btn {
+  border-top-color: rgba(255,255,255,0.08) !important;
+}
+
+[data-bs-theme="dark"] .add__account__form__btn {
+  border-color: rgba(255,255,255,0.12) !important;
+}
+
+/* ── .connect--more banner (post composer "you have X profiles") ─────────── */
+[data-bs-theme="dark"] .connect--more {
+  background-color: rgba(16,185,129,0.10) !important;
+  border-color: rgba(16,185,129,0.30) !important;
+}
+
+[data-bs-theme="dark"] .connect--more p,
+[data-bs-theme="dark"] .connect--more strong {
+  color: var(--dash-text) !important;
+}
+
+/* ── Post composer: template radio (platform picker avatars) ─────────────── */
+[data-bs-theme="dark"] .template__radio .form-check .form-check-label {
+  border-color: rgba(255,255,255,0.12) !important;
+  background-color: var(--dash-card-bg) !important;
+}
+
+[data-bs-theme="dark"] .template__radio .form-check:has(.form-check-input:checked) .form-check-label {
+  border-color: var(--dash-primary) !important;
+}
+
+/* ── Post composer: sidebar / preview panel ──────────────────────────────── */
+[data-bs-theme="dark"] .post-info {
+  background-color: rgba(255,255,255,0.04) !important;
+}
+
+[data-bs-theme="dark"] .post-info__top {
+  border-bottom-color: rgba(255,255,255,0.08) !important;
+}
+
+[data-bs-theme="dark"] .post-info__content span {
+  color: rgba(255,255,255,0.45) !important;
+}
+
+[data-bs-theme="dark"] .reaction-btn {
+  color: rgba(255,255,255,0.55) !important;
+}
+
+[data-bs-theme="dark"] .post-restriction-wrapper {
+  background-color: rgba(220,38,38,0.07) !important;
+  border-color: rgba(220,38,38,0.18) !important;
+}
+
+[data-bs-theme="dark"] .post-restriction-wrapper h5,
+[data-bs-theme="dark"] .post-restriction-wrapper p {
+  color: var(--dash-text) !important;
+}
+
+/* ── Profile page ────────────────────────────────────────────────────────── */
+[data-bs-theme="dark"] .profile__contact p {
+  color: rgba(255,255,255,0.45) !important;
+}
+
+[data-bs-theme="dark"] .profile__contact a,
+[data-bs-theme="dark"] .profile__contact span {
+  color: var(--dash-heading) !important;
+}
+
+[data-bs-theme="dark"] .profile__left ul li {
+  border-bottom-color: rgba(255,255,255,0.07) !important;
+}
+
+[data-bs-theme="dark"] .border-top {
+  border-top-color: rgba(255,255,255,0.08) !important;
+}
+
+/* ── Plan spec card (profile sidebar) ───────────────────────────────────── */
+[data-bs-theme="dark"] .plan--spec ul li {
+  color: var(--dash-text) !important;
+}
+
+[data-bs-theme="dark"] .plan--spec ul li:not(:last-child) {
+  border-bottom-color: rgba(255,255,255,0.07) !important;
+}
+
+/* ── Plan details card (post select-type page) ───────────────────────────── */
+[data-bs-theme="dark"] .plan--details ul li {
+  color: var(--dash-text) !important;
+  border-bottom-color: rgba(255,255,255,0.07) !important;
+}
+
+/* ── Table action dropdown button ────────────────────────────────────────── */
+[data-bs-theme="dark"] .table__action .dropdown-toggle {
+  background-color: rgba(255,255,255,0.05) !important;
+  border-color: rgba(255,255,255,0.08) !important;
+  color: var(--dash-text) !important;
+}
+
+[data-bs-theme="dark"] .table__action .dropdown-toggle:hover {
+  background-color: var(--dash-primary) !important;
+  color: #ffffff !important;
+}
+
+/* ── Table dropdown menu in dashboard ────────────────────────────────────── */
+[data-bs-theme="dark"] .table__action .dropdown-menu {
+  background-color: var(--dash-card-bg) !important;
+  border-color: var(--dash-border) !important;
+}
+
+[data-bs-theme="dark"] .table__action .dropdown-menu .dropdown-item {
+  color: var(--dash-text) !important;
+}
+
+[data-bs-theme="dark"] .table__action .dropdown-menu .dropdown-item:hover {
+  background-color: rgba(var(--dash-primary-rgb),0.10) !important;
+  color: var(--dash-primary) !important;
+}
+
+/* ── Table platform cell (.table__plt) ───────────────────────────────────── */
+[data-bs-theme="dark"] .table__plt h4 {
+  color: var(--dash-heading) !important;
+}
+
+[data-bs-theme="dark"] .table__plt p {
+  color: var(--dash-text-muted) !important;
+}
+
+/* ── Search box in dashboard breadcrumb / topbar ─────────────────────────── */
+[data-bs-theme="dark"] .search__box .form-control,
+[data-bs-theme="dark"] .search__box input {
+  background-color: var(--dash-card-bg) !important;
+  border-color: var(--dash-border) !important;
+  color: var(--dash-text) !important;
+}
+
+[data-bs-theme="dark"] .search__box button {
+  color: var(--dash-text-muted) !important;
+}
+
+/* ── Pagination in dark dashboard ────────────────────────────────────────── */
+[data-bs-theme="dark"] .dashboard .pagination .page-link {
+  background-color: var(--dash-card-bg) !important;
+  border-color: var(--dash-border) !important;
+  color: var(--dash-text) !important;
+}
+
+[data-bs-theme="dark"] .dashboard .pagination .page-item.active .page-link {
+  background-color: var(--dash-primary) !important;
+  border-color: var(--dash-primary) !important;
+  color: #ffffff !important;
+}
+
+/* ── Notification list in dark dashboard ─────────────────────────────────── */
+[data-bs-theme="dark"] .dashboard .table .badge--success { background: rgba(16,185,129,0.18) !important; color: #6ee7b7 !important; }
+[data-bs-theme="dark"] .dashboard .table .badge--danger  { background: rgba(220,38,38,0.18)  !important; color: #fca5a5 !important; }
+[data-bs-theme="dark"] .dashboard .table .badge--warning { background: rgba(245,158,11,0.18) !important; color: #fcd34d !important; }
+[data-bs-theme="dark"] .dashboard .table .badge--primary { background: rgba(67,142,255,0.18) !important; color: #93c5fd !important; }
+[data-bs-theme="dark"] .dashboard .table .badge--info    { background: rgba(6,182,212,0.18)  !important; color: #67e8f9 !important; }
+
+/* ── ApexCharts in dark dashboard ────────────────────────────────────────── */
+[data-bs-theme="dark"] .apexcharts-text,
+[data-bs-theme="dark"] .apexcharts-legend-text {
+  fill: var(--dash-text) !important;
+  color: var(--dash-text) !important;
+}
+
+[data-bs-theme="dark"] .apexcharts-canvas svg {
+  background: transparent !important;
+}
+
+[data-bs-theme="dark"] .apexcharts-gridline {
+  stroke: var(--dash-border) !important;
+}
+
+/* ── Select2 dropdowns in dark dashboard ─────────────────────────────────── */
+[data-bs-theme="dark"] .select2-container--default .select2-selection--single,
+[data-bs-theme="dark"] .select2-container--default .select2-selection--multiple {
+  background-color: var(--dash-card-bg) !important;
+  border-color: var(--dash-border) !important;
+  color: var(--dash-text) !important;
+}
+
+[data-bs-theme="dark"] .select2-container--default .select2-selection--single .select2-selection__rendered {
+  color: var(--dash-text) !important;
+}
+
+[data-bs-theme="dark"] .select2-dropdown {
+  background-color: var(--dash-card-bg) !important;
+  border-color: var(--dash-border) !important;
+}
+
+[data-bs-theme="dark"] .select2-container--default .select2-results__option {
+  color: var(--dash-text) !important;
+  background-color: var(--dash-card-bg) !important;
+}
+
+[data-bs-theme="dark"] .select2-container--default .select2-results__option--highlighted {
+  background-color: var(--dash-primary) !important;
+  color: #ffffff !important;
+}
+
+/* ── Datepicker / time-picker in dark dashboard ─────────────────────────── */
+[data-bs-theme="dark"] .flatpickr-calendar,
+[data-bs-theme="dark"] .daterangepicker {
+  background-color: var(--dash-card-bg) !important;
+  border-color: var(--dash-border) !important;
+  color: var(--dash-text) !important;
+}
+
+[data-bs-theme="dark"] .flatpickr-day,
+[data-bs-theme="dark"] .daterangepicker td {
+  color: var(--dash-text) !important;
+}
+
+[data-bs-theme="dark"] .flatpickr-day.selected,
+[data-bs-theme="dark"] .daterangepicker td.active {
+  background-color: var(--dash-primary) !important;
+  color: #ffffff !important;
+}
+
+/* ── Breadcrumb in dark dashboard ────────────────────────────────────────── */
+[data-bs-theme="dark"] .dashboard__breadcrumb {
+  border-bottom-color: var(--dash-border) !important;
+}
+
+[data-bs-theme="dark"] .breadcrumb-item,
+[data-bs-theme="dark"] .breadcrumb-item a,
+[data-bs-theme="dark"] .breadcrumb-item.active {
+  color: var(--dash-text-muted) !important;
+}
+
+[data-bs-theme="dark"] .breadcrumb-item a:hover {
+  color: var(--dash-primary) !important;
+}
+
+[data-bs-theme="dark"] .breadcrumb-item + .breadcrumb-item::before {
+  color: var(--dash-text-muted) !important;
+}
+
+/* ── Confirmation modal in dark dashboard ────────────────────────────────── */
+[data-bs-theme="dark"] .modal-content {
+  background-color: var(--dash-card-bg) !important;
+  border-color: var(--dash-border) !important;
+  color: var(--dash-text) !important;
+}
+
+[data-bs-theme="dark"] .modal-header {
+  background-color: var(--dash-body-bg) !important;
+  border-bottom-color: var(--dash-border) !important;
+}
+
+[data-bs-theme="dark"] .modal-title {
+  color: var(--dash-heading) !important;
+}
+
+[data-bs-theme="dark"] .modal-body {
+  background-color: var(--dash-card-bg) !important;
+  color: var(--dash-text) !important;
+}
+
+[data-bs-theme="dark"] .modal-footer {
+  background-color: var(--dash-body-bg) !important;
+  border-top-color: var(--dash-border) !important;
+}
+
+[data-bs-theme="dark"] .modal-header .btn-close {
+  filter: invert(1) opacity(0.55) !important;
+}
+
+/* ── Tickets (user support) in dark dashboard ────────────────────────────── */
+[data-bs-theme="dark"] .ticket__single {
+  background-color: rgba(var(--dash-primary-rgb), 0.06) !important;
+  border-color: rgba(var(--dash-primary-rgb), 0.15) !important;
+}
+
+/* ── Alert banners in dark dashboard (token expiry) ─────────────────────── */
+[data-bs-theme="dark"] .dashboard .alert p,
+[data-bs-theme="dark"] .dashboard .alert strong {
+  color: inherit !important;
 }
