@@ -2,7 +2,7 @@
     $credentials = gs('socialite_credentials');
 @endphp
 
-<div class="col-lg-12">
+<div class="auth__social__wrapper">
     <div class="auth__or">
         <span>@lang('or')</span>
     </div>

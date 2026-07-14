@@ -1,18 +1,31 @@
 @extends('admin.layouts.master')
 @section('content')
-<div class="login_area">
-    <div class="login">
-        <div class="login__header">
-            <h2>@lang('Verification')</h2>
-            <p>@lang('Please enter the verification code')</p>
+<div class="admin__auth__area">
+    <div class="admin__auth__photo">
+        <img src="{{ asset('assets/presets/default/images/auth-fashion-desktop.png') }}" class="admin__auth__photo--desktop" alt="">
+        <img src="{{ asset('assets/presets/default/images/auth-fashion-mobile.png') }}" class="admin__auth__photo--mobile" alt="">
+        <div class="admin__auth__photo__scrim"></div>
+        <div class="admin__auth__photo__logo">
+            <a href="{{ route('home') }}">
+                <img src="{{ asset('assets/images/general/logo_white.png') }}" alt="@lang('Logo')">
+            </a>
         </div>
-        <div class="login__body w-100">
-            <form class="form w-100 submit-form" action="{{ route('admin.password.verify.code') }}" method="POST">
-                @csrf
-                <div class="code-box-wrapper d-flex w-100">
-                    <div class="form-group mb-3 flex-fill">
-                        <span class="text-white mb-1 d-block">@lang('Verification Code')</span>
-                        <div class="verification-code-two">
+        <div class="admin__auth__photo__tagline">
+            <p>Creator<br><em>Network</em></p>
+        </div>
+    </div>
+    <div class="admin__auth__form">
+        <div class="admin__auth__form__inner">
+            <div class="login__header">
+                <h2>@lang('Verification')</h2>
+                <p>@lang('Enter the 6-digit code sent to your email')</p>
+            </div>
+            <div class="login__body w-100">
+                <form class="form w-100 submit-form" action="{{ route('admin.password.verify.code') }}" method="POST">
+                    @csrf
+                    <div class="field mb-4">
+                        <label>@lang('Verification Code')</label>
+                        <div class="verification-code-two mt-3">
                             <input type="text" name="code" id="verification-code" class="form-control overflow-hidden" required autocomplete="off" hidden>
                             <div class="boxes-two">
                                 <input type="text" class="code-input" maxlength="1" placeholder="-">
@@ -24,25 +37,23 @@
                             </div>
                         </div>
                     </div>
-                </div>
-
-                <div class="form-row my-2">
-                    <a href="{{ route('admin.password.reset') }}" class="forget-text">@lang('Try to send again')</a>
-                </div>
-                <div class="form-row button-login">
-                    <button type="submit" class="btn btn-login btn--primary sign-in">@lang('Verify')</button>
-                </div>
-            </form>
+                    <div class="field">
+                        <button type="submit" class="sign-in">@lang('Verify Code')</button>
+                    </div>
+                    <div class="login__footer d-flex justify-content-center mt-2">
+                        <a href="{{ route('admin.password.reset') }}">@lang('Resend code')</a>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </div>
 @endsection
 
-@push('style-lib')
-    <link rel="stylesheet" href="{{asset('assets/admin/css/auth.css')}}">
-    <link rel="stylesheet" href="{{asset('assets/common/css/verification_code.css')}}">
+@push('style')
+    <link rel="stylesheet" href="{{ asset('assets/admin/css/auth.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/common/css/verification_code.css') }}">
 @endpush
-
 
 @push('script')
 <script>
@@ -79,7 +90,5 @@
         });
 
     })(jQuery);
-
 </script>
 @endpush
-
