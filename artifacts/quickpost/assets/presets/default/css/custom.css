@@ -5098,3 +5098,89 @@ body.dashboard__page,
 .dashboard ::-webkit-scrollbar-thumb:hover {
     background: var(--pulse-gold) !important;
 }
+
+/* ── Dashboard modals ─────────────────────────────────────────────────── */
+/* Bootstrap's default modal surfaces are light; these rules guarantee
+   no white leaks inside the customer dashboard modal dialogs.             */
+.dashboard .modal-content {
+    background-color: var(--pulse-slate) !important;
+    border: 1px solid var(--pulse-border-neutral) !important;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.45) !important;
+    color: var(--pulse-text-secondary) !important;
+}
+
+.dashboard .modal-header {
+    background-color: var(--pulse-black) !important;
+    border-bottom: 1px solid var(--pulse-border-subtle) !important;
+    color: var(--pulse-text-primary) !important;
+}
+
+.dashboard .modal-title {
+    color: var(--pulse-text-primary) !important;
+    font-weight: 600 !important;
+}
+
+.dashboard .modal-header .btn-close {
+    filter: invert(1) opacity(0.55) !important;
+}
+
+.dashboard .modal-header .btn-close:hover {
+    filter: invert(1) opacity(0.85) !important;
+}
+
+/* Vendor sometimes uses a generic × button */
+.dashboard .modal-header button[data-bs-dismiss],
+.dashboard .modal-header [class*="close"] {
+    color: var(--pulse-text-muted) !important;
+    opacity: 1 !important;
+}
+
+.dashboard .modal-header button[data-bs-dismiss]:hover,
+.dashboard .modal-header [class*="close"]:hover {
+    color: var(--pulse-gold) !important;
+}
+
+.dashboard .modal-body {
+    background-color: var(--pulse-slate) !important;
+    color: var(--pulse-text-secondary) !important;
+}
+
+.dashboard .modal-footer {
+    background-color: rgba(255,255,255,0.03) !important;
+    border-top: 1px solid var(--pulse-border-subtle) !important;
+}
+
+/* Form controls inside dashboard modals */
+.dashboard .modal-body .form-control {
+    background-color: var(--pulse-charcoal) !important;
+    border: 1px solid rgba(255,255,255,0.12) !important;
+    color: var(--pulse-text-primary) !important;
+}
+
+.dashboard .modal-body .form-control:focus {
+    border-color: var(--pulse-gold) !important;
+    box-shadow: 0 0 0 3px rgba(184,154,104,0.15) !important;
+}
+
+.dashboard .modal-body .form-control::placeholder {
+    color: var(--pulse-text-muted) !important;
+    opacity: 0.8;
+}
+
+.dashboard .modal-body .form-label,
+.dashboard .modal-body label {
+    color: var(--pulse-text-secondary) !important;
+}
+
+.dashboard .modal-body h4,
+.dashboard .modal-body h5,
+.dashboard .modal-body h6,
+.dashboard .modal-body p {
+    color: var(--pulse-text-secondary) !important;
+}
+
+.dashboard .modal-body .form-select {
+    background-color: var(--pulse-charcoal) !important;
+    border: 1px solid rgba(255,255,255,0.12) !important;
+    color: var(--pulse-text-primary) !important;
+}
