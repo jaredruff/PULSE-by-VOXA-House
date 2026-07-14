@@ -225,11 +225,14 @@
         <figure class="home__beforeafter__testimonial">
             <svg class="home__beforeafter__quote-mark" aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 20C14 14.477 18.477 10 24 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M6 26C6 20.477 10.477 16 16 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M6 26C6 31.523 10.477 36 16 36C19.866 36 23.247 33.975 25.124 30.938" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M14 20C14 25.523 18.477 30 24 30C27.866 30 31.247 27.975 33.124 24.938" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M32 16C32 10.477 36.477 6 42 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M32 16C32 21.523 36.477 26 42 26C43.105 26 44 25.105 44 24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
             <blockquote class="home__beforeafter__blockquote">
-                Before PULSE I was spending two hours every morning just deciding what to post and logging in and out of apps. Now the whole week is planned by Sunday evening and I've added 40% more enquiries without touching social media once it's scheduled.
+                I used to spend three hours every Monday planning content across Instagram, TikTok, and LinkedIn — copy-pasting between apps and second-guessing every caption. Six months with PULSE and I'm done by Sunday evening. My engagement is up 60%, my following has grown by over 12,000, and I'm actually present with clients instead of glued to my phone.
             </blockquote>
             <figcaption class="home__beforeafter__figcaption">
-                <span class="home__beforeafter__author">Sarah M.</span>
-                <span class="home__beforeafter__role">Interior Designer &mdash; PULSE member since 2024</span>
+                <div class="home__beforeafter__avatar" aria-hidden="true">MT</div>
+                <div class="home__beforeafter__figcaption__text">
+                    <span class="home__beforeafter__author">Marcus T.</span>
+                    <span class="home__beforeafter__role">Personal Trainer &amp; Online Coach &mdash; PULSE member since 2023</span>
+                </div>
             </figcaption>
         </figure>
         <div class="home__beforeafter__bottom-cta">

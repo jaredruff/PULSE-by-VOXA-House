@@ -3287,8 +3287,34 @@ body { overflow-x: hidden; }
 
 .home__beforeafter__figcaption {
     display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.home__beforeafter__figcaption__text {
+    display: flex;
     flex-direction: column;
     gap: 4px;
+    text-align: left;
+}
+
+.home__beforeafter__avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(184,154,104,0.12);
+    border: 1px solid rgba(184,154,104,0.30);
+    color: var(--pulse-gold);
+    font-family: var(--heading-font);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 .home__beforeafter__author {
