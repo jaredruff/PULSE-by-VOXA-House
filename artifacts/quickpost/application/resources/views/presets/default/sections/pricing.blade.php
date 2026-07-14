@@ -179,7 +179,7 @@
                                                 @if($plan->schedule_status)
                                                     <li><i class="fa-solid fa-circle-check text--success"></i> @lang('Schedule posting available')</li>
                                                 @else
-                                                    <li><i class="fa-solid fa-circle-check text--danger"></i> @lang('Schedule posting not available')</li>
+                                                    <li><i class="fa-solid fa-circle-xmark text--danger"></i> @lang('Schedule posting not available')</li>
                                                 @endif
 
                                                 @if($plan->ai_assistant_status)
@@ -283,7 +283,7 @@
                                                 @if($plan->schedule_status)
                                                     <li><i class="fa-solid fa-circle-check text--success"></i> @lang('Schedule posting available')</li>
                                                 @else
-                                                    <li><i class="fa-solid fa-circle-check text--danger"></i> @lang('Schedule posting not available')</li>
+                                                    <li><i class="fa-solid fa-circle-xmark text--danger"></i> @lang('Schedule posting not available')</li>
                                                 @endif
 
                                                 @if($plan->ai_assistant_status)
