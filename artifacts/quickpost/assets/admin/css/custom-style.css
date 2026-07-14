@@ -1577,3 +1577,133 @@ select.form-control.bg--transparent {
 .table td[data-label] {
   color: #6b7280;
 }
+
+/* =========================================================================
+   Reports & Notification pages — light-theme overrides
+   Pages: /admin/notifications, /admin/report/* (logins, transactions,
+          notification history), /admin/subscriber
+   ======================================================================= */
+
+/* ─── Admin notification list (/admin/notifications) ─────────────────── */
+/* Vendor sets bg:#fff which is fine, but hover is purple and unread is
+   lavender. Align both to the orange primary accent for consistency.      */
+.notify__item {
+  background-color: var(--surface) !important;
+  border-color: var(--border-color) !important;
+  border-radius: 8px !important;
+}
+
+.notify__item:hover {
+  background-color: hsl(var(--primary) / 0.07) !important;
+  border-color: hsl(var(--primary) / 0.25) !important;
+}
+
+.unread--notification {
+  background-color: hsl(var(--primary) / 0.06) !important;
+  border-color: hsl(var(--primary) / 0.20) !important;
+}
+
+/* Notification title — ensure it reads as near-black heading, not muted */
+.notify__content .title {
+  color: hsl(var(--heading-color)) !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+}
+
+/* Notification body / info text */
+.notify__content .info {
+  color: #6b7280 !important;
+}
+
+/* Date chip: use primary orange instead of vendor peach */
+.notify__content .date {
+  color: #8b95a4 !important;
+}
+
+.notify__content .date i {
+  color: hsl(var(--primary)) !important;
+}
+
+/* ─── Topbar notification / profile dropdown menus ───────────────────── */
+/* .dropdown-menu bg is already white from the global rule; make item-level
+   hover consistent and ensure caption text is readable on white.          */
+.dropdown-menu__header {
+  border-bottom-color: var(--border-color) !important;
+}
+
+.dropdown-menu__header .caption {
+  color: hsl(var(--heading-color)) !important;
+}
+
+.dropdown-menu__item {
+  border-bottom-color: var(--border-color) !important;
+}
+
+.dropdown-menu__item:hover {
+  background-color: hsl(var(--primary) / 0.06) !important;
+}
+
+.dropdown-menu__item .dropdown-menu__icon {
+  color: hsl(var(--primary)) !important;
+}
+
+.dropdown-menu__item .dropdown-menu__caption {
+  color: #3d4558 !important;
+}
+
+.dropdown-menu__footer {
+  border-top-color: var(--border-color) !important;
+}
+
+.dropdown-menu__footer .view-all-message {
+  color: hsl(var(--primary)) !important;
+}
+
+/* ─── Report table pages (logins / transactions / notification history) ─ */
+/* The table, search input, datepicker, and filter-card are all covered by
+   the generic rules above. These selectors address any remaining gaps.    */
+
+/* Login-log page: user IP link */
+.table td a[href*="ipHistory"] {
+  color: hsl(var(--primary)) !important;
+  font-weight: 500;
+}
+
+/* Transaction page: trx number strong tag */
+.table td strong {
+  color: #1e2234;
+  font-weight: 600;
+}
+
+/* Notification history: "Details" eye-button */
+.btn.btn--sm.edit--btn.bg--transparent.notifyDetail {
+  background-color: hsl(var(--primary) / 0.08) !important;
+  color: hsl(var(--primary)) !important;
+  border: 1px solid hsl(var(--primary) / 0.20) !important;
+  border-radius: 6px !important;
+}
+
+.btn.btn--sm.edit--btn.bg--transparent.notifyDetail:hover {
+  background-color: hsl(var(--primary) / 0.15) !important;
+}
+
+/* ─── Subscriber list (/admin/subscriber) ────────────────────────────── */
+/* Simple table — already covered by global .table--light rule.
+   The delete button uses btn--danger which is already styled.
+   No additional overrides required.                                       */
+
+/* ─── Notification history modal (iframe / SMS detail) ─────────────────── */
+/* The modal body can contain an iframe (email) or raw HTML (SMS).
+   Ensure the modal container reads correctly on the light surface.        */
+#notifyDetailModal .modal-body {
+  background-color: var(--surface) !important;
+  color: #3d4558 !important;
+}
+
+#notifyDetailModal .modal-body h3 {
+  color: hsl(var(--heading-color)) !important;
+}
+
+#notifyDetailModal .modal-body .sent_to {
+  color: hsl(var(--primary)) !important;
+}
