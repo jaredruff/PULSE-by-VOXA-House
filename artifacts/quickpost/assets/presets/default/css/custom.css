@@ -4668,15 +4668,17 @@
   --dash-primary-rgb:  67,142,255;
 }
 
-[data-theme="dark"] {
+[data-bs-theme="dark"] {
   --dash-body-bg:      #17181e;
   --dash-card-bg:      #1e1f27;
   --dash-topbar-bg:    #1e1f27;
-  --dash-border:       #2d3748;
-  --dash-text:         #c9d1d9;
-  --dash-text-muted:   #8b95a1;
-  --dash-heading:      #e6edf3;
-  --dash-sidebar-bg:   #15161d;
+  --dash-tertiary-bg:  #272832;
+  --dash-border:       #293036;
+  --dash-text:         #aab8c5;
+  --dash-text-muted:   #6b7280;
+  --dash-heading:      #aab8c5;
+  --dash-link:         #7ba7df;
+  --dash-sidebar-bg:   #1e1f27;
   --dash-sidebar-text: rgba(255,255,255,0.65);
 }
 
@@ -4993,9 +4995,9 @@ body.dashboard__page,
   color: var(--dash-text) !important;
 }
 
-[data-theme="dark"] .dashboard input:-webkit-autofill,
-[data-theme="dark"] .dashboard input:-webkit-autofill:hover,
-[data-theme="dark"] .dashboard input:-webkit-autofill:focus {
+[data-bs-theme="dark"] .dashboard input:-webkit-autofill,
+[data-bs-theme="dark"] .dashboard input:-webkit-autofill:hover,
+[data-bs-theme="dark"] .dashboard input:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 1000px var(--dash-card-bg) inset !important;
   -webkit-text-fill-color: var(--dash-text) !important;
 }
@@ -5019,9 +5021,9 @@ body.dashboard__page,
   color: var(--dash-primary) !important;
 }
 
-[data-theme="dark"] .dashboard .badge--success { background: rgba(16,185,129,0.18) !important; color: #6ee7b7 !important; }
-[data-theme="dark"] .dashboard .badge--danger  { background: rgba(220,38,38,0.18)  !important; color: #fca5a5 !important; }
-[data-theme="dark"] .dashboard .badge--warning { background: rgba(245,158,11,0.18) !important; color: #fcd34d !important; }
+[data-bs-theme="dark"] .dashboard .badge--success { background: rgba(16,185,129,0.18) !important; color: #6ee7b7 !important; }
+[data-bs-theme="dark"] .dashboard .badge--danger  { background: rgba(220,38,38,0.18)  !important; color: #fca5a5 !important; }
+[data-bs-theme="dark"] .dashboard .badge--warning { background: rgba(245,158,11,0.18) !important; color: #fcd34d !important; }
 
 /* ── Empty states ────────────────────────────────────────────────────────── */
 .dashboard .empty--message,
@@ -5092,7 +5094,7 @@ body.dashboard__page,
   font-weight: 600 !important;
 }
 
-[data-theme="dark"] .dashboard .modal-header .btn-close {
+[data-bs-theme="dark"] .dashboard .modal-header .btn-close {
   filter: invert(1) opacity(0.55) !important;
 }
 
@@ -5107,9 +5109,9 @@ body.dashboard__page,
 }
 
 /* ── Scrollbars ─────────────────────────────────────────────────────────── */
-[data-theme="dark"] .dashboard ::-webkit-scrollbar-track { background: var(--dash-body-bg); }
-[data-theme="dark"] .dashboard ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
-[data-theme="dark"] .dashboard ::-webkit-scrollbar-thumb:hover { background: var(--dash-primary); }
+[data-bs-theme="dark"] .dashboard ::-webkit-scrollbar-track { background: var(--dash-body-bg); }
+[data-bs-theme="dark"] .dashboard ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+[data-bs-theme="dark"] .dashboard ::-webkit-scrollbar-thumb:hover { background: var(--dash-primary); }
 
 /* ── Theme toggle button in topbar ──────────────────────────────────────── */
 .dash-theme-toggle {

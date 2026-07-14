@@ -4,7 +4,13 @@
 
 <head>
     <script>
-        (function(){var t=localStorage.getItem('vx_theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());
+        (function(){
+            var t=localStorage.getItem('vx_theme');
+            var isAuthPage=window.location.pathname.indexOf('/admin/auth')!==-1;
+            if(!isAuthPage){
+                document.documentElement.setAttribute('data-bs-theme',t==='dark'?'dark':'light');
+            }
+        }());
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -50,19 +56,13 @@
         var btn  = document.getElementById('admin-theme-toggle');
         var icon = document.getElementById('admin-theme-icon');
         function applyTheme(dark) {
-            if (dark) {
-                html.setAttribute('data-theme', 'dark');
-                if (icon) icon.className = 'fa-solid fa-sun';
-                localStorage.setItem(KEY, 'dark');
-            } else {
-                html.removeAttribute('data-theme');
-                if (icon) icon.className = 'fa-solid fa-moon';
-                localStorage.setItem(KEY, 'light');
-            }
+            html.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+            if (icon) icon.className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+            localStorage.setItem(KEY, dark ? 'dark' : 'light');
         }
-        applyTheme(html.getAttribute('data-theme') === 'dark');
+        applyTheme(html.getAttribute('data-bs-theme') === 'dark');
         if (btn) btn.addEventListener('click', function(){
-            applyTheme(html.getAttribute('data-theme') !== 'dark');
+            applyTheme(html.getAttribute('data-bs-theme') !== 'dark');
         });
     })();
     </script>

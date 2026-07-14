@@ -1881,15 +1881,17 @@ select.form-control.bg--transparent {
   --adm-primary-rgb:  67,142,255;
 }
 
-[data-theme="dark"] {
+[data-bs-theme="dark"] {
   --adm-body-bg:      #17181e;
   --adm-card-bg:      #1e1f27;
   --adm-navbar-bg:    #1e1f27;
-  --adm-border:       #2d3748;
-  --adm-text:         #c9d1d9;
-  --adm-text-muted:   #8b95a1;
-  --adm-heading:      #e6edf3;
-  --adm-sidebar-bg:   #15161d;
+  --adm-tertiary-bg:  #272832;
+  --adm-border:       #293036;
+  --adm-text:         #aab8c5;
+  --adm-text-muted:   #6b7280;
+  --adm-heading:      #aab8c5;
+  --adm-link:         #7ba7df;
+  --adm-sidebar-bg:   #1e1f27;
   --adm-sidebar-text: rgba(255,255,255,0.65);
 }
 
@@ -2046,7 +2048,7 @@ select.form-control.bg--transparent {
   color: var(--adm-text) !important;
 }
 
-[data-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) > * {
+[data-bs-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) > * {
   background-color: rgba(255,255,255,0.03) !important;
 }
 
@@ -2072,7 +2074,7 @@ select.form-control.bg--transparent {
   color: var(--adm-text) !important;
 }
 
-[data-theme="dark"] .form-check-input {
+[data-bs-theme="dark"] .form-check-input {
   background-color: var(--adm-card-bg) !important;
   border-color: var(--adm-border) !important;
 }
@@ -2155,7 +2157,7 @@ select.form-control.bg--transparent {
   color: var(--adm-heading) !important;
 }
 
-[data-theme="dark"] .modal-header .btn-close {
+[data-bs-theme="dark"] .modal-header .btn-close {
   filter: invert(1) opacity(0.6) !important;
 }
 
@@ -2170,21 +2172,21 @@ select.form-control.bg--transparent {
 }
 
 /* ── Badges ─────────────────────────────────────────────────────────────── */
-[data-theme="dark"] .badge--success { background: rgba(16,185,129,0.18) !important; color: #6ee7b7 !important; }
-[data-theme="dark"] .badge--danger  { background: rgba(220,38,38,0.18)  !important; color: #fca5a5 !important; }
-[data-theme="dark"] .badge--warning { background: rgba(245,158,11,0.18) !important; color: #fcd34d !important; }
+[data-bs-theme="dark"] .badge--success { background: rgba(16,185,129,0.18) !important; color: #6ee7b7 !important; }
+[data-bs-theme="dark"] .badge--danger  { background: rgba(220,38,38,0.18)  !important; color: #fca5a5 !important; }
+[data-bs-theme="dark"] .badge--warning { background: rgba(245,158,11,0.18) !important; color: #fcd34d !important; }
 
 /* ── Alerts ─────────────────────────────────────────────────────────────── */
-[data-theme="dark"] .alert {
+[data-bs-theme="dark"] .alert {
   background-color: rgba(255,255,255,0.04) !important;
   border-color: var(--adm-border) !important;
   color: var(--adm-text) !important;
 }
 
 /* ── Scrollbars ─────────────────────────────────────────────────────────── */
-[data-theme="dark"] ::-webkit-scrollbar-track { background: var(--adm-body-bg); }
-[data-theme="dark"] ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
-[data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: var(--adm-primary); }
+[data-bs-theme="dark"] ::-webkit-scrollbar-track { background: var(--adm-body-bg); }
+[data-bs-theme="dark"] ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+[data-bs-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: var(--adm-primary); }
 
 /* ── Dark mode toggle button (topnav) ───────────────────────────────────── */
 #admin-theme-toggle {
@@ -2205,18 +2207,18 @@ select.form-control.bg--transparent {
 }
 
 /* ── Autofill ────────────────────────────────────────────────────────────── */
-[data-theme="dark"] input:-webkit-autofill,
-[data-theme="dark"] input:-webkit-autofill:hover,
-[data-theme="dark"] input:-webkit-autofill:focus {
+[data-bs-theme="dark"] input:-webkit-autofill,
+[data-bs-theme="dark"] input:-webkit-autofill:hover,
+[data-bs-theme="dark"] input:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 1000px var(--adm-card-bg) inset !important;
   -webkit-text-fill-color: var(--adm-text) !important;
 }
 
 /* ── Misc ────────────────────────────────────────────────────────────────── */
-[data-theme="dark"] .primary--layer {
+[data-bs-theme="dark"] .primary--layer {
   color: var(--adm-text-muted) !important;
 }
 
-[data-theme="dark"] .new-not {
+[data-bs-theme="dark"] .new-not {
   background: var(--adm-primary) !important;
 }
