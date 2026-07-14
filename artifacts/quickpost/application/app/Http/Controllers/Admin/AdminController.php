@@ -10,6 +10,7 @@ use App\Models\Deposit;
 use App\Models\GPTModel;
 use App\Models\Transaction;
 use App\Models\User;
+use App\Models\ActionPlanSubmission;
 use App\Models\Post;
 use App\Models\SupportTicket;
 use App\Rules\FileTypeValidate;
@@ -54,6 +55,11 @@ class AdminController extends Controller
 
         $transactions                             = (clone $transactionQuery)->latest()->take(4)->get();
         $tickets                                  = SupportTicket::with('user')->where('status', Status::TICKET_OPEN)->latest()->limit(5)->get();
+
+        $leadQuery = ActionPlanSubmission::query();
+        $widget['leads_new']       = (clone $leadQuery)->where('lead_status', ActionPlanSubmission::LEAD_STATUS_NEW)->count();
+        $widget['leads_contacted'] = (clone $leadQuery)->where('lead_status', ActionPlanSubmission::LEAD_STATUS_CONTACTED)->count();
+        $widget['leads_closed']    = (clone $leadQuery)->where('lead_status', ActionPlanSubmission::LEAD_STATUS_CLOSED)->count();
 
 
 

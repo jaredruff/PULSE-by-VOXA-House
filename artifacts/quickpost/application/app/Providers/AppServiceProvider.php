@@ -9,6 +9,7 @@ use App\Models\Frontend;
 use App\Models\Language;
 use App\Constants\Status;
 use Illuminate\Http\Request;
+use App\Models\ActionPlanSubmission;
 use App\Models\SupportTicket;
 use App\Models\UserNotification;
 use App\Models\AdminNotification;
@@ -105,6 +106,7 @@ class AppServiceProvider extends ServiceProvider
                 'mobileUnverifiedUsersCount'   => User::mobileUnverified()->count(),
                 'pendingTicketCount'         => SupportTicket::whereIN('status', [Status::TICKET_OPEN, Status::TICKET_REPLY])->count(),
                 'pendingDepositsCount'    => Deposit::pending()->count(),
+                'newActionPlanCount'      => ActionPlanSubmission::where('lead_status', ActionPlanSubmission::LEAD_STATUS_NEW)->count(),
             ]);
         });
 

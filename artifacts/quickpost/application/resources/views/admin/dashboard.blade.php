@@ -139,6 +139,25 @@
                         </a>
                     </div>
 
+                    <div class="col-xxl-3 col-xl-4 col-md-6">
+                        <a class="dashboard-widget--card position-relative" href="{{ route('admin.action-plan.index') }}">
+                            <div class="dashboard-widget__icon">
+                                <i class="dashboard-card-icon fa-solid fa-file-invoice"></i>
+                            </div>
+                            <div class="dashboard-widget__content">
+                                <span class="title">@lang('Action Plan Leads')</span>
+                                <div class="d-flex gap-3 align-items-baseline flex-wrap mt-1">
+                                    <span class="badge badge--danger">@lang('New') {{ $widget['leads_new'] }}</span>
+                                    <span class="badge badge--warning">@lang('Contacted') {{ $widget['leads_contacted'] }}</span>
+                                    <span class="badge badge--success">@lang('Closed') {{ $widget['leads_closed'] }}</span>
+                                </div>
+                            </div>
+                            @if ($widget['leads_new'] > 0)
+                                <div class="blob white"></div>
+                            @endif
+                        </a>
+                    </div>
+
                 </div>
             </div>
 

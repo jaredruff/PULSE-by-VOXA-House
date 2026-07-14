@@ -241,6 +241,9 @@
                     <a href="{{ route('admin.action-plan.index') }}" class="nav-link">
                         <i class="menu-icon fa-solid fa-file-invoice"></i>
                         <span class="menu-title">@lang('Action Plans')</span>
+                        @if ($newActionPlanCount > 0)
+                            <span class="badge badge--danger ms-auto">{{ $newActionPlanCount }}</span>
+                        @endif
                     </a>
                 </li>
                 @endadminHas
