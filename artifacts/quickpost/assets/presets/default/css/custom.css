@@ -1283,27 +1283,39 @@
     border-color: hsl(var(--base)) !important;
 }
 
-/* ── Submit button ───────────────────────────────────────── */
+/* ── Submit button — cream pill with arrow ───────────────── */
 .auth__area .btn--base {
-    background-color: hsl(var(--base)) !important;
+    background-color: hsl(0 0% 94%) !important;
     color: #0a0a0a !important;
     border: none !important;
     font-weight: 700 !important;
-    letter-spacing: 0.14em !important;
+    letter-spacing: 0.12em !important;
     text-transform: uppercase !important;
     font-size: 0.8125rem !important;
-    padding: 14px 24px !important;
-    border-radius: 0 !important;
+    padding: 14px 28px !important;
+    border-radius: 9999px !important;
     min-height: auto !important;
-    transition: opacity 0.2s ease !important;
+    transition: background-color 0.2s ease !important;
     width: 100%;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+}
+
+.auth__area .btn--base::after {
+    content: "→";
+    font-size: 1rem;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: 0;
 }
 
 .auth__area .btn--base:hover,
 .auth__area .btn--base:focus {
-    opacity: 0.88 !important;
+    background-color: hsl(0 0% 100%) !important;
     color: #0a0a0a !important;
-    background-color: hsl(var(--base)) !important;
+    opacity: 1 !important;
 }
 
 /* ── "Already have an account?" row ─────────────────────── */
@@ -1332,62 +1344,87 @@
     --bs-gutter-y: 1.25rem !important;
 }
 
-/* ── Mobile: photo strip on top, form below ──────────────── */
+/* ── Mobile: full-screen photo background + bottom-sheet form */
 @media screen and (max-width: 768px) {
     .auth__area {
-        flex-direction: column !important;
+        display: block !important;
+        flex-direction: unset !important;
+        min-height: 100vh !important;
+        position: relative !important;
     }
 
     .auth__editorial__photo {
-        flex: 0 0 auto;
-        min-height: 44vh;
-        height: 44vh;
+        position: fixed !important;
+        inset: 0 !important;
+        flex: none !important;
+        min-height: 100vh !important;
+        height: 100vh !important;
+        z-index: 0 !important;
     }
 
     .auth__editorial__photo--desktop {
-        display: none;
+        display: none !important;
     }
 
     .auth__editorial__photo--mobile {
-        display: block;
+        display: block !important;
     }
 
     .auth__editorial__photo__logo {
-        top: 24px;
-        left: 24px;
+        top: 36px;
+        left: 28px;
     }
 
     .auth__editorial__photo__logo img {
-        height: 26px;
+        height: 28px;
     }
 
     .auth__editorial__photo__tagline {
-        bottom: 28px;
-        left: 24px;
-        right: 24px;
+        bottom: calc(52vh + 20px);
+        top: auto;
+        left: 28px;
+        right: 28px;
     }
 
     .auth__editorial__photo__tagline p {
         font-size: 1.875rem;
     }
 
+    /* Bottom sheet */
     .auth__main {
-        flex: 1 1 auto !important;
-        min-height: auto !important;
-        padding: 40px 28px !important;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        height: 52vh !important;
+        min-height: 52vh !important;
+        width: 100% !important;
+        flex: none !important;
+        padding: 32px 28px 40px !important;
+        border-radius: 24px 24px 0 0 !important;
+        overflow-y: auto !important;
+        z-index: 10 !important;
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+    }
+
+    .auth__wrapper,
+    .signup__wrapper {
+        max-width: none !important;
+        width: 100% !important;
     }
 }
 
 @media screen and (max-width: 480px) {
-    .auth__main {
-        padding: 32px 20px !important;
+    .auth__editorial__photo__tagline p {
+        font-size: 1.5rem;
     }
 
     .auth__title h3 {
         font-size: 1.4rem !important;
     }
 
-    .auth__editorial__photo__tagline p {
-        font-size: 1.5rem;
+    .auth__main {
+        padding: 28px 20px 36px !important;
     }
 }
