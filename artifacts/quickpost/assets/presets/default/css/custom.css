@@ -1428,3 +1428,660 @@
         padding: 28px 20px 36px !important;
     }
 }
+
+/* ==========================================================
+   Industries Page — Luxury Editorial
+   ========================================================== */
+
+/* ---- Shared eyebrow label ---- */
+.industries__eyebrow {
+    display: inline-block;
+    font-family: var(--heading-font);
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: hsl(var(--base));
+    margin-bottom: 20px;
+}
+
+/* ---- Shared buttons for Industries page ---- */
+.btn--industries-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: hsl(44 85% 82%) !important;
+    color: #0a0a0a !important;
+    border: 1px solid hsl(44 85% 75%) !important;
+    padding: 16px 36px;
+    border-radius: 4px;
+    font-family: var(--heading-font);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.btn--industries-primary:hover {
+    background-color: hsl(44 85% 92%) !important;
+    color: #0a0a0a !important;
+    transform: translateY(-1px);
+}
+.btn--industries-primary.btn--industries-lg {
+    padding: 20px 48px;
+    font-size: 13px;
+}
+.btn--industries-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: transparent !important;
+    color: hsl(0 0% 88%) !important;
+    border: 1px solid hsl(0 0% 100% / 0.3) !important;
+    padding: 16px 36px;
+    border-radius: 4px;
+    font-family: var(--heading-font);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+.btn--industries-ghost:hover {
+    border-color: hsl(0 0% 100% / 0.7) !important;
+    color: hsl(0 0% 100%) !important;
+}
+
+/* ==========================================================
+   Hero
+   ========================================================== */
+.industries-hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    background-color: #0a0a0a;
+    overflow: hidden;
+}
+.industries-hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+.industries-hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    display: block;
+}
+.industries-hero__media .industries-hero__scrim {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, hsl(0 0% 0% / 0.5) 0%, hsl(0 0% 0% / 0.1) 35%, hsl(0 0% 0% / 0.2) 60%, hsl(0 0% 0% / 0.92) 100%),
+        linear-gradient(90deg, hsl(0 0% 0% / 0.5) 0%, transparent 55%);
+}
+.industries-hero .container {
+    position: relative;
+    z-index: 1;
+}
+.industries-hero__content {
+    max-width: 680px;
+    padding: 0 0 120px;
+}
+.industries-hero__content h1 {
+    font-family: var(--display-font);
+    font-weight: 700;
+    font-size: 82px;
+    line-height: 1.0;
+    color: hsl(0 0% 97%) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    text-transform: none;
+}
+.industries-hero__content p {
+    font-size: 17px;
+    color: hsl(0 0% 80%) !important;
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 0;
+}
+.industries-hero__cta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 44px;
+}
+
+/* ==========================================================
+   Philosophy
+   ========================================================== */
+.industries-philosophy {
+    background-color: #0a0a0a;
+    padding: 140px 0 140px;
+    border-top: 1px solid hsl(0 0% 100% / 0.06);
+    border-bottom: 1px solid hsl(0 0% 100% / 0.06);
+    overflow: hidden;
+}
+.industries-philosophy__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+    text-align: center;
+}
+.industries-philosophy__text {
+    font-family: var(--display-font);
+    font-weight: 700;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 1.08;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: hsl(0 0% 97%) !important;
+    margin-bottom: 40px;
+}
+.industries-philosophy__sub {
+    display: block;
+    font-family: var(--heading-font);
+    font-weight: 400;
+    font-size: 16px;
+    color: hsl(0 0% 58%) !important;
+    letter-spacing: 0.06em;
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* ==========================================================
+   Feature Sections — alternating full-bleed editorial panels
+   ========================================================== */
+.industries-feature {
+    display: flex;
+    min-height: 78vh;
+    background-color: #0a0a0a;
+}
+.industries-feature--reverse {
+    flex-direction: row-reverse;
+}
+.industries-feature__photo {
+    flex: 0 0 52%;
+    position: relative;
+    overflow: hidden;
+    background-color: #0f0f0f;
+}
+.industries-feature__photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.6s ease;
+}
+.industries-feature:hover .industries-feature__photo img {
+    transform: scale(1.025);
+}
+.industries-feature__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 80px 80px 72px;
+    background-color: #0a0a0a;
+    border-left: 1px solid hsl(0 0% 100% / 0.05);
+}
+.industries-feature--reverse .industries-feature__body {
+    border-left: none;
+    border-right: 1px solid hsl(0 0% 100% / 0.05);
+    padding: 80px 72px 80px 80px;
+}
+.industries-feature__title {
+    font-family: var(--display-font);
+    font-weight: 700;
+    font-size: clamp(2.2rem, 3.5vw, 3.4rem);
+    line-height: 1.08;
+    color: hsl(0 0% 97%) !important;
+    margin-bottom: 32px;
+    text-transform: none;
+    letter-spacing: -0.01em;
+}
+.industries-feature__bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.industries-feature__bullets li {
+    font-size: 15px;
+    color: hsl(0 0% 68%) !important;
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.55;
+}
+.industries-feature__bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: hsl(var(--base));
+    font-weight: 600;
+}
+
+/* ==========================================================
+   Additional Industries Grid
+   ========================================================== */
+.industries-grid {
+    background-color: #080808;
+    padding: 120px 0 120px;
+    border-top: 1px solid hsl(0 0% 100% / 0.06);
+}
+.industries-grid__header {
+    text-align: center;
+    margin-bottom: 72px;
+}
+.industries-grid__title {
+    font-family: var(--display-font);
+    font-weight: 700;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: hsl(0 0% 97%) !important;
+    line-height: 1.1;
+    margin-top: 12px;
+    text-transform: none;
+    letter-spacing: -0.01em;
+}
+.industries-grid__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background-color: hsl(0 0% 100% / 0.07);
+    border: 1px solid hsl(0 0% 100% / 0.07);
+}
+.industries-grid__card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 28px 32px;
+    background-color: #080808;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    text-decoration: none;
+}
+.industries-grid__card:hover {
+    background-color: hsl(0 0% 100% / 0.04);
+}
+.industries-grid__card:hover .industries-grid__card__arrow {
+    opacity: 1;
+    transform: translateX(4px);
+}
+.industries-grid__card__icon {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid hsl(0 0% 100% / 0.1);
+    border-radius: 6px;
+    color: hsl(var(--base));
+    font-size: 16px;
+}
+.industries-grid__card__label {
+    flex: 1;
+    font-family: var(--heading-font);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: hsl(0 0% 80%) !important;
+}
+.industries-grid__card__arrow {
+    font-size: 16px;
+    color: hsl(var(--base));
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* ==========================================================
+   Why PULSE Works Everywhere
+   ========================================================== */
+.industries-why {
+    background-color: #0a0a0a;
+    padding: 140px 0;
+    border-top: 1px solid hsl(0 0% 100% / 0.06);
+}
+.industries-why__header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+.industries-why__title {
+    font-family: var(--display-font);
+    font-weight: 700;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: hsl(0 0% 97%) !important;
+    line-height: 1.1;
+    margin-top: 12px;
+    text-transform: none;
+    letter-spacing: -0.01em;
+}
+.industries-why__cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background-color: hsl(0 0% 100% / 0.07);
+    border: 1px solid hsl(0 0% 100% / 0.07);
+    margin-top: 0;
+}
+.industries-why__col {
+    background-color: #0a0a0a;
+    padding: 60px 52px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+.industries-why__col__num {
+    font-family: var(--display-font);
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 1;
+    color: hsl(0 0% 100% / 0.07) !important;
+    margin-bottom: 28px;
+    letter-spacing: -0.02em;
+}
+.industries-why__col__title {
+    font-family: var(--display-font);
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: hsl(var(--base)) !important;
+    margin-bottom: 20px;
+    text-transform: none;
+    letter-spacing: -0.01em;
+}
+.industries-why__col__text {
+    font-size: 15px;
+    color: hsl(0 0% 60%) !important;
+    line-height: 1.75;
+    margin: 0;
+}
+
+/* ==========================================================
+   Stats Band
+   ========================================================== */
+.industries-stats {
+    background-color: #050505;
+    border-top: 1px solid hsl(0 0% 100% / 0.06);
+    border-bottom: 1px solid hsl(0 0% 100% / 0.06);
+    padding: 100px 0;
+}
+.industries-stats__inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+}
+.industries-stats__divider {
+    width: 1px;
+    height: 80px;
+    background-color: hsl(0 0% 100% / 0.1);
+    margin: 0 60px;
+    flex-shrink: 0;
+}
+.industries-stats__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 180px;
+    text-align: center;
+}
+.industries-stats__number {
+    font-family: var(--display-font);
+    font-weight: 700;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    line-height: 1;
+    color: hsl(0 0% 97%) !important;
+    letter-spacing: -0.03em;
+}
+.industries-stats__plus,
+.industries-stats__unit {
+    font-size: 0.55em;
+    color: hsl(var(--base)) !important;
+    vertical-align: top;
+    margin-top: 0.15em;
+    font-weight: 700;
+}
+.industries-stats__label {
+    font-family: var(--heading-font);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: hsl(0 0% 48%) !important;
+}
+
+/* ==========================================================
+   Full-Bleed CTA Section
+   ========================================================== */
+.industries-cta {
+    position: relative;
+    min-height: 65vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: #0a0a0a;
+}
+.industries-cta__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+.industries-cta__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+.industries-cta__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, hsl(0 0% 0% / 0.88) 0%, hsl(0 0% 0% / 0.65) 100%);
+}
+.industries-cta .container {
+    position: relative;
+    z-index: 1;
+}
+.industries-cta__inner {
+    max-width: 720px;
+    padding: 100px 0;
+}
+.industries-cta__title {
+    font-family: var(--display-font);
+    font-weight: 700;
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    color: hsl(0 0% 97%) !important;
+    margin-top: 16px;
+    margin-bottom: 28px;
+    text-transform: none;
+    letter-spacing: -0.02em;
+}
+.industries-cta__sub {
+    font-size: 16px;
+    color: hsl(0 0% 65%) !important;
+    line-height: 1.7;
+    max-width: 500px;
+    margin-bottom: 0;
+}
+.industries-cta__btns {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 44px;
+}
+
+/* ==========================================================
+   Responsive — Tablet & Mobile
+   ========================================================== */
+@media screen and (max-width: 1199px) {
+    .industries-hero__content h1 {
+        font-size: 64px;
+    }
+    .industries-feature__body {
+        padding: 60px 48px;
+    }
+    .industries-feature--reverse .industries-feature__body {
+        padding: 60px 48px;
+    }
+    .industries-why__col {
+        padding: 48px 36px;
+    }
+    .industries-stats__divider {
+        margin: 0 40px;
+    }
+}
+
+@media screen and (max-width: 991px) {
+    .industries-hero__content h1 {
+        font-size: 52px;
+    }
+    .industries-hero__content {
+        padding-bottom: 80px;
+    }
+    .industries-philosophy {
+        padding: 100px 0;
+    }
+    .industries-feature {
+        flex-direction: column !important;
+        min-height: auto;
+    }
+    .industries-feature__photo {
+        flex: 0 0 auto;
+        height: 55vw;
+        min-height: 320px;
+        position: relative;
+    }
+    .industries-feature__photo img {
+        position: absolute;
+    }
+    .industries-feature__body {
+        padding: 52px 40px;
+        border-left: none !important;
+        border-right: none !important;
+        border-top: 1px solid hsl(0 0% 100% / 0.06);
+    }
+    .industries-grid__cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .industries-why__cols {
+        grid-template-columns: 1fr;
+    }
+    .industries-why__col {
+        padding: 52px 40px;
+    }
+    .industries-stats__inner {
+        gap: 48px;
+    }
+    .industries-stats__divider {
+        display: none;
+    }
+    .industries-stats__inner {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 48px 0;
+    }
+    .industries-stats__item {
+        min-width: auto;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .industries-hero__content h1 {
+        font-size: 40px;
+    }
+    .industries-hero__content {
+        padding-bottom: 64px;
+    }
+    .industries-philosophy {
+        padding: 80px 0;
+    }
+    .industries-philosophy__inner {
+        padding: 0 24px;
+    }
+    .industries-feature__photo {
+        height: 72vw;
+        border-radius: 0 0 20px 20px;
+        overflow: hidden;
+    }
+    .industries-feature__body {
+        padding: 44px 28px;
+        border-radius: 0;
+    }
+    .industries-feature__title {
+        font-size: 2rem;
+    }
+    .industries-grid {
+        padding: 80px 0;
+    }
+    .industries-grid__cards {
+        grid-template-columns: 1fr;
+    }
+    .industries-grid__card {
+        padding: 22px 24px;
+    }
+    .industries-grid__card__arrow {
+        opacity: 1;
+    }
+    .industries-why {
+        padding: 80px 0;
+    }
+    .industries-why__col {
+        padding: 40px 28px;
+    }
+    .industries-why__col__num {
+        font-size: 40px;
+    }
+    .industries-stats {
+        padding: 72px 0;
+    }
+    .industries-stats__inner {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 16px;
+        padding: 0 16px;
+    }
+    .industries-cta__inner {
+        padding: 72px 0;
+    }
+    .industries-cta__btns {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media screen and (max-width: 575px) {
+    .industries-hero__content h1 {
+        font-size: 34px;
+    }
+    .industries-hero__cta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .industries-hero__cta .btn--industries-primary,
+    .industries-hero__cta .btn--industries-ghost {
+        width: 100%;
+        justify-content: center;
+    }
+    .industries-grid__header {
+        padding: 0 8px;
+    }
+    .industries-stats__inner {
+        grid-template-columns: 1fr 1fr;
+    }
+}

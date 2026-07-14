@@ -23,7 +23,7 @@
     @includeIf('Template::components.cookie')
     @includeIf('Template::components.header')
     <main>
-        @if(Route::currentRouteName() !== 'home')
+        @if(!in_array(Route::currentRouteName(), ['home', 'industries']))
             @includeIf('Template::components.frontend_breadcrumb')
         @endif
         @yield('content')

@@ -33,6 +33,7 @@ Route::controller('SiteController')->group(function () {
 
     Route::get('pricing', 'pricing')->name('pricing');
     Route::get('features', 'features')->name('features');
+    Route::get('industries', 'industries')->name('industries');
     Route::get('blog', 'blogs')->name('blogs');
     Route::get('blog/{slug}/{id}', 'blogDetails')->name('blog.details');
     Route::get('blog-search', 'blogSearch')->name('blog.search');

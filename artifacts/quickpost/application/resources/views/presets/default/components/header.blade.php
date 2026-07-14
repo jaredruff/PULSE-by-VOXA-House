@@ -48,7 +48,7 @@
     $pagesLeft = $pagesList->slice(0, $splitAt);
     $pagesRight = $pagesList->slice($splitAt);
 @endphp
-<header class="header__area header__area--split @if(request()->routeIs('home')) header__area--transparent @endif">
+<header class="header__area header__area--split @if(request()->routeIs('home') || request()->routeIs('industries')) header__area--transparent @endif">
     <div class="container">
         <div class="row">
             <div class="col-lg-12">

@@ -24,3 +24,51 @@ id = "kDmerCWtb6E_JsBlCIs41"
 uri = "file://artifacts/quickpost/assets/presets/default/images/auth-fashion-mobile.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "XitWYhj8HEuGNEKNY5cOg"
+uri = "file://artifacts/quickpost/assets/presets/default/images/industries/hero.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "LhJeyMbw6K4ZGjOMrJy5T"
+uri = "file://artifacts/quickpost/assets/presets/default/images/industries/content-creators.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "SygxQ0cHj06HWIl8Dq9As"
+uri = "file://artifacts/quickpost/assets/presets/default/images/industries/real-estate.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "PZuFE9q3O4ktnrJRcjEeE"
+uri = "file://artifacts/quickpost/assets/presets/default/images/industries/restaurants.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "gJp57ed-OeP1hcCOIhtfO"
+uri = "file://artifacts/quickpost/assets/presets/default/images/industries/hotels.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "w4VnSx-3H6pOlihQ6ylOx"
+uri = "file://artifacts/quickpost/assets/presets/default/images/industries/contractors.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "ykb0T_Xdgxu9VM9zFW1dy"
+uri = "file://artifacts/quickpost/assets/presets/default/images/industries/small-business.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "sDpqeqFrY9-QByAJMnTZK"
+uri = "file://artifacts/quickpost/assets/presets/default/images/industries/cta-bg.png"
+type = "image"
+title = "generated_image"
