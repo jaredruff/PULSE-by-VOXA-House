@@ -1,4 +1,5 @@
 @extends('admin.layouts.app')
+@php use App\Models\ActionPlanSubmission; @endphp
 
 @section('panel')
     <div class="row justify-content-center">
@@ -45,6 +46,42 @@
                                 </span>
                             @endif
                         </div>
+                    </div>
+
+                    {{-- Lead status row --}}
+                    <div class="border-top mt-3 pt-3 d-flex flex-wrap align-items-center gap-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="text--muted fw-semibold">@lang('Lead Status'):</span>
+                            @php
+                                $statusMap = [
+                                    'new'       => ['label' => __('New'),       'class' => 'badge--primary'],
+                                    'contacted' => ['label' => __('Contacted'), 'class' => 'badge--warning'],
+                                    'closed'    => ['label' => __('Closed'),    'class' => 'badge--success'],
+                                ];
+                                $current = $statusMap[$submission->lead_status] ?? $statusMap['new'];
+                            @endphp
+                            <span class="badge {{ $current['class'] }} px-3 py-2">
+                                {{ $current['label'] }}
+                            </span>
+                        </div>
+
+                        <form method="POST"
+                              action="{{ route('admin.action-plan.lead-status', $submission->id) }}"
+                              class="d-flex align-items-center gap-2">
+                            @csrf
+                            <select name="lead_status" class="form-select form-select-sm"
+                                    style="width:auto;min-width:130px;">
+                                @foreach(ActionPlanSubmission::leadStatuses() as $value => $label)
+                                    <option value="{{ $value }}"
+                                        {{ $submission->lead_status === $value ? 'selected' : '' }}>
+                                        {{ __($label) }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <button type="submit" class="btn btn--dark btn--sm">
+                                <i class="fa-solid fa-check me-1"></i>@lang('Update')
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
