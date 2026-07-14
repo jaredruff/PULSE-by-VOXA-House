@@ -2204,3 +2204,550 @@
         justify-content: center;
     }
 }
+
+/* ==========================================================
+   User Auth Pages — Dark Editorial Split Layout
+   Matches the admin login aesthetic (photo left / form right)
+   Scope: .auth__split — never leaks outside auth pages
+   ========================================================== */
+
+/* Neutralise the auth layout's own wrapper so the split is full-bleed */
+.auth__area:has(.auth__split) {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+}
+
+/* ── Outer container ──────────────────────────────────────── */
+.auth__split {
+    display: flex;
+    flex-direction: row;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: #0a0a0a;
+}
+
+/* ── Photo panel (left 60%) ──────────────────────────────── */
+.auth__split__photo {
+    flex: 0 0 60%;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+.auth__split__photo--desktop,
+.auth__split__photo--mobile {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.auth__split__photo--mobile {
+    display: none;
+}
+
+.auth__split__scrim {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, hsl(0 0% 0% / 0.52) 0%, hsl(0 0% 0% / 0.05) 40%, hsl(0 0% 0% / 0.65) 100%),
+        linear-gradient(90deg, hsl(0 0% 0% / 0.28) 0%, transparent 60%);
+    z-index: 1;
+}
+
+.auth__split__logo {
+    position: absolute;
+    top: 44px;
+    left: 52px;
+    z-index: 2;
+}
+
+.auth__split__logo img {
+    height: 32px;
+    width: auto;
+    display: block;
+}
+
+.auth__split__tagline {
+    position: absolute;
+    bottom: 60px;
+    left: 52px;
+    right: 52px;
+    z-index: 2;
+}
+
+.auth__split__tagline p {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 3rem;
+    line-height: 1.1;
+    color: hsl(0 0% 96%);
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+.auth__split__tagline p em {
+    font-style: normal;
+    color: hsl(var(--base));
+}
+
+/* ── Form panel (right 40%) ──────────────────────────────── */
+.auth__split__form {
+    flex: 0 0 40%;
+    background-color: #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow-y: auto;
+    padding: 60px 52px;
+}
+
+.auth__split__form__inner {
+    width: 100%;
+    max-width: 360px;
+}
+
+/* Register form can be a bit wider to fit the 2-col field rows */
+.auth__split__form--register .auth__split__form__inner {
+    max-width: 440px;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+.auth__split .login__header {
+    margin-bottom: 44px;
+}
+
+.auth__split .login__header h2 {
+    font-family: "Poppins", sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: hsl(0 0% 95%) !important;
+    margin-bottom: 6px;
+    line-height: 1.2;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.auth__split .login__header p {
+    font-family: "Poppins", sans-serif;
+    color: hsl(0 0% 50%) !important;
+    font-size: 0.8125rem;
+    margin-bottom: 0;
+    text-align: left;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+/* ── Field labels ────────────────────────────────────────── */
+.auth__split label {
+    font-family: "Poppins", sans-serif;
+    color: hsl(0 0% 52%) !important;
+    font-size: 0.6875rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    margin-bottom: 0 !important;
+    display: block;
+}
+
+/* ── Underline inputs ────────────────────────────────────── */
+.auth__field {
+    position: relative;
+    margin-bottom: 0;
+}
+
+.auth__field input {
+    width: 100%;
+    display: block;
+    margin: 8px 0 0 0;
+    border: none !important;
+    border-bottom: 1px solid hsl(0 0% 28%) !important;
+    border-radius: 0 !important;
+    padding: 10px 0 !important;
+    background-color: transparent !important;
+    color: hsl(0 0% 92%) !important;
+    font-family: "Poppins", sans-serif !important;
+    font-size: 0.9375rem !important;
+    transition: border-bottom-color 0.2s ease !important;
+    outline: none !important;
+    box-shadow: none !important;
+    caret-color: hsl(var(--base));
+}
+
+.auth__field input::placeholder {
+    color: hsl(0 0% 35%) !important;
+}
+
+.auth__field input:focus {
+    border-bottom-color: hsl(var(--base)) !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Password show/hide icon positioning */
+.auth__field .password-show-hide {
+    position: absolute;
+    right: 0;
+    bottom: 10px;
+    cursor: pointer;
+    color: hsl(0 0% 45%);
+    font-size: 0.9rem;
+}
+
+/* ── 2-col field row (register) ──────────────────────────── */
+.auth__field__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+}
+
+/* ── Autofill — preserve dark theme ─────────────────────── */
+.auth__split input:-webkit-autofill,
+.auth__split input:-webkit-autofill:hover,
+.auth__split input:-webkit-autofill:focus,
+.auth__split input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #111111 inset !important;
+    -webkit-text-fill-color: hsl(0 0% 92%) !important;
+    caret-color: hsl(var(--base)) !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ── Footer row (remember + forgot) ─────────────────────── */
+.auth__split .login__footer {
+    padding: 18px 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.auth__split .remember_wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.auth__split .form--check .form-check-input {
+    box-shadow: none !important;
+    background-color: transparent;
+    border: 1px solid hsl(0 0% 40%) !important;
+    border-radius: 3px !important;
+    width: 14px;
+    height: 14px;
+    margin-top: 0;
+    position: relative;
+    flex-shrink: 0;
+    accent-color: hsl(var(--base));
+}
+
+.auth__split .form--check .form-check-input:checked {
+    background-color: hsl(var(--base)) !important;
+    border-color: hsl(var(--base)) !important;
+}
+
+.auth__split .form-check-label.remember,
+.auth__split label.remember {
+    color: hsl(0 0% 52%) !important;
+    font-size: 0.8125rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    line-height: 1.4;
+}
+
+.auth__split .login__footer a {
+    color: hsl(0 0% 50%);
+    font-family: "Poppins", sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    transition: color 0.15s ease;
+    text-decoration: none;
+}
+
+.auth__split .login__footer a:hover {
+    color: hsl(var(--base));
+    text-decoration: none;
+}
+
+/* ── Agree checkbox (register) ───────────────────────────── */
+.auth__agree {
+    margin-bottom: 24px;
+}
+
+.auth__agree .form-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.auth__agree .form-check-input {
+    box-shadow: none !important;
+    background-color: transparent;
+    border: 1px solid hsl(0 0% 40%) !important;
+    border-radius: 3px !important;
+    width: 14px;
+    height: 14px;
+    margin-top: 3px;
+    flex-shrink: 0;
+    accent-color: hsl(var(--base));
+}
+
+.auth__agree .form-check-input:checked {
+    background-color: hsl(var(--base)) !important;
+    border-color: hsl(var(--base)) !important;
+}
+
+.auth__agree .form-check-label {
+    color: hsl(0 0% 52%) !important;
+    font-size: 0.8125rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    line-height: 1.5;
+}
+
+.auth__agree .form-check-label a {
+    color: hsl(var(--base));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ── Submit button — cream pill with → ───────────────────── */
+.btn--auth-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    border: none;
+    border-radius: 9999px;
+    padding: 14px 28px;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: hsl(0 0% 94%);
+    color: #0a0a0a;
+    text-align: center;
+    transition: background-color 0.18s ease, transform 0.12s ease;
+    cursor: pointer;
+    margin-top: 0;
+}
+
+.btn--auth-submit::after {
+    content: "→";
+    font-size: 1rem;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.btn--auth-submit:hover {
+    background: hsl(0 0% 100%);
+    color: #0a0a0a;
+}
+
+.btn--auth-submit:active {
+    transform: translateY(1px);
+}
+
+/* ── Or divider ──────────────────────────────────────────── */
+.auth__split .auth__or {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 20px;
+}
+
+.auth__split .auth__or::before,
+.auth__split .auth__or::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: hsl(0 0% 20%);
+}
+
+.auth__split .auth__or span {
+    font-family: "Poppins", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: hsl(0 0% 40%);
+    flex-shrink: 0;
+}
+
+/* ── Social login buttons ────────────────────────────────── */
+.auth__social__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth__social__btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 20px;
+    border: 1px solid hsl(0 0% 26%);
+    border-radius: 9999px;
+    background: transparent;
+    color: hsl(0 0% 80%) !important;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-decoration: none !important;
+    transition: border-color 0.15s ease, color 0.15s ease;
+    cursor: pointer;
+}
+
+.auth__social__btn:hover {
+    border-color: hsl(0 0% 50%);
+    color: hsl(0 0% 95%) !important;
+    text-decoration: none !important;
+}
+
+.auth__social__icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.auth__social__icon--fa {
+    width: 18px;
+    height: 18px;
+    text-align: center;
+    font-size: 1rem;
+    color: #1877F2;
+}
+
+/* ── Switch (sign up / sign in link) ────────────────────── */
+.auth__split__switch {
+    margin-top: 28px;
+    text-align: center;
+}
+
+.auth__split__switch p {
+    font-family: "Poppins", sans-serif;
+    font-size: 0.8125rem;
+    color: hsl(0 0% 45%) !important;
+    margin: 0;
+}
+
+.auth__split__switch a {
+    color: hsl(var(--base)) !important;
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity 0.15s ease;
+}
+
+.auth__split__switch a:hover {
+    opacity: 0.8;
+    text-decoration: none !important;
+}
+
+/* ── Mobile: full-screen photo + bottom-sheet form ───────── */
+@media (max-width: 768px) {
+    .auth__split {
+        display: block;
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .auth__split__photo {
+        position: fixed;
+        inset: 0;
+        flex: none;
+        min-height: 100vh;
+        height: 100vh;
+        z-index: 0;
+    }
+
+    .auth__split__photo--desktop {
+        display: none;
+    }
+
+    .auth__split__photo--mobile {
+        display: block;
+    }
+
+    .auth__split__logo {
+        top: 36px;
+        left: 28px;
+    }
+
+    .auth__split__logo img {
+        height: 26px;
+    }
+
+    .auth__split__tagline {
+        bottom: calc(52vh + 20px);
+        left: 28px;
+        right: 28px;
+        top: auto;
+    }
+
+    .auth__split__tagline p {
+        font-size: 1.875rem;
+    }
+
+    .auth__split__form {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 52vh;
+        min-height: 52vh;
+        flex: none;
+        padding: 32px 28px 40px;
+        border-radius: 24px 24px 0 0;
+        overflow-y: auto;
+        z-index: 10;
+        width: 100%;
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+
+    .auth__split__form__inner,
+    .auth__split__form--register .auth__split__form__inner {
+        width: 100%;
+        max-width: none;
+    }
+
+    .auth__field__row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .auth__split .login__header {
+        margin-bottom: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth__split__form {
+        padding: 28px 20px 36px;
+    }
+
+    .auth__split .login__header h2 {
+        font-size: 1.4rem;
+    }
+
+    .auth__split__tagline p {
+        font-size: 1.5rem;
+    }
+}
