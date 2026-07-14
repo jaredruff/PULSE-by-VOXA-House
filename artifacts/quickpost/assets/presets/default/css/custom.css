@@ -3492,157 +3492,19 @@
     flex-shrink: 0;
 }
 
-/* Mock dashboard card */
-.home__showcase__mock {
-    background: hsl(0 0% 10%);
-    border: 1px solid hsl(0 0% 20%);
+/* Real product screenshot */
+.home__showcase__screenshot {
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 24px 80px hsl(0 0% 0% / 0.5);
+    box-shadow: 0 24px 80px hsl(0 0% 0% / 0.5), 0 0 0 1px hsl(0 0% 20%);
+    line-height: 0;
 }
 
-.home__showcase__mock__bar {
-    background: hsl(0 0% 13%);
-    border-bottom: 1px solid hsl(0 0% 18%);
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.home__showcase__mock__dots {
-    display: flex;
-    gap: 6px;
-}
-
-.home__showcase__mock__dots span {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
+.home__showcase__screenshot__img {
+    width: 100%;
+    height: auto;
     display: block;
-}
-
-.home__showcase__mock__bar__title {
-    font-size: 11px;
-    font-weight: 600;
-    color: hsl(0 0% 52%);
-    letter-spacing: 0.08em;
-    flex: 1;
-    text-align: center;
-}
-
-.home__showcase__mock__body {
-    padding: 8px 0;
-}
-
-.home__showcase__mock__post {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 18px;
-    border-bottom: 1px solid hsl(0 0% 13%);
-    transition: background 0.15s ease;
-}
-
-.home__showcase__mock__post:last-child {
-    border-bottom: none;
-}
-
-.home__showcase__mock__post:hover {
-    background: hsl(0 0% 12%);
-}
-
-.home__showcase__mock__platform {
-    width: 32px;
-    height: 32px;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 9px;
-    font-weight: 800;
-    color: #fff;
-    flex-shrink: 0;
-    letter-spacing: 0.05em;
-}
-
-.home__showcase__mock__post__info {
-    flex: 1;
-    min-width: 0;
-}
-
-.home__showcase__mock__post__text {
-    display: block;
-    font-size: 12px;
-    color: hsl(0 0% 80%);
-    font-weight: 500;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    margin-bottom: 3px;
-}
-
-.home__showcase__mock__post__time {
-    font-size: 10px;
-    color: hsl(0 0% 42%);
-    font-weight: 500;
-}
-
-.home__showcase__mock__status {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    border-radius: 3px;
-    padding: 3px 7px;
-    flex-shrink: 0;
-}
-
-.home__showcase__mock__status--scheduled {
-    background: rgba(184,154,104,0.15);
-    color: var(--pulse-gold);
-}
-
-.home__showcase__mock__status--queued {
-    background: hsl(0 0% 18%);
-    color: hsl(0 0% 55%);
-}
-
-.home__showcase__mock__footer {
-    background: hsl(0 0% 8%);
-    border-top: 1px solid hsl(0 0% 16%);
-    padding: 16px 18px;
-    display: flex;
-    gap: 8px;
-    justify-content: space-around;
-}
-
-.home__showcase__mock__stat {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-}
-
-.home__showcase__mock__stat__val {
-    font-family: var(--heading-font);
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: hsl(0 0% 90%);
-    line-height: 1;
-}
-
-.home__showcase__mock__stat__val--up {
-    color: #28c840;
-}
-
-.home__showcase__mock__stat__lbl {
-    font-size: 9px;
-    color: hsl(0 0% 42%);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-weight: 600;
-    text-align: center;
+    border-radius: 12px;
 }
 
 @media screen and (max-width: 1023px) {

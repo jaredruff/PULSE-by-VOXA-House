@@ -320,63 +320,16 @@
                 </ul>
                 <a href="{{ route('pricing') }}" class="btn--industries-primary">See Plans &amp; Pricing</a>
             </div>
-            <div class="home__showcase__mock">
-                <div class="home__showcase__mock__bar">
-                    <div class="home__showcase__mock__dots">
-                        <span style="background:#ff5f57"></span>
-                        <span style="background:#febc2e"></span>
-                        <span style="background:#28c840"></span>
-                    </div>
-                    <span class="home__showcase__mock__bar__title">PULSE — Post Queue</span>
-                </div>
-                <div class="home__showcase__mock__body">
-                    <div class="home__showcase__mock__post">
-                        <span class="home__showcase__mock__platform" style="background:#E1306C">IG</span>
-                        <div class="home__showcase__mock__post__info">
-                            <span class="home__showcase__mock__post__text">Summer lookbook drop 🌊 #fashion #style</span>
-                            <span class="home__showcase__mock__post__time">Today &middot; 9:00 AM</span>
-                        </div>
-                        <span class="home__showcase__mock__status home__showcase__mock__status--scheduled">Scheduled</span>
-                    </div>
-                    <div class="home__showcase__mock__post">
-                        <span class="home__showcase__mock__platform" style="background:#111">TT</span>
-                        <div class="home__showcase__mock__post__info">
-                            <span class="home__showcase__mock__post__text">Behind the scenes — new collection reveal</span>
-                            <span class="home__showcase__mock__post__time">Today &middot; 2:30 PM</span>
-                        </div>
-                        <span class="home__showcase__mock__status home__showcase__mock__status--scheduled">Scheduled</span>
-                    </div>
-                    <div class="home__showcase__mock__post">
-                        <span class="home__showcase__mock__platform" style="background:#0077B5">LI</span>
-                        <div class="home__showcase__mock__post__info">
-                            <span class="home__showcase__mock__post__text">How we grew 300% with a consistent strategy</span>
-                            <span class="home__showcase__mock__post__time">Wed &middot; 10:00 AM</span>
-                        </div>
-                        <span class="home__showcase__mock__status home__showcase__mock__status--queued">Queued</span>
-                    </div>
-                    <div class="home__showcase__mock__post">
-                        <span class="home__showcase__mock__platform" style="background:#1877F2">FB</span>
-                        <div class="home__showcase__mock__post__info">
-                            <span class="home__showcase__mock__post__text">Weekend promo — 20% off all services 🎉</span>
-                            <span class="home__showcase__mock__post__time">Fri &middot; 6:00 PM</span>
-                        </div>
-                        <span class="home__showcase__mock__status home__showcase__mock__status--queued">Queued</span>
-                    </div>
-                </div>
-                <div class="home__showcase__mock__footer">
-                    <div class="home__showcase__mock__stat">
-                        <span class="home__showcase__mock__stat__val">248</span>
-                        <span class="home__showcase__mock__stat__lbl">Posts This Month</span>
-                    </div>
-                    <div class="home__showcase__mock__stat">
-                        <span class="home__showcase__mock__stat__val home__showcase__mock__stat__val--up">&#8593; 34%</span>
-                        <span class="home__showcase__mock__stat__lbl">Engagement Rate</span>
-                    </div>
-                    <div class="home__showcase__mock__stat">
-                        <span class="home__showcase__mock__stat__val">8</span>
-                        <span class="home__showcase__mock__stat__lbl">Platforms Active</span>
-                    </div>
-                </div>
+            <div class="home__showcase__screenshot">
+                <img
+                    src="{{ asset('assets/images/frontend/dashboard-screenshot.jpg') }}"
+                    srcset="{{ asset('assets/images/frontend/dashboard-screenshot.jpg') }} 1x, {{ asset('assets/images/frontend/dashboard-screenshot@2x.jpg') }} 2x"
+                    alt="PULSE dashboard showing the post queue with scheduled posts across Instagram, TikTok, LinkedIn and Facebook"
+                    class="home__showcase__screenshot__img"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                >
             </div>
         </div>
     </div>
