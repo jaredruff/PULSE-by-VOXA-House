@@ -61,6 +61,10 @@ Route::middleware(['admin'])->group(function () {
         Route::get('/', 'index')->name('index');
     });
 
+    Route::middleware('admin.permission:post-management')->controller('SocialAccountController')->prefix('social-accounts')->name('social.accounts.')->group(function(){
+        Route::get('/', 'index')->name('index');
+    });
+
 
         // Plan Packages
     Route::middleware('admin.permission:plan-management')->controller('PlanController')->prefix('plan')->name('plan.')->group(function (){

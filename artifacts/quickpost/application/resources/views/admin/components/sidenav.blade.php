@@ -108,6 +108,13 @@
                         <span class="menu-title">@lang('Posts')</span>
                     </a>
                 </li>
+
+                <li class="sidebar-menu-item {{ menuActive('admin.social.accounts.*') }}">
+                    <a href="{{ route('admin.social.accounts.index') }}" class="nav-link">
+                        <i class="menu-icon fa-solid fa-link"></i>
+                        <span class="menu-title">@lang('Social Accounts')</span>
+                    </a>
+                </li>
                 @endadminHas
 
 
