@@ -1774,3 +1774,81 @@ select.form-control.bg--transparent {
 #notifyDetailModal .modal-body .sent_to {
   color: hsl(var(--primary)) !important;
 }
+
+/* =========================================================================
+   Support ticket reply page & user detail page — light-theme overrides
+   Pages: /admin/support/ticket/view/{id}
+          /admin/manage/users/detail/{id}
+   ======================================================================= */
+
+/* ─── Ticket reply: conversation bubbles ─────────────────────────────── */
+/* Vendor gives .user-reply a white bg (hsl(var(--white))) which is
+   indistinguishable from our white .card-body surface. Give it a light
+   surface-hover tint + a more visible border so it reads as a distinct
+   bubble on the light background.                                         */
+.user-reply {
+  background-color: var(--surface-hover) !important;   /* #f8fafc vs white card */
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 1px 4px rgba(30, 34, 52, 0.06) !important;
+}
+
+/* Vendor gives .admin-reply a 5% primary tint. Bump to 8% so the orange
+   tint is clearly visible against the white card background.             */
+.admin-reply {
+  background-color: hsl(var(--primary) / 0.08) !important;
+  border: 1px solid hsl(var(--primary) / 0.18) !important;
+  box-shadow: 0 1px 4px rgba(30, 34, 52, 0.06) !important;
+}
+
+/* Reply timestamp + sender meta text inside both bubbles */
+.user-reply .text-muted,
+.admin-reply .text-muted {
+  color: #8b95a4 !important;
+}
+
+/* Attachment links inside reply bubbles */
+.user-reply a,
+.admin-reply a {
+  color: hsl(var(--primary)) !important;
+}
+
+/* ─── Ticket status badge: "Closed" (badge--dark) ───────────────────── */
+/* Vendor .badge--dark uses rgba(0,0,0,0.1) bg + #000 text — barely
+   visible (near-white bg, hard contrast) on the light theme. Give it a
+   proper slate-gray pill that reads clearly.                             */
+.badge--dark {
+  background-color: rgba(55, 65, 81, 0.12) !important;
+  color: #374151 !important;
+  border: 1px solid rgba(55, 65, 81, 0.18) !important;
+}
+
+/* ─── Ticket reply page: file upload field ───────────────────────────── */
+/* Vendor .file-upload-wrapper:after (the visible filename area) uses
+   background: #fff and border: #e5e5e5. Fine on light, but align the
+   border to our theme token so it feels consistent.                      */
+.file-upload-wrapper:after {
+  background-color: var(--surface) !important;
+  border-color: var(--border-color) !important;
+  color: #6b7280 !important;
+}
+
+.file-upload-wrapper:before {
+  background-color: hsl(var(--primary) / 0.08) !important;
+  color: #374151 !important;
+}
+
+/* ─── User detail: "Unban User" outline button (btn-f-success) ────────── */
+/* The vendor .btn-f-success class isn't in admin.css — it falls through
+   to unstyled text. Give it the same green success outline treatment used
+   elsewhere in the theme.                                                 */
+.btn.btn-f-success.outline {
+  background-color: hsl(160 100% 31% / 0.08) !important;
+  color: hsl(160, 100%, 27%) !important;
+  border: 1px solid hsl(160 100% 31% / 0.30) !important;
+  border-radius: 7px !important;
+}
+
+.btn.btn-f-success.outline:hover {
+  background-color: hsl(160 100% 31% / 0.14) !important;
+  box-shadow: 0 2px 8px hsl(160 100% 31% / 0.18) !important;
+}
