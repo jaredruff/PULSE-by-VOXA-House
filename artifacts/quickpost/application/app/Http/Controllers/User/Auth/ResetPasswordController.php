@@ -7,6 +7,7 @@ use App\Models\PasswordReset;
 use App\Models\User;
 use Illuminate\Foundation\Auth\ResetsPasswords;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\Password;
 
 class ResetPasswordController extends Controller
@@ -59,7 +60,7 @@ class ResetPasswordController extends Controller
         $user->password = bcrypt($request->password);
         $user->save();
 
-
+        PasswordReset::where('email', $reset->email)->delete();
 
         $userIpInfo = getIpInfo();
         $userBrowser = osBrowser();
@@ -70,9 +71,10 @@ class ResetPasswordController extends Controller
             'time' => $userIpInfo['time']
         ],['email']);
 
+        Auth::login($user);
 
         $notify[] = ['success', 'Password changed successfully'];
-        return to_route('user.login')->withNotify($notify);
+        return to_route('user.home')->withNotify($notify);
     }
 
 

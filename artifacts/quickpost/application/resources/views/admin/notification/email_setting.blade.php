@@ -46,6 +46,8 @@
                                                 @lang('PHP Mail')</option>
                                             <option value="smtp" @if ($general?->mail_config?->name == 'smtp') selected @endif>
                                                 @lang('SMTP')</option>
+                                            <option value="resend" @if ($general?->mail_config?->name == 'resend') selected @endif>
+                                                @lang('Resend (API key from environment)')</option>
                                         </select>
                                     </div>
                                 </div>

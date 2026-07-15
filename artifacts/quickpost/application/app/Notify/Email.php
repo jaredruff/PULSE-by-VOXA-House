@@ -16,72 +16,73 @@ class Email extends NotifyProcess{
     *
     * @var string
     */
-	public $email;
+        public $email;
 
     /**
     * Assign value to properties
     *
     * @return void
     */
-	public function __construct(){
-		$this->statusField = 'email_status';
-		$this->body = 'email_body';
-		$this->globalTemplate = 'email_template';
-		$this->notifyConfig = 'mail_config';
-	}
+        public function __construct(){
+                $this->statusField = 'email_status';
+                $this->body = 'email_body';
+                $this->globalTemplate = 'email_template';
+                $this->notifyConfig = 'mail_config';
+        }
 
     /**
     * Send notification
     *
     * @return void|bool
     */
-	public function send(){
+        public function send(){
 
-		//get message from parent
-		$message = $this->getMessage();
-		if ($this->setting->en && $message) {
-			//Send mail
-			$methodName = $this->setting->mail_config->name;
-			$method = $this->mailMethods($methodName);
-			try{
-				$this->$method();
-				$this->createLog('email');
-			}catch(\Exception $e){
-				$this->createErrorLog($e->getMessage());
-				session()->flash('mail_error',$e->getMessage());
-			}
-		}
+                //get message from parent
+                $message = $this->getMessage();
+                if ($this->setting->en && $message) {
+                        //Send mail
+                        $methodName = $this->setting->mail_config->name;
+                        $method = $this->mailMethods($methodName);
+                        try{
+                                $this->$method();
+                                $this->createLog('email');
+                        }catch(\Exception $e){
+                                $this->createErrorLog($e->getMessage());
+                                session()->flash('mail_error',$e->getMessage());
+                        }
+                }
 
-	}
+        }
 
     /**
     * Get the method name
     *
     * @return string
     */
-	protected function mailMethods($name){
-		$methods = [
-			'php'=>'sendPhpMail',
-			'smtp'=>'sendSmtpMail',
-			'sendgrid'=>'sendSendGridMail',
-			'mailjet'=>'sendMailjetMail',
-		];
-		return $methods[$name];
-	}
+        protected function mailMethods($name){
+                $methods = [
+                        'php'=>'sendPhpMail',
+                        'smtp'=>'sendSmtpMail',
+                        'sendgrid'=>'sendSendGridMail',
+                        'mailjet'=>'sendMailjetMail',
+                        'resend'=>'sendResendMail',
+                ];
+                return $methods[$name];
+        }
 
-	protected function sendPhpMail(){
-		$general = $this->setting;
-		$headers = "From: $general->site_name <$general->email_from> \r\n";
-	    $headers .= "Reply-To: $general->site_name <$general->email_from> \r\n";
-	    $headers .= "MIME-Version: 1.0\r\n";
-	    $headers .= "Content-Type: text/html; charset=utf-8\r\n";
-	    @mail($this->email, $this->subject, $this->finalMessage, $headers);
-	}
+        protected function sendPhpMail(){
+                $general = $this->setting;
+                $headers = "From: $general->site_name <$general->email_from> \r\n";
+            $headers .= "Reply-To: $general->site_name <$general->email_from> \r\n";
+            $headers .= "MIME-Version: 1.0\r\n";
+            $headers .= "Content-Type: text/html; charset=utf-8\r\n";
+            @mail($this->email, $this->subject, $this->finalMessage, $headers);
+        }
 
-	protected function sendSmtpMail(){
-		$mail = new PHPMailer(true);
-		$config = $this->setting->mail_config;
-		$general = $this->setting;
+        protected function sendSmtpMail(){
+                $mail = new PHPMailer(true);
+                $config = $this->setting->mail_config;
+                $general = $this->setting;
         //Server settings
         $mail->isSMTP();
         $mail->Host       = $config->host;
@@ -89,9 +90,9 @@ class Email extends NotifyProcess{
         $mail->Username   = $config->username;
         $mail->Password   = $config->password;
         if ($config->enc == 'ssl') {
-			$mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+                        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
         }else{
-			$mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+                        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         }
         $mail->Port       = $config->port;
         $mail->CharSet = 'UTF-8';
@@ -104,59 +105,100 @@ class Email extends NotifyProcess{
         $mail->Subject = $this->subject;
         $mail->Body    = $this->finalMessage;
         $mail->send();
-	}
+        }
 
-	protected function sendSendGridMail(){
-		$general = $this->setting;
-		$sendgridMail = new Mail();
-	    $sendgridMail->setFrom($general->email_from, $general->site_name);
-	    $sendgridMail->setSubject($this->subject);
-	    $sendgridMail->addTo($this->email, $this->receiverName);
-	    $sendgridMail->addContent("text/html", $this->finalMessage);
-	    $sendgrid = new SendGrid($general->mail_config->appkey);
-	    $response = $sendgrid->send($sendgridMail);
-	    if($response->statusCode() != 202){
-	    	throw new Exception(json_decode($response->body())->errors[0]->message);
+        protected function sendSendGridMail(){
+                $general = $this->setting;
+                $sendgridMail = new Mail();
+            $sendgridMail->setFrom($general->email_from, $general->site_name);
+            $sendgridMail->setSubject($this->subject);
+            $sendgridMail->addTo($this->email, $this->receiverName);
+            $sendgridMail->addContent("text/html", $this->finalMessage);
+            $sendgrid = new SendGrid($general->mail_config->appkey);
+            $response = $sendgrid->send($sendgridMail);
+            if($response->statusCode() != 202){
+                throw new Exception(json_decode($response->body())->errors[0]->message);
 
-	    }
-	}
+            }
+        }
 
-	protected function sendMailjetMail()
-	{
-		$general = $this->setting;
-	    $mj = new Client($general->mail_config->public_key, $general->mail_config->secret_key, true, ['version' => 'v3.1']);
-	    $body = [
-	        'Messages' => [
-	            [
-	                'From' => [
-	                    'Email' => $general->email_from,
-	                    'Name' => $general->site_name,
-	                ],
-	                'To' => [
-	                    [
-	                        'Email' => $this->email,
-	                        'Name' => $this->receiverName,
-	                    ]
-	                ],
-	                'Subject' => $this->subject,
-	                'TextPart' => "",
-	                'HTMLPart' => $this->finalMessage,
-	            ]
-	        ]
-	    ];
-	    $response = $mj->post(Resources::$Email, ['body' => $body]);
-	}
+        protected function sendResendMail()
+        {
+                $general = $this->setting;
+                $apiKey = config('services.resend.key');
+                if (!$apiKey) {
+                        throw new \Exception('Resend API key is not configured (services.resend.key)');
+                }
+
+                $payload = json_encode([
+                        'from' => $general->site_name . ' <' . $general->email_from . '>',
+                        'to'   => [$this->email],
+                        'subject' => $this->subject,
+                        'html' => $this->finalMessage,
+                ]);
+
+                $ch = curl_init('https://api.resend.com/emails');
+                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+                curl_setopt($ch, CURLOPT_POST, true);
+                curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
+                curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                        'Authorization: Bearer ' . $apiKey,
+                        'Content-Type: application/json',
+                ]);
+                $response = curl_exec($ch);
+
+                if ($response === false) {
+                        $curlError = curl_error($ch);
+                        curl_close($ch);
+                        throw new \Exception('Resend API request failed: ' . $curlError);
+                }
+
+                $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+                curl_close($ch);
+
+                if ($httpCode < 200 || $httpCode >= 300) {
+                        $body = json_decode($response, true);
+                        $msg  = isset($body['message']) ? $body['message'] : $response;
+                        throw new \Exception('Resend API error (' . $httpCode . '): ' . $msg);
+                }
+        }
+
+        protected function sendMailjetMail()
+        {
+                $general = $this->setting;
+            $mj = new Client($general->mail_config->public_key, $general->mail_config->secret_key, true, ['version' => 'v3.1']);
+            $body = [
+                'Messages' => [
+                    [
+                        'From' => [
+                            'Email' => $general->email_from,
+                            'Name' => $general->site_name,
+                        ],
+                        'To' => [
+                            [
+                                'Email' => $this->email,
+                                'Name' => $this->receiverName,
+                            ]
+                        ],
+                        'Subject' => $this->subject,
+                        'TextPart' => "",
+                        'HTMLPart' => $this->finalMessage,
+                    ]
+                ]
+            ];
+            $response = $mj->post(Resources::$Email, ['body' => $body]);
+        }
 
     /**
     * Configure some properties
     *
     * @return void
     */
-	protected function prevConfiguration(){
-		if ($this->user) {
-			$this->email = $this->user->email;
-			$this->receiverName = $this->user->fullname;
-		}
-		$this->toAddress = $this->email;
-	}
+        protected function prevConfiguration(){
+                if ($this->user) {
+                        $this->email = $this->user->email;
+                        $this->receiverName = $this->user->fullname;
+                }
+                $this->toAddress = $this->email;
+        }
 }

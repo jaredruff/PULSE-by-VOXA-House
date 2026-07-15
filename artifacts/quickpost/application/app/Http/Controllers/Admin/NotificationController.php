@@ -71,7 +71,7 @@ class NotificationController extends Controller
     public function emailSettingUpdate(Request $request)
     {
         $request->validate([
-            'email_method' => 'required|in:php,smtp',
+            'email_method' => 'required|in:php,smtp,resend',
             'host' => 'required_if:email_method,smtp',
             'port' => 'required_if:email_method,smtp',
             'username' => 'required_if:email_method,smtp',
@@ -92,6 +92,8 @@ class NotificationController extends Controller
         } else if ($request->email_method == 'smtp') {
             $request->merge(['name' => 'smtp']);
             $data = $request->only('name', 'host', 'port', 'enc', 'username', 'password', 'driver');
+        } else if ($request->email_method == 'resend') {
+            $data['name'] = 'resend';
         }
         $general = GeneralSetting::first();
         $general->email_from = $request->email_from;
