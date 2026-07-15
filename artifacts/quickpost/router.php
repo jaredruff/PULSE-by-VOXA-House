@@ -49,6 +49,7 @@ if ($uri !== '/' && file_exists($filePath) && !is_dir($filePath)) {
     }
     header('Content-Type: ' . ($mimeTypes[$ext] ?? 'application/octet-stream'));
     header('Content-Length: ' . filesize($filePath));
+    header('Cache-Control: no-store, must-revalidate');
     readfile($filePath);
     return true;
 }

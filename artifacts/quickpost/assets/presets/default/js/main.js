@@ -326,12 +326,12 @@
     setTimeout(function () {
       $(".preloader").fadeOut(700);
     }, 500);
-  })
+  });
   // ========================= Preloader Js End=====================
 
 
   // ========================= .reveal IntersectionObserver Start ===================
-  (function () {
+  ;(function () {
     var revealEls = document.querySelectorAll('.reveal');
     if (!revealEls.length) return;
 
