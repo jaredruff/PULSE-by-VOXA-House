@@ -3834,7 +3834,7 @@ body { overflow-x: hidden; }
    Before / After
    =========================================================== */
 .home__beforeafter {
-    background: #0f0f0f;
+    background: #FAFAF8;
     padding: var(--section-v-pad-lg) 0;
 }
 
@@ -3851,7 +3851,7 @@ body { overflow-x: hidden; }
     font-family: var(--heading-font);
     font-weight: 700;
     font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-    color: #F0EAE0;
+    color: #0a0a0a;
     margin-bottom: 0;
     line-height: 1.2;
 }
@@ -3867,12 +3867,12 @@ body { overflow-x: hidden; }
 .home__beforeafter__col {
     border-radius: 8px;
     overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.10);
+    border: 1px solid rgba(0,0,0,0.10);
 }
 
 .home__beforeafter__col__header {
     padding: 20px 28px;
-    background: rgba(255,255,255,0.06);
+    background: rgba(0,0,0,0.04);
 }
 
 .home__beforeafter__col--after .home__beforeafter__col__header {
@@ -3902,16 +3902,16 @@ body { overflow-x: hidden; }
     display: flex;
     flex-direction: column;
     gap: 14px;
-    background: rgba(255,255,255,0.04);
+    background: rgba(0,0,0,0.02);
     font-size: 14px;
-    color: rgba(240,234,224,0.7);
+    color: #2a2a2a;
     font-weight: 500;
     line-height: 1.5;
 }
 
 .home__beforeafter__col--after .home__beforeafter__list {
     background: rgba(184,154,104,0.06);
-    color: rgba(240,234,224,0.85);
+    color: #2a2a2a;
 }
 
 .home__beforeafter__x {
@@ -3935,7 +3935,7 @@ body { overflow-x: hidden; }
 
 .home__beforeafter__strapline {
     font-size: 15px;
-    color: var(--pulse-text-muted);
+    color: #5a5249;
     margin-top: 10px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -3964,7 +3964,7 @@ body { overflow-x: hidden; }
 
 .home__beforeafter__blockquote {
     font-size: clamp(15px, 1.7vw, 17px);
-    color: var(--pulse-text-primary);
+    color: #1a1a1a;
     line-height: 1.75;
     font-style: italic;
     margin: 0 0 24px;
@@ -4014,7 +4014,7 @@ body { overflow-x: hidden; }
 
 .home__beforeafter__role {
     font-size: 13px;
-    color: var(--pulse-text-muted);
+    color: #5a5249;
 }
 
 .home__beforeafter__bottom-cta {
@@ -4027,7 +4027,7 @@ body { overflow-x: hidden; }
 
 .home__beforeafter__bottom-note {
     font-size: 13px;
-    color: var(--pulse-text-muted);
+    color: #5a5249;
     letter-spacing: 0.04em;
 }
 
