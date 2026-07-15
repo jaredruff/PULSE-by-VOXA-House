@@ -842,3 +842,102 @@
 })();
 </script>
 @endpush
+
+@push('script')
+<script>
+(function () {
+    'use strict';
+
+    var isMobile = window.matchMedia('(max-width: 767px)');
+
+    function initMobilePlanTabs(paneId) {
+        if (!isMobile.matches) return;
+
+        var pane = document.getElementById(paneId);
+        if (!pane) return;
+
+        var row = pane.querySelector('.pricing__card-row');
+        if (!row) return;
+
+        var cols = Array.from(row.querySelectorAll(':scope > [class*="col-"]'));
+        if (cols.length < 1) return;
+
+        // Remove any previously injected tab nav for this pane
+        var existing = pane.querySelector('.pricing__mobile-tabs');
+        if (existing) existing.remove();
+
+        // Strip previous tab classes from cols so we start clean
+        cols.forEach(function (col) {
+            col.classList.remove('pricing__plan-tab--hidden', 'pricing__plan-tab--visible');
+        });
+
+        // Parse each card: name + price
+        var plans = cols.map(function (col) {
+            var card   = col.querySelector('.pricing__card');
+            var nameEl = card ? card.querySelector('.pricing__topbar h5') : null;
+            var priceEl= card ? card.querySelector('.pricing__price h3') : null;
+            var name   = nameEl  ? nameEl.textContent.trim()  : 'Plan';
+            var raw    = priceEl ? priceEl.textContent.trim()  : '';
+            var isFree = /free/i.test(raw);
+            var price  = isFree ? 0 : (parseFloat(raw.replace(/[^0-9.]/g, '')) || 0);
+            return { col: col, name: name, price: price };
+        });
+
+        // Default: highest-priced plan (last occurrence if tied)
+        var maxPrice   = Math.max.apply(null, plans.map(function (p) { return p.price; }));
+        var defaultIdx = 0;
+        plans.forEach(function (p, i) { if (p.price === maxPrice) defaultIdx = i; });
+
+        // Build pill tab nav
+        var tabNav = document.createElement('div');
+        tabNav.className = 'pricing__mobile-tabs';
+        plans.forEach(function (plan, i) {
+            var btn   = document.createElement('button');
+            btn.className   = 'pricing__mobile-tab';
+            btn.textContent = plan.name;
+            btn.type        = 'button';
+            btn.dataset.planIdx = i;
+            tabNav.appendChild(btn);
+        });
+
+        // Insert before the card row
+        row.parentNode.insertBefore(tabNav, row);
+
+        // Make row non-scrolling
+        row.classList.add('pricing__card-row--tabbed');
+
+        function showPlan(idx) {
+            plans.forEach(function (plan, i) {
+                plan.col.classList.toggle('pricing__plan-tab--hidden',  i !== idx);
+                plan.col.classList.toggle('pricing__plan-tab--visible', i === idx);
+            });
+            Array.from(tabNav.querySelectorAll('.pricing__mobile-tab')).forEach(function (btn, i) {
+                btn.classList.toggle('is-active', i === idx);
+            });
+        }
+
+        showPlan(defaultIdx);
+
+        tabNav.addEventListener('click', function (e) {
+            var btn = e.target.closest('.pricing__mobile-tab');
+            if (!btn) return;
+            showPlan(parseInt(btn.dataset.planIdx, 10));
+        });
+    }
+
+    // Init for the active (monthly) tab on load
+    initMobilePlanTabs('pills-home');
+
+    // Re-init whenever the monthly/yearly Bootstrap tab is switched
+    document.querySelectorAll('[data-bs-target="#pills-profile"], [data-bs-target="#pills-home"]').forEach(function (btn) {
+        btn.addEventListener('shown.bs.tab', function () {
+            var targetId = btn.getAttribute('data-bs-target') === '#pills-profile'
+                ? 'pills-profile'
+                : 'pills-home';
+            initMobilePlanTabs(targetId);
+        });
+    });
+
+})();
+</script>
+@endpush
