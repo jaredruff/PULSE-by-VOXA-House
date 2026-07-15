@@ -6603,7 +6603,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 /* ─── Logo marquee strip ─── */
 .hero__mc__logos {
     position: absolute;
-    bottom: 24px;
+    bottom: 38px;
     left: 0;
     right: 0;
     z-index: 4;
@@ -6618,11 +6618,11 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     align-items: center;
     gap: 32px;
     width: max-content;
-    animation: hero-logos-scroll 32s linear infinite;
+    animation: hero-logos-scroll 48s linear infinite;
 }
 
 .hero__mc__logos__logo {
-    height: 24px;
+    height: 32px;
     width: auto;
     flex-shrink: 0;
     filter: brightness(0) invert(1);
@@ -6637,7 +6637,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 /* ─── Scroll indicator ─── */
 .hero__mc__scroll-hint {
     position: absolute;
-    bottom: 4px;
+    bottom: 10px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 5;
@@ -6744,7 +6744,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 /* ── Mobile carousel text block: leave room for dots at bottom: 76px ── */
 @media screen and (max-width: 767px) {
     .hero__mc__text {
-        padding-bottom: 100px;
+        padding-bottom: 96px;
     }
 }
 
