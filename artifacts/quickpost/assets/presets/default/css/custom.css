@@ -7264,6 +7264,33 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     letter-spacing: 0.12em;
 }
 
+/* ── Card Photo Header ─────────────────────────────────────────── */
+.features__card__photo {
+    margin: -36px -32px 28px;
+    height: 220px;
+    background-size: cover;
+    background-position: center top;
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%);
+    flex-shrink: 0;
+    position: relative;
+}
+
+.features__card__photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        transparent 40%,
+        rgba(8, 7, 5, 0.45) 100%
+    );
+    pointer-events: none;
+}
+
+.features__card__icon {
+    display: none !important;
+}
+
 /* ── CTA Block ─────────────────────────────────────────────────── */
 .features__cta__block {
     position: relative;
@@ -7424,16 +7451,9 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
         border-radius: 18px;
     }
 
-    .features__card__icon {
-        width: 72px;
-        height: 72px;
-        border-radius: 14px;
-        margin-bottom: 20px;
-    }
-
-    .features__card__icon img {
-        width: 42px !important;
-        height: 42px !important;
+    .features__card__photo {
+        margin: -28px -24px 22px;
+        height: 180px;
     }
 
     .features__cta__block {

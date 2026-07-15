@@ -1,6 +1,7 @@
 @php
     $content = getContent('feature.content', true);
     $elements = getContent('feature.element', false, 3);
+    $heroImages = ['card-ai.jpg', 'card-scheduler.jpg', 'card-analytics.jpg'];
 @endphp
 
 <!--==========================  Key Feature Section Start  ==========================-->
@@ -22,8 +23,8 @@
             @forelse($elements as $item)
             <div class="col-md-4 col-sm-6 features__card__col">
                 <div class="key__feature__single features__card">
-                    <div class="features__card__icon">
-                        <img src="{{ getImage(getFilePath('feature') . '/'. $item->data_values->image, getFileSize('feature')) }}" alt="@lang('Image')">
+                    <div class="features__card__photo"
+                         style="background-image: url('{{ asset('assets/images/frontend/feature-hero/' . ($heroImages[$loop->index] ?? 'card-ai.jpg')) }}')">
                     </div>
                     <h4>{{ __($item->data_values->title) }}</h4>
                     <p>{{ __($item->data_values->description) }}</p>
