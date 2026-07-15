@@ -7726,16 +7726,19 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
    ========================================================== */
 
 /* ── 1. Strengthen hero top scrim — nav text always legible ─
-   The gradient must be dark (≥75%) across the full header
-   height (~80px) so the transparent nav's white/gold text
-   reads against any hero image colour.                      */
+   The flat-dark band (0 → 25%) must cover the full header
+   height on the smallest mobile hero (42vh ≈ 280px on a
+   667px phone → 25 % = 70px ≥ 60-70px nav bar height).
+   Opacity stays ≥ 0.78 across that band so white/gold nav
+   text reads against any hero image colour.                 */
 .industries-hero__media .industries-hero__scrim {
     background:
         linear-gradient(180deg,
             hsl(0 0% 0% / 0.82)  0%,
-            hsl(0 0% 0% / 0.68) 10%,
-            hsl(0 0% 0% / 0.24) 36%,
-            hsl(0 0% 0% / 0.24) 58%,
+            hsl(0 0% 0% / 0.80) 25%,
+            hsl(0 0% 0% / 0.52) 40%,
+            hsl(0 0% 0% / 0.22) 58%,
+            hsl(0 0% 0% / 0.22) 65%,
             hsl(0 0% 0% / 0.92) 100%
         ),
         linear-gradient(90deg, hsl(0 0% 0% / 0.45) 0%, transparent 60%);
