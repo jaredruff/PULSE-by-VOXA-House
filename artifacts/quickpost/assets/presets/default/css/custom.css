@@ -7720,3 +7720,137 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
         text-align: center;
     }
 }
+
+/* ==========================================================
+   Task #178 — Industries hero redesign & full-page audit
+   ========================================================== */
+
+/* ── 1. Strengthen hero top scrim — nav text always legible ─
+   The gradient must be dark (≥75%) across the full header
+   height (~80px) so the transparent nav's white/gold text
+   reads against any hero image colour.                      */
+.industries-hero__media .industries-hero__scrim {
+    background:
+        linear-gradient(180deg,
+            hsl(0 0% 0% / 0.82)  0%,
+            hsl(0 0% 0% / 0.68) 10%,
+            hsl(0 0% 0% / 0.24) 36%,
+            hsl(0 0% 0% / 0.24) 58%,
+            hsl(0 0% 0% / 0.92) 100%
+        ),
+        linear-gradient(90deg, hsl(0 0% 0% / 0.45) 0%, transparent 60%);
+}
+
+/* ── 2. Gold decorative rule — editorial luxury accent ────── */
+.industries-hero__rule {
+    width: 48px;
+    height: 2px;
+    background-color: var(--pulse-gold);
+    margin-bottom: 36px;
+    display: block;
+}
+
+/* ── 3. Larger h1 — carries the full weight without subtext ─ */
+.industries-hero__content h1 {
+    font-size: clamp(72px, 7vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 44px;
+}
+
+/* ── 4a. Tablet responsive adjustment ───────────────────────  */
+@media screen and (max-width: 1199px) {
+    .industries-hero__content h1 {
+        font-size: clamp(60px, 6vw, 80px);
+        margin-bottom: 36px;
+    }
+}
+
+@media screen and (max-width: 991px) {
+    .industries-hero__content {
+        padding-bottom: 72px;
+    }
+    .industries-hero__content h1 {
+        font-size: 56px;
+        letter-spacing: -0.025em;
+        margin-bottom: 32px;
+    }
+}
+
+/* ── 4b. Mobile hero height + typography ────────────────────
+   Compressed content = much less vertical space needed.     */
+@media screen and (max-width: 767px) {
+    .industries-hero {
+        min-height: 45vh;
+    }
+    .industries-hero__rule {
+        width: 36px;
+        margin-bottom: 24px;
+    }
+    .industries-hero__content {
+        padding-bottom: 52px;
+    }
+    .industries-hero__content h1 {
+        font-size: clamp(38px, 10vw, 52px);
+        letter-spacing: -0.02em;
+        margin-bottom: 28px;
+    }
+    .industries-hero__cta {
+        margin-top: 0;
+    }
+}
+
+@media screen and (max-width: 575px) {
+    .industries-hero {
+        min-height: 42vh;
+    }
+    .industries-hero__rule {
+        margin-bottom: 20px;
+    }
+    .industries-hero__content {
+        padding-bottom: 44px;
+    }
+    .industries-hero__content h1 {
+        font-size: clamp(34px, 9vw, 44px);
+        margin-bottom: 24px;
+    }
+}
+
+/* ── 5. Contrast audit fixes ────────────────────────────────
+   Stats label: 48% → 58% lightness (was below AA on black).
+   Philosophy sub: 58% → 65% (borderline on very dark bg).
+   Bullet text: 68% → 74% (improved readability on panels).  */
+.industries-stats__label {
+    color: hsl(0 0% 58%) !important;
+}
+
+.industries-philosophy__sub {
+    color: hsl(0 0% 65%) !important;
+}
+
+.industries-feature__bullets li {
+    color: hsl(0 0% 74%) !important;
+}
+
+/* ── 6. Sticky CTA — safe-area-aware bottom clearance ───────
+   Matches the formula used on the features page (Task #166)
+   so the pill clears the mobile bottom nav bar + notch.     */
+.industries__sticky-cta {
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px) + 8px);
+}
+
+/* ── 7. Hero CTA inline-flow — don't stack until ≤575px ─────
+   Reinforces the Task #172 restore rule; explicit guard
+   for the 576–767px range.                                  */
+@media screen and (min-width: 576px) and (max-width: 767px) {
+    .industries-hero__cta {
+        flex-direction: row;
+        align-items: center;
+    }
+    .industries-hero__cta .btn--industries-primary,
+    .industries-hero__cta .btn--industries-ghost {
+        display: inline-flex !important;
+        width: auto !important;
+        flex: 0 0 auto;
+    }
+}

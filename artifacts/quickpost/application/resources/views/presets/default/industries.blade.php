@@ -11,9 +11,12 @@
     </div>
     <div class="container">
         <div class="industries-hero__content">
-            <span class="industries__eyebrow">BUILT FOR EVERY INDUSTRY</span>
+            {{-- eyebrow removed — let headline carry the full visual weight --}}
+            <div class="industries-hero__rule" aria-hidden="true"></div>
             <h1>YOUR AUDIENCE<br>IS EVERYWHERE.</h1>
+            {{-- subtitle removed — kept here in case it's ever needed:
             <p>PULSE gives every type of business the tools to show up consistently, beautifully, and strategically — across every platform that matters.</p>
+            --}}
             <div class="industries-hero__cta">
                 <a href="{{ route('pricing') }}" class="btn btn--industries-primary">Get Started →</a>
                 <a href="{{ route('features') }}" class="btn btn--industries-ghost">Explore Features</a>
