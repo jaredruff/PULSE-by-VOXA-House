@@ -4,7 +4,7 @@
 @endphp
 
 <!--==========================  Key Feature Section Start  ==========================-->
-<section class="key__feature my-120">
+<section class="key__feature features__home__section">
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
@@ -18,21 +18,20 @@
                 </div>
             </div>
         </div>
-        <div class="row gy-5 justify-content-center">
+        <div class="row gy-4 justify-content-center">
             @forelse($elements as $item)
-            <div class="col-md-4 col-sm-6">
-                <div class="key__feature__single">
-                    <img src="{{ getImage(getFilePath('feature') . '/'. $item->data_values->image, getFileSize('feature')) }}" alt="@lang('Image')">
-                    <div class="key__feature__single__text">
-                        <h4>{{ __($item->data_values->title) }}</h4>
-                        <p>{{ __($item->data_values->description) }}</p>
+            <div class="col-md-4 col-sm-6 features__card__col">
+                <div class="key__feature__single features__card">
+                    <div class="features__card__icon">
+                        <img src="{{ getImage(getFilePath('feature') . '/'. $item->data_values->image, getFileSize('feature')) }}" alt="@lang('Image')">
                     </div>
+                    <h4>{{ __($item->data_values->title) }}</h4>
+                    <p>{{ __($item->data_values->description) }}</p>
+                    <span class="features__card__link">@lang('Learn More') &rarr;</span>
                 </div>
             </div>
             @empty
-
             @endforelse
-
         </div>
     </div>
 </section>
