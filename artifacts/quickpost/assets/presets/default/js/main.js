@@ -316,6 +316,13 @@
       delay: 160,
       easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
     });
+    sr.reveal('.home__beforeafter__testimonial', {
+      origin: 'bottom',
+      distance: '28px',
+      duration: 700,
+      delay: 260,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+    });
 
     // Calendar — heading then day cards stagger
     sr.reveal('.home__calendar__head', {
