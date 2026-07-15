@@ -6622,7 +6622,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 }
 
 .hero__mc__logos__logo {
-    height: 32px;
+    height: 42px;
     width: auto;
     flex-shrink: 0;
     filter: brightness(0) invert(1);

@@ -618,9 +618,6 @@
 </section>
 <!--==========================  Final CTA End  ==========================-->
 
-<!--==========================  Sticky Floating CTA Pill  ==========================-->
-<a href="{{ url('/user/register') }}" class="home__sticky-cta" aria-label="Get Started with PULSE">Get Started</a>
-
 <!--==========================  Sticky Mobile CTA  ==========================-->
 <div class="home__mobile__cta">
     <a href="{{ url('/user/register') }}" class="home__mobile__cta__btn">Start Free Trial &rarr;</a>
