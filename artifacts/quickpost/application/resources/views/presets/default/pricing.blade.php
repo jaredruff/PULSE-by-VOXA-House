@@ -6,26 +6,26 @@
         <div class="row">
             <div class="col-lg-12">
 
-                {{-- Step 1: Editorial section header --}}
+                {{-- Editorial header: overline → headline → caption+stars → toggle --}}
                 <div class="pricing__page-header">
                     <span class="pricing__overline">MEMBERSHIP</span>
                     <hr class="pricing__overline-rule">
-                </div>
-
-                <div class="pricing__intro">
-                    <p>@lang('Choose the plan that best fits your business. Upgrade anytime.')</p>
-                </div>
-
-                {{-- Step 2: 5-star social proof row --}}
-                <div class="pricing__stars">
-                    <span class="pricing__stars-icons" aria-label="5 stars">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--pulse-gold)" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--pulse-gold)" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--pulse-gold)" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--pulse-gold)" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--pulse-gold)" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    </span>
-                    <span class="pricing__stars-text">Trusted by 2,300+ creators &middot; 4.9 &#9733;</span>
+                    <h2 class="pricing__headline">@lang('Choose Your Plan')</h2>
+                    <p class="pricing__subline">
+                        @lang('Select the membership that best fits your business')
+                        <span class="pricing__subline-sep">&nbsp;&middot;&nbsp;</span>
+                        @lang('Upgrade anytime')
+                    </p>
+                    <div class="pricing__stars">
+                        <span class="pricing__stars-icons" aria-label="5 stars">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--pulse-gold)" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--pulse-gold)" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--pulse-gold)" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--pulse-gold)" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--pulse-gold)" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </span>
+                        <span class="pricing__stars-text">4.9 &#9733;&nbsp;&nbsp;&middot;&nbsp;&nbsp;@lang('Trusted by 2,300+ creators')</span>
+                    </div>
                 </div>
 
                 <div class="pricing__wrap">
@@ -37,19 +37,6 @@
                             <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">@lang('Yearly') <span class="pricing-toggle__save">@lang('Save 20%')</span></button>
                         </li>
                     </ul>
-
-                    {{-- Step 5: Trust strip with marquee wrapper + duplicated spans for seamless loop --}}
-                    <div class="pricing__trust-strip">
-                        <div class="pricing__trust-marquee">
-                            <span><i class="fa-solid fa-circle-check"></i>@lang('Cancel Anytime')</span>
-                            <span><i class="fa-solid fa-circle-check"></i>@lang('Secure Payments')</span>
-                            <span><i class="fa-solid fa-circle-check"></i>@lang('No Hidden Fees')</span>
-                            {{-- Duplicated for seamless marquee loop --}}
-                            <span aria-hidden="true"><i class="fa-solid fa-circle-check"></i>@lang('Cancel Anytime')</span>
-                            <span aria-hidden="true"><i class="fa-solid fa-circle-check"></i>@lang('Secure Payments')</span>
-                            <span aria-hidden="true"><i class="fa-solid fa-circle-check"></i>@lang('No Hidden Fees')</span>
-                        </div>
-                    </div>
 
                     <div class="tab-content" id="pills-tabContent">
                         <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">

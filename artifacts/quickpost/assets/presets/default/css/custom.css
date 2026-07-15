@@ -8443,3 +8443,118 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
         margin-top: 28px;
     }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   PRICING PAGE HEADER — editorial redesign
+   Hierarchy: overline → rule → headline → subline → stars → toggle
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Tighter, more intentional page-header container */
+.pricing__page-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Large editorial headline */
+.pricing__headline {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0 0 14px;
+}
+
+/* Refined one-line caption */
+.pricing__subline {
+    font-size: clamp(14px, 2vw, 16px);
+    color: rgba(255, 255, 255, 0.50);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    margin: 0 0 22px;
+    line-height: 1.5;
+}
+.pricing__subline-sep {
+    color: rgba(184, 154, 104, 0.55);
+}
+
+/* Stars row — now lives inside page-header */
+.pricing__page-header .pricing__stars {
+    margin-bottom: 0;
+    gap: 6px;
+}
+.pricing__page-header .pricing__stars-text {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.45);
+    font-weight: 500;
+}
+
+/* Increase breathing room between overline rule and headline */
+.pricing__overline-rule {
+    margin-bottom: 22px !important;
+}
+
+/* ── Toggle: definitive fix — dark container, visible labels on all states ── */
+/* Beat the vendor's .custom--tab .nav-item .nav-link[.active] !important rules
+   by using a higher-specificity compound selector AND !important. */
+
+.section__pricing .custom--tab.pricing-toggle,
+ul.custom--tab.pricing-toggle,
+.pricing__wrap .custom--tab.pricing-toggle {
+    background: #111113 !important;
+    border: 1px solid rgba(184, 154, 104, 0.22) !important;
+    border-radius: 12px !important;
+    padding: 5px !important;
+    margin-bottom: 44px !important;
+}
+
+/* Inactive button — cream text, no background */
+.pricing__wrap .custom--tab.pricing-toggle .nav-item .nav-link,
+ul.custom--tab.pricing-toggle .nav-item .nav-link {
+    background-color: transparent !important;
+    color: rgba(255, 255, 255, 0.60) !important;
+    border: none !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    padding: 11px 34px !important;
+    border-radius: 8px !important;
+    letter-spacing: 0.02em;
+}
+
+/* Active button — gold pill, dark text, clearly readable */
+.pricing__wrap .custom--tab.pricing-toggle .nav-item .nav-link.active,
+ul.custom--tab.pricing-toggle .nav-item .nav-link.active {
+    background-color: var(--pulse-gold) !important;
+    color: #0a0a0a !important;
+    box-shadow: 0 3px 14px rgba(184, 154, 104, 0.40) !important;
+    border: none !important;
+}
+
+/* Hover on inactive */
+.pricing__wrap .custom--tab.pricing-toggle .nav-item .nav-link:hover:not(.active),
+ul.custom--tab.pricing-toggle .nav-item .nav-link:hover:not(.active) {
+    color: var(--pulse-gold) !important;
+    background-color: rgba(184, 154, 104, 0.08) !important;
+}
+
+/* Save badge inside active button */
+.pricing__wrap .custom--tab.pricing-toggle .nav-link.active .pricing-toggle__save,
+ul.custom--tab.pricing-toggle .nav-link.active .pricing-toggle__save {
+    color: rgba(0, 0, 0, 0.55) !important;
+    background: rgba(0, 0, 0, 0.14) !important;
+}
+
+/* Mobile: full-width toggle */
+@media (max-width: 767px) {
+    .pricing__wrap .custom--tab.pricing-toggle,
+    ul.custom--tab.pricing-toggle {
+        width: 100% !important;
+        margin-bottom: 32px !important;
+    }
+    .pricing__wrap .custom--tab.pricing-toggle .nav-item .nav-link,
+    ul.custom--tab.pricing-toggle .nav-item .nav-link {
+        padding: 13px 16px !important;
+        font-size: 14px !important;
+    }
+}
