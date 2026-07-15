@@ -9898,3 +9898,54 @@ body:has(.pricing__hero) .breadcrumb {
     }
 }
 /* ── END Comparison table mobile tabs ───────────────────── */
+
+/* ══════════════════════════════════════════════════════════════════
+   Preloader — 4× scale, high-fashion editorial
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Mark (logo container): 240px → ~960px, capped at 85vw */
+.preloader__mark {
+    width: min(920px, 85vw) !important;
+    max-width: none !important;
+}
+
+/* Rule (gold line): 90px → 360px */
+.preloader__rule {
+    width: min(380px, 72vw) !important;
+    height: 1px !important;
+    margin-top: 100px !important;
+}
+
+/* Shimmer layer — needs explicit size to cover the larger mark */
+.preloader__shimmer {
+    -webkit-mask-size: contain !important;
+    mask-size: contain !important;
+}
+
+/* Mobile: 180px → 85vw (fills most of the phone screen elegantly) */
+@media screen and (max-width: 575px) {
+    .preloader__mark {
+        width: 88vw !important;
+    }
+
+    .preloader__rule {
+        width: 72vw !important;
+        margin-top: 72px !important;
+    }
+}
+
+/* Redefine reveal keyframe for a more dramatic lift at the larger scale */
+@keyframes preloaderReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(48px) scale(0.92);
+        filter: blur(10px) drop-shadow(0 0 0 rgba(184, 154, 104, 0));
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0) drop-shadow(0 0 56px rgba(184, 154, 104, 0.30));
+    }
+}
+
+/* ── END Preloader scale ─────────────────────────────────────────── */
