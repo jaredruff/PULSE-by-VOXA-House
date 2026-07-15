@@ -6931,11 +6931,14 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 .features__home__section {
     background: #0d0c0a;
     position: relative;
+    padding-top: 100px;
+    padding-bottom: 100px;
 }
 
 .features__home__section .key__topbar {
     position: relative;
     z-index: 2;
+    align-items: center;
 }
 
 /* ── Responsive tweaks ─────────────────────────────────────────── */

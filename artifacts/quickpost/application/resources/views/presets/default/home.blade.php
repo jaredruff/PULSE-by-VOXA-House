@@ -228,6 +228,10 @@
 </section>
 <!--==========================  How It Works End  ==========================-->
 
+<!--==========================  Feature Cards  ==========================-->
+@includeIf('Template::sections.feature')
+<!--==========================  Feature Cards End  ==========================-->
+
 <!--==========================  Industries Showcase  ==========================-->
 <section class="home__industries">
     <div class="container">
