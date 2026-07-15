@@ -8429,3 +8429,17 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
         color: hsl(0 0% 32%) !important;
     }
 }
+
+/* ── Pricing carousel: fix dots overlapping card CTA buttons ──────────
+   Bootstrap .row.g-4 applies margin-top:-24px which pulls the card-row
+   up by 24px in the carousel context, leaving the dots with only ~16px
+   of clearance above the SUBSCRIBE NOW button.  Zeroing that margin
+   restores the full card-row height and the dots drop cleanly below. */
+@media (max-width: 767px) {
+    .pricing__card-row {
+        margin-top: 0 !important;
+    }
+    .pricing__dots {
+        margin-top: 28px;
+    }
+}
