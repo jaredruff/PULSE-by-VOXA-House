@@ -140,6 +140,13 @@
                                         <span class="menu-title"> @lang('Subscriptions')</span>
                                     </a>
                                 </li>
+
+                                <li class="sidebar-menu-item {{ menuActive('admin.plan.features.index') }}">
+                                    <a class="nav-link" href="{{ route('admin.plan.features.index') }}">
+                                        <i class="menu-icon fa-solid fa-circle"></i>
+                                        <span class="menu-title"> @lang('Comparison Features')</span>
+                                    </a>
+                                </li>
                             </ul>
                         </div>
                     </li>

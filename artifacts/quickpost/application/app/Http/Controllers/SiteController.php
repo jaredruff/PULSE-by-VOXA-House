@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Carbon\Carbon;
 use App\Models\Page;
 use App\Models\Plan;
+use App\Models\PlanFeatureRow;
+use App\Models\PlanFeatureValue;
 use App\Models\Frontend;
 use App\Models\Language;
 use App\Constants\Status;
@@ -42,9 +44,21 @@ class SiteController extends Controller
 
     public function pricing(){
         $pageTitle = 'Pricing';
-        $sections = Page::where('slug','pricing')->first();
-        $plans = Plan::where('status', Status::ENABLE)->latest()->get();
-        return view('Template::pricing',compact('pageTitle', 'sections', 'plans'));
+        $sections  = Page::where('slug','pricing')->first();
+        $plans     = Plan::where('status', Status::ENABLE)->latest()->get();
+
+        $featureRows = PlanFeatureRow::where('is_active', 1)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        $planIds       = $plans->pluck('id')->toArray();
+        $featureValues = PlanFeatureValue::whereIn('plan_id', $planIds)
+            ->get()
+            ->groupBy('plan_id')
+            ->map(fn($rows) => $rows->keyBy('feature_row_id'));
+
+        return view('Template::pricing', compact('pageTitle', 'sections', 'plans', 'featureRows', 'featureValues'));
     }
 
 

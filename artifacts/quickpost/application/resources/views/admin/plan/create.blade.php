@@ -100,6 +100,8 @@
                             </div>
                         </div>
 
+                        @include('admin.plan._feature_values')
+
                         <div class="col-lg-12 text-end">
                             <button type="submit" class="btn btn--primary">@lang('Save')</button>
                         </div>

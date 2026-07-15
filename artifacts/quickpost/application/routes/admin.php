@@ -76,7 +76,15 @@ Route::middleware(['admin'])->group(function () {
         Route::get('subscriptions', 'subscriptions')->name('subscriptions');
         Route::post('subscription/extend/{id}', 'extendSubscription')->name('subscription.extend');
         Route::post('subscription/status/{id}', 'subscriptionStatus')->name('subscription.status');
-        Route::get('/{status?}', 'index')->name('index');
+        Route::get('/{status?}', 'index')->where('status', 'all|enable|disable')->name('index');
+    });
+
+    // Plan Comparison Feature Rows
+    Route::middleware('admin.permission:plan-management')->controller('PlanFeatureController')->prefix('plan/features')->name('plan.features.')->group(function () {
+        Route::get('/',              'index')->name('index');
+        Route::post('store',        'store')->name('store');
+        Route::post('update/{id}',  'update')->name('update');
+        Route::post('destroy/{id}', 'destroy')->name('destroy');
     });
 
 

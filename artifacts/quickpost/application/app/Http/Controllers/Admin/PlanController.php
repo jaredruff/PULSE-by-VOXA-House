@@ -6,6 +6,8 @@ use App\Constants\Status;
 use App\Http\Controllers\Controller;
 use App\Models\GPTModel;
 use App\Models\Plan;
+use App\Models\PlanFeatureRow;
+use App\Models\PlanFeatureValue;
 use App\Models\Platform;
 use App\Models\SocialPlatform;
 use App\Models\Subscription;
@@ -53,9 +55,11 @@ class PlanController extends Controller
 
     public function create()
     {
-        $pageTitle = 'Add New Plan';
-        $platforms = Platform::where('status', Status::ENABLE)->pluck('name', 'id');
-        return view('admin.plan.create', compact('pageTitle', 'platforms'));
+        $pageTitle    = 'Add New Plan';
+        $platforms    = Platform::where('status', Status::ENABLE)->pluck('name', 'id');
+        $featureRows  = PlanFeatureRow::orderBy('sort_order')->orderBy('id')->get();
+        $featureValues = [];
+        return view('admin.plan.create', compact('pageTitle', 'platforms', 'featureRows', 'featureValues'));
     }
 
     public function store(Request $request)
@@ -102,20 +106,30 @@ class PlanController extends Controller
         $plan->contents = json_encode($request->contents);
         $plan->save();
 
+        $this->saveFeatureValues($plan->id, $request->input('feature_values', []));
+
         $notify[] = ['success', 'Plan added successfully'];
         return to_route('admin.plan.index')->withNotify($notify);
     }
 
     public function edit($id)
     {
-        $pageTitle = 'Update plan';
-        $plan = Plan::findOrFail($id);
-        $platforms = Platform::where('status', Status::ENABLE)->pluck('name', 'id');
+        $pageTitle   = 'Update plan';
+        $plan        = Plan::findOrFail($id);
+        $platforms   = Platform::where('status', Status::ENABLE)->pluck('name', 'id');
         $subscribers = Subscription::with('user')
             ->where('plan_id', $id)
             ->latest()
             ->paginate(getPaginate());
-        return view('admin.plan.edit', compact('pageTitle', 'plan', 'platforms', 'subscribers'));
+
+        $featureRows = PlanFeatureRow::orderBy('sort_order')->orderBy('id')->get();
+        $featureValues = PlanFeatureValue::where('plan_id', $id)
+            ->get()
+            ->keyBy('feature_row_id')
+            ->map(fn($v) => ['value_type' => $v->value_type, 'text_value' => $v->text_value])
+            ->toArray();
+
+        return view('admin.plan.edit', compact('pageTitle', 'plan', 'platforms', 'subscribers', 'featureRows', 'featureValues'));
     }
 
 
@@ -163,9 +177,24 @@ class PlanController extends Controller
         $plan->contents = json_encode($request->contents);
         $plan->save();
 
+        $this->saveFeatureValues($plan->id, $request->input('feature_values', []));
+
         $notificationMessage = trans('Subscription package updated successfully');
         $notify[] = ['success', $notificationMessage];
         return to_route('admin.plan.index')->withNotify($notify);
+    }
+
+    protected function saveFeatureValues(int $planId, array $featureValues): void
+    {
+        foreach ($featureValues as $featureRowId => $data) {
+            $type      = in_array($data['value_type'] ?? '', ['check', 'cross', 'text']) ? $data['value_type'] : 'cross';
+            $textValue = $type === 'text' ? ($data['text_value'] ?? null) : null;
+
+            PlanFeatureValue::updateOrCreate(
+                ['plan_id' => $planId, 'feature_row_id' => (int) $featureRowId],
+                ['value_type' => $type, 'text_value' => $textValue]
+            );
+        }
     }
 
     public function status($id)

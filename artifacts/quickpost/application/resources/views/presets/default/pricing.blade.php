@@ -478,7 +478,7 @@
                 </thead>
                 <tbody>
 
-                    {{-- ── Row: Scheduled Posts/Month ────────────────────────────── --}}
+                    {{-- ── Row: Scheduled Posts/Month (always shown — DB field) ─── --}}
                     <tr class="pricing__compare__row pricing__compare__row--numeric">
                         <td class="pricing__compare__label-col">
                             <span class="pricing__compare__feature-name">Scheduled Posts/Month</span>
@@ -495,7 +495,7 @@
                         @endforeach
                     </tr>
 
-                    {{-- ── Row: Connected Profiles ───────────────────────────────── --}}
+                    {{-- ── Row: Connected Profiles (always shown — DB field) ──────── --}}
                     <tr class="pricing__compare__row pricing__compare__row--numeric">
                         <td class="pricing__compare__label-col">
                             <span class="pricing__compare__feature-name">Connected Profiles</span>
@@ -512,145 +512,42 @@
                         @endforeach
                     </tr>
 
-                    {{-- ── Row: Platforms ────────────────────────────────────────── --}}
-                    <tr class="pricing__compare__row pricing__compare__row--numeric">
+                    {{-- ── Dynamic feature rows — driven by plan_feature_rows table ─ --}}
+                    @php $cmpMonthlyPlans = $plans->where('type', Status::PLAN_MONTHLY)->sortBy('price'); @endphp
+                    @foreach($featureRows as $fRow)
+                    @php
+                        $isLastRow = $loop->last;
+                    @endphp
+                    <tr class="pricing__compare__row{{ $isLastRow ? ' pricing__compare__row--last' : '' }}">
                         <td class="pricing__compare__label-col">
-                            <span class="pricing__compare__feature-name">Platforms</span>
+                            <span class="pricing__compare__feature-name">{{ $fRow->label }}</span>
                         </td>
-                        @if(gs('free_post_status'))
-                        @php $freePlatforms = getActivePlatformNames(); @endphp
-                        <td class="pricing__compare__cell">
-                            <span class="pricing__compare__num">{{ count($freePlatforms) }}</span>
-                        </td>
-                        @endif
-                        @foreach($plans->where('type', Status::PLAN_MONTHLY)->sortBy('price') as $cmpPlan)
-                        @php $cmpPlatforms = getPlatformNames($cmpPlan->platform_access); @endphp
-                        <td class="pricing__compare__cell{{ $cmpPlan->feature_status ? ' pricing__compare__cell--featured' : '' }}">
-                            <span class="pricing__compare__num">{{ count($cmpPlatforms) }}</span>
-                        </td>
-                        @endforeach
-                    </tr>
 
-                    {{-- ── Row: AI Captions ──────────────────────────────────────── --}}
-                    <tr class="pricing__compare__row">
-                        <td class="pricing__compare__label-col">
-                            <span class="pricing__compare__feature-name">AI Captions</span>
-                        </td>
-                        @if(gs('free_post_status'))
-                        @php
-                            $freeContents = is_array(gs('plan_contents')) ? gs('plan_contents') : (json_decode(gs('plan_contents'), true) ?? []);
-                            $freeHasAi = !empty(array_filter($freeContents, fn($c) => stripos($c, 'AI') !== false));
-                        @endphp
-                        <td class="pricing__compare__cell">
-                            @if($freeHasAi)
-                                <i class="fa-solid fa-circle-check pricing__compare__yes" aria-label="Included"></i>
-                            @else
-                                <i class="fa-solid fa-circle-xmark pricing__compare__no" aria-label="Not included"></i>
-                            @endif
-                        </td>
-                        @endif
-                        @foreach($plans->where('type', Status::PLAN_MONTHLY)->sortBy('price') as $cmpPlan)
-                        @php
-                            $cmpContents = is_array($cmpPlan->contents) ? $cmpPlan->contents : (json_decode($cmpPlan->contents, true) ?? []);
-                            $hasAi = !empty(array_filter($cmpContents, fn($c) => stripos($c, 'AI') !== false));
-                        @endphp
-                        <td class="pricing__compare__cell{{ $cmpPlan->feature_status ? ' pricing__compare__cell--featured' : '' }}">
-                            @if($hasAi)
-                                <i class="fa-solid fa-circle-check pricing__compare__yes" aria-label="Included"></i>
-                            @else
-                                <i class="fa-solid fa-circle-xmark pricing__compare__no" aria-label="Not included"></i>
-                            @endif
-                        </td>
-                        @endforeach
-                    </tr>
-
-                    {{-- ── Row: Analytics Dashboard ──────────────────────────────── --}}
-                    <tr class="pricing__compare__row">
-                        <td class="pricing__compare__label-col">
-                            <span class="pricing__compare__feature-name">Analytics Dashboard</span>
-                        </td>
+                        {{-- Free plan cell (always cross — no per-free-plan values stored) --}}
                         @if(gs('free_post_status'))
                         <td class="pricing__compare__cell">
                             <i class="fa-solid fa-circle-xmark pricing__compare__no" aria-label="Not included"></i>
                         </td>
                         @endif
-                        @foreach($plans->where('type', Status::PLAN_MONTHLY)->sortBy('price') as $cmpPlan)
+
+                        @foreach($cmpMonthlyPlans as $cmpPlan)
                         @php
-                            $cmpContents2 = is_array($cmpPlan->contents) ? $cmpPlan->contents : (json_decode($cmpPlan->contents, true) ?? []);
-                            $hasAnalytics = !empty(array_filter($cmpContents2, fn($c) => stripos($c, 'analytic') !== false || stripos($c, 'insight') !== false || stripos($c, 'report') !== false));
+                            $fv   = $featureValues[$cmpPlan->id][$fRow->id] ?? null;
+                            $fvType = $fv ? $fv->value_type : 'cross';
+                            $fvText = $fv ? $fv->text_value : null;
                         @endphp
                         <td class="pricing__compare__cell{{ $cmpPlan->feature_status ? ' pricing__compare__cell--featured' : '' }}">
-                            @if($hasAnalytics)
+                            @if($fvType === 'check')
                                 <i class="fa-solid fa-circle-check pricing__compare__yes" aria-label="Included"></i>
+                            @elseif($fvType === 'text' && $fvText)
+                                <span class="pricing__compare__num">{{ $fvText }}</span>
                             @else
                                 <i class="fa-solid fa-circle-xmark pricing__compare__no" aria-label="Not included"></i>
                             @endif
                         </td>
                         @endforeach
                     </tr>
-
-                    {{-- ── Row: Team Members ─────────────────────────────────────── --}}
-                    <tr class="pricing__compare__row">
-                        <td class="pricing__compare__label-col">
-                            <span class="pricing__compare__feature-name">Team Members</span>
-                        </td>
-                        @if(gs('free_post_status'))
-                        <td class="pricing__compare__cell">
-                            <i class="fa-solid fa-circle-xmark pricing__compare__no" aria-label="Not included"></i>
-                        </td>
-                        @endif
-                        @foreach($plans->where('type', Status::PLAN_MONTHLY)->sortBy('price') as $cmpPlan)
-                        @php
-                            $cmpContents3 = is_array($cmpPlan->contents) ? $cmpPlan->contents : (json_decode($cmpPlan->contents, true) ?? []);
-                            $hasTeam = !empty(array_filter($cmpContents3, fn($c) => stripos($c, 'team') !== false || stripos($c, 'collaborat') !== false || stripos($c, 'member') !== false));
-                        @endphp
-                        <td class="pricing__compare__cell{{ $cmpPlan->feature_status ? ' pricing__compare__cell--featured' : '' }}">
-                            @if($hasTeam)
-                                <i class="fa-solid fa-circle-check pricing__compare__yes" aria-label="Included"></i>
-                            @else
-                                <i class="fa-solid fa-circle-xmark pricing__compare__no" aria-label="Not included"></i>
-                            @endif
-                        </td>
-                        @endforeach
-                    </tr>
-
-                    {{-- ── Row: Scheduled Publishing ─────────────────────────────── --}}
-                    <tr class="pricing__compare__row">
-                        <td class="pricing__compare__label-col">
-                            <span class="pricing__compare__feature-name">Scheduled Publishing</span>
-                        </td>
-                        @if(gs('free_post_status'))
-                        <td class="pricing__compare__cell">
-                            <i class="fa-solid fa-circle-xmark pricing__compare__no" aria-label="Not included"></i>
-                        </td>
-                        @endif
-                        @foreach($plans->where('type', Status::PLAN_MONTHLY)->sortBy('price') as $cmpPlan)
-                        <td class="pricing__compare__cell{{ $cmpPlan->feature_status ? ' pricing__compare__cell--featured' : '' }}">
-                            @if($cmpPlan->schedule_status)
-                                <i class="fa-solid fa-circle-check pricing__compare__yes" aria-label="Included"></i>
-                            @else
-                                <i class="fa-solid fa-circle-xmark pricing__compare__no" aria-label="Not included"></i>
-                            @endif
-                        </td>
-                        @endforeach
-                    </tr>
-
-                    {{-- ── Row: Money-Back Guarantee ─────────────────────────────── --}}
-                    <tr class="pricing__compare__row pricing__compare__row--last">
-                        <td class="pricing__compare__label-col">
-                            <span class="pricing__compare__feature-name">14-Day Money-Back</span>
-                        </td>
-                        @if(gs('free_post_status'))
-                        <td class="pricing__compare__cell">
-                            <i class="fa-solid fa-circle-xmark pricing__compare__no" aria-label="Not included"></i>
-                        </td>
-                        @endif
-                        @foreach($plans->where('type', Status::PLAN_MONTHLY)->sortBy('price') as $cmpPlan)
-                        <td class="pricing__compare__cell{{ $cmpPlan->feature_status ? ' pricing__compare__cell--featured' : '' }}">
-                            <i class="fa-solid fa-circle-check pricing__compare__yes" aria-label="Included"></i>
-                        </td>
-                        @endforeach
-                    </tr>
+                    @endforeach
 
                     {{-- ── CTA row ───────────────────────────────────────────────── --}}
                     <tr class="pricing__compare__row pricing__compare__cta-row">
