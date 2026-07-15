@@ -45,7 +45,6 @@
                     <div class="hero__mc__scrim"></div>
                 </div>
                 <div class="hero__mc__text">
-                    <span class="hero__mc__badge">PULSE</span>
                     <h2 class="hero__mc__title">Social Media<br>Management</h2>
                     <p class="hero__mc__sub">Consistent Content. Real Growth.</p>
                     <div class="hero__mc__ctas">
@@ -62,7 +61,6 @@
                     <div class="hero__mc__scrim"></div>
                 </div>
                 <div class="hero__mc__text">
-                    <span class="hero__mc__badge hero__mc__badge--cyan">PULSE AI</span>
                     <h2 class="hero__mc__title">Your Content<br>Strategy</h2>
                     <p class="hero__mc__sub">Know exactly what to post.</p>
                     <div class="hero__mc__ctas">
@@ -79,7 +77,6 @@
                     <div class="hero__mc__scrim"></div>
                 </div>
                 <div class="hero__mc__text">
-                    <span class="hero__mc__badge hero__mc__badge--gold">PULSE Studio</span>
                     <h2 class="hero__mc__title">Content<br>Creation</h2>
                     <p class="hero__mc__sub">Professional content that performs.</p>
                     <div class="hero__mc__ctas">
@@ -96,7 +93,6 @@
                     <div class="hero__mc__scrim"></div>
                 </div>
                 <div class="hero__mc__text">
-                    <span class="hero__mc__badge">PULSE Analytics</span>
                     <h2 class="hero__mc__title">Performance<br>Tracking</h2>
                     <p class="hero__mc__sub">Every post. Every metric.</p>
                     <div class="hero__mc__ctas">
@@ -113,7 +109,6 @@
                     <div class="hero__mc__scrim"></div>
                 </div>
                 <div class="hero__mc__text">
-                    <span class="hero__mc__badge hero__mc__badge--gold">VOXA House</span>
                     <h2 class="hero__mc__title">Premium<br>Marketing</h2>
                     <p class="hero__mc__sub">Beyond social media.</p>
                     <div class="hero__mc__ctas">

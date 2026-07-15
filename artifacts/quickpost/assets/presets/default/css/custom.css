@@ -5844,23 +5844,6 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     /* bottom: 64px nav + 60px scroll-hint zone + 28px breathing room */
 }
 
-.hero__mc__badge {
-    display: none;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: #52F2CF;
-    background: rgba(82,242,207,0.14);
-    border: 1px solid rgba(82,242,207,0.30);
-    border-radius: 20px;
-    padding: 5px 14px;
-    margin-bottom: 16px;
-}
-
-.hero__mc__badge--cyan { color: #7BEAFF; background: rgba(123,234,255,0.14); border-color: rgba(123,234,255,0.30); }
-.hero__mc__badge--gold { color: var(--pulse-gold); background: rgba(184,154,104,0.14); border-color: rgba(184,154,104,0.30); }
-
 .hero__mc__title {
     font-size: 44px;
     font-weight: 700;
