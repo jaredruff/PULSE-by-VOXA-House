@@ -6570,7 +6570,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 /* ─── Swiper pagination dots ─── */
 .hero__mc__pagination {
     position: absolute !important;
-    bottom: 76px !important;
+    bottom: 100px !important;
     left: 0 !important;
     right: 0 !important;
     width: 100% !important;
@@ -6599,7 +6599,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 /* ─── Logo marquee strip ─── */
 .hero__mc__logos {
     position: absolute;
-    bottom: 38px;
+    bottom: 44px;
     left: 0;
     right: 0;
     z-index: 4;
@@ -6737,10 +6737,10 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     padding: 40px 28px;
 }
 
-/* ── Mobile carousel text block: leave room for dots at bottom: 76px ── */
+/* ── Mobile carousel text block: leave room for dots at bottom: 100px ── */
 @media screen and (max-width: 767px) {
     .hero__mc__text {
-        padding-bottom: 96px;
+        padding-bottom: 120px;
     }
 }
 
