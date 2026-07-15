@@ -177,10 +177,6 @@
       },
     });
 
-    $(document).on('click', '.hero__mc__tab', function () {
-      $('.hero__mc__tab').removeClass('active');
-      $(this).addClass('active');
-    });
   }
   // ========================= Mobile Hero Carousel Js End =====================
 
