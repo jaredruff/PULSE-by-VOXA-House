@@ -6,7 +6,8 @@
      ============================================================ --}}
 <section class="industries-hero" id="industries-hero">
     <div class="industries-hero__media">
-        <img src="{{ asset('assets/presets/default/images/industries/hero.png') }}" alt="PULSE — Built for Every Industry">
+        <img class="industries-hero__media--desktop" src="{{ asset('assets/presets/default/images/industries/hero.png') }}" alt="PULSE — Built for Every Industry">
+        <img class="industries-hero__media--mobile" src="{{ asset('assets/presets/default/images/industries/hero-mobile.jpg') }}" alt="PULSE — Built for Every Industry">
         <div class="industries-hero__scrim"></div>
     </div>
     <div class="container">

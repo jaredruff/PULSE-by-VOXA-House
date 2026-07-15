@@ -8313,6 +8313,24 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     object-position: center 28%;
 }
 
+/* ── Desktop/mobile image toggle (mirrors home.blade.php pattern) ─── */
+/* Mobile image hidden by default; high-specificity selector beats the
+   base .industries-hero__media img { display:block } rule (0,2,1 > 0,1,1). */
+.industries-hero__media img.industries-hero__media--mobile {
+    display: none;
+}
+
+@media screen and (max-width: 767px) {
+    .industries-hero__media img.industries-hero__media--desktop {
+        display: none;
+    }
+
+    .industries-hero__media img.industries-hero__media--mobile {
+        display: block;
+        object-position: center 20%;
+    }
+}
+
 /* ── Scroll indicator — hidden on desktop ────────────────── */
 .industries-hero__scroll-indicator {
     position: absolute;
