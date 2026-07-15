@@ -9526,12 +9526,26 @@ ul.custom--tab.pricing-toggle .nav-link.active .pricing-toggle__save {
 
     .pricing__compare__scroll-wrap {
         border-radius: 8px;
-        margin: 0 -4px;
+        margin: 0;           /* remove the negative margin that caused bleed */
+        overflow-x: hidden;  /* no horizontal scroll — tab mode handles column switching */
     }
 
+    /* Kill the desktop min-width so the 2-column tab view fits the screen */
+    .pricing__compare__table {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Remove sticky on mobile — not needed when only one column shows */
     .pricing__compare__label-col {
-        width: 42%;
-        padding: 14px 14px;
+        position: static;
+        width: 50%;
+        padding: 14px 12px;
+    }
+
+    .pricing__compare__plan-col,
+    .pricing__compare__cell:not(.pricing__compare__label-col) {
+        width: 50%;
     }
 
     .pricing__compare__cell {
@@ -9811,24 +9825,9 @@ body:has(.pricing__hero) .breadcrumb {
         color: #fff;
     }
 
-    /* Remove horizontal scroll — we show one column at a time */
-    .pricing__compare__scroll-wrap {
-        overflow-x: hidden;
-    }
-
     /* Column hiding — applied only on mobile via this class */
     .pricing__cmp-col--hidden {
         display: none !important;
-    }
-
-    /* With just 2 visible columns, give feature label ~50% and plan col the rest */
-    .pricing__compare__label-col {
-        width: 50% !important;
-    }
-
-    .pricing__compare__plan-col,
-    .pricing__compare__cell:not(.pricing__compare__label-col) {
-        width: 50% !important;
     }
 }
 /* ── END Comparison table mobile tabs ───────────────────── */
