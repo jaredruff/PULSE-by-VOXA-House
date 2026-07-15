@@ -9264,6 +9264,309 @@ ul.custom--tab.pricing-toggle .nav-link.active .pricing-toggle__save {
     }
 }
 
+/* ── 6. FEATURE COMPARISON TABLE ───────────────────────────── */
+.pricing__compare {
+    background-color: #f3f2f0;
+    padding: 80px 0 96px;
+}
+
+.pricing__compare__head {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.pricing__compare__overline {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: #B89A68;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.pricing__compare__title {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    color: #0a0a0a;
+    margin-bottom: 12px;
+    line-height: 1.15;
+}
+
+.pricing__compare__sub {
+    font-size: 16px;
+    color: #666;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Scroll wrapper — makes table horizontally scrollable on mobile */
+.pricing__compare__scroll-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 12px;
+    box-shadow: 0 2px 24px rgba(0,0,0,0.07);
+}
+
+/* The table */
+.pricing__compare__table {
+    width: 100%;
+    min-width: 540px;
+    border-collapse: collapse;
+    background: #fff;
+    table-layout: fixed;
+}
+
+/* Header row */
+.pricing__compare__table thead tr {
+    background: #0a0a0a;
+}
+
+/* Feature label column — wider */
+.pricing__compare__label-col {
+    width: 38%;
+    padding: 20px 24px;
+    text-align: left;
+    vertical-align: middle;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: inherit;
+}
+
+/* Plan header cell */
+.pricing__compare__plan-col {
+    text-align: center;
+    padding: 20px 16px 18px;
+    vertical-align: middle;
+    position: relative;
+    border-left: 1px solid rgba(255,255,255,0.06);
+}
+
+.pricing__compare__table thead .pricing__compare__label-col {
+    background: #0a0a0a;
+    color: #888;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.pricing__compare__plan-name {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: #f5f3ef;
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.pricing__compare__plan-price {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #B89A68;
+    letter-spacing: 0.01em;
+}
+
+.pricing__compare__plan-price small {
+    font-size: 11px;
+    font-weight: 400;
+    color: #888;
+}
+
+/* Featured (Most Popular) column header */
+.pricing__compare__plan-col--featured {
+    background: #B89A68 !important;
+    border-left: 1px solid rgba(255,255,255,0.15) !important;
+    border-right: 1px solid rgba(255,255,255,0.15) !important;
+}
+
+.pricing__compare__plan-col--featured .pricing__compare__plan-name {
+    color: #fff;
+}
+
+.pricing__compare__plan-col--featured .pricing__compare__plan-price {
+    color: rgba(255,255,255,0.85);
+}
+
+.pricing__compare__plan-col--featured .pricing__compare__plan-price small {
+    color: rgba(255,255,255,0.6);
+}
+
+.pricing__compare__popular-badge {
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 6px;
+}
+
+/* Body rows */
+.pricing__compare__row td {
+    border-bottom: 1px solid #e8e5e0;
+}
+
+.pricing__compare__row--last td {
+    border-bottom: none;
+}
+
+/* Body feature-name cells */
+.pricing__compare__table tbody .pricing__compare__label-col {
+    background: #fff;
+    border-right: 1px solid #e8e5e0;
+}
+
+/* Alternating row tint */
+.pricing__compare__row:nth-child(even) .pricing__compare__label-col,
+.pricing__compare__row:nth-child(even) .pricing__compare__cell {
+    background-color: #faf9f7;
+}
+.pricing__compare__row:nth-child(even) .pricing__compare__cell--featured {
+    background-color: #fdf9f0;
+}
+
+.pricing__compare__feature-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #2c2c2c;
+}
+
+/* Data cells */
+.pricing__compare__cell {
+    text-align: center;
+    padding: 16px 12px;
+    vertical-align: middle;
+    background: #fff;
+    border-left: 1px solid #e8e5e0;
+}
+
+/* Featured body cells — subtle gold tint */
+.pricing__compare__cell--featured {
+    background: #fffdf5 !important;
+    border-left: 1px solid #e5d9b6 !important;
+    border-right: 1px solid #e5d9b6 !important;
+}
+
+/* Numeric values */
+.pricing__compare__num {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0a0a0a;
+}
+
+/* Check / cross icons */
+.pricing__compare__yes {
+    font-size: 20px;
+    color: #B89A68;
+}
+
+.pricing__compare__no {
+    font-size: 20px;
+    color: #ccc;
+}
+
+/* CTA row */
+.pricing__compare__cta-row td {
+    padding: 24px 16px 28px;
+    border-bottom: none;
+    background: #fff;
+}
+
+.pricing__compare__cta-row .pricing__compare__label-col {
+    background: #fff;
+}
+
+.pricing__compare__cta-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.pricing__compare__cta-btn--outline {
+    background: transparent;
+    border: 1.5px solid #0a0a0a;
+    color: #0a0a0a !important;
+}
+
+.pricing__compare__cta-btn--outline:hover,
+.pricing__compare__cta-btn--outline:focus {
+    background: #0a0a0a;
+    color: #fff !important;
+}
+
+.pricing__compare__cta-btn--gold {
+    background: #B89A68;
+    border: 1.5px solid #B89A68;
+    color: #fff !important;
+}
+
+.pricing__compare__cta-btn--gold:hover,
+.pricing__compare__cta-btn--gold:focus {
+    background: #a08558;
+    border-color: #a08558;
+    color: #fff !important;
+}
+
+/* Mobile tweaks */
+@media (max-width: 767px) {
+    .pricing__compare {
+        padding: 56px 0 72px;
+    }
+
+    .pricing__compare__scroll-wrap {
+        border-radius: 8px;
+        margin: 0 -4px;
+    }
+
+    .pricing__compare__label-col {
+        width: 42%;
+        padding: 14px 14px;
+    }
+
+    .pricing__compare__cell {
+        padding: 14px 10px;
+    }
+
+    .pricing__compare__feature-name {
+        font-size: 13px;
+    }
+
+    .pricing__compare__num {
+        font-size: 14px;
+    }
+
+    .pricing__compare__yes,
+    .pricing__compare__no {
+        font-size: 17px;
+    }
+
+    .pricing__compare__cta-btn {
+        padding: 9px 14px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 575px) {
+    .pricing__compare__head {
+        margin-bottom: 32px;
+    }
+
+    .pricing__compare__sub {
+        font-size: 14px;
+    }
+}
+
 /* ── END Pricing Redesign ───────────────────────────────────── */
 
 /* Hide default breadcrumb bar on the pricing page (has its own full-bleed hero) */
