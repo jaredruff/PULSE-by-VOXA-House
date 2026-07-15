@@ -618,9 +618,4 @@
 </section>
 <!--==========================  Final CTA End  ==========================-->
 
-<!--==========================  Sticky Mobile CTA  ==========================-->
-<div class="home__mobile__cta">
-    <a href="{{ url('/user/register') }}" class="home__mobile__cta__btn">Start Free Trial &rarr;</a>
-</div>
-
 @endsection

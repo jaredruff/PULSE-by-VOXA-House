@@ -4517,10 +4517,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
     .home__mobile__cta {
         display: block;
     }
-    /* Add bottom padding so footer content isn't hidden under sticky bar */
-    .footer__area {
-        padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
-    }
 }
 
 /* ===========================================================
