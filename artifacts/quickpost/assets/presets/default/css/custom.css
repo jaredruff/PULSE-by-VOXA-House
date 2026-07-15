@@ -6440,13 +6440,13 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 .hero__mobile-carousel {
     position: relative;
     height: 84vh;
-    height: 84svh;
+    height: 84dvh;
     overflow: hidden;
 }
 
 .hero__mc__swiper {
     height: 84vh;
-    height: 84svh;
+    height: 84dvh;
     position: relative;
     overflow: hidden;
 }
@@ -6457,7 +6457,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 
 .hero__mc__slide {
     height: 84vh;
-    height: 84svh;
+    height: 84dvh;
     position: relative;
     overflow: hidden;
 }
