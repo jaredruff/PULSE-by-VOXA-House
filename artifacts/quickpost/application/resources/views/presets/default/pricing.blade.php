@@ -438,7 +438,12 @@
 
 {{-- ═══════════════════════════════════════════════════════════════════════
      FEATURE COMPARISON TABLE
+     Only rendered when there is at least one monthly plan or the free plan
+     is active; otherwise the table would display with only the "Features"
+     header column and no data columns, which looks broken.
      ═══════════════════════════════════════════════════════════════════════ --}}
+@php $monthlyPlansForTable = $plans->where('type', Status::PLAN_MONTHLY)->sortBy('price'); @endphp
+@if($monthlyPlansForTable->isNotEmpty() || gs('free_post_status'))
 <section class="pricing__compare">
     <div class="container">
         <div class="pricing__compare__head">
@@ -672,6 +677,7 @@
 
     </div>
 </section>
+@endif
 
 {{-- ═══════════════════════════════════════════════════════════════════════
      BOTTOM CTA BAND — dark, gold headline, two buttons
