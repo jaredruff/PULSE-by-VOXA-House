@@ -49,7 +49,18 @@ if ($uri !== '/' && file_exists($filePath) && !is_dir($filePath)) {
     }
     header('Content-Type: ' . ($mimeTypes[$ext] ?? 'application/octet-stream'));
     header('Content-Length: ' . filesize($filePath));
-    header('Cache-Control: no-store, must-revalidate');
+    // Long-lived cache for images and fonts — these rarely change.
+    // CSS/JS get a shorter window so updates propagate within a day.
+    // HTML is never served here (goes through the Laravel front controller).
+    $immutableExts = ['png','jpg','jpeg','gif','svg','webp','ico','woff','woff2','ttf','eot','mp4','pdf'];
+    $shortCacheExts = ['css','js','mjs','map'];
+    if (in_array($ext, $immutableExts)) {
+        header('Cache-Control: public, max-age=31536000, immutable');
+    } elseif (in_array($ext, $shortCacheExts)) {
+        header('Cache-Control: public, max-age=86400');
+    } else {
+        header('Cache-Control: public, max-age=3600');
+    }
     readfile($filePath);
     return true;
 }

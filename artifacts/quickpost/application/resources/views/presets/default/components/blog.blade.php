@@ -3,7 +3,7 @@
     <div class="blog__card">
         <div class="blog__img">
             <a href="{{ route('blog.details', ['slug' => slug($item->data_values->title), 'id' => $item->id])}}">
-                <img src="{{ getImage(getFilePath('blog') . '/thumb_' . $item->data_values->blog_image, getFileSize('blog')) }}" alt="@lang('Image')">
+                <img src="{{ getImage(getFilePath('blog') . '/thumb_' . $item->data_values->blog_image, getFileSize('blog')) }}" alt="@lang('Image')" loading="lazy">
             </a>
         </div>
         <div class="blog__content">

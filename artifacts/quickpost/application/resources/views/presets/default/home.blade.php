@@ -8,7 +8,7 @@
 <section class="hero__area hero__area--editorial">
     <div class="hero__editorial__media">
         <img class="hero__editorial__media--desktop" src="{{ asset('assets/images/frontend/hero/hero-banner.jpg') }}" alt="@lang('VOXA House')">
-        <img class="hero__editorial__media--mobile" src="{{ asset('assets/images/frontend/hero/hero-banner-mobile.png') }}" alt="@lang('VOXA House')">
+        <img class="hero__editorial__media--mobile" src="{{ asset('assets/images/frontend/hero/hero-banner-mobile.webp') }}" alt="@lang('VOXA House')">
         <div class="hero__editorial__scrim"></div>
     </div>
     <div class="container">
@@ -41,7 +41,7 @@
             {{-- Slide 1: Social Media Management --}}
             <div class="swiper-slide hero__mc__slide">
                 <div class="hero__mc__bg">
-                    <img src="{{ asset('assets/images/frontend/hero/slide-4-model.png') }}" alt="Fashion model">
+                    <img src="{{ asset('assets/images/frontend/hero/slide-4-model.webp') }}" alt="Fashion model">
                     <div class="hero__mc__scrim"></div>
                 </div>
                 <div class="hero__mc__text">
@@ -57,7 +57,7 @@
             {{-- Slide 2: AI Content Strategy --}}
             <div class="swiper-slide hero__mc__slide">
                 <div class="hero__mc__bg">
-                    <img src="{{ asset('assets/images/frontend/hero/slide-2-tradesman.png') }}" alt="Trades professional">
+                    <img src="{{ asset('assets/images/frontend/hero/slide-2-tradesman.webp') }}" alt="Trades professional" loading="lazy">
                     <div class="hero__mc__scrim"></div>
                 </div>
                 <div class="hero__mc__text">
@@ -73,7 +73,7 @@
             {{-- Slide 3: Content Creation Studio --}}
             <div class="swiper-slide hero__mc__slide">
                 <div class="hero__mc__bg">
-                    <img src="{{ asset('assets/images/frontend/hero/slide-3-lawyer.png') }}" alt="Legal professional">
+                    <img src="{{ asset('assets/images/frontend/hero/slide-3-lawyer.webp') }}" alt="Legal professional" loading="lazy">
                     <div class="hero__mc__scrim"></div>
                 </div>
                 <div class="hero__mc__text">
@@ -89,7 +89,7 @@
             {{-- Slide 4: Performance Tracking --}}
             <div class="swiper-slide hero__mc__slide">
                 <div class="hero__mc__bg">
-                    <img src="{{ asset('assets/images/frontend/hero/slide-4-model.png') }}" alt="Fashion professional">
+                    <img src="{{ asset('assets/images/frontend/hero/slide-4-model.webp') }}" alt="Fashion professional" loading="lazy">
                     <div class="hero__mc__scrim"></div>
                 </div>
                 <div class="hero__mc__text">
@@ -105,7 +105,7 @@
             {{-- Slide 5: Premium Marketing --}}
             <div class="swiper-slide hero__mc__slide">
                 <div class="hero__mc__bg">
-                    <img src="{{ asset('assets/images/frontend/hero/slide-1-chef.png') }}" alt="Executive chef">
+                    <img src="{{ asset('assets/images/frontend/hero/slide-1-chef.webp') }}" alt="Executive chef" loading="lazy">
                     <div class="hero__mc__scrim"></div>
                 </div>
                 <div class="hero__mc__text">
@@ -402,49 +402,49 @@
             <div class="home__calendar__day reveal">
                 <span class="home__calendar__day__name">Monday</span>
                 <div class="home__calendar__day__icon">
-                    <img src="{{ asset('assets/images/frontend/social/instagram.png') }}" alt="Instagram">
+                    <img src="{{ asset('assets/images/frontend/social/instagram.png') }}" alt="Instagram" loading="lazy">
                 </div>
                 <span class="home__calendar__day__platform">Instagram</span>
             </div>
             <div class="home__calendar__day reveal reveal--delay-1">
                 <span class="home__calendar__day__name">Tuesday</span>
                 <div class="home__calendar__day__icon">
-                    <img src="{{ asset('assets/images/frontend/social/tiktok.png') }}" alt="TikTok">
+                    <img src="{{ asset('assets/images/frontend/social/tiktok.png') }}" alt="TikTok" loading="lazy">
                 </div>
                 <span class="home__calendar__day__platform">TikTok</span>
             </div>
             <div class="home__calendar__day reveal reveal--delay-2">
                 <span class="home__calendar__day__name">Wednesday</span>
                 <div class="home__calendar__day__icon">
-                    <img src="{{ asset('assets/images/frontend/social/facebook.png') }}" alt="Facebook">
+                    <img src="{{ asset('assets/images/frontend/social/facebook.png') }}" alt="Facebook" loading="lazy">
                 </div>
                 <span class="home__calendar__day__platform">Facebook</span>
             </div>
             <div class="home__calendar__day reveal reveal--delay-3">
                 <span class="home__calendar__day__name">Thursday</span>
                 <div class="home__calendar__day__icon">
-                    <img src="{{ asset('assets/images/frontend/social/linkedin.png') }}" alt="LinkedIn">
+                    <img src="{{ asset('assets/images/frontend/social/linkedin.png') }}" alt="LinkedIn" loading="lazy">
                 </div>
                 <span class="home__calendar__day__platform">LinkedIn</span>
             </div>
             <div class="home__calendar__day reveal reveal--delay-4">
                 <span class="home__calendar__day__name">Friday</span>
                 <div class="home__calendar__day__icon">
-                    <img src="{{ asset('assets/images/frontend/social/youtube.png') }}" alt="YouTube">
+                    <img src="{{ asset('assets/images/frontend/social/youtube.png') }}" alt="YouTube" loading="lazy">
                 </div>
                 <span class="home__calendar__day__platform">YouTube</span>
             </div>
             <div class="home__calendar__day reveal reveal--delay-5">
                 <span class="home__calendar__day__name">Saturday</span>
                 <div class="home__calendar__day__icon">
-                    <img src="{{ asset('assets/images/frontend/social/instagram.png') }}" alt="Instagram">
+                    <img src="{{ asset('assets/images/frontend/social/instagram.png') }}" alt="Instagram" loading="lazy">
                 </div>
                 <span class="home__calendar__day__platform">Instagram</span>
             </div>
             <div class="home__calendar__day reveal reveal--delay-5">
                 <span class="home__calendar__day__name">Sunday</span>
                 <div class="home__calendar__day__icon">
-                    <img src="{{ asset('assets/images/frontend/social/x.png') }}" alt="X / Threads">
+                    <img src="{{ asset('assets/images/frontend/social/x.png') }}" alt="X / Threads" loading="lazy">
                 </div>
                 <span class="home__calendar__day__platform">X / Threads</span>
             </div>

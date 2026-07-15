@@ -6,7 +6,7 @@
      ============================================================ --}}
 <section class="industries-hero" id="industries-hero">
     <div class="industries-hero__media">
-        <img class="industries-hero__media--desktop" src="{{ asset('assets/presets/default/images/industries/hero.png') }}" alt="PULSE — Built for Every Industry">
+        <img class="industries-hero__media--desktop" src="{{ asset('assets/presets/default/images/industries/hero.webp') }}" alt="PULSE — Built for Every Industry">
         <img class="industries-hero__media--mobile" src="{{ asset('assets/presets/default/images/industries/hero-mobile.jpg') }}" alt="PULSE — Built for Every Industry">
         <div class="industries-hero__scrim"></div>
     </div>
@@ -52,7 +52,7 @@
 {{-- 1. Content Creators — photo left --}}
 <section class="industries-feature">
     <div class="industries-feature__photo">
-        <img src="{{ asset('assets/presets/default/images/industries/content-creators.png') }}" alt="Content Creators">
+        <img src="{{ asset('assets/presets/default/images/industries/content-creators.webp') }}" alt="Content Creators" loading="lazy">
     </div>
     <div class="industries-feature__body">
         <span class="industries__eyebrow">CONTENT CREATORS</span>
@@ -70,7 +70,7 @@
 {{-- 2. Real Estate — photo right (reverse) --}}
 <section class="industries-feature industries-feature--reverse">
     <div class="industries-feature__photo">
-        <img src="{{ asset('assets/presets/default/images/industries/real-estate.png') }}" alt="Real Estate">
+        <img src="{{ asset('assets/presets/default/images/industries/real-estate.webp') }}" alt="Real Estate" loading="lazy">
     </div>
     <div class="industries-feature__body">
         <span class="industries__eyebrow">REAL ESTATE</span>
@@ -88,7 +88,7 @@
 {{-- 3. Restaurants — photo left --}}
 <section class="industries-feature">
     <div class="industries-feature__photo">
-        <img src="{{ asset('assets/presets/default/images/industries/restaurants.png') }}" alt="Restaurants">
+        <img src="{{ asset('assets/presets/default/images/industries/restaurants.webp') }}" alt="Restaurants" loading="lazy">
     </div>
     <div class="industries-feature__body">
         <span class="industries__eyebrow">RESTAURANTS & HOSPITALITY</span>
@@ -106,7 +106,7 @@
 {{-- 4. Hotels — photo right (reverse) --}}
 <section class="industries-feature industries-feature--reverse">
     <div class="industries-feature__photo">
-        <img src="{{ asset('assets/presets/default/images/industries/hotels.png') }}" alt="Hotels">
+        <img src="{{ asset('assets/presets/default/images/industries/hotels.webp') }}" alt="Hotels" loading="lazy">
     </div>
     <div class="industries-feature__body">
         <span class="industries__eyebrow">HOTELS & RESORTS</span>
@@ -124,7 +124,7 @@
 {{-- 5. Contractors — photo left --}}
 <section class="industries-feature">
     <div class="industries-feature__photo">
-        <img src="{{ asset('assets/presets/default/images/industries/contractors.png') }}" alt="Contractors">
+        <img src="{{ asset('assets/presets/default/images/industries/contractors.webp') }}" alt="Contractors" loading="lazy">
     </div>
     <div class="industries-feature__body">
         <span class="industries__eyebrow">CONTRACTORS & HOME SERVICES</span>
@@ -142,7 +142,7 @@
 {{-- 6. Small Business — photo right (reverse) --}}
 <section class="industries-feature industries-feature--reverse">
     <div class="industries-feature__photo">
-        <img src="{{ asset('assets/presets/default/images/industries/small-business.png') }}" alt="Small Business">
+        <img src="{{ asset('assets/presets/default/images/industries/small-business.webp') }}" alt="Small Business" loading="lazy">
     </div>
     <div class="industries-feature__body">
         <span class="industries__eyebrow">SMALL BUSINESS</span>
@@ -263,7 +263,7 @@
      ============================================================ --}}
 <section class="industries-cta" id="industries-final-cta">
     <div class="industries-cta__media">
-        <img src="{{ asset('assets/presets/default/images/industries/cta-bg.png') }}" alt="">
+        <img src="{{ asset('assets/presets/default/images/industries/cta-bg.webp') }}" alt="" loading="lazy">
         <div class="industries-cta__scrim"></div>
     </div>
     <div class="container">

@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="{{ asset($activeTemplateTrue.'css/swiper-bundle.min.css') }}">
     <link rel="stylesheet" href="{{ asset($activeTemplateTrue.'css/main.css') }}">
     <link rel="stylesheet" href="{{ asset($activeTemplateTrue.'css/color.php') }}?color={{ $general->base_color }}&secondColor={{ $general->secondary_color }}">
-    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/custom.css')}}?v={{ time() }}">
+    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/custom.css')}}?v=20250715">
     @stack('style')
 </head>
 <body>
