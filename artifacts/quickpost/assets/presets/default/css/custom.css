@@ -649,12 +649,206 @@ body { overflow-x: hidden; }
    scoped inside a max-width:767px media query.
    ========================================================== */
 
-/* ── Pricing cards — slate surface ── */
+/* ==========================================================
+   Voxa House — Pricing Page Polish
+   All rules here are global (not scoped to a media query)
+   unless noted. They build on the vendor main.css baseline
+   and the dark-theme overrides elsewhere in this file.
+   ========================================================== */
+
+/* ── Breadcrumb: reduce vertical bulk ~20% ── */
+.breadcrumb__wrapper {
+    padding-block: 42px !important;
+}
+
+/* ── Pricing intro tagline (standalone pricing page) ── */
+.pricing__intro {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.pricing__intro p {
+    color: rgba(255,255,255,0.55);
+    font-size: 16px;
+    font-weight: 400;
+    margin: 0;
+    letter-spacing: 0.01em;
+}
+
+/* ── Pricing cards — elevated surface ── */
 .pricing__card {
-    background: var(--pulse-slate) !important;
-    border: 1px solid rgba(255,255,255,0.08) !important;
-    box-shadow: 0 18px 50px rgba(0,0,0,0.16) !important;
-    border-radius: 16px;
+    background: #1c1c1e !important;
+    border: 1px solid rgba(255,255,255,0.09) !important;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.22) !important;
+    border-radius: 18px !important;
+    padding: 28px 24px 24px !important;
+    padding-top: 40px !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+/* ── Featured/Popular card — gold outline + glow + lift ── */
+.pricing__card--featured {
+    border-color: var(--pulse-gold) !important;
+    box-shadow: 0 0 0 1px rgba(184,154,104,0.2),
+                0 28px 70px rgba(0,0,0,0.3),
+                0 0 48px rgba(184,154,104,0.12) !important;
+    transform: translateY(-6px);
+}
+
+/* ── Toggle: larger touch targets, gold active ── */
+.custom--tab.pricing-toggle {
+    border: 1px solid rgba(184,154,104,0.2) !important;
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px !important;
+    padding: 4px !important;
+}
+.custom--tab.pricing-toggle .nav-item {
+    padding: 0 !important;
+}
+.custom--tab.pricing-toggle .nav-item .nav-link {
+    padding: 12px 32px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    color: rgba(255,255,255,0.65) !important;
+    border-radius: 8px !important;
+}
+.custom--tab.pricing-toggle .nav-item .nav-link.active {
+    background-color: var(--pulse-gold) !important;
+    color: #0a0a0a !important;
+    box-shadow: 0 4px 16px rgba(184,154,104,0.35) !important;
+}
+.custom--tab.pricing-toggle .nav-item .nav-link:hover:not(.active) {
+    color: var(--pulse-gold) !important;
+    background-color: transparent !important;
+}
+
+/* ── "Save 20%" badge inside the yearly button ── */
+.pricing-toggle__save {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--pulse-gold);
+    background: rgba(184,154,104,0.15);
+    border-radius: 4px;
+    padding: 2px 7px;
+    white-space: nowrap;
+}
+.nav-link.active .pricing-toggle__save {
+    color: rgba(0,0,0,0.6);
+    background: rgba(0,0,0,0.15);
+}
+
+/* ── Trust strip ── */
+.pricing__trust-strip {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    margin-bottom: 36px;
+    padding: 14px 24px;
+    border-radius: 8px;
+    background: rgba(184,154,104,0.05);
+    border: 1px solid rgba(184,154,104,0.14);
+}
+.pricing__trust-strip span {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--pulse-gold);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.pricing__trust-strip span i {
+    font-size: 13px;
+}
+
+/* ── Typography: price dominates ── */
+.pricing__topbar h3 {
+    font-size: 46px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.02em !important;
+}
+.pricing__topbar h3 span {
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    color: rgba(255,255,255,0.5) !important;
+    letter-spacing: 0 !important;
+}
+.pricing__topbar h5 {
+    font-size: 22px !important;
+    font-weight: 600 !important;
+    color: #ffffff !important;
+}
+.pricing__topbar p {
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    color: rgba(255,255,255,0.55) !important;
+}
+.pricing__include span {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: var(--pulse-gold) !important;
+}
+
+/* ── Feature list: spacious + readable ── */
+.pricing__content ul {
+    gap: 16px !important;
+    margin-bottom: 0 !important;
+}
+.pricing__content ul li {
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    color: rgba(255,255,255,0.85) !important;
+    line-height: 1.55 !important;
+}
+.pricing__content ul li i {
+    font-size: 17px !important;
+    margin-right: 10px !important;
+    vertical-align: middle !important;
+}
+
+/* Unavailable features: dim icon + text (no bright red ✗) */
+.pricing__content .text--danger {
+    color: rgba(255,255,255,0.22) !important;
+}
+.pricing__content ul li:has(.text--danger) {
+    color: rgba(255,255,255,0.32) !important;
+}
+
+/* ── Platform badges: tighter, legible ── */
+.pricing__card .custom--badge {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    padding: 4px 9px !important;
+    border-radius: 5px !important;
+}
+
+/* ── CTA button: tall, full-width, premium ── */
+.pricing__content .btn-outline--base,
+.pricing__content span.btn-outline--base {
+    min-height: 52px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    border-width: 2px !important;
+    margin-top: 32px !important;
+    transition: all 0.2s ease !important;
+}
+.pricing__content .btn-outline--base:hover {
+    box-shadow: 0 6px 20px rgba(184,154,104,0.35) !important;
+    transform: translateY(-1px) !important;
 }
 
 @media screen and (max-width: 767px) {
@@ -791,7 +985,26 @@ body { overflow-x: hidden; }
     }
 
     .pricing__card {
-        border-radius: 16px;
+        border-radius: 16px !important;
+        padding: 24px 20px !important;
+        padding-top: 36px !important;
+    }
+
+    .pricing__card--featured {
+        transform: translateY(0) !important;
+    }
+
+    .pricing__topbar h3 {
+        font-size: 38px !important;
+    }
+
+    .pricing__area .row.justify-content-center {
+        row-gap: 28px !important;
+    }
+
+    .custom--tab.pricing-toggle .nav-item .nav-link {
+        padding: 10px 22px !important;
+        font-size: 14px !important;
     }
 
     .testimonial__single {

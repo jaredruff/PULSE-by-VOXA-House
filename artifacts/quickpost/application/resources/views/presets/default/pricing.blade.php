@@ -5,21 +5,33 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
+
+                <div class="pricing__intro">
+                    <p>@lang('Choose the plan that best fits your business. Upgrade anytime.')</p>
+                </div>
+
                 <div class="pricing__wrap">
-                    <ul class="nav nav-pills custom--tab" id="pills-tab" role="tablist">
+                    <ul class="nav nav-pills custom--tab pricing-toggle" id="pills-tab" role="tablist">
                         <li class="nav-item" role="presentation">
                             <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">@lang('Monthly')</button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">@lang('Yearly')</button>
+                            <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">@lang('Yearly') <span class="pricing-toggle__save">@lang('Save 20%')</span></button>
                         </li>
                     </ul>
+
+                    <div class="pricing__trust-strip">
+                        <span><i class="fa-solid fa-circle-check"></i>@lang('Cancel Anytime')</span>
+                        <span><i class="fa-solid fa-circle-check"></i>@lang('Secure Payments')</span>
+                        <span><i class="fa-solid fa-circle-check"></i>@lang('No Hidden Fees')</span>
+                    </div>
+
                     <div class="tab-content" id="pills-tabContent">
                         <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
                             <div class="row g-4 justify-content-center">
 
                                 @if(gs('free_post_status'))
-                                <div class="col-xl-4 col-md-6">
+                                <div class="col-xl-4 col-md-6 reveal">
                                     <div class="pricing__card">
                                         <img class="sparkle__sp" src="{{ asset($activeTemplateTrue . 'images/sparkle-outline.svg') }}" alt="image">
                                         <div class="pricing__topbar">
@@ -95,21 +107,20 @@
                                 @endif
 
 
-                                @forelse($plans->where('type', Status::PLAN_MONTHLY) as $index =>$plan)
+                                @forelse($plans->where('type', Status::PLAN_MONTHLY) as $index => $plan)
                                 @php
                                 $colors = ['bg--success', 'bg--danger', 'bg--warning', 'bg--pink', 'bg--primary'];
-
                                 $dotClass = $colors[$index % count($colors)];
                                 @endphp
 
-                                <div class="col-xl-4 col-md-6">
-                                    <div class="pricing__card">
+                                <div class="col-xl-4 col-md-6 reveal">
+                                    <div class="pricing__card{{ $plan->feature_status ? ' pricing__card--featured' : '' }}">
                                         @if($plan->feature_status)
                                             <span class="pricing__label">@lang('Popular')</span>
                                         @endif
                                         <img class="sparkle__sp" src="{{ asset($activeTemplateTrue . 'images/sparkle-outline.svg') }}" alt="image">
                                         <div class="pricing__topbar">
-                                            <span class="{{ $index  ? $dotClass : 'bg--info' }}"><img src="{{ asset($activeTemplateTrue . 'images/sparkle.svg') }}" alt="image"></span>
+                                            <span class="{{ $index ? $dotClass : 'bg--info' }}"><img src="{{ asset($activeTemplateTrue . 'images/sparkle.svg') }}" alt="image"></span>
                                             <h5>{{ __($plan->name) }}</h5>
                                             <p>{{ __($plan->short_description) }}</p>
                                             <h3>{{ __($general->cur_sym) }}{{ showAmount($plan->price, 2) }}<span>/{{ $plan->type == 1 ? trans('mon') : trans('yer') }}</span></h3>
@@ -145,7 +156,7 @@
                                                         @forelse($platforms as $platform)
                                                             @php
                                                                 $key = strtolower(trim($platform));
-                                                                $badgeClass = $platformBadgeClasses[$key] ?? 'bg--default'; // fallback class
+                                                                $badgeClass = $platformBadgeClasses[$key] ?? 'bg--default';
                                                             @endphp
 
                                                             <span class="badge {{ $badgeClass }} custom--badge">
@@ -181,7 +192,7 @@
                                                 @endforelse
                                             </ul>
 
-                                            @if(auth()->check() &&auth()->user()->plan_id == $plan->id)
+                                            @if(auth()->check() && auth()->user()->plan_id == $plan->id)
                                                 <span class="btn btn-outline--base w-100">@lang('SUBSCRIBED')</span>
                                             @else
                                                 <a href="{{ route('user.plan.payment', $plan->id) }}" class="btn btn-outline--base w-100">@lang('SUBSCRIBE NOW')</a>
@@ -201,21 +212,21 @@
                         </div>
                         <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
                             <div class="row g-4 justify-content-center">
-                                @forelse($plans->where('type', Status::PLAN_YEARLY) as $index =>$plan)
+                                @forelse($plans->where('type', Status::PLAN_YEARLY) as $index => $plan)
 
                                 @php
                                     $colors = ['bg--success', 'bg--danger', 'bg--warning', 'bg--pink', 'bg--primary'];
                                     $dotClass = $colors[$index % count($colors)];
                                 @endphp
 
-                                <div class="col-xl-4 col-md-6">
-                                    <div class="pricing__card">
+                                <div class="col-xl-4 col-md-6 reveal">
+                                    <div class="pricing__card{{ $plan->feature_status ? ' pricing__card--featured' : '' }}">
                                         @if($plan->feature_status)
                                             <span class="pricing__label">@lang('Popular')</span>
                                         @endif
                                         <img class="sparkle__sp" src="{{ asset($activeTemplateTrue . 'images/sparkle-outline.svg') }}" alt="image">
                                         <div class="pricing__topbar">
-                                            <span class="{{ $index  ? $dotClass : 'bg--info' }}"><img src="{{ asset($activeTemplateTrue . 'images/sparkle.svg') }}" alt="@lang('Image')"></span>
+                                            <span class="{{ $index ? $dotClass : 'bg--info' }}"><img src="{{ asset($activeTemplateTrue . 'images/sparkle.svg') }}" alt="@lang('Image')"></span>
                                             <h5>{{ __($plan->name) }}</h5>
                                             <p>{{ __($plan->short_description) }}</p>
                                             <h3>{{ __($general->cur_sym) }}{{ showAmount($plan->price, 2) }}<span>/{{ $plan->type == 1 ? trans('mon') : trans('yer') }}</span></h3>
@@ -251,7 +262,7 @@
                                                         @forelse($platforms as $platform)
                                                             @php
                                                                 $key = strtolower(trim($platform));
-                                                                $badgeClass = $platformBadgeClasses[$key] ?? 'bg--default'; // fallback class
+                                                                $badgeClass = $platformBadgeClasses[$key] ?? 'bg--default';
                                                             @endphp
 
                                                             <span class="badge {{ $badgeClass }} custom--badge">
@@ -286,7 +297,7 @@
 
                                                 @endforelse
                                             </ul>
-                                            @if(auth()->check() &&auth()->user()->plan_id == $plan->id)
+                                            @if(auth()->check() && auth()->user()->plan_id == $plan->id)
                                                 <span class="btn btn-outline--base w-100">@lang('SUBSCRIBED')</span>
                                             @else
                                                 <a href="{{ route('user.plan.payment', $plan->id) }}" class="btn btn-outline--base w-100">@lang('SUBSCRIBE NOW')</a>
