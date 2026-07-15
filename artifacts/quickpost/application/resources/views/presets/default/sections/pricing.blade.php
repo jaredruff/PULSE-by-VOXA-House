@@ -1,6 +1,10 @@
 @php
     $planContent = getContent('pricing.content', true);
     $plans = App\Models\Plan::where('status', Status::ENABLE)->latest()->get();
+    $secHasMonthly = $plans->where('type', Status::PLAN_MONTHLY)->count() > 0 || gs('free_post_status');
+    $secHasYearly  = $plans->where('type', Status::PLAN_YEARLY)->count() > 0;
+    $secShowToggle = $secHasMonthly && $secHasYearly;
+    $secDefaultTab = $secHasMonthly ? 'monthly' : 'yearly';
 @endphp
 
 <!--==========================  Pricing Section Start  ==========================-->
@@ -18,15 +22,18 @@
 
         <div class="row">
             <div class="col-lg-12">
+                @if($secShowToggle)
                 <div class="pricing__wrap">
                     <ul class="nav nav-pills custom--tab pricing-toggle" id="pills-tab" role="tablist">
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">@lang('Monthly')</button>
+                            <button class="nav-link {{ $secDefaultTab === 'monthly' ? 'active' : '' }}" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="{{ $secDefaultTab === 'monthly' ? 'true' : 'false' }}">@lang('Monthly')</button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">@lang('Yearly') <span class="pricing-toggle__save">@lang('Save 20%')</span></button>
+                            <button class="nav-link {{ $secDefaultTab === 'yearly' ? 'active' : '' }}" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="{{ $secDefaultTab === 'yearly' ? 'true' : 'false' }}">@lang('Yearly') <span class="pricing-toggle__save">@lang('Save 20%')</span></button>
                         </li>
                     </ul>
+                </div>
+                @endif
 
                     <div class="pricing__trust-strip">
                         <span><i class="fa-solid fa-circle-check"></i>@lang('Cancel Anytime')</span>
@@ -35,7 +42,7 @@
                     </div>
 
                     <div class="tab-content" id="pills-tabContent">
-                        <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+                        <div class="tab-pane fade{{ $secDefaultTab === 'monthly' ? ' show active' : '' }}" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
                             <div class="row g-4 justify-content-center">
 
                                 @if(gs('free_post_status'))
@@ -219,7 +226,7 @@
                                 @endforelse
                             </div>
                         </div>
-                        <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
+                        <div class="tab-pane fade{{ $secDefaultTab === 'yearly' ? ' show active' : '' }}" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
                             <div class="row g-4 justify-content-center">
                                 @forelse($plans->where('type', Status::PLAN_YEARLY) as $index => $plan)
 

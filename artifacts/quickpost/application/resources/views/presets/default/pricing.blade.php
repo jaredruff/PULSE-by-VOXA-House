@@ -1,6 +1,14 @@
 @extends('Template::layouts.frontend')
 @section('content')
 
+@php
+    $hasMonthly = $plans->where('type', Status::PLAN_MONTHLY)->count() > 0 || gs('free_post_status');
+    $hasYearly  = $plans->where('type', Status::PLAN_YEARLY)->count() > 0;
+    $showToggle = $hasMonthly && $hasYearly;
+    // Default active tab: monthly if it has plans, otherwise yearly
+    $defaultTab = $hasMonthly ? 'monthly' : 'yearly';
+@endphp
+
 {{-- ═══════════════════════════════════════════════════════════════════════
      PRICING HERO — full-bleed image, scrim, headline, toggle at bottom
      ═══════════════════════════════════════════════════════════════════════ --}}
@@ -16,17 +24,19 @@
                 <h1 class="pricing__hero__headline">Scale Your Social&nbsp;Media.<br>Dominate Every Platform.</h1>
                 <p class="pricing__hero__sub">Simple, transparent pricing for creators and teams of every&nbsp;size. No hidden fees. Cancel anytime.</p>
 
-                {{-- Monthly / Yearly toggle —  lives inside the hero --}}
+                {{-- Monthly / Yearly toggle — hidden when only one plan type exists --}}
+                @if($showToggle)
                 <div class="pricing__wrap">
                     <ul class="nav nav-pills custom--tab pricing-toggle pricing-toggle--hero" id="pills-tab" role="tablist">
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">@lang('Monthly')</button>
+                            <button class="nav-link {{ $defaultTab === 'monthly' ? 'active' : '' }}" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="{{ $defaultTab === 'monthly' ? 'true' : 'false' }}">@lang('Monthly')</button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">@lang('Yearly') <span class="pricing-toggle__save">@lang('Save 20%')</span></button>
+                            <button class="nav-link {{ $defaultTab === 'yearly' ? 'active' : '' }}" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="{{ $defaultTab === 'yearly' ? 'true' : 'false' }}">@lang('Yearly') <span class="pricing-toggle__save">@lang('Save 20%')</span></button>
                         </li>
                     </ul>
                 </div>
+                @endif
 
                 {{-- Trust micro-line --}}
                 <p class="pricing__hero__trust">
@@ -79,7 +89,7 @@
         <div class="tab-content" id="pills-tabContent">
 
             {{-- ── MONTHLY TAB ── --}}
-            <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+            <div class="tab-pane fade{{ $defaultTab === 'monthly' ? ' show active' : '' }}" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
                 <div class="row g-4 justify-content-center pricing__card-row" id="pricing-row-monthly">
 
                     @if(gs('free_post_status'))
@@ -278,7 +288,7 @@
             </div>
 
             {{-- ── YEARLY TAB ── --}}
-            <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
+            <div class="tab-pane fade{{ $defaultTab === 'yearly' ? ' show active' : '' }}" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
                 <div class="row g-4 justify-content-center pricing__card-row" id="pricing-row-yearly">
                     @forelse($plans->where('type', Status::PLAN_YEARLY) as $index => $plan)
 
