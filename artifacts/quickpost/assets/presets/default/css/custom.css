@@ -5750,6 +5750,11 @@ body.dashboard__page,
     footer {
         margin-bottom: 0;
     }
+
+    /* Lift cookie consent banner above the bottom nav */
+    .cookies-card {
+        bottom: calc(64px + env(safe-area-inset-bottom, 0px) + 12px) !important;
+    }
 }
 
 
@@ -5929,7 +5934,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 /* ─── Swiper pagination dots ─── */
 .hero__mc__pagination {
     position: absolute !important;
-    bottom: 110px !important;
+    bottom: 120px !important;
     left: 0 !important;
     right: 0 !important;
     width: 100% !important;
