@@ -1502,8 +1502,8 @@ body { overflow-x: hidden; }
     border-radius: 10px;
     font-family: var(--heading-font);
     font-weight: 700;
-    font-size: 12px;
-    letter-spacing: 0.15em;
+    font-size: 14px;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     text-decoration: none;
     transition: background-color 0.2s ease, transform 0.15s ease;
@@ -1515,7 +1515,7 @@ body { overflow-x: hidden; }
 }
 .btn--industries-primary.btn--industries-lg {
     padding: 20px 48px;
-    font-size: 13px;
+    font-size: 14px;
 }
 .btn--industries-ghost {
     display: inline-flex;
@@ -1528,9 +1528,9 @@ body { overflow-x: hidden; }
     min-height: 52px;
     border-radius: 10px;
     font-family: var(--heading-font);
-    font-weight: 600;
-    font-size: 12px;
-    letter-spacing: 0.15em;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     text-decoration: none;
     transition: border-color 0.2s ease, color 0.2s ease;
@@ -2860,7 +2860,7 @@ body { overflow-x: hidden; }
    =========================================================== */
 .home__trust {
     background: #0a0a0a;
-    padding: 40px 0;
+    padding: 64px 0;
 }
 
 .home__trust__list {
@@ -3087,7 +3087,7 @@ body { overflow-x: hidden; }
     justify-content: flex-end;
     height: 220px;
     border-radius: 6px;
-    border: 1px solid hsl(0 0% 16%);
+    border: 1px solid rgba(255,255,255,0.04);
     padding: 20px 22px;
     text-decoration: none;
     overflow: hidden;
@@ -3880,7 +3880,7 @@ body { overflow-x: hidden; }
     display: flex;
     align-items: center;
     gap: 64px;
-    padding: 72px 0;
+    padding: 64px 0;
 }
 .home__action-plan-promo__text {
     flex: 1 1 0;
@@ -3948,7 +3948,7 @@ body { overflow-x: hidden; }
     .home__action-plan-promo__inner {
         flex-direction: column;
         gap: 40px;
-        padding: 56px 0;
+        padding: 64px 0;
     }
     .home__action-plan-promo__cta {
         width: 100%;
@@ -6028,14 +6028,13 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     .home__industries__sub,
     .home__beforeafter__strapline,
     .home__calendar__sub,
+    .home__showcase__desc,
     .home__testimonials__sub,
-    .home__finalcta__sub {
+    .home__finalcta__sub,
+    .home__action-plan-promo__sub {
         max-width: 320px;
         margin-left: auto;
         margin-right: auto;
-        font-size: 14px;
-    }
-    .home__action-plan-promo__sub {
         font-size: 14px;
     }
 }
@@ -6052,18 +6051,18 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     }
 }
 
-/* ── Action plan promo: tighter mobile top padding ── */
+/* ── Action plan promo: consistent mobile section padding ── */
 @media screen and (max-width: 767px) {
     .home__action-plan-promo__inner {
-        padding-top: 48px;
-        padding-bottom: 48px;
+        padding-top: 64px;
+        padding-bottom: 64px;
     }
 }
 
-/* ── Industries card grid: tighter gap on mobile ── */
+/* ── Industries card grid: more breathing room on mobile ── */
 @media screen and (max-width: 767px) {
     .home__industries__grid {
-        gap: 12px;
+        gap: 20px;
     }
 }
 
@@ -6077,8 +6076,11 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     }
 }
 
-/* ── Final CTA: full-width stacked buttons on all mobile ── */
+/* ── Final CTA: uniform 64px padding + full-width stacked buttons on mobile ── */
 @media screen and (max-width: 767px) {
+    .home__finalcta {
+        padding: 64px 0;
+    }
     .home__finalcta__btns {
         flex-direction: column;
         align-items: stretch;
