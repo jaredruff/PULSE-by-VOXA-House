@@ -63,6 +63,7 @@
 @endsection
 
 @push('breadcrumb-plugins')
+    <a class="btn btn--outline-primary me-2" href="{{ route('admin.plan.free.features') }}"><i class="fa-solid fa-gift me-1"></i> @lang('Free Plan Features')</a>
     <a class="btn btn--primary" href="{{ route('admin.plan.create') }}"><i class="fa-solid fa-plus"></i> @lang('Add New')</a>
 @endpush
 

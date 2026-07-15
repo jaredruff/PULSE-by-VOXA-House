@@ -533,10 +533,21 @@
                             <span class="pricing__compare__feature-name">{{ $fRow->label }}</span>
                         </td>
 
-                        {{-- Free plan cell (always cross — no per-free-plan values stored) --}}
+                        {{-- Free plan cell — driven by free_plan_feature_values table --}}
                         @if(gs('free_post_status'))
+                        @php
+                            $fpFv     = $freePlanFeatureValues[$fRow->id] ?? null;
+                            $fpType   = $fpFv ? $fpFv->value_type : 'cross';
+                            $fpText   = $fpFv ? $fpFv->text_value : null;
+                        @endphp
                         <td class="pricing__compare__cell">
-                            <i class="fa-solid fa-circle-xmark pricing__compare__no" aria-label="Not included"></i>
+                            @if($fpType === 'check')
+                                <i class="fa-solid fa-circle-check pricing__compare__yes" aria-label="Included"></i>
+                            @elseif($fpType === 'text' && $fpText)
+                                <span class="pricing__compare__num">{{ $fpText }}</span>
+                            @else
+                                <i class="fa-solid fa-circle-xmark pricing__compare__no" aria-label="Not included"></i>
+                            @endif
                         </td>
                         @endif
 

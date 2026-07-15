@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Carbon\Carbon;
 use App\Models\Page;
 use App\Models\Plan;
+use App\Models\FreePlanFeatureValue;
 use App\Models\PlanFeatureRow;
 use App\Models\PlanFeatureValue;
 use App\Models\Frontend;
@@ -58,7 +59,9 @@ class SiteController extends Controller
             ->groupBy('plan_id')
             ->map(fn($rows) => $rows->keyBy('feature_row_id'));
 
-        return view('Template::pricing', compact('pageTitle', 'sections', 'plans', 'featureRows', 'featureValues'));
+        $freePlanFeatureValues = FreePlanFeatureValue::all()->keyBy('feature_row_id');
+
+        return view('Template::pricing', compact('pageTitle', 'sections', 'plans', 'featureRows', 'featureValues', 'freePlanFeatureValues'));
     }
 
 

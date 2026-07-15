@@ -6,6 +6,7 @@ use App\Constants\Status;
 use App\Http\Controllers\Controller;
 use App\Models\GPTModel;
 use App\Models\Plan;
+use App\Models\FreePlanFeatureValue;
 use App\Models\PlanFeatureRow;
 use App\Models\PlanFeatureValue;
 use App\Models\Platform;
@@ -182,6 +183,36 @@ class PlanController extends Controller
         $notificationMessage = trans('Subscription package updated successfully');
         $notify[] = ['success', $notificationMessage];
         return to_route('admin.plan.index')->withNotify($notify);
+    }
+
+    public function editFreePlanFeatures()
+    {
+        $pageTitle   = 'Free Plan — Comparison Table Features';
+        $featureRows = PlanFeatureRow::orderBy('sort_order')->orderBy('id')->get();
+        $featureValues = FreePlanFeatureValue::all()
+            ->keyBy('feature_row_id')
+            ->map(fn($v) => ['value_type' => $v->value_type, 'text_value' => $v->text_value])
+            ->toArray();
+
+        return view('admin.plan.free_features', compact('pageTitle', 'featureRows', 'featureValues'));
+    }
+
+    public function updateFreePlanFeatures(Request $request)
+    {
+        $submitted = $request->input('feature_values', []);
+
+        foreach ($submitted as $featureRowId => $data) {
+            $type      = in_array($data['value_type'] ?? '', ['check', 'cross', 'text']) ? $data['value_type'] : 'cross';
+            $textValue = $type === 'text' ? ($data['text_value'] ?? null) : null;
+
+            FreePlanFeatureValue::updateOrCreate(
+                ['feature_row_id' => (int) $featureRowId],
+                ['value_type' => $type, 'text_value' => $textValue]
+            );
+        }
+
+        $notify[] = ['success', 'Free plan features updated successfully'];
+        return back()->withNotify($notify);
     }
 
     protected function saveFeatureValues(int $planId, array $featureValues): void

@@ -76,6 +76,8 @@ Route::middleware(['admin'])->group(function () {
         Route::get('subscriptions', 'subscriptions')->name('subscriptions');
         Route::post('subscription/extend/{id}', 'extendSubscription')->name('subscription.extend');
         Route::post('subscription/status/{id}', 'subscriptionStatus')->name('subscription.status');
+        Route::get('free/features', 'editFreePlanFeatures')->name('free.features');
+        Route::post('free/features', 'updateFreePlanFeatures')->name('free.features.update');
         Route::get('/{status?}', 'index')->where('status', 'all|enable|disable')->name('index');
     });
 
