@@ -9125,7 +9125,7 @@ ul.custom--tab.pricing-toggle .nav-link.active .pricing-toggle__save {
 
 /* ── 5. BOTTOM CTA BAND ─────────────────────────────────────── */
 .pricing__cta-band {
-    background-color: #0a0a0a;
+    background-color: #FAFAF8;
     padding: 88px 0;
     overflow: hidden;
 }
@@ -9170,14 +9170,14 @@ ul.custom--tab.pricing-toggle .nav-link.active .pricing-toggle__save {
     font-family: var(--heading-font);
     font-weight: 700;
     font-size: clamp(28px, 3.5vw, 44px) !important;
-    color: #ffffff !important;
+    color: #0a0a0a !important;
     line-height: 1.12;
     margin-bottom: 14px;
 }
 
 .pricing__cta-band__sub {
     font-size: 15px;
-    color: rgba(255,255,255,0.60) !important;
+    color: #5a5249 !important;
     line-height: 1.65;
     max-width: 480px;
     margin-bottom: 32px;
@@ -9225,8 +9225,8 @@ ul.custom--tab.pricing-toggle .nav-link.active .pricing-toggle__save {
 
 .pricing__cta-band__btn--outline {
     background: transparent !important;
-    border: 1.5px solid rgba(255,255,255,0.35) !important;
-    color: rgba(255,255,255,0.85) !important;
+    border: 1.5px solid rgba(0,0,0,0.30) !important;
+    color: #2a2a2a !important;
     font-weight: 700 !important;
     font-size: 13px !important;
     letter-spacing: 0.12em !important;
@@ -9237,9 +9237,9 @@ ul.custom--tab.pricing-toggle .nav-link.active .pricing-toggle__save {
 
 .pricing__cta-band__btn--outline:hover,
 .pricing__cta-band__btn--outline:focus {
-    border-color: rgba(255,255,255,0.80) !important;
-    background: rgba(255,255,255,0.06) !important;
-    color: #ffffff !important;
+    border-color: rgba(0,0,0,0.60) !important;
+    background: rgba(0,0,0,0.04) !important;
+    color: #0a0a0a !important;
 }
 
 /* Decorative rule to the right */
