@@ -5732,13 +5732,13 @@ body.dashboard__page,
         transform: translateY(-2px);
     }
 
-    /* Active: filled teal circle with dark icon */
+    /* Active: filled gold circle with dark icon */
     .mobile-bottom-nav__item.active {
-        background: #52F2CF;
-        border-color: #52F2CF;
+        background: var(--pulse-gold);
+        border-color: var(--pulse-gold);
         color: #0a0a0a;
         text-decoration: none !important;
-        box-shadow: 0 4px 18px rgba(82,242,207,0.35);
+        box-shadow: 0 4px 18px var(--pulse-gold-a35);
     }
 
     .mobile-bottom-nav__item.active i {
@@ -5840,7 +5840,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 }
 
 .hero__mc__badge {
-    display: inline-block;
+    display: none;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.22em;
@@ -5929,7 +5929,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 /* ─── Swiper pagination dots ─── */
 .hero__mc__pagination {
     position: absolute !important;
-    bottom: 154px !important;
+    bottom: 110px !important;
     left: 0 !important;
     right: 0 !important;
     width: 100% !important;
@@ -5951,7 +5951,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 
 .hero__mc__pagination .swiper-pagination-bullet-active {
     width: 24px;
-    background: #52F2CF;
+    background: var(--pulse-gold);
     border-radius: 3px;
 }
 
@@ -5972,11 +5972,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 }
 
 .hero__mc__scroll-hint span {
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    white-space: nowrap;
+    display: none;
 }
 
 .hero__mc__scroll-hint i {
@@ -5998,5 +5994,12 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     .header__area--transparent .header__logo--center,
     .header__area--transparent .header__pulse {
         transition: opacity 0.35s ease;
+    }
+}
+
+/* ── Mobile: no header border line while hero is visible ── */
+@media screen and (max-width: 767px) {
+    .header__area--transparent:not(.fixed-header) {
+        border-bottom-color: transparent;
     }
 }
