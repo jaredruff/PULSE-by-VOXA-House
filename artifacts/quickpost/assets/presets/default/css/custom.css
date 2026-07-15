@@ -7374,3 +7374,221 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     .feat__detail__walkthrough { padding: 28px 20px; }
     .feat__detail__cta { flex-direction: column; align-items: flex-start; }
 }
+
+/* ==========================================================
+   Task #172 — Industries page mobile UX polish
+   ========================================================== */
+
+/* ── Typography corrections ─────────────────────────────── */
+.industries__eyebrow {
+    font-weight: 700;       /* was 600 */
+    letter-spacing: 0.12em;
+}
+
+.industries-feature__bullets li {
+    line-height: 1.65;      /* was 1.55 */
+}
+
+/* ── Background tone alternation ────────────────────────── */
+/* Odd feature panels (no modifier) stay #0a0a0a             */
+/* Even feature panels (--reverse) use #111113               */
+.industries-feature--reverse {
+    background-color: #111113;
+}
+.industries-feature--reverse .industries-feature__body {
+    background-color: #111113;
+}
+/* Why section: alternate tone */
+.industries-why {
+    background-color: #111113;
+}
+.industries-why__col {
+    background-color: #111113;
+}
+/* Grid keeps near-black (minor lighten from #080808) */
+.industries-grid {
+    background-color: #0a0a0a;
+}
+.industries-grid__cards {
+    background-color: hsl(0 0% 100% / 0.05);
+}
+.industries-grid__card {
+    background-color: #0a0a0a;
+}
+
+/* ── Button consistency — gold hover lift ────────────────── */
+.btn--industries-primary:hover {
+    box-shadow: 0 6px 20px rgba(184, 154, 104, 0.28);
+    transform: translateY(-2px);
+}
+.btn--industries-ghost:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* ── Grid card min-height & gold hover ──────────────────── */
+.industries-grid__card {
+    min-height: 72px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 0;        /* keep flush grid look */
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.industries-grid__card:hover {
+    border-color: rgba(184, 154, 104, 0.20);
+}
+.industries-grid__card:hover .industries-grid__card__icon {
+    color: var(--pulse-gold-light);
+    border-color: rgba(184, 154, 104, 0.35);
+    background-color: rgba(184, 154, 104, 0.07);
+}
+
+/* ── Sticky "Get Started" pill — industries page ─────────── */
+.industries__sticky-cta {
+    position: fixed;
+    bottom: 88px;
+    right: 20px;
+    z-index: 9980;
+    display: inline-flex;
+    align-items: center;
+    padding: 14px 24px;
+    border-radius: 999px;
+    background: rgba(10, 8, 5, 0.84);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(184, 154, 104, 0.50);
+    color: var(--pulse-gold) !important;
+    font-family: var(--heading-font);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(184, 154, 104, 0.14);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: opacity 0.30s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.30s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.20s ease,
+                background 0.20s ease;
+}
+.industries__sticky-cta.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+}
+.industries__sticky-cta:hover {
+    background: rgba(18, 14, 9, 0.92);
+    border-color: rgba(184, 154, 104, 0.75);
+    transform: translateY(-2px);
+    color: var(--pulse-gold) !important;
+}
+.industries__sticky-cta:active {
+    transform: scale(0.97) !important;
+}
+@media screen and (min-width: 768px) {
+    .industries__sticky-cta {
+        display: none;
+    }
+}
+
+/* ── Mobile overrides (≤767px) ──────────────────────────── */
+@media screen and (max-width: 767px) {
+    /* Step 1: reduce hero height */
+    .industries-hero {
+        min-height: 55vh;
+    }
+
+    /* Step 2: feature panel photos — fixed height + rounded + shadow */
+    .industries-feature__photo {
+        height: 260px;
+        border-radius: 0;   /* photo fills its section edge-to-edge */
+        box-shadow: none;
+    }
+    .industries-feature__photo img {
+        border-radius: 0;
+    }
+    .industries-feature__body {
+        padding: 32px 20px 36px;
+    }
+    .industries-feature__title {
+        font-size: clamp(26px, 7vw, 34px);
+    }
+
+    /* Step 4: mobile buttons — full width inside panels */
+    .industries-feature__body .btn--industries-primary,
+    .industries-feature__body .btn--industries-ghost {
+        display: block;
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+
+    /* Step 7: why/stats spacing */
+    .industries-why__header {
+        margin-bottom: 40px;
+    }
+    .industries-why__col {
+        padding: 36px 24px;
+    }
+    .industries-why__col__num {
+        font-size: 36px;
+        margin-bottom: 16px;
+    }
+    .industries-stats__inner {
+        gap: 32px 0;
+    }
+
+    /* Step 8: bullet refinement on small screens */
+    .industries-feature__bullets {
+        margin-bottom: 32px;
+    }
+    .industries-feature__bullets li {
+        font-size: 14px;
+    }
+    .industries-philosophy {
+        padding: 72px 0;
+    }
+    .industries-philosophy__inner {
+        padding: 0 20px;
+    }
+    .industries-cta__inner {
+        padding: 64px 0;
+    }
+}
+
+/* ── Smallest phones (≤575px) ───────────────────────────── */
+@media screen and (max-width: 575px) {
+    /* Step 1: further reduce hero height */
+    .industries-hero {
+        min-height: 50vh;
+    }
+    .industries-hero__content {
+        padding-bottom: 48px;
+    }
+    .industries-hero__content h1 {
+        font-size: clamp(30px, 9vw, 36px);
+    }
+    .industries-hero__content p {
+        font-size: 15px;
+    }
+    /* Hero CTA buttons already go full-width at 575px from existing rules */
+
+    /* Step 2: photo height on very small screens */
+    .industries-feature__photo {
+        height: 220px;
+    }
+    .industries-feature__body {
+        padding: 28px 16px 32px;
+    }
+
+    /* Step 5: grid cards padding */
+    .industries-grid__card {
+        padding: 18px 20px;
+    }
+
+    /* Why cols */
+    .industries-why__col {
+        padding: 28px 20px;
+    }
+}

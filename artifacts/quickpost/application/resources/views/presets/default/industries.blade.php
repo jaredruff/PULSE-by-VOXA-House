@@ -4,7 +4,7 @@
 {{-- ============================================================
      HERO
      ============================================================ --}}
-<section class="industries-hero">
+<section class="industries-hero" id="industries-hero">
     <div class="industries-hero__media">
         <img src="{{ asset('assets/presets/default/images/industries/hero.png') }}" alt="PULSE — Built for Every Industry">
         <div class="industries-hero__scrim"></div>
@@ -248,7 +248,7 @@
 {{-- ============================================================
      FULL-BLEED CTA
      ============================================================ --}}
-<section class="industries-cta">
+<section class="industries-cta" id="industries-final-cta">
     <div class="industries-cta__media">
         <img src="{{ asset('assets/presets/default/images/industries/cta-bg.png') }}" alt="">
         <div class="industries-cta__scrim"></div>
@@ -266,4 +266,44 @@
     </div>
 </section>
 
+{{-- ============================================================
+     STICKY MOBILE CTA
+     ============================================================ --}}
+<a href="{{ route('pricing') }}" class="industries__sticky-cta" id="industries-sticky-cta" aria-label="Get Started">
+    Get Started →
+</a>
+
 @endsection
+
+@push('script')
+<script>
+(function () {
+    var pill    = document.getElementById('industries-sticky-cta');
+    var hero    = document.getElementById('industries-hero');
+    var finalCta = document.getElementById('industries-final-cta');
+    if (!pill || !hero || !finalCta) return;
+
+    var heroVisible    = true;
+    var finalCtaVisible = false;
+
+    function update() {
+        if (!heroVisible && !finalCtaVisible) {
+            pill.classList.add('is-visible');
+        } else {
+            pill.classList.remove('is-visible');
+        }
+    }
+
+    var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (e.target === hero)     heroVisible     = e.isIntersecting;
+            if (e.target === finalCta) finalCtaVisible = e.isIntersecting;
+        });
+        update();
+    }, { threshold: 0.05 });
+
+    obs.observe(hero);
+    obs.observe(finalCta);
+}());
+</script>
+@endpush
