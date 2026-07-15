@@ -41,7 +41,7 @@
             {{-- Slide 1: Social Media Management --}}
             <div class="swiper-slide hero__mc__slide">
                 <div class="hero__mc__bg">
-                    <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&q=80&fit=crop&auto=format" alt="Social media creator">
+                    <img src="{{ asset('assets/images/frontend/hero/slide-1-chef.png') }}" alt="Social media creator">
                     <div class="hero__mc__scrim"></div>
                 </div>
                 <div class="hero__mc__text">
@@ -58,7 +58,7 @@
             {{-- Slide 2: AI Content Strategy --}}
             <div class="swiper-slide hero__mc__slide">
                 <div class="hero__mc__bg">
-                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80&fit=crop&auto=format" alt="Analytics and strategy">
+                    <img src="{{ asset('assets/images/frontend/hero/slide-2-tradesman.png') }}" alt="Trades professional">
                     <div class="hero__mc__scrim"></div>
                 </div>
                 <div class="hero__mc__text">
@@ -75,7 +75,7 @@
             {{-- Slide 3: Content Creation Studio --}}
             <div class="swiper-slide hero__mc__slide">
                 <div class="hero__mc__bg">
-                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80&fit=crop&auto=format" alt="Content creation studio">
+                    <img src="{{ asset('assets/images/frontend/hero/slide-3-lawyer.png') }}" alt="Legal professional">
                     <div class="hero__mc__scrim"></div>
                 </div>
                 <div class="hero__mc__text">
@@ -92,7 +92,7 @@
             {{-- Slide 4: Performance Tracking --}}
             <div class="swiper-slide hero__mc__slide">
                 <div class="hero__mc__bg">
-                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80&fit=crop&auto=format" alt="Performance analytics">
+                    <img src="{{ asset('assets/images/frontend/hero/slide-4-model.png') }}" alt="Fashion professional">
                     <div class="hero__mc__scrim"></div>
                 </div>
                 <div class="hero__mc__text">
@@ -109,7 +109,7 @@
             {{-- Slide 5: Premium Marketing --}}
             <div class="swiper-slide hero__mc__slide">
                 <div class="hero__mc__bg">
-                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80&fit=crop&auto=format" alt="Premium marketing">
+                    <img src="{{ asset('assets/images/frontend/hero/slide-1-chef.png') }}" alt="Executive chef">
                     <div class="hero__mc__scrim"></div>
                 </div>
                 <div class="hero__mc__text">
