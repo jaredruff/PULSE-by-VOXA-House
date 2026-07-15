@@ -66,6 +66,13 @@ class SiteController extends Controller
         return view('Template::features',compact('pageTitle', 'sections', 'features'));
     }
 
+    public function featureDetail($slug, $id){
+        $feature = Frontend::where('id', $id)->where('data_keys', 'feature.element')->firstOrFail();
+        $pageTitle = $feature->data_values->title;
+        $otherFeatures = Frontend::whereNot('id', $id)->where('data_keys', 'feature.element')->latest()->limit(4)->get();
+        return view('Template::feature_detail', compact('feature', 'pageTitle', 'otherFeatures'));
+    }
+
 
     public function contact()
     {

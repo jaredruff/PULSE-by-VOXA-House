@@ -44,7 +44,7 @@
                     </div>
                     <h4>{{ __($item->data_values->title) }}</h4>
                     <p>{{ __($item->data_values->description) }}</p>
-                    <span class="features__card__link">@lang('Learn More') &rarr;</span>
+                    <a href="{{ route('feature.detail', ['slug' => slug($item->data_values->title), 'id' => $item->id]) }}" class="features__card__link">@lang('Learn More') &rarr;</a>
                 </div>
             </div>
             @empty
