@@ -1012,6 +1012,451 @@ body { overflow-x: hidden; }
     }
 }
 
+/* ==========================================================
+   Pricing Page — Luxury Mobile Enhancements (25 items)
+   All mobile rules are inside max-width: 767px or 430px.
+   Global non-mobile rules (scroll-margin, skeleton, sticky
+   bar base, header, stars) are outside the media query.
+   ========================================================== */
+
+/* ── Step 19: Scroll margin for deep links (global) ── */
+.pricing__area {
+    scroll-margin-top: 80px;
+}
+
+/* ── Step 25: Section vertical spacing (mobile) ── */
+@media (max-width: 767px) {
+    .pricing__area.my-120 {
+        margin-block: 60px !important;
+    }
+}
+
+/* ── Step 1: Editorial section header (global) ── */
+.pricing__page-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.pricing__overline {
+    display: inline-block;
+    font-size: clamp(10px, 2.5vw, 12px);
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--pulse-gold);
+    margin-bottom: 12px;
+}
+.pricing__overline-rule {
+    border: none;
+    border-top: 1px solid rgba(184,154,104,0.25);
+    margin: 0 auto 28px;
+    width: 60px;
+}
+
+/* ── Step 2: 5-star social proof row (global) ── */
+.pricing__stars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+.pricing__stars-icons {
+    display: inline-flex;
+    gap: 2px;
+    align-items: center;
+}
+.pricing__stars-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.02em;
+}
+
+/* ── Step 15: Reassurance micro-copy (global) ── */
+.pricing__reassurance {
+    font-size: 11px !important;
+    text-align: center;
+    color: rgba(255,255,255,0.4) !important;
+    margin-top: 10px !important;
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+}
+
+/* ── Step 16: Money-back guarantee chip (global) ── */
+.pricing__guarantee {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--pulse-gold);
+    opacity: 0.8;
+    margin-top: 8px;
+    letter-spacing: 0.02em;
+}
+.pricing__guarantee i {
+    font-size: 12px;
+}
+
+/* ── Step 20: Skeleton shimmer placeholder (global) ── */
+.pricing__skeleton {
+    width: 100%;
+    max-width: 340px;
+    height: 460px;
+    border-radius: 18px;
+    margin: 0 auto 16px;
+    background: #1c1c1e;
+    position: relative;
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes shimmer {
+        0%   { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+    }
+    .pricing__skeleton::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, #1c1c1e 25%, #2a2a2c 50%, #1c1c1e 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.6s linear infinite;
+    }
+}
+
+/* ── Step 17: Sticky bottom CTA bar base (global) ── */
+.pricing__sticky-cta {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #1c1c1e;
+    border-top: 1px solid rgba(184,154,104,0.25);
+    padding: 12px 20px;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 999;
+    transform: translateY(100%);
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .pricing__sticky-cta {
+        transition: transform 0.3s ease;
+    }
+}
+
+@media (max-width: 767px) {
+    .pricing__sticky-cta {
+        display: flex;
+    }
+    .pricing__sticky-cta.is-visible {
+        transform: translateY(0);
+    }
+}
+
+.pricing__sticky-cta__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.04em;
+    display: inline-block;
+}
+.pricing__sticky-cta__btn {
+    background: var(--pulse-gold) !important;
+    color: #0a0a0a !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    padding: 10px 20px !important;
+    border-radius: 8px !important;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    min-height: 40px !important;
+}
+
+/* ── Step 12: Collapsible feature list
+   Desktop: always visible (no collapse — no regression).
+   Mobile: collapsed to 0, opened by JS setting max-height inline.
+── */
+.pricing__features-overflow {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Collapse only on mobile */
+@media (max-width: 767px) {
+    .pricing__features-overflow {
+        max-height: 0;
+        overflow: hidden;
+    }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+    .pricing__features-overflow {
+        transition: max-height 0.35s ease;
+    }
+}
+
+.pricing__expand-btn {
+    display: none;
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--pulse-gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-align: center;
+    padding: 10px 0 2px;
+    cursor: pointer;
+}
+
+/* ── Dots (hidden on desktop) ── */
+.pricing__dots {
+    display: none;
+}
+
+/* =========================================================
+   MOBILE-ONLY PRICING RULES  ≤ 767px
+   ========================================================= */
+@media (max-width: 767px) {
+
+    /* Step 3: Full-width thumb-friendly toggle */
+    .custom--tab.pricing-toggle {
+        width: 100%;
+    }
+    .custom--tab.pricing-toggle .nav-item {
+        flex: 1;
+    }
+    .custom--tab.pricing-toggle .nav-item .nav-link {
+        width: 100% !important;
+        justify-content: center !important;
+        min-height: 52px !important;
+        padding: 14px 16px !important;
+        font-size: 14px !important;
+    }
+
+    /* Step 4: Toggle tap pulse animation */
+    @media (prefers-reduced-motion: no-preference) {
+        @keyframes pulse-gold {
+            0%   { transform: scale(1); }
+            50%  { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        .custom--tab.pricing-toggle .nav-item .nav-link:active {
+            animation: pulse-gold 0.2s ease;
+        }
+    }
+
+    /* Step 5: Trust strip horizontal marquee */
+    .pricing__trust-strip {
+        overflow: hidden;
+        white-space: nowrap;
+        padding: 12px 0;
+        gap: 0;
+        justify-content: flex-start;
+    }
+    .pricing__trust-marquee {
+        display: inline-flex;
+        align-items: center;
+        gap: 28px;
+        padding: 0 14px;
+        white-space: nowrap;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        @keyframes marquee-scroll {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .pricing__trust-marquee {
+            animation: marquee-scroll 18s linear infinite;
+        }
+    }
+
+    /* Step 6: Horizontal snap-scroll card carousel */
+    .pricing__card-row {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding-bottom: 20px !important;
+        gap: 16px !important;
+        row-gap: 0 !important;
+        padding-inline: max(16px, calc(env(safe-area-inset-left) + 8px)) !important;
+        padding-bottom: calc(20px + env(safe-area-inset-bottom)) !important;
+        justify-content: flex-start !important;
+        scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .pricing__card-row {
+            scroll-behavior: smooth;
+        }
+    }
+
+    .pricing__card-row::-webkit-scrollbar {
+        display: none;
+    }
+    .pricing__card-row {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .pricing__card-row > .col-xl-4,
+    .pricing__card-row > .col-md-6 {
+        flex: 0 0 85vw !important;
+        max-width: 85vw !important;
+        scroll-snap-align: center !important;
+        width: 85vw !important;
+    }
+
+    /* Step 7: Dot/pill progress indicators */
+    .pricing__dots {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        margin-top: 16px;
+        min-height: 12px;
+    }
+
+    /* Step 9: Fluid price typography */
+    .pricing__topbar h3 {
+        font-size: clamp(32px, 9vw, 46px) !important;
+    }
+
+    /* Step 10: Plan name editorial tracking */
+    .pricing__topbar h5 {
+        letter-spacing: 0.04em !important;
+        text-transform: uppercase !important;
+        font-size: 13px !important;
+    }
+    .pricing__topbar p {
+        font-size: 13px !important;
+        opacity: 0.6 !important;
+    }
+
+    /* Step 11: Full-width "Popular" ribbon */
+    .pricing__card {
+        overflow: hidden !important;
+    }
+    .pricing__card--featured .pricing__label {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        border-radius: 16px 16px 0 0 !important;
+        text-align: center !important;
+        padding: 6px 0 !important;
+        font-size: 11px !important;
+        letter-spacing: 0.1em !important;
+        background: var(--pulse-gold) !important;
+        color: #0a0a0a !important;
+        transform: none !important;
+        width: auto !important;
+    }
+    .pricing__card--featured {
+        padding-top: 44px !important;
+    }
+
+    /* Step 12: Show expander button on mobile */
+    .pricing__expand-btn {
+        display: block;
+    }
+    .pricing__content ul li {
+        min-height: 40px;
+        display: flex !important;
+        align-items: center;
+    }
+
+    /* Step 13: Gold-fill CTA on mobile */
+    .pricing__content .btn-outline--base,
+    .pricing__content span.btn-outline--base {
+        background: var(--pulse-gold) !important;
+        color: #0a0a0a !important;
+        border-color: var(--pulse-gold) !important;
+    }
+    .pricing__content .btn-outline--base:hover,
+    .pricing__content span.btn-outline--base:hover {
+        background: transparent !important;
+        color: var(--pulse-gold) !important;
+        border-color: var(--pulse-gold) !important;
+    }
+
+    /* Step 14: Button press micro-animation */
+    @media (prefers-reduced-motion: no-preference) {
+        .pricing__content .btn-outline--base:active {
+            transform: scale(0.97) !important;
+        }
+    }
+
+    /* Step 23: Feature icon vertical rhythm */
+    .pricing__content ul li i {
+        margin-top: 2px !important;
+        align-self: flex-start !important;
+        flex-shrink: 0 !important;
+    }
+}
+
+/* ── Dot styles (shared, since dots only render on mobile via JS) ── */
+.pricing__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    background: rgba(184,154,104,0.3);
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .pricing__dot {
+        transition: width 0.25s ease, background 0.25s ease;
+    }
+}
+
+.pricing__dot--active {
+    width: 20px;
+    background: var(--pulse-gold);
+}
+
+/* ─── Step 21: Toggle width + gap on 375–430px ─────────────── */
+@media (max-width: 430px) {
+    .pricing-toggle__save {
+        font-size: 10px !important;
+        padding: 1px 5px !important;
+    }
+    .custom--tab.pricing-toggle .nav-item .nav-link {
+        font-size: 13px !important;
+    }
+
+    /* Step 24: Platform badge row wrapping */
+    .pricing__card .custom--badge {
+        font-size: 10px !important;
+        padding: 3px 7px !important;
+    }
+    .pricing__content .d-flex.flex-wrap {
+        gap: 4px !important;
+    }
+}
+
+/* ── Step 18: Reduced-motion global override ── */
+@media (prefers-reduced-motion: reduce) {
+    .pricing__trust-marquee,
+    .pricing__dot,
+    .pricing__sticky-cta,
+    .pricing__features-overflow,
+    .pricing__skeleton::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
 /* -------------------- Utility spacing classes (element style editor) -------------------- */
 .pt-\[0px\] { padding-top: 0px; }
 .pb-\[0px\] { padding-bottom: 0px; }
