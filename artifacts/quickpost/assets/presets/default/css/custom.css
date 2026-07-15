@@ -5671,7 +5671,7 @@ body.dashboard__page,
 
     /* Push page content up so nothing hides behind the bar */
     body {
-        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
     }
 
     /* Hide the old homepage sticky CTA — bottom nav takes over at ≤767px */
@@ -5679,7 +5679,7 @@ body.dashboard__page,
         display: none !important;
     }
 
-    /* The bar itself */
+    /* ── Glass pill bar ── */
     .mobile-bottom-nav {
         display: flex;
         position: fixed;
@@ -5687,61 +5687,63 @@ body.dashboard__page,
         left: 0;
         right: 0;
         z-index: 9995;
-        background-color: #0a0a0a;
-        border-top: 1px solid hsl(43 74% 60% / 0.20);
-        padding-top: 8px;
-        padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        background: rgba(10, 10, 10, 0.72);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border-top: 1px solid rgba(255,255,255,0.07);
+        padding: 10px 24px calc(10px + env(safe-area-inset-bottom, 0px));
         justify-content: space-around;
-        align-items: flex-start;
-        gap: 0;
+        align-items: center;
+        gap: 6px;
     }
 
-    /* Each tab item */
+    /* ── Circular icon button ── */
     .mobile-bottom-nav__item {
         display: flex;
-        flex-direction: column;
         align-items: center;
-        justify-content: flex-start;
-        gap: 3px;
-        flex: 1 1 0;
-        min-width: 0;
-        padding: 2px 4px 0;
+        justify-content: center;
+        flex: 0 0 48px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.07);
         text-decoration: none !important;
-        color: hsl(0 0% 52%);
-        transition: color 0.18s ease;
+        color: rgba(255,255,255,0.60);
+        transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
     }
 
     .mobile-bottom-nav__item i {
-        font-size: 19px;
-        line-height: 1.2;
+        font-size: 18px;
+        line-height: 1;
         display: block;
-        flex-shrink: 0;
     }
 
+    /* Hide all labels */
     .mobile-bottom-nav__item span {
-        display: block;
-        font-size: 9px;
-        font-weight: 500;
-        letter-spacing: 0.07em;
-        text-transform: uppercase;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-width: 100%;
-        text-align: center;
-        line-height: 1.3;
+        display: none;
     }
 
-    /* Active & hover: gold accent */
-    .mobile-bottom-nav__item:hover,
-    .mobile-bottom-nav__item.active {
-        color: var(--pulse-gold);
+    /* Hover state */
+    .mobile-bottom-nav__item:hover {
+        background: rgba(255,255,255,0.14);
+        color: rgba(255,255,255,0.90);
         text-decoration: none !important;
+        transform: translateY(-2px);
     }
 
-    /* Active icon: subtle glow */
+    /* Active: filled teal circle with dark icon */
+    .mobile-bottom-nav__item.active {
+        background: #52F2CF;
+        border-color: #52F2CF;
+        color: #0a0a0a;
+        text-decoration: none !important;
+        box-shadow: 0 4px 18px rgba(82,242,207,0.35);
+    }
+
     .mobile-bottom-nav__item.active i {
-        filter: drop-shadow(0 0 6px hsl(43 74% 60% / 0.45));
+        color: #0a0a0a;
+        filter: none;
     }
 
     /* Keep footer above bottom nav */
@@ -5895,17 +5897,17 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 }
 
 .hero__mc__cta--primary {
-    background: #52F2CF;
-    color: #0a0a0a !important;
-    border: 1.5px solid #52F2CF;
+    background: #4F7FFF;
+    color: #fff !important;
+    border: 1.5px solid #4F7FFF;
 }
 
 .hero__mc__cta--primary:hover,
 .hero__mc__cta--primary:focus {
-    background: #3EE5C0;
-    border-color: #3EE5C0;
+    background: #3A6AEE;
+    border-color: #3A6AEE;
     transform: translateY(-1px);
-    color: #0a0a0a !important;
+    color: #fff !important;
 }
 
 .hero__mc__cta--ghost {
