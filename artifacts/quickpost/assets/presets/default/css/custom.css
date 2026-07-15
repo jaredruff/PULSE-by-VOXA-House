@@ -7592,3 +7592,128 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
         padding: 28px 20px;
     }
 }
+
+/* ==========================================================
+   Task #172 — Corrections pass (align to spec)
+   ========================================================== */
+
+/* ── 1. Feature photo: border-radius 12px + soft shadow ──── */
+@media screen and (max-width: 991px) {
+    .industries-feature__photo {
+        border-radius: 0 0 12px 12px;
+        overflow: hidden;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.50);
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .industries-feature__photo {
+        border-radius: 0 0 12px 12px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.50);
+    }
+    .industries-feature__photo img {
+        border-radius: 0;
+    }
+}
+
+/* ── 2. Button system — consistent radius, transitions, shadows ── */
+.btn--industries-primary,
+.btn--industries-ghost {
+    border-radius: 8px;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease !important;
+}
+
+.btn--industries-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(184, 154, 104, 0.30);
+}
+
+.btn--industries-ghost:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(184, 154, 104, 0.15);
+    border-color: hsl(0 0% 100% / 0.70) !important;
+    color: hsl(0 0% 100%) !important;
+}
+
+/* Mobile full-width — all industries CTAs, not just feature panels */
+@media screen and (max-width: 767px) {
+    .btn--industries-primary,
+    .btn--industries-ghost {
+        display: block;
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+    /* Restore inline-flex for hero CTA so they stay side-by-side until 575px */
+    .industries-hero__cta .btn--industries-primary,
+    .industries-hero__cta .btn--industries-ghost {
+        display: inline-flex;
+        width: auto;
+    }
+}
+
+@media screen and (max-width: 575px) {
+    .industries-hero__cta .btn--industries-primary,
+    .industries-hero__cta .btn--industries-ghost {
+        display: block;
+        width: 100%;
+    }
+}
+
+/* ── 3. Typography — global feature h2 + bullets ──────────── */
+.industries-feature__title {
+    font-size: clamp(28px, 5vw, 44px);
+    line-height: 1.1;
+}
+
+.industries-feature__bullets li {
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+/* Remove the mobile 14px downgrade from the earlier block */
+@media screen and (max-width: 767px) {
+    .industries-feature__bullets li {
+        font-size: 15px;
+    }
+}
+
+/* ── 4. Stats band → #0a0a0a; grid cards → border-radius 12px ── */
+.industries-stats {
+    background-color: #0a0a0a;
+}
+
+.industries-grid__card {
+    border-radius: 12px;
+}
+
+/* ── 5. Why section mobile: gap + number centering ────────── */
+@media screen and (max-width: 767px) {
+    .industries-why__cols {
+        gap: 32px;
+        background-color: transparent;
+        border: none;
+    }
+    .industries-why__col {
+        border: 1px solid hsl(0 0% 100% / 0.07);
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .industries-why__col__num {
+        text-align: center;
+        margin-bottom: 12px;
+    }
+    .industries-why__col__title {
+        text-align: center;
+    }
+    .industries-why__col__text {
+        text-align: center;
+    }
+}
