@@ -214,32 +214,36 @@
 
 
   // ========================= Scroll Reveal Js Start ===================
-  const sr = ScrollReveal({
-    origin: 'top',
-    distance: '60px',
-    duration: 1500,
-    delay: 100,
-    reset: false,
-  })
+  // Guard: ScrollReveal is a vendor optional dependency — skip gracefully if absent.
+  if (typeof ScrollReveal === 'function') {
+    var sr = ScrollReveal({
+      origin: 'top',
+      distance: '60px',
+      duration: 1500,
+      delay: 100,
+      reset: false,
+    });
 
-  sr.reveal('.hero__wrapper, .section__heading', {
-    delay: 60,
-    origin: 'top',
-  })
+    if (sr && typeof sr.reveal === 'function') {
+      sr.reveal('.hero__wrapper, .section__heading', {
+        delay: 60,
+        origin: 'top',
+      });
 
-  sr.reveal('.hero__main, .pricing__wrap, .testimonial__wrap, .contact__wrap', {
-    delay: 60,
-    origin: 'bottom',
-  })
+      sr.reveal('.hero__main, .pricing__wrap, .testimonial__wrap, .contact__wrap', {
+        delay: 60,
+        origin: 'bottom',
+      });
 
-  sr.reveal('.key__feature__single, .feature__single, .accordion-item, .blog__card, .about__single, .contact__card', {
-    delay: 60,
-    interval: 100,
-    origin: 'bottom',
-  })
-
+      sr.reveal('.key__feature__single, .feature__single, .accordion-item, .blog__card, .about__single, .contact__card', {
+        delay: 60,
+        interval: 100,
+        origin: 'bottom',
+      });
+    }
+  }
   // ========================= Scroll Reveal Js End ===================
-  // Homepage section reveals are now handled by the .reveal IntersectionObserver below.
+  // Homepage section reveals are handled by the .reveal IntersectionObserver below.
 
 
   // ========================= Trust Bar Count-Up Start ===================
