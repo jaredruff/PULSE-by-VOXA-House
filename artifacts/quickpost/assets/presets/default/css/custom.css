@@ -6517,16 +6517,16 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 /* ─── CTA buttons ─── */
 .hero__mc__ctas {
     display: flex;
-    gap: 12px;
+    gap: 16px;
 }
 
 .hero__mc__cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 15px 20px;
+    padding: 17px 24px;
     border-radius: 10px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.05em;
     text-decoration: none !important;
@@ -6570,7 +6570,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 /* ─── Swiper pagination dots ─── */
 .hero__mc__pagination {
     position: absolute !important;
-    bottom: 100px !important;
+    bottom: 114px !important;
     left: 0 !important;
     right: 0 !important;
     width: 100% !important;
@@ -6599,7 +6599,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 /* ─── Logo marquee strip ─── */
 .hero__mc__logos {
     position: absolute;
-    bottom: 44px;
+    bottom: 52px;
     left: 0;
     right: 0;
     z-index: 4;
@@ -6612,7 +6612,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 .hero__mc__logos__track {
     display: flex;
     align-items: center;
-    gap: 32px;
+    gap: 40px;
     width: max-content;
     animation: hero-logos-scroll 48s linear infinite;
 }
@@ -6633,7 +6633,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 /* ─── Scroll indicator ─── */
 .hero__mc__scroll-hint {
     position: absolute;
-    bottom: 10px;
+    bottom: 14px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 5;
@@ -6737,10 +6737,10 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     padding: 40px 28px;
 }
 
-/* ── Mobile carousel text block: leave room for dots at bottom: 100px ── */
+/* ── Mobile carousel text block: leave room for dots at bottom: 114px ── */
 @media screen and (max-width: 767px) {
     .hero__mc__text {
-        padding-bottom: 120px;
+        padding-bottom: 144px;
     }
 }
 
