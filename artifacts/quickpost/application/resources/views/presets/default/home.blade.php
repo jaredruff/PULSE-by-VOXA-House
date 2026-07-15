@@ -41,7 +41,7 @@
             {{-- Slide 1: Social Media Management --}}
             <div class="swiper-slide hero__mc__slide">
                 <div class="hero__mc__bg">
-                    <img src="{{ asset('assets/images/frontend/hero/slide-1-chef.png') }}" alt="Social media creator">
+                    <img src="{{ asset('assets/images/frontend/hero/slide-4-model.png') }}" alt="Fashion model">
                     <div class="hero__mc__scrim"></div>
                 </div>
                 <div class="hero__mc__text">
