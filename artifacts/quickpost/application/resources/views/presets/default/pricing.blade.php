@@ -970,3 +970,80 @@
 })();
 </script>
 @endpush
+
+@push('script')
+<script>
+(function () {
+    'use strict';
+
+    /* ── Comparison table mobile plan-picker tabs ───────────────────
+       On mobile (≤767px) inject a pill tab bar above each comparison
+       table so users view one plan column at a time with no horizontal
+       scrolling required.
+    ────────────────────────────────────────────────────────────────── */
+
+    function initCompareTableTabs() {
+        document.querySelectorAll('.pricing__compare__scroll-wrap').forEach(function (wrap) {
+            if (wrap.dataset.tabsInit) return;
+            wrap.dataset.tabsInit = '1';
+
+            var table = wrap.querySelector('.pricing__compare__table');
+            if (!table) return;
+
+            var planHeaders = Array.from(table.querySelectorAll('thead th.pricing__compare__plan-col'));
+            if (planHeaders.length === 0) return;
+
+            // Build pill tab bar
+            var tabBar = document.createElement('div');
+            tabBar.className = 'pricing__compare__mobile-tabs';
+
+            planHeaders.forEach(function (th, idx) {
+                var nameEl  = th.querySelector('.pricing__compare__plan-name');
+                var priceEl = th.querySelector('.pricing__compare__plan-price');
+                var btn     = document.createElement('button');
+                btn.type    = 'button';
+                btn.className = 'pricing__compare__mobile-tab' + (idx === 0 ? ' is-active' : '');
+                btn.dataset.cmpColIdx = th.cellIndex;
+                var nameText  = nameEl  ? nameEl.textContent.trim()  : 'Plan';
+                var priceText = priceEl ? priceEl.textContent.trim()  : '';
+                btn.innerHTML = nameText +
+                    (priceText ? '<small>' + priceText + '</small>' : '');
+                tabBar.appendChild(btn);
+            });
+
+            wrap.parentNode.insertBefore(tabBar, wrap);
+
+            function showCol(activeCellIdx) {
+                table.querySelectorAll('thead tr, tbody tr').forEach(function (row) {
+                    Array.from(row.cells).forEach(function (cell) {
+                        if (cell.classList.contains('pricing__compare__label-col')) {
+                            cell.classList.remove('pricing__cmp-col--hidden');
+                        } else {
+                            cell.classList.toggle('pricing__cmp-col--hidden', cell.cellIndex !== activeCellIdx);
+                        }
+                    });
+                });
+            }
+
+            showCol(parseInt(planHeaders[0].cellIndex, 10));
+
+            tabBar.addEventListener('click', function (e) {
+                var btn = e.target.closest('.pricing__compare__mobile-tab');
+                if (!btn) return;
+                tabBar.querySelectorAll('.pricing__compare__mobile-tab').forEach(function (b) {
+                    b.classList.toggle('is-active', b === btn);
+                });
+                showCol(parseInt(btn.dataset.cmpColIdx, 10));
+            });
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCompareTableTabs);
+    } else {
+        initCompareTableTabs();
+    }
+
+})();
+</script>
+@endpush
