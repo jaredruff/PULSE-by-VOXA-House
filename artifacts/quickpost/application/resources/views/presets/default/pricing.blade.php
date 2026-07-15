@@ -577,6 +577,117 @@
 @endif
 
 {{-- ═══════════════════════════════════════════════════════════════════════
+     YEARLY FEATURE COMPARISON TABLE
+     Only rendered when there is at least one yearly plan; otherwise the
+     table would display with only the "Features" header column and no data
+     columns, which looks broken — same guard pattern as the monthly table.
+     ═══════════════════════════════════════════════════════════════════════ --}}
+@php $yearlyPlansForTable = $plans->where('type', Status::PLAN_YEARLY)->sortBy('price'); @endphp
+@if($yearlyPlansForTable->isNotEmpty())
+<section class="pricing__compare pricing__compare--yearly">
+    <div class="container">
+        <div class="pricing__compare__head">
+            <span class="pricing__compare__overline">SIDE-BY-SIDE BREAKDOWN — YEARLY</span>
+            <h2 class="pricing__compare__title">Compare All Yearly Plans</h2>
+            <p class="pricing__compare__sub">Everything you need to choose the right plan — no surprises.</p>
+        </div>
+
+        <div class="pricing__compare__scroll-wrap">
+            <table class="pricing__compare__table">
+                <thead>
+                    <tr>
+                        <th class="pricing__compare__label-col" scope="col">Features</th>
+
+                        @foreach($yearlyPlansForTable as $cmpPlan)
+                        <th class="pricing__compare__plan-col{{ $cmpPlan->feature_status ? ' pricing__compare__plan-col--featured' : '' }}" scope="col">
+                            @if($cmpPlan->feature_status)
+                                <span class="pricing__compare__popular-badge">Most Popular</span>
+                            @endif
+                            <span class="pricing__compare__plan-name">{{ __($cmpPlan->name) }}</span>
+                            <span class="pricing__compare__plan-price">{{ $general->cur_sym }}{{ showAmount($cmpPlan->price, 0) }}<small>/yr</small></span>
+                        </th>
+                        @endforeach
+                    </tr>
+                </thead>
+                <tbody>
+
+                    {{-- ── Row: Scheduled Posts/Month (always shown — DB field) ─── --}}
+                    <tr class="pricing__compare__row pricing__compare__row--numeric">
+                        <td class="pricing__compare__label-col">
+                            <span class="pricing__compare__feature-name">Scheduled Posts/Month</span>
+                        </td>
+                        @foreach($yearlyPlansForTable as $cmpPlan)
+                        <td class="pricing__compare__cell{{ $cmpPlan->feature_status ? ' pricing__compare__cell--featured' : '' }}">
+                            <span class="pricing__compare__num">{{ number_format($cmpPlan->schedule_post) }}</span>
+                        </td>
+                        @endforeach
+                    </tr>
+
+                    {{-- ── Row: Connected Profiles (always shown — DB field) ──────── --}}
+                    <tr class="pricing__compare__row pricing__compare__row--numeric">
+                        <td class="pricing__compare__label-col">
+                            <span class="pricing__compare__feature-name">Connected Profiles</span>
+                        </td>
+                        @foreach($yearlyPlansForTable as $cmpPlan)
+                        <td class="pricing__compare__cell{{ $cmpPlan->feature_status ? ' pricing__compare__cell--featured' : '' }}">
+                            <span class="pricing__compare__num">{{ number_format($cmpPlan->connected_profile) }}</span>
+                        </td>
+                        @endforeach
+                    </tr>
+
+                    {{-- ── Dynamic feature rows — driven by plan_feature_rows table ─ --}}
+                    @php $cmpYearlyPlans = $yearlyPlansForTable; @endphp
+                    @foreach($featureRows as $fRow)
+                    @php
+                        $isLastRow = $loop->last;
+                    @endphp
+                    <tr class="pricing__compare__row{{ $isLastRow ? ' pricing__compare__row--last' : '' }}">
+                        <td class="pricing__compare__label-col">
+                            <span class="pricing__compare__feature-name">{{ $fRow->label }}</span>
+                        </td>
+
+                        @foreach($cmpYearlyPlans as $cmpPlan)
+                        @php
+                            $fv   = $featureValues[$cmpPlan->id][$fRow->id] ?? null;
+                            $fvType = $fv ? $fv->value_type : 'cross';
+                            $fvText = $fv ? $fv->text_value : null;
+                        @endphp
+                        <td class="pricing__compare__cell{{ $cmpPlan->feature_status ? ' pricing__compare__cell--featured' : '' }}">
+                            @if($fvType === 'check')
+                                <i class="fa-solid fa-circle-check pricing__compare__yes" aria-label="Included"></i>
+                            @elseif($fvType === 'text' && $fvText)
+                                <span class="pricing__compare__num">{{ $fvText }}</span>
+                            @else
+                                <i class="fa-solid fa-circle-xmark pricing__compare__no" aria-label="Not included"></i>
+                            @endif
+                        </td>
+                        @endforeach
+                    </tr>
+                    @endforeach
+
+                    {{-- ── CTA row ───────────────────────────────────────────────── --}}
+                    <tr class="pricing__compare__row pricing__compare__cta-row">
+                        <td class="pricing__compare__label-col"></td>
+                        @foreach($yearlyPlansForTable as $cmpPlan)
+                        <td class="pricing__compare__cell{{ $cmpPlan->feature_status ? ' pricing__compare__cell--featured' : '' }}">
+                            @if(auth()->check() && auth()->user()->plan_id == $cmpPlan->id)
+                                <span class="btn pricing__compare__cta-btn pricing__compare__cta-btn--outline">Subscribed</span>
+                            @else
+                                <a href="{{ route('user.plan.payment', $cmpPlan->id) }}" class="btn pricing__compare__cta-btn{{ $cmpPlan->feature_status ? ' pricing__compare__cta-btn--gold' : ' pricing__compare__cta-btn--outline' }}">Get Started</a>
+                            @endif
+                        </td>
+                        @endforeach
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</section>
+@endif
+
+{{-- ═══════════════════════════════════════════════════════════════════════
      BOTTOM CTA BAND — dark, gold headline, two buttons
      ═══════════════════════════════════════════════════════════════════════ --}}
 <section class="pricing__cta-band">
