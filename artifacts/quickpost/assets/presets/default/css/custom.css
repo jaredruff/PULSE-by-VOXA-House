@@ -6574,7 +6574,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 /* ─── Swiper pagination dots ─── */
 .hero__mc__pagination {
     position: absolute !important;
-    bottom: 44px !important;
+    bottom: 76px !important;
     left: 0 !important;
     right: 0 !important;
     width: 100% !important;
@@ -6600,10 +6600,44 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     border-radius: 3px;
 }
 
+/* ─── Logo marquee strip ─── */
+.hero__mc__logos {
+    position: absolute;
+    bottom: 24px;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
+
+.hero__mc__logos__track {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    width: max-content;
+    animation: hero-logos-scroll 32s linear infinite;
+}
+
+.hero__mc__logos__logo {
+    height: 24px;
+    width: auto;
+    flex-shrink: 0;
+    filter: brightness(0) invert(1);
+    opacity: 0.45;
+}
+
+@keyframes hero-logos-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
 /* ─── Scroll indicator ─── */
 .hero__mc__scroll-hint {
     position: absolute;
-    bottom: 14px;
+    bottom: 4px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 5;
@@ -6707,10 +6741,10 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     padding: 40px 28px;
 }
 
-/* ── Mobile carousel text block: leave room for dots at bottom: 44px ── */
+/* ── Mobile carousel text block: leave room for dots at bottom: 76px ── */
 @media screen and (max-width: 767px) {
     .hero__mc__text {
-        padding-bottom: 68px;
+        padding-bottom: 100px;
     }
 }
 
