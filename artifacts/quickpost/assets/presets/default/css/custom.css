@@ -5987,3 +5987,16 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     0%, 100% { opacity: 0.52; transform: translateX(-50%) translateY(0); }
     50%       { opacity: 0.82; transform: translateX(-50%) translateY(5px); }
 }
+
+/* ── Mobile home hero: hide logos until scroll ── */
+@media screen and (max-width: 767px) {
+    .header__area--transparent:not(.fixed-header) .header__logo--center,
+    .header__area--transparent:not(.fixed-header) .header__pulse {
+        opacity: 0;
+        pointer-events: none;
+    }
+    .header__area--transparent .header__logo--center,
+    .header__area--transparent .header__pulse {
+        transition: opacity 0.35s ease;
+    }
+}
