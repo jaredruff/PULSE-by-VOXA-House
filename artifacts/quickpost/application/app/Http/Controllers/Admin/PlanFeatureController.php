@@ -32,10 +32,12 @@ class PlanFeatureController extends Controller
             $key = $key . '_' . time();
         }
 
+        $nextOrder = (PlanFeatureRow::max('sort_order') ?? -1) + 1;
+
         PlanFeatureRow::create([
             'label'       => trim($request->label),
             'feature_key' => $key,
-            'sort_order'  => $request->sort_order ?? 0,
+            'sort_order'  => $nextOrder,
             'is_active'   => 1,
         ]);
 
@@ -68,5 +70,19 @@ class PlanFeatureController extends Controller
 
         $notify[] = ['success', 'Feature row deleted successfully'];
         return back()->withNotify($notify);
+    }
+
+    public function reorder(Request $request)
+    {
+        $request->validate([
+            'ids'   => 'required|array',
+            'ids.*' => 'integer|exists:plan_feature_rows,id',
+        ]);
+
+        foreach ($request->ids as $position => $id) {
+            PlanFeatureRow::where('id', $id)->update(['sort_order' => $position]);
+        }
+
+        return response()->json(['success' => true]);
     }
 }

@@ -87,6 +87,7 @@ Route::middleware(['admin'])->group(function () {
         Route::post('store',        'store')->name('store');
         Route::post('update/{id}',  'update')->name('update');
         Route::post('destroy/{id}', 'destroy')->name('destroy');
+        Route::post('reorder',      'reorder')->name('reorder');
     });
 
 
