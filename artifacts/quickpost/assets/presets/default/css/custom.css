@@ -5648,3 +5648,104 @@ body.dashboard__page,
 [data-bs-theme="dark"] .dashboard .alert strong {
   color: inherit !important;
 }
+
+
+/* =====================================================================
+   Mobile Bottom Navigation Bar
+   Visible only on ≤767px; replaces the hamburger offcanvas menu.
+   ===================================================================== */
+
+/* Hide the hamburger on true mobile — bottom nav handles navigation */
+@media screen and (max-width: 767px) {
+    .header__area .header__main .menu__open {
+        display: none !important;
+    }
+}
+
+/* Bottom nav — hidden by default (desktop/tablet use top nav) */
+.mobile-bottom-nav {
+    display: none;
+}
+
+@media screen and (max-width: 767px) {
+
+    /* Push page content up so nothing hides behind the bar */
+    body {
+        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Hide the old homepage sticky CTA — bottom nav takes over at ≤767px */
+    .home__mobile__cta {
+        display: none !important;
+    }
+
+    /* The bar itself */
+    .mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 9995;
+        background-color: #0a0a0a;
+        border-top: 1px solid hsl(43 74% 60% / 0.20);
+        padding-top: 8px;
+        padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        justify-content: space-around;
+        align-items: flex-start;
+        gap: 0;
+    }
+
+    /* Each tab item */
+    .mobile-bottom-nav__item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 3px;
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 2px 4px 0;
+        text-decoration: none !important;
+        color: hsl(0 0% 52%);
+        transition: color 0.18s ease;
+    }
+
+    .mobile-bottom-nav__item i {
+        font-size: 19px;
+        line-height: 1.2;
+        display: block;
+        flex-shrink: 0;
+    }
+
+    .mobile-bottom-nav__item span {
+        display: block;
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        text-align: center;
+        line-height: 1.3;
+    }
+
+    /* Active & hover: gold accent */
+    .mobile-bottom-nav__item:hover,
+    .mobile-bottom-nav__item.active {
+        color: var(--pulse-gold);
+        text-decoration: none !important;
+    }
+
+    /* Active icon: subtle glow */
+    .mobile-bottom-nav__item.active i {
+        filter: drop-shadow(0 0 6px hsl(43 74% 60% / 0.45));
+    }
+
+    /* Keep footer above bottom nav */
+    footer {
+        margin-bottom: 0;
+    }
+}

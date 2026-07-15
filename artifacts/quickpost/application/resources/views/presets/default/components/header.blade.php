@@ -125,3 +125,48 @@
     </div>
 </header>
 <!-- ==================== Header End Here ==================== -->
+
+<!-- ==================== Mobile Bottom Nav Start ==================== -->
+@php
+    $navIcons = [
+        '/'           => 'fa-solid fa-house',
+        'industries'  => 'fa-solid fa-briefcase',
+        'action-plan' => 'fa-solid fa-rocket',
+        'pricing'     => 'fa-solid fa-tag',
+        'about'       => 'fa-solid fa-circle-info',
+        'about-us'    => 'fa-solid fa-circle-info',
+        'blog'        => 'fa-solid fa-newspaper',
+        'articles'    => 'fa-solid fa-newspaper',
+        'contact'     => 'fa-solid fa-envelope',
+        'faq'         => 'fa-solid fa-circle-question',
+        'services'    => 'fa-solid fa-star',
+    ];
+    $bottomNavPages = collect($pages)->values()->take(4);
+@endphp
+<nav class="mobile-bottom-nav" aria-label="Site navigation">
+    @foreach($bottomNavPages as $data)
+    @php
+        $bnIcon   = $navIcons[$data->url] ?? 'fa-solid fa-circle-dot';
+        $bnActive = ($data->url === '/')
+            ? (Route::currentRouteName() === 'home' ? 'active' : '')
+            : (url()->current() === route('pages', [$data->url]) ? 'active' : '');
+    @endphp
+    <a class="mobile-bottom-nav__item {{ $bnActive }}"
+       href="{{ menuItemHref($data) }}"
+       @if($data->link_type == 2) target="_blank" @endif>
+        <i class="{{ $bnIcon }}"></i>
+        <span>{{ __($data->title) }}</span>
+    </a>
+    @endforeach
+    <a class="mobile-bottom-nav__item {{ in_array(Route::currentRouteName(), ['user.home','user.profile']) ? 'active' : '' }}"
+       href="{{ auth()->check() ? route('user.home') : route('user.login') }}">
+        @if(auth()->check())
+            <i class="fa-solid fa-user-check"></i>
+            <span>@lang('Account')</span>
+        @else
+            <i class="fa-regular fa-user"></i>
+            <span>@lang('Login')</span>
+        @endif
+    </a>
+</nav>
+<!-- ==================== Mobile Bottom Nav End ==================== -->
