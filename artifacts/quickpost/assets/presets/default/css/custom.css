@@ -9573,3 +9573,118 @@ ul.custom--tab.pricing-toggle .nav-link.active .pricing-toggle__save {
 body:has(.pricing__hero) .breadcrumb {
     display: none !important;
 }
+
+/* ============================================================
+   PRICING PAGE — Mobile Hero Cleanup (minimal / high-fashion)
+   ============================================================ */
+
+/* 1. Hide VOXA HOUSE logo + PULSE wordmark from the nav on mobile
+      when the pricing hero is on the page — keeps hamburger intact */
+@media (max-width: 991px) {
+    body:has(.pricing__hero) .header__logo--center,
+    body:has(.pricing__hero) .header__pulse {
+        display: none !important;
+    }
+
+    /* Push the hamburger/widgets to the right since logo is gone */
+    body:has(.pricing__hero) .header__main--split {
+        justify-content: flex-end !important;
+    }
+}
+
+/* 2. Strip out the text clutter from the hero on mobile —
+      keep only the big headline + toggle */
+@media (max-width: 767px) {
+    .pricing__hero__overline,
+    .pricing__hero__sub,
+    .pricing__hero__trust {
+        display: none !important;
+    }
+
+    /* Tighten hero padding now that it only holds headline + toggle */
+    .pricing__hero__inner {
+        padding-top: 80px !important;
+        padding-bottom: 52px !important;
+    }
+
+    /* Give the headline more breathing room without the surrounding copy */
+    .pricing__hero__headline {
+        font-size: clamp(38px, 10vw, 56px) !important;
+        margin-bottom: 28px !important;
+        line-height: 1.05 !important;
+    }
+
+    /* Center the content block on mobile */
+    .pricing__hero__content {
+        text-align: center;
+        max-width: 100%;
+    }
+
+    /* Center-align the toggle pill in the hero */
+    .pricing__hero .pricing__wrap {
+        display: flex;
+        justify-content: center;
+    }
+}
+
+/* 3. Fix the broken toggle on mobile — "Yearly Save 20%"
+      was wrapping vertically because the badge forced height */
+@media (max-width: 767px) {
+    /* Make the toggle pill full-width and display side-by-side cleanly */
+    .pricing__hero .pricing-toggle--hero,
+    .pricing__hero .custom--tab.pricing-toggle {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        padding: 4px !important;
+        border-radius: 50px !important;
+    }
+
+    .pricing__hero .custom--tab.pricing-toggle .nav-item,
+    .pricing__hero .pricing-toggle--hero .nav-item {
+        flex: 1 1 auto !important;
+    }
+
+    .pricing__hero .custom--tab.pricing-toggle .nav-item .nav-link,
+    .pricing__hero .pricing-toggle--hero .nav-item .nav-link {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        white-space: nowrap !important;
+        flex-wrap: nowrap !important;
+        font-size: 14px !important;
+        padding: 12px 16px !important;
+        border-radius: 46px !important;
+        width: 100% !important;
+    }
+
+    /* "Save 20%" badge — inline, compact */
+    .pricing__hero .pricing-toggle__save,
+    .pricing__hero .custom--tab.pricing-toggle .pricing-toggle__save {
+        display: inline-flex !important;
+        align-items: center !important;
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+        font-size: 10px !important;
+        padding: 2px 7px !important;
+        border-radius: 20px !important;
+        margin: 0 !important;
+        line-height: 1.4 !important;
+    }
+}
+
+/* 4. Hero min-height: let it breathe on mobile (just headline + toggle) */
+@media (max-width: 767px) {
+    .pricing__hero {
+        min-height: 60vh !important;
+        align-items: center !important;
+    }
+
+    /* Better crop for the hero image on portrait mobile */
+    .pricing__hero__media img {
+        object-position: center 20% !important;
+    }
+}
+/* ── END Mobile Pricing Hero Cleanup ──────────────────────── */
