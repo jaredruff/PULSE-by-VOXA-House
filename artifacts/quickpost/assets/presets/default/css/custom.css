@@ -5775,14 +5775,14 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 /* Section, swiper, and slides all fill the full viewport */
 .hero__mobile-carousel {
     position: relative;
-    height: 100svh;
     height: 100vh;
+    height: 100svh;
     overflow: hidden;
 }
 
 .hero__mc__swiper {
-    height: 100svh;
     height: 100vh;
+    height: 100svh;
     position: relative;
     overflow: hidden;
 }
@@ -5792,8 +5792,8 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 }
 
 .hero__mc__slide {
-    height: 100svh;
     height: 100vh;
+    height: 100svh;
     position: relative;
     overflow: hidden;
 }
