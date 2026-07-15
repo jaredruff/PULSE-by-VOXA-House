@@ -437,14 +437,14 @@
 <!--==========================  Testimonials  ==========================-->
 <section class="home__testimonials">
     <div class="container">
-        <div class="home__testimonials__head">
+        <div class="home__testimonials__head reveal">
             <span class="home__eyebrow">Real Results</span>
             <h2 class="home__testimonials__title">Trusted Across Every Industry</h2>
             <p class="home__testimonials__sub">Businesses of every size use PULSE to stay consistent, grow their audience, and reclaim their time.</p>
         </div>
         <div class="home__testimonials__grid">
 
-            <div class="home__testimonials__card">
+            <div class="home__testimonials__card reveal">
                 <div class="home__testimonials__stars" aria-label="5 stars">
                     <i class="fa-solid fa-star"></i>
                     <i class="fa-solid fa-star"></i>
@@ -464,7 +464,7 @@
                 </div>
             </div>
 
-            <div class="home__testimonials__card">
+            <div class="home__testimonials__card reveal reveal--delay-1">
                 <div class="home__testimonials__stars" aria-label="5 stars">
                     <i class="fa-solid fa-star"></i>
                     <i class="fa-solid fa-star"></i>
@@ -484,7 +484,7 @@
                 </div>
             </div>
 
-            <div class="home__testimonials__card">
+            <div class="home__testimonials__card reveal reveal--delay-2">
                 <div class="home__testimonials__stars" aria-label="5 stars">
                     <i class="fa-solid fa-star"></i>
                     <i class="fa-solid fa-star"></i>
@@ -504,7 +504,7 @@
                 </div>
             </div>
 
-            <div class="home__testimonials__card">
+            <div class="home__testimonials__card reveal reveal--delay-3">
                 <div class="home__testimonials__stars" aria-label="5 stars">
                     <i class="fa-solid fa-star"></i>
                     <i class="fa-solid fa-star"></i>
@@ -524,7 +524,7 @@
                 </div>
             </div>
 
-            <div class="home__testimonials__card">
+            <div class="home__testimonials__card reveal reveal--delay-4">
                 <div class="home__testimonials__stars" aria-label="5 stars">
                     <i class="fa-solid fa-star"></i>
                     <i class="fa-solid fa-star"></i>
@@ -565,6 +565,9 @@
     </div>
 </section>
 <!--==========================  Final CTA End  ==========================-->
+
+<!--==========================  Sticky Floating CTA Pill  ==========================-->
+<a href="{{ url('/user/register') }}" class="home__sticky-cta" aria-label="Get Started with PULSE">Get Started</a>
 
 <!--==========================  Sticky Mobile CTA  ==========================-->
 <div class="home__mobile__cta">

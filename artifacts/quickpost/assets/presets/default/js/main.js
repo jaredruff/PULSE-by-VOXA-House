@@ -492,4 +492,53 @@
   })
   // ========================= Preloader Js End=====================
 
+
+  // ========================= .reveal IntersectionObserver Start ===================
+  (function () {
+    var revealEls = document.querySelectorAll('.reveal');
+    if (!revealEls.length) return;
+
+    // If reduced-motion is preferred, snap everything visible immediately
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+  })();
+  // ========================= .reveal IntersectionObserver End ===================
+
+
+  // ========================= Sticky Floating CTA Start ===================
+  (function () {
+    var pill        = document.querySelector('.home__sticky-cta');
+    var heroCarousel = document.querySelector('.hero__mobile-carousel');
+    var finalCta    = document.querySelector('.home__finalcta');
+    if (!pill || !heroCarousel) return;
+
+    function syncPill() {
+      var heroBottom     = heroCarousel.getBoundingClientRect().bottom;
+      var finalCtaTop    = finalCta ? finalCta.getBoundingClientRect().top : Infinity;
+      var viewportHeight = window.innerHeight;
+
+      // Show once the carousel has fully scrolled off screen;
+      // hide again when the final-CTA section is 50 % into the viewport
+      var shouldShow = (heroBottom <= 0) && (finalCtaTop > viewportHeight * 0.5);
+      pill.classList.toggle('is-visible', shouldShow);
+    }
+
+    window.addEventListener('scroll', syncPill, { passive: true });
+    syncPill(); // run once on load in case user landed mid-page
+  })();
+  // ========================= Sticky Floating CTA End ===================
+
 })(jQuery);

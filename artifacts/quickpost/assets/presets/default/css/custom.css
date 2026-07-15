@@ -6091,3 +6091,127 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
         justify-content: center;
     }
 }
+
+/* ===========================================================
+   Task #159 — Scroll-reveal utility, sticky CTA, micro-interactions
+   =========================================================== */
+
+/* ── .reveal utility: hidden → visible on scroll entry ── */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 350ms cubic-bezier(0.4, 0, 0.2, 1),
+                transform 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Stagger delay modifiers (60 ms steps) */
+.reveal--delay-1 { transition-delay: 60ms; }
+.reveal--delay-2 { transition-delay: 120ms; }
+.reveal--delay-3 { transition-delay: 180ms; }
+.reveal--delay-4 { transition-delay: 240ms; }
+.reveal--delay-5 { transition-delay: 300ms; }
+
+/* Honour prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* ── Sticky floating "Get Started" pill ── */
+.home__sticky-cta {
+    position: fixed;
+    bottom: 88px;
+    right: 20px;
+    z-index: 9980;
+    display: inline-flex;
+    align-items: center;
+    padding: 14px 24px;
+    border-radius: 999px;
+    background: rgba(10, 8, 5, 0.82);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(184, 154, 104, 0.50);
+    color: var(--pulse-gold) !important;
+    font-family: var(--heading-font);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(184, 154, 104, 0.14);
+    /* Hidden by default — JS adds .is-visible */
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: opacity 0.30s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.30s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.20s ease,
+                background 0.20s ease;
+}
+.home__sticky-cta.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+}
+.home__sticky-cta:hover {
+    background: rgba(18, 14, 9, 0.90);
+    border-color: rgba(184, 154, 104, 0.75);
+    transform: translateY(-2px);
+    color: var(--pulse-gold) !important;
+}
+.home__sticky-cta:active {
+    transform: scale(0.97) !important;
+}
+
+/* Only relevant on mobile (bottom nav lives there) */
+@media screen and (min-width: 768px) {
+    .home__sticky-cta {
+        display: none;
+    }
+}
+
+/* ── Button micro-interactions (mobile only) ── */
+@media screen and (max-width: 767px) {
+    .btn,
+    .hero__mc__cta,
+    .btn--industries-primary,
+    .btn--industries-ghost,
+    .home__mobile__cta__btn {
+        transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1),
+                    background-color 0.20s ease,
+                    border-color 0.20s ease !important;
+    }
+    .btn:active,
+    .hero__mc__cta:active,
+    .btn--industries-primary:active,
+    .btn--industries-ghost:active,
+    .home__mobile__cta__btn:active {
+        transform: scale(0.97) !important;
+    }
+    .btn:not(.btn--base):hover,
+    .btn--industries-primary:hover,
+    .btn--industries-ghost:hover {
+        transform: scale(1.02) !important;
+    }
+}
+
+/* ── Card hover lift: add gold glow to existing hover states ── */
+.home__steps__item:hover,
+.home__steps__item:focus-within {
+    box-shadow: 0 8px 24px var(--pulse-gold-a10);
+}
+.home__industries__card:hover,
+.home__industries__card:focus-within {
+    box-shadow: 0 8px 24px var(--pulse-gold-a10);
+}
+.home__testimonials__card:hover,
+.home__testimonials__card:focus-within {
+    box-shadow: 0 8px 24px var(--pulse-gold-a10);
+}
