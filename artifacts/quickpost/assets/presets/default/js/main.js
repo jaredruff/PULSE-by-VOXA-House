@@ -160,6 +160,31 @@
   // ========================= Auth Swiper Js End =====================
 
 
+  // ========================= Mobile Hero Carousel Js Start =====================
+  if ($('.hero__mc__swiper').length) {
+    const heroMobileCarousel = new Swiper('.hero__mc__swiper', {
+      loop: true,
+      effect: 'fade',
+      fadeEffect: { crossFade: true },
+      speed: 600,
+      autoplay: {
+        delay: 5000,
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: '.hero__mc__pagination',
+        clickable: true,
+      },
+    });
+
+    $(document).on('click', '.hero__mc__tab', function () {
+      $('.hero__mc__tab').removeClass('active');
+      $(this).addClass('active');
+    });
+  }
+  // ========================= Mobile Hero Carousel Js End =====================
+
+
 
 
   // ========================= Select2 Js Start =====================

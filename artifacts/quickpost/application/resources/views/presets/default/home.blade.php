@@ -33,6 +33,140 @@
 </section>
 <!--==========================  Hero Section End  ==========================-->
 
+<!--==========================  Mobile Hero Carousel (≤767px only)  ==========================-->
+<section class="hero__mobile-carousel">
+    <div class="swiper hero__mc__swiper">
+        <div class="swiper-wrapper">
+
+            {{-- Slide 1: Social Media Management --}}
+            <div class="swiper-slide hero__mc__slide hero__mc__slide--1">
+                <div class="hero__mc__artwork">
+                    <div class="hero__mc__glow"></div>
+                    <div class="hero__mc__orbs">
+                        <div class="hero__mc__orb hero__mc__orb--1"><i class="fa-brands fa-tiktok"></i></div>
+                        <div class="hero__mc__orb hero__mc__orb--2"><i class="fa-brands fa-instagram"></i></div>
+                        <div class="hero__mc__orb hero__mc__orb--3"><i class="fa-brands fa-x-twitter"></i></div>
+                        <div class="hero__mc__orb hero__mc__orb--4"><i class="fa-brands fa-facebook-f"></i></div>
+                        <div class="hero__mc__orb hero__mc__orb--5"><i class="fa-brands fa-linkedin-in"></i></div>
+                        <div class="hero__mc__orb hero__mc__orb--6"><i class="fa-brands fa-youtube"></i></div>
+                        <div class="hero__mc__core"><i class="fa-solid fa-bolt"></i></div>
+                    </div>
+                </div>
+                <div class="hero__mc__text">
+                    <span class="hero__mc__badge">PULSE</span>
+                    <h2 class="hero__mc__title">Social Media<br>Management</h2>
+                    <p class="hero__mc__sub">Consistent Content. Real Growth.</p>
+                </div>
+            </div>
+
+            {{-- Slide 2: AI Content Strategy --}}
+            <div class="swiper-slide hero__mc__slide hero__mc__slide--2">
+                <div class="hero__mc__artwork">
+                    <div class="hero__mc__glow hero__mc__glow--cyan"></div>
+                    <div class="hero__mc__cards">
+                        <div class="hero__mc__card hero__mc__card--1">
+                            <div class="hero__mc__card__label">Content Score</div>
+                            <div class="hero__mc__card__value">94<span>%</span></div>
+                            <div class="hero__mc__card__bar"><div style="width:94%"></div></div>
+                        </div>
+                        <div class="hero__mc__card hero__mc__card--2">
+                            <div class="hero__mc__card__label">Engagement</div>
+                            <div class="hero__mc__card__value">+218<span>%</span></div>
+                            <div class="hero__mc__card__bar"><div style="width:78%"></div></div>
+                        </div>
+                        <div class="hero__mc__card hero__mc__card--3">
+                            <div class="hero__mc__card__label">Weekly Reach</div>
+                            <div class="hero__mc__card__value">12.4<span>k</span></div>
+                            <div class="hero__mc__card__bar"><div style="width:62%"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero__mc__text">
+                    <span class="hero__mc__badge hero__mc__badge--cyan">PULSE AI</span>
+                    <h2 class="hero__mc__title">Your Content<br>Strategy</h2>
+                    <p class="hero__mc__sub">Know exactly what to post.</p>
+                </div>
+            </div>
+
+            {{-- Slide 3: Content Studio --}}
+            <div class="swiper-slide hero__mc__slide hero__mc__slide--3">
+                <div class="hero__mc__artwork">
+                    <div class="hero__mc__glow hero__mc__glow--gold"></div>
+                    <div class="hero__mc__calendar">
+                        <div class="hero__mc__calendar__header"><i class="fa-solid fa-calendar-days"></i> Content Calendar</div>
+                        <div class="hero__mc__calendar__grid">
+                            @php $activeCells = [2, 5, 9, 12, 16]; $todayCell = 8; @endphp
+                            @for($cell = 0; $cell < 21; $cell++)
+                                <div class="hero__mc__cal__cell
+                                    {{ in_array($cell, $activeCells) ? ' hero__mc__cal__cell--active' : '' }}
+                                    {{ $cell === $todayCell ? ' hero__mc__cal__cell--today' : '' }}"></div>
+                            @endfor
+                        </div>
+                    </div>
+                </div>
+                <div class="hero__mc__text">
+                    <span class="hero__mc__badge hero__mc__badge--gold">PULSE Studio</span>
+                    <h2 class="hero__mc__title">Content<br>Creation</h2>
+                    <p class="hero__mc__sub">Professional content that performs.</p>
+                </div>
+            </div>
+
+            {{-- Slide 4: Performance Tracking --}}
+            <div class="swiper-slide hero__mc__slide hero__mc__slide--4">
+                <div class="hero__mc__artwork">
+                    <div class="hero__mc__glow"></div>
+                    <div class="hero__mc__chart">
+                        <div class="hero__mc__chart__bar" style="--h:45%"><div></div><span>Mon</span></div>
+                        <div class="hero__mc__chart__bar" style="--h:62%"><div></div><span>Tue</span></div>
+                        <div class="hero__mc__chart__bar" style="--h:38%"><div></div><span>Wed</span></div>
+                        <div class="hero__mc__chart__bar" style="--h:79%"><div></div><span>Thu</span></div>
+                        <div class="hero__mc__chart__bar" style="--h:55%"><div></div><span>Fri</span></div>
+                        <div class="hero__mc__chart__bar hero__mc__chart__bar--peak" style="--h:96%"><div></div><span>Sat</span></div>
+                        <div class="hero__mc__chart__bar" style="--h:70%"><div></div><span>Sun</span></div>
+                    </div>
+                </div>
+                <div class="hero__mc__text">
+                    <span class="hero__mc__badge">PULSE Analytics</span>
+                    <h2 class="hero__mc__title">Performance<br>Tracking</h2>
+                    <p class="hero__mc__sub">Every post. Every metric.</p>
+                </div>
+            </div>
+
+            {{-- Slide 5: VOXA House --}}
+            <div class="swiper-slide hero__mc__slide hero__mc__slide--5">
+                <div class="hero__mc__artwork hero__mc__artwork--photo">
+                    <img src="{{ asset('assets/images/frontend/hero/hero-banner-mobile.png') }}" alt="@lang('VOXA House')">
+                    <div class="hero__mc__photo__scrim"></div>
+                </div>
+                <div class="hero__mc__text">
+                    <span class="hero__mc__badge hero__mc__badge--gold">VOXA House</span>
+                    <h2 class="hero__mc__title">Premium<br>Marketing</h2>
+                    <p class="hero__mc__sub">Beyond social media.</p>
+                </div>
+            </div>
+
+        </div>{{-- /.swiper-wrapper --}}
+        <div class="hero__mc__pagination swiper-pagination"></div>
+    </div>{{-- /.swiper --}}
+
+    {{-- Below-carousel panel --}}
+    <div class="hero__mc__panel">
+        <div class="hero__mc__tabs">
+            <button class="hero__mc__tab active">Services</button>
+            <button class="hero__mc__tab">Recommended</button>
+        </div>
+        <a href="{{ url('/user/register') }}" class="hero__mc__dropdown">
+            <span>Social Media Management</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </a>
+        <div class="hero__mc__pills">
+            <a href="{{ route('action-plan') }}" class="hero__mc__pill">Free Action Plan</a>
+            <a href="{{ url('/user/register') }}" class="hero__mc__pill hero__mc__pill--cta">Start Free Trial</a>
+        </div>
+    </div>
+</section>
+<!--==========================  Mobile Hero Carousel End  ==========================-->
+
 <!--==========================  Action Plan Promo  ==========================-->
 <section class="home__action-plan-promo">
     <div class="container">
