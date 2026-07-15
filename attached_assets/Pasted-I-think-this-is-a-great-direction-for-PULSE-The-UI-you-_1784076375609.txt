@@ -1,0 +1,173 @@
+I think this is a great direction for PULSE. The UI you're referencing feels like a premium hardware product (Insta360/DJI), and that aesthetic translates really well to a premium SaaS product. I would borrow the interaction patterns but adapt them to showcase your service instead of products.
+
+## PULSE Mobile Hero
+
+Instead of rotating cameras, each slide highlights a core service.
+
+### Slide 1
+
+**PULSE**
+
+### Social Media Management
+
+*Consistent Content. Real Growth.*
+
+Background:
+A dramatic cinematic gradient using the VOXA color palette with a subtle luxury grid texture. A floating 3D phone displaying the PULSE dashboard with social media icons orbiting around it.
+
+---
+
+### Slide 2
+
+**PULSE AI**
+
+### Your Content Strategy
+
+*Know exactly what to post.*
+
+Visual:
+AI action plan with floating analytics cards, content calendar, engagement graphs, and luxury glass effects.
+
+---
+
+### Slide 3
+
+**PULSE Studio**
+
+### Content Creation
+
+*Professional content that performs.*
+
+Visual:
+Professional creator setup with camera, lighting, microphone, phone, and social previews floating around.
+
+---
+
+### Slide 4
+
+**PULSE Analytics**
+
+### Performance Tracking
+
+*Every post. Every metric.*
+
+Visual:
+Beautiful graphs rising upward with glowing engagement numbers.
+
+---
+
+### Slide 5
+
+**VOXA House**
+
+### Premium Marketing
+
+*Beyond social media.*
+
+Visual:
+Luxury lifestyle imagery representing the full VOXA ecosystem.
+
+---
+
+# Layout
+
+```
+┌───────────────────────────────┐
+│                               │
+│        Floating Artwork       │
+│                               │
+│                               │
+│  PULSE                        │
+│  Social Media Management      │
+│  Consistent Content...        │
+│                               │
+│      ● ○ ○ ○ ○               │
+└───────────────────────────────┘
+
+SERVICES        RECOMMENDED
+
+───────────────────────────────
+
+ Social Media Management ▼
+
+[ Free Action Plan ]
+
+Bottom Navigation
+```
+
+---
+
+# Color Palette
+
+Background:
+
+* #060606
+* #0E1012
+* #151515
+
+Accent:
+
+* Emerald #52F2CF
+* Cyan #7BEAFF
+
+Secondary:
+
+* White
+* Soft Gray (#8A8A8A)
+
+---
+
+# Animation
+
+Everything should move very subtly:
+
+* Floating 3D dashboard
+* Slow particle movement
+* Soft glow around UI
+* Automatic carousel every 5 seconds
+* Fade transitions instead of sliding
+* Glassmorphism overlays
+* Premium shadows
+* Slight parallax effect while scrolling
+
+---
+
+# Typography
+
+Use the same premium aesthetic throughout:
+
+**Headline**
+
+```
+PULSE
+```
+
+48–56 px, uppercase, bold.
+
+**Subtitle**
+
+```
+Social Media Management
+```
+
+22–28 px.
+
+**Description**
+
+```
+Consistent content that keeps your business growing every day.
+```
+
+---
+
+## I would make one major improvement over the reference.
+
+Instead of showing **products**, make the carousel tell a story:
+
+1. Discover PULSE
+2. Create Your Action Plan
+3. We Manage Your Content
+4. Track Your Growth
+5. Upgrade to VOXA House Services
+
+That turns the header into a guided onboarding experience while maintaining the sleek, high-end feel of the reference. It also aligns perfectly with your strategy of making PULSE the entry point into the broader VOXA House ecosystem.
