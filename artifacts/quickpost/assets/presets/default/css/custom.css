@@ -1498,7 +1498,8 @@ body { overflow-x: hidden; }
     color: var(--pulse-black) !important;
     border: 1px solid hsl(44 85% 75%) !important;
     padding: 16px 36px;
-    border-radius: 4px;
+    min-height: 52px;
+    border-radius: 10px;
     font-family: var(--heading-font);
     font-weight: 700;
     font-size: 12px;
@@ -1524,7 +1525,8 @@ body { overflow-x: hidden; }
     color: hsl(0 0% 88%) !important;
     border: 1px solid hsl(0 0% 100% / 0.3) !important;
     padding: 16px 36px;
-    border-radius: 4px;
+    min-height: 52px;
+    border-radius: 10px;
     font-family: var(--heading-font);
     font-weight: 600;
     font-size: 12px;
@@ -2857,9 +2859,7 @@ body { overflow-x: hidden; }
    Trust Bar
    =========================================================== */
 .home__trust {
-    background: var(--pulse-black);
-    border-top: 1px solid hsl(0 0% 16%);
-    border-bottom: 1px solid hsl(0 0% 16%);
+    background: #0a0a0a;
     padding: 40px 0;
 }
 
@@ -2926,7 +2926,7 @@ body { overflow-x: hidden; }
    How It Works — 3 Steps
    =========================================================== */
 .home__steps {
-    background: hsl(0 0% 6%);
+    background: #0f0f0f;
     padding: 100px 0;
 }
 
@@ -3039,7 +3039,7 @@ body { overflow-x: hidden; }
         margin: -8px auto;
     }
     .home__steps {
-        padding: 72px 0;
+        padding: 64px 0;
     }
 }
 
@@ -3047,9 +3047,8 @@ body { overflow-x: hidden; }
    Industries Showcase
    =========================================================== */
 .home__industries {
-    background: var(--pulse-black);
+    background: #0a0a0a;
     padding: 100px 0;
-    border-top: 1px solid hsl(0 0% 14%);
 }
 
 .home__industries__head {
@@ -3155,7 +3154,7 @@ body { overflow-x: hidden; }
         height: 180px;
     }
     .home__industries {
-        padding: 72px 0;
+        padding: 64px 0;
     }
 }
 
@@ -3172,7 +3171,7 @@ body { overflow-x: hidden; }
    Before / After
    =========================================================== */
 .home__beforeafter {
-    background: var(--pulse-charcoal);
+    background: #0f0f0f;
     padding: 100px 0;
 }
 
@@ -3374,7 +3373,7 @@ body { overflow-x: hidden; }
         grid-template-columns: 1fr;
     }
     .home__beforeafter {
-        padding: 72px 0;
+        padding: 64px 0;
     }
     .home__beforeafter__testimonial {
         padding: 28px 22px;
@@ -3386,9 +3385,8 @@ body { overflow-x: hidden; }
    Visual Content Calendar
    =========================================================== */
 .home__calendar {
-    background: var(--pulse-black);
+    background: #0a0a0a;
     padding: 100px 0;
-    border-top: 1px solid hsl(0 0% 14%);
 }
 
 .home__calendar__head {
@@ -3483,7 +3481,7 @@ body { overflow-x: hidden; }
         flex-shrink: 0;
     }
     .home__calendar {
-        padding: 72px 0;
+        padding: 64px 0;
     }
 }
 
@@ -3491,9 +3489,8 @@ body { overflow-x: hidden; }
    Dashboard Showcase
    =========================================================== */
 .home__showcase {
-    background: hsl(0 0% 5%);
+    background: #0f0f0f;
     padding: 100px 0;
-    border-top: 1px solid hsl(0 0% 12%);
 }
 
 .home__showcase__wrap {
@@ -3569,7 +3566,7 @@ body { overflow-x: hidden; }
         max-width: none;
     }
     .home__showcase {
-        padding: 72px 0;
+        padding: 64px 0;
     }
 }
 
@@ -3579,7 +3576,6 @@ body { overflow-x: hidden; }
 .home__testimonials {
     background: #0a0a0a;
     padding: 100px 0;
-    border-top: 1px solid hsl(0 0% 12%);
 }
 
 .home__testimonials__head {
@@ -3702,7 +3698,7 @@ body { overflow-x: hidden; }
         grid-column: span 1;
     }
     .home__testimonials {
-        padding: 80px 0;
+        padding: 64px 0;
     }
 }
 
@@ -3722,7 +3718,7 @@ body { overflow-x: hidden; }
         margin-bottom: 40px;
     }
     .home__testimonials__card {
-        padding: 24px 20px;
+        padding: 28px 24px;
     }
 }
 
@@ -3733,8 +3729,7 @@ body { overflow-x: hidden; }
     position: relative;
     overflow: hidden;
     padding: 130px 0;
-    background: #080808;
-    border-top: 1px solid hsl(0 0% 12%);
+    background: #0f0f0f;
 }
 
 .home__finalcta__glow {
@@ -3798,7 +3793,7 @@ body { overflow-x: hidden; }
 
 @media screen and (max-width: 575px) {
     .home__finalcta {
-        padding: 88px 0;
+        padding: 80px 0;
     }
     .home__finalcta__title {
         font-size: 2rem;
@@ -3878,9 +3873,8 @@ body { overflow-x: hidden; }
    Action Plan — Homepage Promo Banner
    =========================================================== */
 .home__action-plan-promo {
-    background: var(--pulse-black);
+    background: #0f0f0f;
     border-top: 1px solid rgba(184,154,104,0.30);
-    border-bottom: 1px solid hsl(0 0% 12%);
 }
 .home__action-plan-promo__inner {
     display: flex;
@@ -5782,14 +5776,14 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 /* Section, swiper, and slides all fill the full viewport */
 .hero__mobile-carousel {
     position: relative;
-    height: 100vh;
-    height: 100svh;
+    height: 84vh;
+    height: 84svh;
     overflow: hidden;
 }
 
 .hero__mc__swiper {
-    height: 100vh;
-    height: 100svh;
+    height: 84vh;
+    height: 84svh;
     position: relative;
     overflow: hidden;
 }
@@ -5799,8 +5793,8 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 }
 
 .hero__mc__slide {
-    height: 100vh;
-    height: 100svh;
+    height: 84vh;
+    height: 84svh;
     position: relative;
     overflow: hidden;
 }
@@ -5989,5 +5983,109 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 @media screen and (max-width: 767px) {
     .header__area--transparent:not(.fixed-header) {
         border-bottom-color: transparent;
+    }
+}
+
+/* ===========================================================
+   Task #158 — Homepage layout & typography polish
+   Mobile-first rhythm, spacing, and typography refinements
+   =========================================================== */
+
+/* ── Section head margin: tighter on mobile ── */
+@media screen and (max-width: 767px) {
+    .home__steps__head {
+        margin-bottom: 48px;
+    }
+    .home__industries__head {
+        margin-bottom: 40px;
+    }
+    .home__beforeafter__head {
+        margin-bottom: 40px;
+    }
+    .home__calendar__head {
+        margin-bottom: 40px;
+    }
+    .home__testimonials__head {
+        margin-bottom: 40px;
+    }
+}
+
+/* ── Section heading font-size: bump up on mobile (was clamped to 1.75rem floor) ── */
+@media screen and (max-width: 767px) {
+    .home__steps__title,
+    .home__industries__title,
+    .home__beforeafter__title,
+    .home__calendar__title,
+    .home__showcase__title,
+    .home__testimonials__title {
+        font-size: 1.9rem;
+    }
+}
+
+/* ── Sub-paragraph max-width: constrain to 320px on narrow mobile ── */
+@media screen and (max-width: 575px) {
+    .home__steps__sub,
+    .home__industries__sub,
+    .home__beforeafter__strapline,
+    .home__calendar__sub,
+    .home__testimonials__sub,
+    .home__finalcta__sub {
+        max-width: 320px;
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 14px;
+    }
+    .home__action-plan-promo__sub {
+        font-size: 14px;
+    }
+}
+
+/* ── Steps card: slightly more breathing room ── */
+.home__steps__item {
+    padding: 40px 28px;
+}
+
+/* ── Mobile carousel text block: reduce bottom gap for 84svh height ── */
+@media screen and (max-width: 767px) {
+    .hero__mc__text {
+        padding-bottom: 120px;
+    }
+}
+
+/* ── Action plan promo: tighter mobile top padding ── */
+@media screen and (max-width: 767px) {
+    .home__action-plan-promo__inner {
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
+}
+
+/* ── Industries card grid: tighter gap on mobile ── */
+@media screen and (max-width: 767px) {
+    .home__industries__grid {
+        gap: 12px;
+    }
+}
+
+/* ── Before/After testimonial: reduce quote font on mobile ── */
+@media screen and (max-width: 575px) {
+    .home__beforeafter__blockquote {
+        font-size: 14px;
+    }
+    .home__beforeafter__bottom-cta {
+        margin-top: 36px;
+    }
+}
+
+/* ── Final CTA: full-width stacked buttons on all mobile ── */
+@media screen and (max-width: 767px) {
+    .home__finalcta__btns {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+    .home__finalcta__btns a {
+        text-align: center;
+        justify-content: center;
     }
 }
