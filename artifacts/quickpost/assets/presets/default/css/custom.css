@@ -6215,3 +6215,14 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 .home__testimonials__card:focus-within {
     box-shadow: 0 8px 24px var(--pulse-gold-a10);
 }
+
+/* ── Showcase screenshot hover lift + gold glow ── */
+.home__showcase__screenshot {
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.home__showcase__screenshot:hover,
+.home__showcase__screenshot:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px var(--pulse-gold-a10);
+}
