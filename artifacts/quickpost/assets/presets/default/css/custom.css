@@ -7857,3 +7857,91 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
         flex: 0 0 auto;
     }
 }
+
+/* ==========================================================
+   Mobile full-screen hero + luxury scroll indicator
+   ========================================================== */
+
+/* ── Image: richer, more cinematic presentation ─────────── */
+.industries-hero__media img {
+    filter: contrast(1.06) saturate(1.14) brightness(0.96);
+    object-position: center 28%;
+}
+
+/* ── Scroll indicator — hidden on desktop ────────────────── */
+.industries-hero__scroll-indicator {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: hsl(0 0% 100% / 0.45);
+    cursor: pointer;
+}
+
+/* Thin fading line */
+.industries-hero__scroll-indicator__line {
+    display: block;
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(180deg, transparent 0%, hsl(0 0% 100% / 0.55) 100%);
+    animation: scroll-ind-line 2.4s ease-in-out infinite;
+    transform-origin: top center;
+}
+
+/* Chevron */
+.industries-hero__scroll-indicator__chevron {
+    display: block;
+    animation: scroll-ind-chevron 2.4s ease-in-out infinite;
+}
+
+@keyframes scroll-ind-line {
+    0%, 100% { opacity: 0.25; transform: scaleY(0.65); }
+    45%, 55% { opacity: 1;    transform: scaleY(1);    }
+}
+
+@keyframes scroll-ind-chevron {
+    0%, 100% { opacity: 0.25; transform: translateY(-2px); }
+    45%, 55% { opacity: 0.90; transform: translateY(3px);  }
+}
+
+/* ── Mobile: full-screen hero, hide ghost, show indicator ── */
+@media screen and (max-width: 767px) {
+    /* Restore full-viewport height (Task #178 reduced this to 45vh) */
+    .industries-hero {
+        min-height: 100vh;
+        min-height: 100svh;
+    }
+
+    /* Give content clearance above the bottom scroll indicator */
+    .industries-hero__content {
+        padding-bottom: 104px;
+    }
+
+    /* Hide the ghost "Explore Features" button on mobile */
+    .industries-hero__cta-explore {
+        display: none !important;
+    }
+
+    /* Show scroll indicator */
+    .industries-hero__scroll-indicator {
+        display: flex;
+    }
+}
+
+@media screen and (max-width: 575px) {
+    /* Keep full screen on smallest phones too */
+    .industries-hero {
+        min-height: 100vh;
+        min-height: 100svh;
+    }
+
+    .industries-hero__content {
+        padding-bottom: 96px;
+    }
+}

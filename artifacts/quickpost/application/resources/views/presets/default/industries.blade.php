@@ -19,16 +19,25 @@
             --}}
             <div class="industries-hero__cta">
                 <a href="{{ route('pricing') }}" class="btn btn--industries-primary">Get Started →</a>
-                <a href="{{ route('features') }}" class="btn btn--industries-ghost">Explore Features</a>
+                <a href="{{ route('features') }}" class="btn btn--industries-ghost industries-hero__cta-explore">Explore Features</a>
             </div>
         </div>
     </div>
+    {{-- Scroll indicator — mobile only, replaces the ghost button --}}
+    <a href="#industries-philosophy" class="industries-hero__scroll-indicator" aria-label="Scroll to explore">
+        <span class="industries-hero__scroll-indicator__line"></span>
+        <span class="industries-hero__scroll-indicator__chevron">
+            <svg width="14" height="9" viewBox="0 0 14 9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M1 1.5L7 7.5L13 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </span>
+    </a>
 </section>
 
 {{-- ============================================================
      PHILOSOPHY
      ============================================================ --}}
-<section class="industries-philosophy">
+<section class="industries-philosophy" id="industries-philosophy">
     <div class="industries-philosophy__inner">
         <p class="industries-philosophy__text">THE RIGHT MESSAGE.<br>THE RIGHT PLATFORM.<br>EVERY TIME.</p>
         <span class="industries-philosophy__sub">Scheduling. Analytics. Growth. All in one place — for every business category on the planet.</span>
