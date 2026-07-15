@@ -7443,6 +7443,21 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     align-items: center;
 }
 
+/* Desktop text colours — vendor defaults are dark-on-light; override for dark section */
+@media screen and (min-width: 768px) {
+    .features__home__section .section__heading span {
+        color: #B89A68 !important;
+    }
+
+    .features__home__section .section__heading h2 {
+        color: #F0EAE0 !important;
+    }
+
+    .features__home__section .section__heading p {
+        color: rgba(197, 185, 154, 0.82) !important;
+    }
+}
+
 /* ── Responsive tweaks ─────────────────────────────────────────── */
 @media screen and (max-width: 767px) {
     .features__cards__section .key__feature__single.features__card,
