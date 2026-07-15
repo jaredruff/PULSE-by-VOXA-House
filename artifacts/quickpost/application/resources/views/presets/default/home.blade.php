@@ -124,47 +124,47 @@
         {{-- Logo marquee strip --}}
         <div class="hero__mc__logos" aria-hidden="true">
             <div class="hero__mc__logos__track">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/beaufort-hotel.png') }}" alt="Beaufort Hotel">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/charles-sturt-university.png') }}" alt="Charles Sturt University">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/compass.png') }}" alt="Compass">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/cosmopolitan.png') }}" alt="Cosmopolitan">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/d-link.png') }}" alt="D-Link">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/daniel-pullen.png') }}" alt="Daniel Pullen">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/dublin-bus.png') }}" alt="Dublin Bus">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/elle.png') }}" alt="Elle">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/esquire.png') }}" alt="Esquire">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/expatica.png') }}" alt="Expatica">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/harpers-bazaar.png') }}" alt="Harper's Bazaar">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/hertz.png') }}" alt="Hertz">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/jobs-in-football.png') }}" alt="Jobs in Football">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/lehigh-university.png') }}" alt="Lehigh University">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/mark-cuban-companies.png') }}" alt="Mark Cuban Companies">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/martin.png') }}" alt="Martin">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/mountain-biking-uk.png') }}" alt="Mountain Biking UK">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/slow-cooker-club.png') }}" alt="Slow Cooker Club">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/washington-university.png') }}" alt="Washington University">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/weld.png') }}" alt="Weld">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/beaufort-hotel.png') }}" alt="Beaufort Hotel" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/charles-sturt-university.png') }}" alt="Charles Sturt University" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/compass.png') }}" alt="Compass" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/cosmopolitan.png') }}" alt="Cosmopolitan" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/d-link.png') }}" alt="D-Link" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/daniel-pullen.png') }}" alt="Daniel Pullen" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/dublin-bus.png') }}" alt="Dublin Bus" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/elle.png') }}" alt="Elle" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/esquire.png') }}" alt="Esquire" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/expatica.png') }}" alt="Expatica" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/harpers-bazaar.png') }}" alt="Harper's Bazaar" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/hertz.png') }}" alt="Hertz" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/jobs-in-football.png') }}" alt="Jobs in Football" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/lehigh-university.png') }}" alt="Lehigh University" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/mark-cuban-companies.png') }}" alt="Mark Cuban Companies" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/martin.png') }}" alt="Martin" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/mountain-biking-uk.png') }}" alt="Mountain Biking UK" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/slow-cooker-club.png') }}" alt="Slow Cooker Club" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/washington-university.png') }}" alt="Washington University" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/weld.png') }}" alt="Weld" loading="lazy">
                 {{-- Duplicate set for seamless infinite loop --}}
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/beaufort-hotel.png') }}" alt="">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/charles-sturt-university.png') }}" alt="">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/compass.png') }}" alt="">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/cosmopolitan.png') }}" alt="">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/d-link.png') }}" alt="">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/daniel-pullen.png') }}" alt="">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/dublin-bus.png') }}" alt="">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/elle.png') }}" alt="">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/esquire.png') }}" alt="">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/expatica.png') }}" alt="">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/harpers-bazaar.png') }}" alt="">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/hertz.png') }}" alt="">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/jobs-in-football.png') }}" alt="">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/lehigh-university.png') }}" alt="">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/mark-cuban-companies.png') }}" alt="">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/martin.png') }}" alt="">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/mountain-biking-uk.png') }}" alt="">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/slow-cooker-club.png') }}" alt="">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/washington-university.png') }}" alt="">
-                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/weld.png') }}" alt="">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/beaufort-hotel.png') }}" alt="" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/charles-sturt-university.png') }}" alt="" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/compass.png') }}" alt="" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/cosmopolitan.png') }}" alt="" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/d-link.png') }}" alt="" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/daniel-pullen.png') }}" alt="" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/dublin-bus.png') }}" alt="" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/elle.png') }}" alt="" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/esquire.png') }}" alt="" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/expatica.png') }}" alt="" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/harpers-bazaar.png') }}" alt="" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/hertz.png') }}" alt="" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/jobs-in-football.png') }}" alt="" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/lehigh-university.png') }}" alt="" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/mark-cuban-companies.png') }}" alt="" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/martin.png') }}" alt="" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/mountain-biking-uk.png') }}" alt="" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/slow-cooker-club.png') }}" alt="" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/washington-university.png') }}" alt="" loading="lazy">
+                <img class="hero__mc__logos__logo" src="{{ asset('assets/images/frontend/logos/weld.png') }}" alt="" loading="lazy">
             </div>
         </div>
 
@@ -289,22 +289,22 @@
             <p class="home__industries__sub">PULSE is built for the businesses that show up every single day.</p>
         </div>
         <div class="home__industries__grid">
-            <a href="{{ route('industries') }}" class="home__industries__card home__industries__card--img reveal" style="--ind-bg: url('{{ asset('assets/presets/default/images/industries/restaurants.png') }}')">
+            <a href="{{ route('industries') }}" class="home__industries__card home__industries__card--img reveal" style="--ind-bg: url('{{ asset('assets/presets/default/images/industries/restaurants.webp') }}')">
                 <span class="home__industries__card__label">Restaurants</span>
             </a>
-            <a href="{{ route('industries') }}" class="home__industries__card home__industries__card--img reveal reveal--delay-1" style="--ind-bg: url('{{ asset('assets/presets/default/images/industries/real-estate.png') }}')">
+            <a href="{{ route('industries') }}" class="home__industries__card home__industries__card--img reveal reveal--delay-1" style="--ind-bg: url('{{ asset('assets/presets/default/images/industries/real-estate.webp') }}')">
                 <span class="home__industries__card__label">Real Estate</span>
             </a>
-            <a href="{{ route('industries') }}" class="home__industries__card home__industries__card--img reveal reveal--delay-2" style="--ind-bg: url('{{ asset('assets/presets/default/images/industries/hotels.png') }}')">
+            <a href="{{ route('industries') }}" class="home__industries__card home__industries__card--img reveal reveal--delay-2" style="--ind-bg: url('{{ asset('assets/presets/default/images/industries/hotels.webp') }}')">
                 <span class="home__industries__card__label">Hotels</span>
             </a>
-            <a href="{{ route('industries') }}" class="home__industries__card home__industries__card--img reveal reveal--delay-3" style="--ind-bg: url('{{ asset('assets/presets/default/images/industries/contractors.png') }}')">
+            <a href="{{ route('industries') }}" class="home__industries__card home__industries__card--img reveal reveal--delay-3" style="--ind-bg: url('{{ asset('assets/presets/default/images/industries/contractors.webp') }}')">
                 <span class="home__industries__card__label">Contractors</span>
             </a>
-            <a href="{{ route('industries') }}" class="home__industries__card home__industries__card--img reveal reveal--delay-4" style="--ind-bg: url('{{ asset('assets/presets/default/images/industries/content-creators.png') }}')">
+            <a href="{{ route('industries') }}" class="home__industries__card home__industries__card--img reveal reveal--delay-4" style="--ind-bg: url('{{ asset('assets/presets/default/images/industries/content-creators.webp') }}')">
                 <span class="home__industries__card__label">Content Creators</span>
             </a>
-            <a href="{{ route('industries') }}" class="home__industries__card home__industries__card--img reveal reveal--delay-5" style="--ind-bg: url('{{ asset('assets/presets/default/images/industries/small-business.png') }}')">
+            <a href="{{ route('industries') }}" class="home__industries__card home__industries__card--img reveal reveal--delay-5" style="--ind-bg: url('{{ asset('assets/presets/default/images/industries/small-business.webp') }}')">
                 <span class="home__industries__card__label">Small Business</span>
             </a>
             <a href="{{ route('industries') }}" class="home__industries__card reveal">
