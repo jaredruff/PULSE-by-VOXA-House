@@ -168,8 +168,9 @@
       fadeEffect: { crossFade: true },
       speed: 600,
       autoplay: {
-        delay: 7000,
+        delay: 4000,
         disableOnInteraction: false,
+        pauseOnMouseEnter: true,
       },
       pagination: {
         el: '.hero__mc__pagination',
