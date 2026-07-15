@@ -7266,6 +7266,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 
 /* ── Card Photo Header ─────────────────────────────────────────── */
 .features__card__photo {
+    width: calc(100% + 64px);
     margin: -36px -32px 28px;
     height: 220px;
     background-size: cover;
@@ -7467,6 +7468,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     }
 
     .features__card__photo {
+        width: calc(100% + 48px);
         margin: -28px -24px 22px;
         height: 180px;
     }

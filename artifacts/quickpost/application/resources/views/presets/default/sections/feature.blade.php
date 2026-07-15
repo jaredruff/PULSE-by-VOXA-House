@@ -1,7 +1,7 @@
 @php
     $content = getContent('feature.content', true);
     $elements = getContent('feature.element', false, 3);
-    $heroImages = ['card-ai.jpg', 'card-scheduler.jpg', 'card-analytics.jpg'];
+    $heroImages = ['card-multiplatform.jpg', 'card-categories.jpg', 'card-templates.jpg'];
 @endphp
 
 <!--==========================  Key Feature Section Start  ==========================-->
