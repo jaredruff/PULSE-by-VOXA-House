@@ -6328,7 +6328,7 @@ body.dashboard__page,
 
     /* Push page content up so nothing hides behind the bar */
     body {
-        padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
     }
 
     /* Hide the old homepage sticky CTA — bottom nav takes over at ≤767px */
@@ -6348,7 +6348,7 @@ body.dashboard__page,
         backdrop-filter: blur(24px) saturate(180%);
         -webkit-backdrop-filter: blur(24px) saturate(180%);
         border-top: 1px solid rgba(255,255,255,0.07);
-        padding: 10px 24px calc(10px + env(safe-area-inset-bottom, 0px));
+        padding: 10px 24px calc(18px + env(safe-area-inset-bottom, 0px));
         justify-content: space-around;
         align-items: center;
         gap: 6px;
