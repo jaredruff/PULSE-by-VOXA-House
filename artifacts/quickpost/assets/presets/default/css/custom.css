@@ -6586,7 +6586,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 /* ── Features Cards Section ───────────────────────────────────── */
 .features__cards__section {
     position: relative;
-    background-color: #0d0c0a;
+    background-color: #0d0c0a !important;
     padding-top: 80px !important;
     padding-bottom: 100px !important;
 }
@@ -6969,7 +6969,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     }
 
     .features__sticky-cta {
-        bottom: 16px;
+        bottom: calc(72px + env(safe-area-inset-bottom, 0px) + 8px);
         padding: 12px 22px;
         font-size: 11px;
     }
