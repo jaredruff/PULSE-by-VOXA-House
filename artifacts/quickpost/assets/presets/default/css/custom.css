@@ -1,7 +1,7 @@
 /* Write your css codes here  */
 
-/* Prevent horizontal scrollbar during side-slide scroll-reveal animations */
-body { overflow-x: hidden; }
+/* Prevent horizontal scroll on all mobile browsers (html + body both needed) */
+html, body { overflow-x: hidden; max-width: 100%; }
 
 /* ==========================================================
    Voxa House — High-Fashion Hero Redesign
@@ -6497,8 +6497,8 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     left: 0;
     right: 0;
     z-index: 2;
-    padding: 32px 28px 108px;
-    /* bottom: 88px dots + 20px breathing room */
+    padding: 32px 28px 68px;
+    /* 44px dots + 24px breathing room */
 }
 
 .hero__mc__title {
@@ -6574,7 +6574,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 /* ─── Swiper pagination dots ─── */
 .hero__mc__pagination {
     position: absolute !important;
-    bottom: 88px !important;
+    bottom: 44px !important;
     left: 0 !important;
     right: 0 !important;
     width: 100% !important;
@@ -6603,7 +6603,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 /* ─── Scroll indicator ─── */
 .hero__mc__scroll-hint {
     position: absolute;
-    bottom: 76px;
+    bottom: 14px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 5;
@@ -6707,10 +6707,10 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     padding: 40px 28px;
 }
 
-/* ── Mobile carousel text block: leave room for centered dots at bottom: 88px ── */
+/* ── Mobile carousel text block: leave room for dots at bottom: 44px ── */
 @media screen and (max-width: 767px) {
     .hero__mc__text {
-        padding-bottom: 108px;
+        padding-bottom: 68px;
     }
 }
 
