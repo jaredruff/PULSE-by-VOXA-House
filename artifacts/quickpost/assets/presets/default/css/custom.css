@@ -8408,3 +8408,24 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
         padding-bottom: 96px;
     }
 }
+
+/* ==========================================================
+   Philosophy section — white/black on mobile
+   Editorial contrast: dark full-screen hero → bright white
+   statement panel → back to dark for the rest of the page.
+   ========================================================== */
+@media screen and (max-width: 767px) {
+    .industries-philosophy {
+        background-color: #ffffff !important;
+        border-top: none !important;
+        border-bottom: 1px solid hsl(0 0% 0% / 0.08) !important;
+    }
+
+    .industries-philosophy__text {
+        color: #0a0a0a !important;
+    }
+
+    .industries-philosophy__sub {
+        color: hsl(0 0% 32%) !important;
+    }
+}
