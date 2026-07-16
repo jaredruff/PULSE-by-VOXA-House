@@ -489,8 +489,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
         margin-left: 0;
     }
 
-    .header__widgets--split .header__social,
-    .header__widgets--split .header__lang {
+    .header__widgets--split .header__social {
         display: none;
     }
 
@@ -575,19 +574,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
     display: block;
 }
 
-.header__widgets .header__lang {
-    display: flex;
-    align-items: center;
-    padding-left: 22px;
-    border-left: 1px solid hsl(0 0% 100% / 0.15);
-}
-
-.header__widgets .header__lang .language__item img {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-}
-
 .header__widgets .header__login {
     padding-left: 22px;
     border-left: 1px solid hsl(0 0% 100% / 0.15);
@@ -661,19 +647,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
     padding-block: 42px !important;
 }
 
-/* ── Pricing intro tagline (standalone pricing page) ── */
-.pricing__intro {
-    text-align: center;
-    margin-bottom: 28px;
-}
-.pricing__intro p {
-    color: rgba(255,255,255,0.55);
-    font-size: 16px;
-    font-weight: 400;
-    margin: 0;
-    letter-spacing: 0.01em;
-}
-
 /* ── Pricing cards — elevated surface ── */
 .pricing__card {
     background: #1c1c1e !important;
@@ -741,32 +714,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
     background: rgba(0,0,0,0.15);
 }
 
-/* ── Trust strip ── */
-.pricing__trust-strip {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px 28px;
-    margin-bottom: 36px;
-    padding: 14px 24px;
-    border-radius: 8px;
-    background: rgba(184,154,104,0.05);
-    border: 1px solid rgba(184,154,104,0.14);
-}
-.pricing__trust-strip span {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    color: var(--pulse-gold);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-.pricing__trust-strip span i {
-    font-size: 13px;
-}
-
 /* ── Typography: price dominates ── */
 .pricing__topbar h3 {
     font-size: 46px !important;
@@ -790,6 +737,30 @@ html, body { overflow-x: hidden; max-width: 100%; }
     font-size: 15px !important;
     font-weight: 400 !important;
     color: rgba(255,255,255,0.55) !important;
+}
+.pricing__topbar__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.pricing__trust-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin: 16px 0 24px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+}
+.pricing__trust-strip span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.pricing__trust-strip i {
+    color: var(--pulse-gold);
+    font-size: 14px;
 }
 .pricing__include span {
     font-size: 11px !important;
@@ -918,54 +889,9 @@ html, body { overflow-x: hidden; max-width: 100%; }
         height: 44px;
     }
 
-    .pricing__topbar__text {
-        flex: 1 1 auto;
-        min-width: 0;
-    }
-
-    .pricing__topbar__text h5,
-    .pricing__topbar__text p {
-        margin-bottom: 0;
-    }
-
-    .pricing__topbar__text h5 {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
     .pricing__topbar h3 {
         flex: 0 0 100%;
         margin-top: 8px;
-    }
-
-    /* -------------------- Feature/Service grid: icon beside title -------------------- */
-    .feature__single {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        text-align: left;
-    }
-
-    .feature__single span {
-        margin-bottom: 0;
-        flex: 0 0 auto;
-    }
-
-    .feature__single__text {
-        min-width: 0;
-        flex: 1 1 auto;
-    }
-
-    .feature__single__text h5,
-    .feature__single__text p {
-        margin-bottom: 0;
-    }
-
-    .feature__single__text h5 {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
     }
 
     /* -------------------- General mobile-first spacing/typography pass -------------------- */
@@ -973,15 +899,9 @@ html, body { overflow-x: hidden; max-width: 100%; }
         gap: 20px;
     }
 
-    .key__topbar .btn,
-    .cta__wrap .btn,
-    .faq__area .section__heading .btn {
+    .key__topbar .btn {
         width: 100%;
         text-align: center;
-    }
-
-    .about__wrap {
-        margin-bottom: 8px;
     }
 
     .pricing__card {
@@ -998,18 +918,11 @@ html, body { overflow-x: hidden; max-width: 100%; }
         font-size: 38px !important;
     }
 
-    .pricing__area .row.justify-content-center {
-        row-gap: 28px !important;
-    }
-
     .custom--tab.pricing-toggle .nav-item .nav-link {
         padding: 10px 22px !important;
         font-size: 14px !important;
     }
 
-    .testimonial__single {
-        padding-inline: 4px;
-    }
 }
 
 /* ==========================================================
@@ -1018,60 +931,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
    Global non-mobile rules (scroll-margin, skeleton, sticky
    bar base, header, stars) are outside the media query.
    ========================================================== */
-
-/* ── Step 19: Scroll margin for deep links (global) ── */
-.pricing__area {
-    scroll-margin-top: 80px;
-}
-
-/* ── Step 25: Section vertical spacing (mobile) ── */
-@media (max-width: 767px) {
-    .pricing__area.my-120 {
-        margin-block: 60px !important;
-    }
-}
-
-/* ── Step 1: Editorial section header (global) ── */
-.pricing__page-header {
-    text-align: center;
-    margin-bottom: 20px;
-}
-.pricing__overline {
-    display: inline-block;
-    font-size: clamp(10px, 2.5vw, 12px);
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--pulse-gold);
-    margin-bottom: 12px;
-}
-.pricing__overline-rule {
-    border: none;
-    border-top: 1px solid rgba(184,154,104,0.25);
-    margin: 0 auto 28px;
-    width: 60px;
-}
-
-/* ── Step 2: 5-star social proof row (global) ── */
-.pricing__stars {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 24px;
-    flex-wrap: wrap;
-}
-.pricing__stars-icons {
-    display: inline-flex;
-    gap: 2px;
-    align-items: center;
-}
-.pricing__stars-text {
-    font-size: 13px;
-    font-weight: 600;
-    color: rgba(255,255,255,0.65);
-    letter-spacing: 0.02em;
-}
 
 /* ── Step 15: Reassurance micro-copy (global) ── */
 .pricing__reassurance {
@@ -1252,32 +1111,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
         }
     }
 
-    /* Step 5: Trust strip horizontal marquee */
-    .pricing__trust-strip {
-        overflow: hidden;
-        white-space: nowrap;
-        padding: 12px 0;
-        gap: 0;
-        justify-content: flex-start;
-    }
-    .pricing__trust-marquee {
-        display: inline-flex;
-        align-items: center;
-        gap: 28px;
-        padding: 0 14px;
-        white-space: nowrap;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-        @keyframes marquee-scroll {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        .pricing__trust-marquee {
-            animation: marquee-scroll 18s linear infinite;
-        }
-    }
-
     /* Step 6: Horizontal snap-scroll card carousel */
     .pricing__card-row {
         display: flex !important;
@@ -1447,7 +1280,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
 
 /* ── Step 18: Reduced-motion global override ── */
 @media (prefers-reduced-motion: reduce) {
-    .pricing__trust-marquee,
     .pricing__dot,
     .pricing__sticky-cta,
     .pricing__features-overflow,
@@ -1474,134 +1306,9 @@ html, body { overflow-x: hidden; max-width: 100%; }
 
 
 /* ==========================================================
-   Voxa House — Paces Scale-Down (customer auth + dashboard)
+   Voxa House — Paces Scale-Down (user dashboard)
    Mirrors the compact density of the admin panel.
-   Scoped to .auth__area and .dashboard only — never touches
-   the public homepage or marketing sections.
    ========================================================== */
-
-/* ── Auth pages ─────────────────────────────────────────── */
-
-.auth__area {
-    font-size: 0.8125rem;
-}
-
-/* Auth wrapper card: tighter padding */
-.auth__wrapper {
-    padding: 28px !important;
-}
-
-@media screen and (max-width: 1399px) {
-    .auth__wrapper {
-        padding: 24px 22px !important;
-    }
-}
-
-@media screen and (max-width: 575px) {
-    .auth__wrapper {
-        padding: 20px 16px !important;
-    }
-}
-
-/* Auth title */
-.auth__title {
-    margin-bottom: 18px !important;
-}
-
-.auth__title h3 {
-    font-size: 1.2rem !important;
-    margin-bottom: 0 !important;
-}
-
-/* Form labels */
-.auth__area .form-label {
-    font-size: 0.8125rem !important;
-    margin-bottom: 5px !important;
-}
-
-/* Form inputs */
-.auth__area .form-control {
-    font-size: 0.8125rem !important;
-    padding: 7px 12px !important;
-    min-height: 32px !important;
-    border-radius: 6px !important;
-    line-height: 1.4 !important;
-}
-
-.auth__area .form-select {
-    font-size: 0.8125rem !important;
-    padding: 7px 12px !important;
-    min-height: 32px !important;
-    border-radius: 6px !important;
-}
-
-/* Password eye icon needs to sit at the new smaller height */
-.auth__area .password__field {
-    position: relative;
-}
-
-.auth__area .password-show-hide {
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    font-size: 14px !important;
-}
-
-/* Form check (remember me / agree) */
-.auth__area .form-check {
-    gap: 6px !important;
-}
-
-.auth__area .form-check .form-check-input {
-    width: 14px !important;
-    height: 14px !important;
-    margin-top: 0 !important;
-}
-
-.auth__area .form-check .form-check-label {
-    font-size: 0.8125rem !important;
-}
-
-/* Auth widgets row (remember me + forgot password) */
-.auth__area .auth__widgets {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-}
-
-.auth__area .auth__widgets a {
-    font-size: 0.8125rem !important;
-}
-
-/* Buttons */
-.auth__area .btn {
-    padding: 7px 16px !important;
-    font-size: 0.875rem !important;
-    min-height: 34px !important;
-    border-radius: 6px !important;
-}
-
-.auth__area .btn--lg {
-    padding: 7px 16px !important;
-}
-
-/* "Or" divider text */
-.auth__area .auth__or p {
-    font-size: 0.8125rem !important;
-}
-
-/* "Already have an account?" link row */
-.auth__area .auth__already {
-    margin-top: 10px !important;
-}
-
-.auth__area .auth__already p,
-.auth__area .auth__already p a {
-    font-size: 0.8125rem !important;
-}
-
-/* Row gap inside auth form — tighten the g-4 gutters */
-.auth__area .auth__form .row.g-4 {
-    --bs-gutter-y: 0.75rem !important;
-}
 
 /* ── User dashboard ──────────────────────────────────────── */
 
@@ -1646,12 +1353,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
 /* Dashboard inner wrapper padding */
 .dashboard__wrapper {
     padding: 16px 20px !important;
-}
-
-/* Dashboard header / topbar */
-.dashboard__topbar {
-    padding: 8px 20px !important;
-    min-height: 52px !important;
 }
 
 /* Cards inside dashboard */
@@ -1760,10 +1461,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
     border-radius: 5px !important;
 }
 
-.dashboard .btn--lg {
-    padding: 7px 16px !important;
-}
-
 /* Badges */
 .dashboard .badge {
     font-size: 0.7rem !important;
@@ -1771,18 +1468,19 @@ html, body { overflow-x: hidden; max-width: 100%; }
 }
 
 /* ==========================================================
-   Voxa House — Editorial Auth Layout (Login / Register)
-   Full-viewport split: fashion photo left (60%) / dark form right (40%)
-   Appended last so these rules beat the earlier Paces scale-down block.
+   Voxa House — Auth Editorial Photo Panel
+   Used by user_data, 2FA, and authorization pages via
+   components/auth_content.blade.php. Mirrors the layout of
+   .auth__split but without the auth__split wrapper element.
    ========================================================== */
 
-/* ── Layout shell ────────────────────────────────────────── */
+/* ── Make auth__area a flex row so photo + form sit side-by-side ── */
 .auth__area {
-    display: flex !important;
-    flex-direction: row !important;
-    min-height: 100vh !important;
-    background-color: var(--pulse-black) !important;
-    font-size: inherit !important;
+    display: flex;
+    flex-direction: row;
+    min-height: 100vh;
+    overflow: hidden;
+    background-color: var(--pulse-black);
 }
 
 /* ── Photo panel (left 60%) ──────────────────────────────── */
@@ -1811,17 +1509,8 @@ html, body { overflow-x: hidden; max-width: 100%; }
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(
-            180deg,
-            hsl(0 0% 0% / 0.52) 0%,
-            hsl(0 0% 0% / 0.05) 40%,
-            hsl(0 0% 0% / 0.65) 100%
-        ),
-        linear-gradient(
-            90deg,
-            hsl(0 0% 0% / 0.28) 0%,
-            transparent 60%
-        );
+        linear-gradient(180deg, hsl(0 0% 0% / 0.52) 0%, hsl(0 0% 0% / 0.05) 40%, hsl(0 0% 0% / 0.65) 100%),
+        linear-gradient(90deg, hsl(0 0% 0% / 0.28) 0%, transparent 60%);
     z-index: 1;
 }
 
@@ -1833,7 +1522,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
 }
 
 .auth__editorial__photo__logo img {
-    height: 34px;
+    height: 32px;
     width: auto;
     display: block;
 }
@@ -1847,21 +1536,42 @@ html, body { overflow-x: hidden; max-width: 100%; }
 }
 
 .auth__editorial__photo__tagline p {
-    font-family: var(--heading-font);
+    font-family: "Poppins", sans-serif;
     font-weight: 700;
     font-size: 3rem;
     line-height: 1.1;
-    color: hsl(0 0% 96%) !important;
+    color: hsl(0 0% 96%);
     margin: 0;
     letter-spacing: -0.01em;
 }
 
 .auth__editorial__photo__tagline p em {
     font-style: normal;
-    color: var(--pulse-gold) !important;
+    color: var(--pulse-gold);
 }
 
-/* ── Form panel (right 40%) ──────────────────────────────── */
+@media screen and (max-width: 768px) {
+    .auth__editorial__photo {
+        position: fixed;
+        inset: 0;
+        flex: none;
+        width: 100%;
+        height: 100vh;
+        z-index: 0;
+    }
+    .auth__editorial__photo--desktop {
+        display: none;
+    }
+    .auth__editorial__photo--mobile {
+        display: block;
+    }
+}
+
+/* ==========================================================
+   Voxa House — Auth Panel (2FA / authorization wrapper)
+   ========================================================== */
+
+/* ── Form panel ──────────────────────────────────────────── */
 .auth__main {
     flex: 0 0 40% !important;
     background-color: var(--pulse-charcoal) !important;
@@ -1897,207 +1607,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
     line-height: 1.2 !important;
 }
 
-/* ── Form labels ─────────────────────────────────────────── */
-.auth__area .form-label {
-    color: hsl(0 0% 52%) !important;
-    font-size: 0.6875rem !important;
-    font-weight: 500 !important;
-    letter-spacing: 0.12em !important;
-    text-transform: uppercase !important;
-    margin-bottom: 8px !important;
-}
-
-/* ── Underline-only inputs ───────────────────────────────── */
-.auth__area .form-control {
-    background: transparent !important;
-    border: none !important;
-    border-bottom: 1px solid hsl(0 0% 28%) !important;
-    border-radius: 0 !important;
-    color: hsl(0 0% 92%) !important;
-    font-size: 0.9375rem !important;
-    padding: 10px 0 !important;
-    min-height: auto !important;
-    box-shadow: none !important;
-    transition: border-bottom-color 0.2s ease !important;
-    caret-color: var(--pulse-gold);
-}
-
-.auth__area .form-control::placeholder {
-    color: hsl(0 0% 35%) !important;
-}
-
-.auth__area .form-control:focus {
-    border-bottom-color: var(--pulse-gold) !important;
-    box-shadow: none !important;
-    background: transparent !important;
-    outline: none !important;
-}
-
-/* Autofill — dark theme */
-.auth__area input:-webkit-autofill,
-.auth__area input:-webkit-autofill:hover,
-.auth__area input:-webkit-autofill:focus {
-    -webkit-box-shadow: 0 0 0 1000px var(--pulse-charcoal) inset !important;
-    -webkit-text-fill-color: hsl(0 0% 92%) !important;
-    caret-color: var(--pulse-gold) !important;
-    transition: background-color 5000s ease-in-out 0s !important;
-}
-
-/* ── Password eye toggle ─────────────────────────────────── */
-.auth__area .password__field {
-    position: relative;
-}
-
-.auth__area .password-show-hide {
-    color: hsl(0 0% 42%) !important;
-    right: 0 !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    font-size: 14px !important;
-}
-
-.auth__area .password-show-hide:hover {
-    color: var(--pulse-gold) !important;
-}
-
-/* ── Widgets row (remember + forgot password) ────────────── */
-.auth__area .auth__widgets {
-    margin-top: 4px !important;
-    margin-bottom: 0 !important;
-}
-
-.auth__area .auth__widgets .form-check-label,
-.auth__area .auth__widgets a {
-    font-size: 0.8125rem !important;
-    color: hsl(0 0% 52%) !important;
-}
-
-.auth__area .auth__widgets a:hover {
-    color: var(--pulse-gold) !important;
-}
-
-/* Checkbox */
-.auth__area .form-check-input {
-    border-color: hsl(0 0% 38%) !important;
-    background-color: transparent !important;
-    width: 14px !important;
-    height: 14px !important;
-    margin-top: 0 !important;
-}
-
-.auth__area .form-check-input:checked {
-    background-color: var(--pulse-gold) !important;
-    border-color: var(--pulse-gold) !important;
-}
-
-/* ── Submit button — cream pill with arrow ───────────────── */
-.auth__area .btn--base {
-    background-color: hsl(0 0% 94%) !important;
-    color: var(--pulse-black) !important;
-    border: none !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.12em !important;
-    text-transform: uppercase !important;
-    font-size: 0.8125rem !important;
-    padding: 14px 28px !important;
-    border-radius: 9999px !important;
-    min-height: auto !important;
-    transition: background-color 0.2s ease !important;
-    width: 100%;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 8px !important;
-}
-
-.auth__area .btn--base::after {
-    content: "→";
-    font-size: 1rem;
-    line-height: 1;
-    font-weight: 400;
-    letter-spacing: 0;
-}
-
-.auth__area .btn--base:hover,
-.auth__area .btn--base:focus {
-    background-color: hsl(0 0% 100%) !important;
-    color: var(--pulse-black) !important;
-    opacity: 1 !important;
-}
-
-/* ── "Already have an account?" row ─────────────────────── */
-.auth__area .auth__already {
-    margin-top: 16px !important;
-}
-
-.auth__area .auth__already p,
-.auth__area .auth__already p a {
-    color: hsl(0 0% 50%) !important;
-    font-size: 0.875rem !important;
-}
-
-.auth__area .auth__already p a:hover {
-    color: var(--pulse-gold) !important;
-}
-
-/* ── Social login / OR divider ───────────────────────────── */
-.auth__area .auth__or p {
-    color: hsl(0 0% 38%) !important;
-    font-size: 0.8125rem !important;
-}
-
-/* Row gap inside auth form */
-.auth__area .auth__form .row.g-4 {
-    --bs-gutter-y: 1.25rem !important;
-}
-
-/* ── Mobile: full-screen photo background + bottom-sheet form */
 @media screen and (max-width: 768px) {
-    .auth__area {
-        display: block !important;
-        flex-direction: unset !important;
-        min-height: 100vh !important;
-        position: relative !important;
-    }
-
-    .auth__editorial__photo {
-        position: fixed !important;
-        inset: 0 !important;
-        flex: none !important;
-        min-height: 100vh !important;
-        height: 100vh !important;
-        z-index: 0 !important;
-    }
-
-    .auth__editorial__photo--desktop {
-        display: none !important;
-    }
-
-    .auth__editorial__photo--mobile {
-        display: block !important;
-    }
-
-    .auth__editorial__photo__logo {
-        top: 36px;
-        left: 28px;
-    }
-
-    .auth__editorial__photo__logo img {
-        height: 28px;
-    }
-
-    .auth__editorial__photo__tagline {
-        bottom: calc(52vh + 20px);
-        top: auto;
-        left: 28px;
-        right: 28px;
-    }
-
-    .auth__editorial__photo__tagline p {
-        font-size: 1.875rem;
-    }
-
-    /* Bottom sheet */
     .auth__main {
         position: fixed !important;
         bottom: 0 !important;
@@ -2123,10 +1633,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
 }
 
 @media screen and (max-width: 480px) {
-    .auth__editorial__photo__tagline p {
-        font-size: 1.5rem;
-    }
-
     .auth__title h3 {
         font-size: 1.4rem !important;
     }
@@ -2919,14 +2425,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
    Matches the admin login aesthetic (photo left / form right)
    Scope: .auth__split — never leaks outside auth pages
    ========================================================== */
-
-/* Neutralise the auth layout's own wrapper so the split is full-bleed */
-.auth__area:has(.auth__split) {
-    padding: 0 !important;
-    margin: 0 !important;
-    max-width: none !important;
-    width: 100% !important;
-}
 
 /* ── Outer container ──────────────────────────────────────── */
 .auth__split {
@@ -4473,53 +3971,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
 }
 
 /* ===========================================================
-   Sticky Mobile CTA
-   =========================================================== */
-.home__mobile__cta {
-    display: none;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 9990;
-    background: var(--pulse-black);
-    border-top: 1px solid rgba(184,154,104,0.35);
-    padding: 10px 16px;
-    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-}
-
-.home__mobile__cta__btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 48px;
-    background: var(--pulse-gold);
-    color: var(--pulse-black) !important;
-    font-family: var(--heading-font);
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border-radius: 4px;
-    transition: background 0.2s ease;
-}
-
-.home__mobile__cta__btn:hover,
-.home__mobile__cta__btn:focus {
-    background: rgba(184,154,104,0.88);
-    color: var(--pulse-black) !important;
-    text-decoration: none;
-}
-
-@media screen and (max-width: 768px) {
-    .home__mobile__cta {
-        display: block;
-    }
-}
-
-/* ===========================================================
    Footer: darker background (token-driven)
    =========================================================== */
 .footer__area {
@@ -5096,10 +4547,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
     line-height: 1.7;
     margin-bottom: 36px;
 }
-.ap-thankyou__btn {
-    display: inline-block;
-}
-
 /* Action Plan — thank-you back link */
 .ap-thankyou__back {
     display: block;
@@ -5485,17 +4932,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
 }
 
 /* ── Page shell ─────────────────────────────────────────────────────────── */
-/* light mode: --dash-body-bg is #f4f7fc (defined in :root above) */
-body.dashboard__page,
-.dashboard__page {
-  background-color: var(--dash-body-bg) !important;
-  color: var(--dash-text) !important;
-  transition: background-color 0.25s, color 0.25s;
-}
-
-/* Dark mode: the master.blade.php shell uses <div class="dashboard"> /
-   <div class="dashboard__wrap"> — extend the bg to those selectors only when
-   dark is active so the content area behind cards is never left light-grey. */
 [data-bs-theme="dark"] body,
 [data-bs-theme="dark"] .dashboard,
 [data-bs-theme="dark"] .dashboard__wrap {
@@ -5971,10 +5407,6 @@ body.dashboard__page,
   border-top-color: rgba(255,255,255,0.08) !important;
 }
 
-[data-bs-theme="dark"] .add__account__form__btn {
-  border-color: rgba(255,255,255,0.12) !important;
-}
-
 /* ── .connect--more banner (post composer "you have X profiles") ─────────── */
 [data-bs-theme="dark"] .connect--more {
   background-color: rgba(16,185,129,0.10) !important;
@@ -6177,9 +5609,6 @@ body.dashboard__page,
 [data-bs-theme="dark"] .dashboard .table .badge--success { background: rgba(16,185,129,0.18) !important; color: #6ee7b7 !important; }
 [data-bs-theme="dark"] .dashboard .table .badge--danger  { background: rgba(220,38,38,0.18)  !important; color: #fca5a5 !important; }
 [data-bs-theme="dark"] .dashboard .table .badge--warning { background: rgba(245,158,11,0.18) !important; color: #fcd34d !important; }
-[data-bs-theme="dark"] .dashboard .table .badge--primary { background: rgba(67,142,255,0.18) !important; color: #93c5fd !important; }
-[data-bs-theme="dark"] .dashboard .table .badge--info    { background: rgba(6,182,212,0.18)  !important; color: #67e8f9 !important; }
-
 /* ── ApexCharts in dark dashboard ────────────────────────────────────────── */
 [data-bs-theme="dark"] .apexcharts-text,
 [data-bs-theme="dark"] .apexcharts-legend-text {
@@ -6239,11 +5668,6 @@ body.dashboard__page,
 [data-bs-theme="dark"] .daterangepicker td.active {
   background-color: var(--dash-primary) !important;
   color: #ffffff !important;
-}
-
-/* ── Breadcrumb in dark dashboard ────────────────────────────────────────── */
-[data-bs-theme="dark"] .dashboard__breadcrumb {
-  border-bottom-color: var(--dash-border) !important;
 }
 
 [data-bs-theme="dark"] .breadcrumb-item,
@@ -6325,11 +5749,6 @@ body.dashboard__page,
     /* Push page content up so nothing hides behind the bar */
     body {
         padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
-    }
-
-    /* Hide the old homepage sticky CTA — bottom nav takes over at ≤767px */
-    .home__mobile__cta {
-        display: none !important;
     }
 
     /* ── Glass pill bar ── */
@@ -6817,66 +6236,12 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     }
 }
 
-/* ── Sticky floating "Get Started" pill ── */
-.home__sticky-cta {
-    position: fixed;
-    bottom: 88px;
-    right: 20px;
-    z-index: 9980;
-    display: inline-flex;
-    align-items: center;
-    padding: 14px 24px;
-    border-radius: 999px;
-    background: rgba(10, 8, 5, 0.82);
-    backdrop-filter: blur(16px) saturate(160%);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
-    border: 1px solid rgba(184, 154, 104, 0.50);
-    color: var(--pulse-gold) !important;
-    font-family: var(--heading-font);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    text-decoration: none;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(184, 154, 104, 0.14);
-    /* Hidden by default — JS adds .is-visible */
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(12px);
-    transition: opacity 0.30s cubic-bezier(0.4, 0, 0.2, 1),
-                transform 0.30s cubic-bezier(0.4, 0, 0.2, 1),
-                border-color 0.20s ease,
-                background 0.20s ease;
-}
-.home__sticky-cta.is-visible {
-    opacity: 1;
-    pointer-events: auto;
-    transform: none;
-}
-.home__sticky-cta:hover {
-    background: rgba(18, 14, 9, 0.90);
-    border-color: rgba(184, 154, 104, 0.75);
-    transform: translateY(-2px);
-    color: var(--pulse-gold) !important;
-}
-.home__sticky-cta:active {
-    transform: scale(0.97) !important;
-}
-
-/* Only relevant on mobile (bottom nav lives there) */
-@media screen and (min-width: 768px) {
-    .home__sticky-cta {
-        display: none;
-    }
-}
-
 /* ── Button micro-interactions (mobile only) ── */
 @media screen and (max-width: 767px) {
     .btn,
     .hero__mc__cta,
     .btn--industries-primary,
-    .btn--industries-ghost,
-    .home__mobile__cta__btn {
+    .btn--industries-ghost {
         transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1),
                     background-color 0.20s ease,
                     border-color 0.20s ease !important;
@@ -6884,8 +6249,7 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     .btn:active,
     .hero__mc__cta:active,
     .btn--industries-primary:active,
-    .btn--industries-ghost:active,
-    .home__mobile__cta__btn:active {
+    .btn--industries-ghost:active {
         transform: scale(0.97) !important;
     }
     .btn:not(.btn--base):hover,
@@ -7181,51 +6545,6 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
 
 .features__card__col .features__card {
     flex: 1;
-}
-
-/* ── Card Icon ─────────────────────────────────────────────────── */
-.features__card__icon {
-    width: 88px;
-    height: 88px;
-    border-radius: 18px;
-    background: rgba(184, 154, 104, 0.10);
-    border: 1px solid rgba(184, 154, 104, 0.20);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 26px;
-    flex-shrink: 0;
-    position: relative;
-    transition: background 0.25s ease, box-shadow 0.25s ease;
-}
-
-.features__card:hover .features__card__icon {
-    background: rgba(184, 154, 104, 0.16);
-    box-shadow: 0 0 20px rgba(184, 154, 104, 0.16);
-}
-
-.features__card__icon::after {
-    content: '';
-    position: absolute;
-    inset: -6px;
-    border-radius: 22px;
-    background: radial-gradient(ellipse at center, rgba(184, 154, 104, 0.08) 0%, transparent 70%);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.28s ease;
-}
-
-.features__card:hover .features__card__icon::after {
-    opacity: 1;
-}
-
-.features__card__icon img {
-    width: 52px !important;
-    height: 52px !important;
-    object-fit: contain;
-    border-radius: 0 !important;
-    margin-bottom: 0 !important;
-    flex: none !important;
 }
 
 /* ── Card Typography ───────────────────────────────────────────── */
@@ -8511,62 +7830,10 @@ main > section.hero__mobile-carousel { background: #060606 !important; }
     }
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   PRICING PAGE HEADER — editorial redesign
-   Hierarchy: overline → rule → headline → subline → stars → toggle
-   ═══════════════════════════════════════════════════════════════════ */
-
-/* Tighter, more intentional page-header container */
-.pricing__page-header {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-/* Large editorial headline */
-.pricing__headline {
-    font-size: clamp(32px, 5vw, 52px);
-    font-weight: 700;
-    color: #ffffff;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    margin: 0 0 14px;
-}
-
-/* Refined one-line caption */
-.pricing__subline {
-    font-size: clamp(14px, 2vw, 16px);
-    color: rgba(255, 255, 255, 0.50);
-    font-weight: 400;
-    letter-spacing: 0.01em;
-    margin: 0 0 22px;
-    line-height: 1.5;
-}
-.pricing__subline-sep {
-    color: rgba(184, 154, 104, 0.55);
-}
-
-/* Stars row — now lives inside page-header */
-.pricing__page-header .pricing__stars {
-    margin-bottom: 0;
-    gap: 6px;
-}
-.pricing__page-header .pricing__stars-text {
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    color: rgba(255, 255, 255, 0.45);
-    font-weight: 500;
-}
-
-/* Increase breathing room between overline rule and headline */
-.pricing__overline-rule {
-    margin-bottom: 22px !important;
-}
-
 /* ── Toggle: definitive fix — dark container, visible labels on all states ── */
 /* Beat the vendor's .custom--tab .nav-item .nav-link[.active] !important rules
    by using a higher-specificity compound selector AND !important. */
 
-.section__pricing .custom--tab.pricing-toggle,
 ul.custom--tab.pricing-toggle,
 .pricing__wrap .custom--tab.pricing-toggle {
     background: #111113 !important;
