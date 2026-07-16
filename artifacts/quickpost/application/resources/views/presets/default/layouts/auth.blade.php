@@ -33,9 +33,9 @@
     <script src="{{asset('assets/common/js/bootstrap.bundle.min.js')}}"></script>
 
     @stack('script-lib')
-    <script src="{{ asset($activeTemplateTrue.'js/scrollreveal.min.js') }}"></script>
-    <script src="{{ asset($activeTemplateTrue.'js/swiper-bundle.min.js') }}"></script>
-    <script src="{{ asset($activeTemplateTrue.'js/main.js') }}"></script>
+    <script src="{{ asset($activeTemplateTrue.'js/scrollreveal.min.js') }}?v={{ assetVersion($activeTemplateTrue.'js/scrollreveal.min.js') }}"></script>
+    <script src="{{ asset($activeTemplateTrue.'js/swiper-bundle.min.js') }}?v={{ assetVersion($activeTemplateTrue.'js/swiper-bundle.min.js') }}"></script>
+    <script src="{{ asset($activeTemplateTrue.'js/main.js') }}?v={{ assetVersion($activeTemplateTrue.'js/main.js') }}"></script>
     @stack('script')
 
     @include('includes.plugins')

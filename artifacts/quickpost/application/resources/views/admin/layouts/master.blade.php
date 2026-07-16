@@ -37,7 +37,7 @@
     @include('includes.notify')
     @stack('script-lib')
 
-    <script src="{{asset('assets/admin/js/admin.js')}}"></script>
+    <script src="{{asset('assets/admin/js/admin.js')}}?v={{ assetVersion('assets/admin/js/admin.js') }}"></script>
 
     @stack('script')
 
