@@ -14,7 +14,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable
 {
-    use HasApiTokens, UserNotify, HasPermissions;
+    use HasApiTokens, Notifiable, UserNotify, HasPermissions;
     /**
      * The attributes that should be hidden for serialization.
      *

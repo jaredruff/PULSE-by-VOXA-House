@@ -21,6 +21,7 @@
         "messagebird/php-rest-api": "^3.1",
         "phpmailer/phpmailer": "^6.8",
         "razorpay/razorpay": "^2.8",
+        "resend/resend-laravel": "^1.4",
         "socialiteproviders/instagram": "^5.1",
         "socialiteproviders/tiktok": "^5.2",
         "stripe/stripe-php": "^10.13",
