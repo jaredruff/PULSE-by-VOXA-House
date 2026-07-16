@@ -187,6 +187,15 @@
                             <li class="mb-2"><span class="fw-bold">@lang('Step 6:')</span> @lang('Go to Facebook Login > Settings and add callback URL here.')</li>
                             <li class="mb-2"><span class="fw-bold">@lang('Step 7:')</span> @lang('Go to Settingd > Basic and copy the credentials and paste to admin panel.')</li>
                     `;
+                }else if(type == 'tiktok'){
+                    var html = `
+                            <li class="mb-2"><span class="fw-bold">@lang('Step 1:')</span> @lang('Go to') <a href="https://developers.tiktok.com/" target="_blank">@lang('TikTok for Developers')</a></li>
+                            <li class="mb-2"><span class="fw-bold">@lang('Step 2:')</span> @lang('Sign in and click "Manage apps", then click "Connect an app"')</li>
+                            <li class="mb-2"><span class="fw-bold">@lang('Step 3:')</span> @lang('Fill in your app name and category, then submit for review')</li>
+                            <li class="mb-2"><span class="fw-bold">@lang('Step 4:')</span> @lang('Under "Login Kit", enable the product and add your callback URL from this page')</li>
+                            <li class="mb-2"><span class="fw-bold">@lang('Step 5:')</span> @lang('Go to your app\'s "Keys and tokens" tab and copy the Client Key (Client ID) and Client Secret')</li>
+                            <li class="mb-2"><span class="fw-bold">@lang('Step 6:')</span> @lang('Paste the Client Key and Client Secret into the fields above and save.')</li>
+                    `;
                 }else{
                     var html = `
                             <li class="mb-2"><span class="fw-bold">@lang('Step 1:')</span> @lang('Go to') <a href="https://developer.linkedin.com/" target="_blank">@lang('linkedin developer')</a></li>

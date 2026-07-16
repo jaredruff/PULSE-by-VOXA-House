@@ -16,7 +16,7 @@
                     <path fill="#FBBC05" d="M10.8 28.7A14.6 14.6 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7L2.8 13.5A23.5 23.5 0 0 0 .5 24c0 3.8.9 7.4 2.5 10.6l7.8-5.9z"/>
                     <path fill="#34A853" d="M24 47.5c5.7 0 10.5-1.9 14-5.1l-7.5-5.8c-1.9 1.3-4.3 2-6.5 2-6.1 0-11.3-3.7-13.2-9.1l-7.8 5.9C7.1 42.2 14.9 47.5 24 47.5z"/>
                 </svg>
-                <span>@lang('Continue with Google')</span>
+                <span>@lang('Google')</span>
             </a>
         </li>
 
@@ -25,7 +25,17 @@
         <li>
             <a href="{{ route('user.social.login', 'facebook') }}" class="auth__social__btn auth__social__btn--facebook">
                 <i class="fa-brands fa-facebook-f auth__social__icon auth__social__icon--fa"></i>
-                <span>@lang('Continue with Facebook')</span>
+                <span>@lang('Facebook')</span>
+            </a>
+        </li>
+        @endif
+
+        {{-- TikTok: only when admin has enabled it --}}
+        @if (isset($credentials->tiktok) && $credentials->tiktok->status == Status::YES)
+        <li>
+            <a href="{{ route('user.social.login', 'tiktok') }}" class="auth__social__btn auth__social__btn--tiktok">
+                <i class="fa-brands fa-tiktok auth__social__icon auth__social__icon--fa auth__social__icon--tiktok"></i>
+                <span>@lang('TikTok')</span>
             </a>
         </li>
         @endif

@@ -29,7 +29,8 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
 use SocialiteProviders\Manager\SocialiteWasCalled;
-use SocialiteProviders\Instagram\Provider;
+use SocialiteProviders\Instagram\Provider as InstagramProvider;
+use SocialiteProviders\TikTok\Provider as TiktokProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -47,7 +48,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Event::listen(function (SocialiteWasCalled $event) {
-            $event->extendSocialite('instagram', Provider::class);
+            $event->extendSocialite('instagram', InstagramProvider::class);
+            $event->extendSocialite('tiktok', TiktokProvider::class);
         });
 
         // Compatibility shim: this vendor app's SQL was written for MySQL and uses
