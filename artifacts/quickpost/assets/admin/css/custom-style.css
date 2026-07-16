@@ -671,6 +671,16 @@ textarea.form-control:focus {
   color: var(--border-color-dark) !important;
 }
 
+/* Vendor admin.css sets position:relative on all .badge elements, then
+   right:20px / bottom:20px on .badge inside .dashboard-widget--card.
+   That combination physically shifts badges away from their normal flow
+   position, causing them to overlap the .title text above. Reset it for
+   badges that live inside the content area. */
+.dashboard-widget--card .dashboard-widget__content .badge {
+  right: auto !important;
+  bottom: auto !important;
+}
+
 /* ─── Settings navigate sidebar ──────────────────────────────────────── */
 .general-navigate--bar li a {
   color: #3d4558 !important;
