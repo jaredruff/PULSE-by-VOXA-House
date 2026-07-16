@@ -25,6 +25,7 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\RateLimiter;
 
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
@@ -84,6 +85,26 @@ class AppServiceProvider extends ServiceProvider
         // Skip the settings/view-sharing setup in that case so migrations can run.
         if (!Schema::hasTable('general_settings')) {
             return;
+        }
+
+        // Idempotent data-patch: ensure TikTok exists in socialite_credentials.
+        // Runs on every boot but only writes when the key is absent, so it is
+        // safe to leave in place forever (no-op after the first run).
+        try {
+            $gs = \App\Models\GeneralSetting::first();
+            if ($gs) {
+                $creds = is_string($gs->socialite_credentials)
+                    ? json_decode($gs->socialite_credentials, true)
+                    : (array) $gs->socialite_credentials;
+                if (!isset($creds['tiktok'])) {
+                    $creds['tiktok'] = ['client_id' => '', 'client_secret' => '', 'status' => 0];
+                    $gs->socialite_credentials = $creds;
+                    $gs->save();
+                    Cache::forget('GeneralSetting');
+                }
+            }
+        } catch (\Throwable $e) {
+            // Do not break boot if patch fails (e.g. during migrations).
         }
 
         $general = gs();
