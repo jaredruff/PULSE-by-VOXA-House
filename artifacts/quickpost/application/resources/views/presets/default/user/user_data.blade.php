@@ -42,9 +42,13 @@
                                 <span class="input-group-text mobile-code"></span>
                                 <input type="hidden" name="mobile_code">
                                 <input type="hidden" name="country_code">
-                                <input type="number" name="mobile" value="{{ old('mobile') }}" class="form-control checkUser" placeholder="123456" required>
+                                <input type="number" name="mobile" value="{{ old('mobile') }}" class="form-control checkUser @error('mobile') is-invalid @enderror" placeholder="123456" required>
                             </div>
-                            <small class="text-danger mobileExist"></small>
+                            @error('mobile')
+                                <small class="text-danger">{{ $message }}</small>
+                            @else
+                                <small class="text-danger mobileExist"></small>
+                            @enderror
                         </div>
                     </div>
                     <div class="col-xl-6 col-lg-12 col-sm-6">

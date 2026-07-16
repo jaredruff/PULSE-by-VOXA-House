@@ -229,16 +229,19 @@ class UserController extends Controller
         $mobileCodes = implode(',',array_column($countryData, 'dial_code'));
         $countries = implode(',',array_column($countryData, 'country'));
 
-        $exist = User::where('mobile',$request->mobile_code.$request->mobile)->first();
-        if ($exist) {
-            $notify[] = ['error', 'The mobile number already exists'];
-            return back()->withNotify($notify)->withInput();
-        }
-
         $request->validate([
             'firstname'=>'required',
             'lastname'=>'required',
-            'mobile' => 'required|regex:/^([0-9]*)$/',
+            'mobile' => [
+                'required',
+                'regex:/^([0-9]*)$/',
+                function ($attribute, $value, $fail) use ($request) {
+                    $fullMobile = $request->mobile_code . $value;
+                    if (User::where('mobile', $fullMobile)->exists()) {
+                        $fail('This mobile number is already registered. Please use a different number.');
+                    }
+                },
+            ],
             'mobile_code' => 'required|in:'.$mobileCodes,
             'country_code' => 'required|in:'.$countryCodes,
             'country' => 'required|in:'.$countries,
