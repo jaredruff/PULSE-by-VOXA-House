@@ -18,8 +18,8 @@
     @stack('style-lib')
 
 
-    <link rel="stylesheet" href="{{asset('assets/admin/css/admin.css')}}">
-    <link rel="stylesheet" href="{{asset('assets/admin/css/custom-style.css')}}">
+    <link rel="stylesheet" href="{{ asset('assets/admin/css/admin.css') }}?v={{ assetVersion('assets/admin/css/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/admin/css/custom-style.css') }}?v={{ assetVersion('assets/admin/css/custom-style.css') }}">
     @stack('style')
 </head>
 

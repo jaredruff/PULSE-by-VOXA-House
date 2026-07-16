@@ -581,6 +581,15 @@ function platformName($name)
     }
 }
 
+function assetVersion(string $relativePath): string
+{
+    $file = dirname(base_path()) . '/' . ltrim($relativePath, '/');
+    if (file_exists($file)) {
+        return substr(md5_file($file), 0, 8);
+    }
+    return '0';
+}
+
 function activePlan()
 {
     $user = auth()->user();
