@@ -55,7 +55,7 @@ class ThemeController extends Controller
         $theme->preview_images = $images;
         $theme->save();
 
-        $notify[] = ['success', 'Theme "' . $theme->name . '" added successfully'];
+        $notify[] = ['success', 'Theme [' . $theme->name . '] added successfully'];
         return redirect()->route('admin.setting.theme.index')->withNotify($notify);
     }
 
@@ -105,7 +105,7 @@ class ThemeController extends Controller
         // Ensure the matching preset folder exists so the app doesn't crash after activation
         $presetPath = resource_path('views/presets/' . $theme->slug);
         if (!is_dir($presetPath)) {
-            $notify[] = ['error', 'Cannot activate "' . $theme->name . '": preset folder presets/' . $theme->slug . '/ does not exist. Create the preset views first.'];
+            $notify[] = ['error', 'Cannot activate [' . $theme->name . ']: preset folder presets/' . $theme->slug . '/ does not exist. Create the preset views first.'];
             return redirect()->route('admin.setting.theme.index')->withNotify($notify);
         }
 
@@ -116,7 +116,7 @@ class ThemeController extends Controller
         // Immediately replace the cache entry so activeTemplateName() resolves correctly
         Cache::put('GeneralSetting', $general);
 
-        $notify[] = ['success', '"' . $theme->name . '" is now the active frontend theme'];
+        $notify[] = ['success', $theme->name . ' is now the active frontend theme'];
         return redirect()->route('admin.setting.theme.index')->withNotify($notify);
     }
 
