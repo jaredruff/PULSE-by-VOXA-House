@@ -274,6 +274,18 @@ Route::middleware(['admin'])->group(function () {
     });
 
 
+    // Theme Manager
+    Route::middleware('admin.permission:settings')->controller('ThemeController')->prefix('setting/theme')->name('setting.theme.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/create', 'create')->name('create');
+        Route::post('/store', 'store')->name('store');
+        Route::post('/image/delete', 'imageDelete')->name('image.delete');
+        Route::get('/{id}/edit', 'edit')->name('edit');
+        Route::post('/{id}/update', 'update')->name('update');
+        Route::post('/{id}/activate', 'activate')->name('activate');
+        Route::post('/{id}/delete', 'delete')->name('delete');
+    });
+
     //Notification Setting
     Route::middleware('admin.permission:settings')->name('setting.notification.')->controller('NotificationController')->prefix('notifications')->group(function(){
         //Template Setting

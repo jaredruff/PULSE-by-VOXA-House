@@ -79,6 +79,13 @@
 
         @adminHas('settings')
         <li>
+            <a href="{{ route('admin.setting.theme.index') }}" class="{{ menuActive('admin.setting.theme.*') }} d-flex align-items-center justify-content-start gap-2">
+                <i class="fa-solid fa-palette"></i>
+                <h6>@lang('Theme')</h6>
+            </a>
+        </li>
+
+        <li>
             <a href="{{ route('admin.setting.socialite.credentials') }}"
                 class="{{ menuActive('admin.setting.socialite.credentials') }} d-flex align-items-center justify-content-start gap-2">
                 <i class="fa-solid fa-users-gear"></i>
