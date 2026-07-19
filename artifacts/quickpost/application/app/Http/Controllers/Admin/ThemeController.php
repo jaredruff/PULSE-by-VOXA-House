@@ -7,6 +7,7 @@ use App\Models\GeneralSetting;
 use App\Models\Theme;
 use App\Rules\FileTypeValidate;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class ThemeController extends Controller
 {
@@ -44,9 +45,10 @@ class ThemeController extends Controller
 
         $images = [];
         if ($request->hasFile('preview_images')) {
+            $basePath = getFilePath('themePreview') . '/' . $theme->slug;
             foreach ($request->file('preview_images') as $file) {
                 if ($file && $file->isValid()) {
-                    $images[] = fileUploader($file, 'assets/images/themes/' . $theme->slug);
+                    $images[] = fileUploader($file, $basePath);
                 }
             }
         }
@@ -82,9 +84,10 @@ class ThemeController extends Controller
 
         $images = $theme->previewImages();
         if ($request->hasFile('preview_images')) {
+            $basePath = getFilePath('themePreview') . '/' . $theme->slug;
             foreach ($request->file('preview_images') as $file) {
                 if ($file && $file->isValid()) {
-                    $images[] = fileUploader($file, 'assets/images/themes/' . $theme->slug);
+                    $images[] = fileUploader($file, $basePath);
                 }
             }
         }
@@ -101,7 +104,12 @@ class ThemeController extends Controller
 
         $general                  = GeneralSetting::first();
         $general->active_template = $theme->slug;
-        $general->save();
+        $general->save(); // triggers Cache::forget('GeneralSetting') via model boot
+
+        // Belt-and-suspenders: immediately replace the stale cache entry so
+        // the very next gs()/activeTemplateName() call within this request
+        // (e.g. the redirect's index view) sees the updated value.
+        Cache::put('GeneralSetting', $general);
 
         $notify[] = ['success', '"' . $theme->name . '" is now the active frontend theme'];
         return redirect()->route('admin.setting.theme.index')->withNotify($notify);

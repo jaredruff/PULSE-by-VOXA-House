@@ -102,6 +102,9 @@ trait FileInfo
         $data['postMedia'] = [
             'path'      =>'assets/images/posts/media',
         ];
+        $data['themePreview'] = [
+            'path'      => 'assets/images/themes',
+        ];
         return $data;
         }
 
