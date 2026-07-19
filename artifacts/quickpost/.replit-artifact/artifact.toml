@@ -13,7 +13,7 @@ PORT = "8000"
 BASE_PATH = ""
 
 [services.development]
-run = "sh -c '(sh scheduler.sh &) ; exec php -S 0.0.0.0:8000 -t . router.php'"
+run = "sh -c '(sh scheduler.sh &) ; exec php -d upload_max_filesize=32M -d post_max_size=32M -d max_file_uploads=20 -S 0.0.0.0:8000 -t . router.php'"
 
 [services.production]
 
