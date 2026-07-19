@@ -16,7 +16,11 @@ class ThemeController extends Controller
         $pageTitle  = 'Theme Manager';
         $themes     = Theme::latest()->get();
         $activeSlug = activeTemplateName();
-        return view('Admin::setting.theme_manager', compact('pageTitle', 'themes', 'activeSlug'));
+        // Pre-compute which themes have a real preset folder so the view can badge them
+        $presetReady = $themes->mapWithKeys(fn ($t) => [
+            $t->slug => is_dir(resource_path('views/presets/' . $t->slug))
+        ]);
+        return view('Admin::setting.theme_manager', compact('pageTitle', 'themes', 'activeSlug', 'presetReady'));
     }
 
     public function create()
@@ -102,13 +106,6 @@ class ThemeController extends Controller
     {
         $theme = Theme::findOrFail($id);
 
-        // Ensure the matching preset folder exists so the app doesn't crash after activation
-        $presetPath = resource_path('views/presets/' . $theme->slug);
-        if (!is_dir($presetPath)) {
-            $notify[] = ['error', 'Cannot activate [' . $theme->name . ']: preset folder presets/' . $theme->slug . '/ does not exist. Create the preset views first.'];
-            return redirect()->route('admin.setting.theme.index')->withNotify($notify);
-        }
-
         $general                  = GeneralSetting::first();
         $general->active_template = $theme->slug;
         $general->save(); // triggers Cache::forget('GeneralSetting') via model boot
@@ -116,7 +113,12 @@ class ThemeController extends Controller
         // Immediately replace the cache entry so activeTemplateName() resolves correctly
         Cache::put('GeneralSetting', $general);
 
-        $notify[] = ['success', $theme->name . ' is now the active frontend theme'];
+        $presetExists = is_dir(resource_path('views/presets/' . $theme->slug));
+        if (!$presetExists) {
+            $notify[] = ['warning', $theme->name . ' is now the designated theme. Note: the preset folder for slug [' . $theme->slug . '] does not exist yet, so the public site will display the default theme until it is created.'];
+        } else {
+            $notify[] = ['success', $theme->name . ' is now the active frontend theme'];
+        }
         return redirect()->route('admin.setting.theme.index')->withNotify($notify);
     }
 

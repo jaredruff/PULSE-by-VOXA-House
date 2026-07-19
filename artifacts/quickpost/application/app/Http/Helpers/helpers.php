@@ -55,8 +55,13 @@ function sysInfo()
 
 function activeTemplate($asset = false)
 {
-    $general = gs();
+    $general  = gs();
     $template = $general->active_template;
+    // Fall back to 'default' if the preset folder for the active slug doesn't exist,
+    // so the public site never crashes when a theme is designated but not yet built.
+    if (!is_dir(resource_path('views/presets/' . $template))) {
+        $template = 'default';
+    }
     if ($asset)
         return 'assets/presets/' . $template . '/';
     return 'presets.' . $template . '.';
@@ -65,8 +70,7 @@ function activeTemplate($asset = false)
 function activeTemplateName()
 {
     $general = gs();
-    $template = $general->active_template;
-    return $template;
+    return $general->active_template; // raw slug — no fallback, used for UI display
 }
 
 function loadReCaptcha()

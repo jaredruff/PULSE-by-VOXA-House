@@ -55,7 +55,18 @@
                     <div class="p-16">
                         <div class="d-flex align-items-start justify-content-between mb-2 gap-2">
                             <h6 class="mb-0 fw-semibold">{{ $theme->name }}</h6>
-                            <span class="theme-slug-badge">{{ $theme->slug }}</span>
+                            <div class="d-flex flex-column align-items-end gap-1">
+                                <span class="theme-slug-badge">{{ $theme->slug }}</span>
+                                @if ($presetReady[$theme->slug] ?? false)
+                                    <span class="theme-preset-badge theme-preset-ready">
+                                        <i class="fa-solid fa-circle-check fa-xs me-1"></i>Preset Ready
+                                    </span>
+                                @else
+                                    <span class="theme-preset-badge theme-preset-missing">
+                                        <i class="fa-solid fa-clock fa-xs me-1"></i>No Preset Yet
+                                    </span>
+                                @endif
+                            </div>
                         </div>
 
                         @if ($theme->sample_url)
@@ -191,6 +202,26 @@
 .theme-preview-thumb:hover {
     border-color: #B89A68;
     transform: scale(1.04);
+}
+
+/* ── Preset-status badge ──────────────────────────────── */
+.theme-preset-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: .02em;
+    white-space: nowrap;
+}
+.theme-preset-ready {
+    background: rgba(40,199,111,.15);
+    color: #28c76f;
+    border: 1px solid rgba(40,199,111,.3);
+}
+.theme-preset-missing {
+    background: rgba(255,159,67,.12);
+    color: #ff9f43;
+    border: 1px solid rgba(255,159,67,.28);
 }
 
 /* ── Slug badge ───────────────────────────────────────── */

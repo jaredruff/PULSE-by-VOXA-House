@@ -2,6 +2,8 @@
 <link href="{{ asset('assets/common/css/iziToast_custom.css') }}" rel="stylesheet">
 <script src="{{ asset('assets/common/js/iziToast.min.js') }}"></script>
 
+<script id="__notify_data" type="application/json">@json(session('notify', []))</script>
+<script id="__errors_data" type="application/json">@json($errors ? collect($errors->all())->unique()->values() : [])</script>
 <script>
     "use strict";
     const colors = {
@@ -18,8 +20,10 @@
         info: 'fas fa-exclamation-circle',
     }
 
-    const notifications = JSON.parse('{{ json_encode(session('notify', [])) }}'.replace(/&quot;/g, '"'));
-    const errors = JSON.parse('{{ json_encode($errors ? collect($errors->all())->unique() : []) }}'.replace(/&quot;/g, '"'));
+    // Use <script type="application/json"> elements so that json_encode output is
+    // never mangled by HTML entity encoding or JS string escape sequences.
+    const notifications = JSON.parse(document.getElementById('__notify_data').textContent);
+    const errors = JSON.parse(document.getElementById('__errors_data').textContent);
 
 
     const triggerToaster = (status, message) => {
