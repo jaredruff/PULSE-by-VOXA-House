@@ -187,8 +187,10 @@ function getTemplates()
 function getPageSections($arr = false)
 {
     $jsonUrl = resource_path('views/') . str_replace('.', '/', activeTemplate()) . 'sections/builder/builder.json';
+    if (!file_exists($jsonUrl)) {
+        return $arr ? [] : (object)[];
+    }
     $sections = json_decode(file_get_contents($jsonUrl));
-
 
     if ($arr) {
         $sections = json_decode(file_get_contents($jsonUrl), true);

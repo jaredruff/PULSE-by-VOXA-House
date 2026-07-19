@@ -102,13 +102,18 @@ class ThemeController extends Controller
     {
         $theme = Theme::findOrFail($id);
 
+        // Ensure the matching preset folder exists so the app doesn't crash after activation
+        $presetPath = resource_path('views/presets/' . $theme->slug);
+        if (!is_dir($presetPath)) {
+            $notify[] = ['error', 'Cannot activate "' . $theme->name . '": preset folder presets/' . $theme->slug . '/ does not exist. Create the preset views first.'];
+            return redirect()->route('admin.setting.theme.index')->withNotify($notify);
+        }
+
         $general                  = GeneralSetting::first();
         $general->active_template = $theme->slug;
         $general->save(); // triggers Cache::forget('GeneralSetting') via model boot
 
-        // Belt-and-suspenders: immediately replace the stale cache entry so
-        // the very next gs()/activeTemplateName() call within this request
-        // (e.g. the redirect's index view) sees the updated value.
+        // Immediately replace the cache entry so activeTemplateName() resolves correctly
         Cache::put('GeneralSetting', $general);
 
         $notify[] = ['success', '"' . $theme->name . '" is now the active frontend theme'];
