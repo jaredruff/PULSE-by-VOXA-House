@@ -151,9 +151,15 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
         }
 
-        View::addNamespace('Template',resource_path('views/presets/'.activeTemplateName()));
+        // Use the same preset-folder-aware fallback as activeTemplate() so the
+        // public site never crashes when a designated theme has no preset folder yet.
+        $templateSlug = activeTemplateName();
+        if (!is_dir(resource_path('views/presets/' . $templateSlug))) {
+            $templateSlug = 'default';
+        }
+        View::addNamespace('Template',resource_path('views/presets/'.$templateSlug));
         View::addNamespace('Admin',resource_path('views/admin'));
-        View::addNamespace('UserTemplate',resource_path('views/presets/'.activeTemplateName().'/user'));
+        View::addNamespace('UserTemplate',resource_path('views/presets/'.$templateSlug.'/user'));
 
         Paginator::useBootstrapFive();
 

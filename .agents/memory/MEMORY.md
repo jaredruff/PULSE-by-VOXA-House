@@ -9,3 +9,4 @@
 - ["Too light" text complaints on dark themes](pale-text-on-dark-bg.md) — fix font-weight AND color together; thin weight + letter-spacing makes even mid-lightness colors read as washed out.
 - [Vendor sidebar submenu bg injection](vendor-sidebar-submenu-bg.md) — vendor admin.css injects var(--body-bg) into .sidebar-menu-item.active and .sidebar-submenu; must override all three + pseudo-element box-shadows when body-bg differs from sidebar-bg.
 - [QuickPost policy records](quickpost-policy-records.md) — policies live in Frontend model with data_keys='policy_pages.element', not a Policy model.
+- [QuickPost theme fallback — all three registration points](quickpost-theme-fallback.md) — activeTemplate() helper fallback alone is not enough; AppServiceProvider also registers Template/UserTemplate view namespaces using the raw slug, which must get the same is_dir fallback or "View [home] not found" 500s follow.
