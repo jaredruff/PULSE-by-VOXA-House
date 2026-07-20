@@ -22,7 +22,7 @@
 
             {{-- Left: copy --}}
             <div class="seoly-hero__left">
-                <span class="seoly-badge seoly-badge--accent reveal">
+                <span class="seoly-badge seoly-badge--gold reveal">
                     <i class="fa-solid fa-trophy"></i>
                     Best Social Media Scheduling Platform
                 </span>
