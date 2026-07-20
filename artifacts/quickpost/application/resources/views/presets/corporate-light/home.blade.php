@@ -2,149 +2,96 @@
 @section('content')
 @php
     $bannerContent = getContent('banner.content', true);
+    $contact       = getContent('contact_us.content', true);
+    $faqs          = getContent('faq.content', false, 8);
+    $plans         = App\Models\Plan::where('status', 1)->orderBy('price')->get();
+    $activeTemplateTrue = 'assets/presets/corporate-light/';
 @endphp
 
-<!--==========================  Hero Section  ==========================-->
-<section class="cl-hero">
-    <div class="cl-hero__blob cl-hero__blob--1" aria-hidden="true"></div>
-    <div class="cl-hero__blob cl-hero__blob--2" aria-hidden="true"></div>
+{{-- ══════════════════════════════════════════════════
+     SECTION 1: HERO — two-column, person in circle
+     ══════════════════════════════════════════════════ --}}
+<section class="seoly-hero">
+    <div class="seoly-hero__blob seoly-hero__blob--1" aria-hidden="true"></div>
+    <div class="seoly-hero__blob seoly-hero__blob--2" aria-hidden="true"></div>
     <div class="container">
-        <div class="cl-hero__grid">
+        <div class="seoly-hero__grid">
+
             {{-- Left: copy --}}
-            <div class="cl-hero__copy">
-                <span class="cl-hero__eyebrow reveal">{{ __($bannerContent->data_values->title ?? 'Social Media Scheduling') }}</span>
-                <h1 class="reveal">{!! __($bannerContent->data_values->heading ?? 'Schedule Smarter.<br>Grow Every Platform.') !!}</h1>
-                <p class="reveal reveal--delay-1">{{ __($bannerContent->data_values->subheading ?? 'Plan, schedule, and publish to every social network from one powerful dashboard. Done-for-you consistency, every day.') }}</p>
-                <div class="cl-hero__ctas reveal reveal--delay-2">
-                    <a href="{{ url($bannerContent->data_values->primary_button_url ?? '/user/register') }}" class="cl-btn cl-btn--primary">
-                        {{ __($bannerContent->data_values->primary_button_text ?? 'Start Free Trial') }}
+            <div class="seoly-hero__left">
+                <span class="seoly-badge seoly-badge--accent reveal">
+                    <i class="fa-solid fa-trophy"></i>
+                    Best Social Media Scheduling Platform
+                </span>
+                <h1 class="reveal">
+                    {!! __($bannerContent->data_values->heading ?? 'Grow Your Brand Visibility with AI-Driven Social Scheduling') !!}
+                </h1>
+                <p class="reveal reveal--delay-1">
+                    {{ __($bannerContent->data_values->subheading ?? 'Plan, schedule, and publish to Instagram, TikTok, LinkedIn, Facebook and more from one powerful dashboard. Done-for-you consistency, every single day.') }}
+                </p>
+                <div class="seoly-hero__ctas reveal reveal--delay-2">
+                    <a href="{{ url($bannerContent->data_values->primary_button_url ?? '/user/register') }}" class="seoly-btn seoly-btn--primary">
+                        {{ __($bannerContent->data_values->primary_button_text ?? 'Get Started Free') }}
                     </a>
-                    <a href="{{ url($bannerContent->data_values->secondary_button_url ?? '/pricing') }}" class="cl-btn cl-btn--ghost">
+                    <a href="{{ url($bannerContent->data_values->secondary_button_url ?? '/pricing') }}" class="seoly-btn seoly-btn--ghost">
                         {{ __($bannerContent->data_values->secondary_button_text ?? 'View Pricing') }} &rarr;
                     </a>
                 </div>
-                <div class="cl-hero__trust reveal reveal--delay-3">
-                    <span><i class="fa-solid fa-circle-check"></i> 14-day free trial</span>
-                    <span><i class="fa-solid fa-circle-check"></i> No credit card required</span>
-                    <span><i class="fa-solid fa-circle-check"></i> Cancel any time</span>
-                </div>
-            </div>
-            {{-- Right: dashboard mockup illustration --}}
-            <div class="cl-hero__visual reveal reveal--delay-1" aria-hidden="true">
-                <div class="cl-mockup">
-                    <div class="cl-mockup__topbar">
-                        <span class="cl-mockup__dot cl-mockup__dot--r"></span>
-                        <span class="cl-mockup__dot cl-mockup__dot--y"></span>
-                        <span class="cl-mockup__dot cl-mockup__dot--g"></span>
-                        <span class="cl-mockup__url">app.pulse.io/dashboard</span>
+                <div class="seoly-hero__stats reveal reveal--delay-3">
+                    <div class="seoly-hero__stat">
+                        <strong>500+</strong>
+                        <span>Businesses</span>
                     </div>
-                    <div class="cl-mockup__body">
-                        <div class="cl-mockup__sidebar">
-                            <span class="cl-mockup__nav-item cl-mockup__nav-item--active"></span>
-                            <span class="cl-mockup__nav-item"></span>
-                            <span class="cl-mockup__nav-item"></span>
-                            <span class="cl-mockup__nav-item"></span>
-                            <span class="cl-mockup__nav-item"></span>
-                        </div>
-                        <div class="cl-mockup__main">
-                            <div class="cl-mockup__stat-row">
-                                <div class="cl-mockup__stat">
-                                    <span class="cl-mockup__stat-num">2.4k</span>
-                                    <span class="cl-mockup__stat-lbl">Posts Sent</span>
-                                </div>
-                                <div class="cl-mockup__stat">
-                                    <span class="cl-mockup__stat-num cl-mockup__stat-num--up">↑ 18%</span>
-                                    <span class="cl-mockup__stat-lbl">Engagement</span>
-                                </div>
-                                <div class="cl-mockup__stat">
-                                    <span class="cl-mockup__stat-num">8</span>
-                                    <span class="cl-mockup__stat-lbl">Platforms</span>
-                                </div>
-                            </div>
-                            <div class="cl-mockup__chart">
-                                <span class="cl-mockup__bar" style="height:45%"></span>
-                                <span class="cl-mockup__bar" style="height:65%"></span>
-                                <span class="cl-mockup__bar" style="height:50%"></span>
-                                <span class="cl-mockup__bar" style="height:80%"></span>
-                                <span class="cl-mockup__bar" style="height:60%"></span>
-                                <span class="cl-mockup__bar cl-mockup__bar--accent" style="height:90%"></span>
-                                <span class="cl-mockup__bar" style="height:70%"></span>
-                            </div>
-                            <div class="cl-mockup__queue">
-                                <div class="cl-mockup__queue-item">
-                                    <span class="cl-mockup__platform cl-mockup__platform--ig"></span>
-                                    <span class="cl-mockup__queue-line cl-mockup__queue-line--w70"></span>
-                                    <span class="cl-mockup__badge cl-mockup__badge--scheduled">Scheduled</span>
-                                </div>
-                                <div class="cl-mockup__queue-item">
-                                    <span class="cl-mockup__platform cl-mockup__platform--li"></span>
-                                    <span class="cl-mockup__queue-line cl-mockup__queue-line--w55"></span>
-                                    <span class="cl-mockup__badge cl-mockup__badge--published">Published</span>
-                                </div>
-                                <div class="cl-mockup__queue-item">
-                                    <span class="cl-mockup__platform cl-mockup__platform--tw"></span>
-                                    <span class="cl-mockup__queue-line cl-mockup__queue-line--w65"></span>
-                                    <span class="cl-mockup__badge cl-mockup__badge--scheduled">Scheduled</span>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="seoly-hero__stat-sep" aria-hidden="true"></div>
+                    <div class="seoly-hero__stat">
+                        <strong>8</strong>
+                        <span>Platforms</span>
+                    </div>
+                    <div class="seoly-hero__stat-sep" aria-hidden="true"></div>
+                    <div class="seoly-hero__stat">
+                        <strong>10M+</strong>
+                        <span>Posts Scheduled</span>
                     </div>
                 </div>
             </div>
+
+            {{-- Right: person photo in circle + floating card --}}
+            <div class="seoly-hero__right reveal reveal--delay-1">
+                <div class="seoly-hero__circle-wrap">
+                    <div class="seoly-hero__circle">
+                        <img src="{{ asset('assets/images/frontend/hero/slide-4-model.webp') }}"
+                             alt="Social media professional">
+                    </div>
+                    {{-- Floating stat card --}}
+                    <div class="seoly-hero__float-card seoly-hero__float-card--top">
+                        <div class="seoly-hero__float-card__icon">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                        </div>
+                        <div>
+                            <strong>+2,400</strong>
+                            <span>Posts this month</span>
+                        </div>
+                    </div>
+                    {{-- Floating platform card --}}
+                    <div class="seoly-hero__float-card seoly-hero__float-card--bottom">
+                        <div class="seoly-hero__float-card__platforms">
+                            <i class="fa-brands fa-instagram" style="color:#E1306C"></i>
+                            <i class="fa-brands fa-tiktok" style="color:#000"></i>
+                            <i class="fa-brands fa-linkedin" style="color:#0077B5"></i>
+                            <i class="fa-brands fa-facebook" style="color:#1877F2"></i>
+                        </div>
+                        <span>All platforms in sync</span>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 </section>
-<!--==========================  Hero Section End  ==========================-->
 
-<!--==========================  Capability Ticker  ==========================-->
-<div class="cl-ticker" aria-hidden="true">
-    <div class="cl-ticker__track">
-        <span class="cl-ticker__item"><i class="fa-brands fa-instagram"></i> Instagram</span>
-        <span class="cl-ticker__sep">·</span>
-        <span class="cl-ticker__item"><i class="fa-brands fa-x-twitter"></i> X / Twitter</span>
-        <span class="cl-ticker__sep">·</span>
-        <span class="cl-ticker__item"><i class="fa-brands fa-linkedin"></i> LinkedIn</span>
-        <span class="cl-ticker__sep">·</span>
-        <span class="cl-ticker__item"><i class="fa-brands fa-facebook"></i> Facebook</span>
-        <span class="cl-ticker__sep">·</span>
-        <span class="cl-ticker__item"><i class="fa-brands fa-tiktok"></i> TikTok</span>
-        <span class="cl-ticker__sep">·</span>
-        <span class="cl-ticker__item"><i class="fa-brands fa-youtube"></i> YouTube</span>
-        <span class="cl-ticker__sep">·</span>
-        <span class="cl-ticker__item"><i class="fa-solid fa-calendar-check"></i> Auto-scheduling</span>
-        <span class="cl-ticker__sep">·</span>
-        <span class="cl-ticker__item"><i class="fa-solid fa-chart-line"></i> Analytics</span>
-        <span class="cl-ticker__sep">·</span>
-        <span class="cl-ticker__item"><i class="fa-solid fa-users"></i> Team Collaboration</span>
-        <span class="cl-ticker__sep">·</span>
-        <span class="cl-ticker__item"><i class="fa-solid fa-file-image"></i> Media Library</span>
-        <span class="cl-ticker__sep">·</span>
-        {{-- Duplicate for seamless loop --}}
-        <span class="cl-ticker__item"><i class="fa-brands fa-instagram"></i> Instagram</span>
-        <span class="cl-ticker__sep">·</span>
-        <span class="cl-ticker__item"><i class="fa-brands fa-x-twitter"></i> X / Twitter</span>
-        <span class="cl-ticker__sep">·</span>
-        <span class="cl-ticker__item"><i class="fa-brands fa-linkedin"></i> LinkedIn</span>
-        <span class="cl-ticker__sep">·</span>
-        <span class="cl-ticker__item"><i class="fa-brands fa-facebook"></i> Facebook</span>
-        <span class="cl-ticker__sep">·</span>
-        <span class="cl-ticker__item"><i class="fa-brands fa-tiktok"></i> TikTok</span>
-        <span class="cl-ticker__sep">·</span>
-        <span class="cl-ticker__item"><i class="fa-brands fa-youtube"></i> YouTube</span>
-        <span class="cl-ticker__sep">·</span>
-        <span class="cl-ticker__item"><i class="fa-solid fa-calendar-check"></i> Auto-scheduling</span>
-        <span class="cl-ticker__sep">·</span>
-        <span class="cl-ticker__item"><i class="fa-solid fa-chart-line"></i> Analytics</span>
-        <span class="cl-ticker__sep">·</span>
-        <span class="cl-ticker__item"><i class="fa-solid fa-users"></i> Team Collaboration</span>
-        <span class="cl-ticker__sep">·</span>
-        <span class="cl-ticker__item"><i class="fa-solid fa-file-image"></i> Media Library</span>
-        <span class="cl-ticker__sep">·</span>
-    </div>
-</div>
-<!--==========================  Capability Ticker End  ==========================-->
-
-<!--==========================  Logo Marquee  ==========================-->
+{{-- ══════════════════════════════════════════════════
+     LOGO MARQUEE — trusted-by strip
+     ══════════════════════════════════════════════════ --}}
 <div class="cl-logos" aria-label="Trusted by">
     <p class="cl-logos__label">Trusted by teams at</p>
     <div class="cl-logos__track" aria-hidden="true">
@@ -179,318 +126,497 @@
         <img src="{{ asset('assets/images/frontend/logos/weld.png') }}"                     alt="">
     </div>
 </div>
-<!--==========================  Logo Marquee End  ==========================-->
 
-<!--==========================  Action Plan Promo  ==========================-->
-<section class="home__action-plan-promo">
+{{-- ══════════════════════════════════════════════════
+     SECTION 2: FEATURES INTRO + 3 CARDS
+     ══════════════════════════════════════════════════ --}}
+<section class="seoly-features" id="features">
     <div class="container">
-        <div class="home__action-plan-promo__inner">
-            <div class="home__action-plan-promo__text reveal">
-                <span class="home__eyebrow">Free Strategy Tool</span>
-                <h2 class="home__action-plan-promo__title">Get Your Free Social Media Action Plan</h2>
-                <p class="home__action-plan-promo__sub">Answer five quick voice-guided questions and receive a customised roadmap for growing your business online — delivered as a professional PDF.</p>
-                <ul class="home__action-plan-promo__checks">
-                    <li>Personalised for your business</li>
-                    <li>Voice guided in under 3 minutes</li>
-                    <li>Delivered instantly as a professional PDF</li>
-                    <li>Includes a 90-day content strategy</li>
+
+        {{-- Intro: heading left, text right --}}
+        <div class="seoly-features__intro reveal">
+            <div class="seoly-features__intro-left">
+                <span class="seoly-badge seoly-badge--outline">What We Do</span>
+                <h2>Grow Your Audience &amp;<br>Increase Engagement</h2>
+            </div>
+            <div class="seoly-features__intro-right">
+                <p>We take the complexity out of social media. PULSE handles the scheduling, the timing, and the cross-platform publishing so you can focus on creating content that matters to your audience and growing the business you've built.</p>
+            </div>
+        </div>
+
+        {{-- 3 feature cards --}}
+        <div class="seoly-features__cards">
+            <div class="seoly-feat-card reveal">
+                <div class="seoly-feat-card__icon">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <h3>Smart Scheduling</h3>
+                <p>Queue weeks of content in minutes. PULSE publishes at peak engagement times across every platform — automatically, every day.</p>
+                <a href="{{ route('features') }}" class="seoly-feat-card__link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="seoly-feat-card reveal reveal--delay-1">
+                <div class="seoly-feat-card__icon">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </div>
+                <h3>Multi-Platform Composer</h3>
+                <p>Write once, publish everywhere. Tailor captions, hashtags, and media per platform in one unified composer with live previews.</p>
+                <a href="{{ route('features') }}" class="seoly-feat-card__link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="seoly-feat-card reveal reveal--delay-2">
+                <div class="seoly-feat-card__icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <h3>Analytics &amp; Insights</h3>
+                <p>Track reach, engagement, and follower growth across all channels. See exactly what's working and double down on what drives results.</p>
+                <a href="{{ route('features') }}" class="seoly-feat-card__link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{{-- ══════════════════════════════════════════════════
+     SECTION 3: ABOUT — person photo left, copy right
+     ══════════════════════════════════════════════════ --}}
+<section class="seoly-about" id="about">
+    <div class="container">
+        <div class="seoly-about__grid">
+
+            {{-- Left: person in circle --}}
+            <div class="seoly-about__visual reveal">
+                <div class="seoly-about__circle-wrap">
+                    <div class="seoly-about__circle">
+                        <img src="{{ asset('assets/images/frontend/hero/slide-3-lawyer.webp') }}"
+                             alt="PULSE social media expert">
+                    </div>
+                    <div class="seoly-about__exp-badge">
+                        <strong>5+</strong>
+                        <span>Years of expertise</span>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Right: copy --}}
+            <div class="seoly-about__content reveal reveal--delay-1">
+                <span class="seoly-badge seoly-badge--outline">About Us</span>
+                <h2>Elevate Your Brand's Social Presence for Sustainable Growth</h2>
+                <p>PULSE is the all-in-one social media scheduling platform built by VOXA House — a team of digital marketers, designers, and developers who have helped 500+ businesses grow their online presence. We built the tool we always wished existed.</p>
+                <ul class="seoly-checklist">
+                    <li><i class="fa-solid fa-circle-check"></i> Consistent cross-platform posting, every day</li>
+                    <li><i class="fa-solid fa-circle-check"></i> AI-optimised scheduling for peak engagement windows</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Real-time analytics across all connected platforms</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Built-in media library and team collaboration tools</li>
+                </ul>
+                <div class="seoly-about__ctas">
+                    <a href="{{ route('user.register') }}" class="seoly-btn seoly-btn--primary">Get Started</a>
+                    <a href="{{ route('features') }}" class="seoly-btn seoly-btn--ghost">Learn More &rarr;</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{{-- ══════════════════════════════════════════════════
+     SECTION 4: WHY CHOOSE US — 3 cols + partner logos
+     ══════════════════════════════════════════════════ --}}
+<section class="seoly-whyus">
+    <div class="container">
+
+        <div class="seoly-whyus__head reveal">
+            <div>
+                <span class="seoly-badge seoly-badge--outline">Why Choose Us</span>
+                <h2>Boost Your Online Visibility</h2>
+            </div>
+            <a href="{{ route('features') }}" class="seoly-btn seoly-btn--ghost seoly-btn--sm">See All Features &rarr;</a>
+        </div>
+
+        <div class="seoly-whyus__cols">
+            <div class="seoly-whyus__col reveal">
+                <h4><i class="fa-solid fa-bolt"></i> What We Do</h4>
+                <ul>
+                    <li>Schedule posts across 8+ platforms</li>
+                    <li>Publish at optimal engagement times</li>
+                    <li>Centralise all social accounts in one dashboard</li>
+                    <li>Manage a full content calendar visually</li>
+                    <li>Provide real-time publishing status updates</li>
                 </ul>
             </div>
-            <div class="home__action-plan-promo__cta reveal reveal--delay-2">
-                <a href="{{ route('action-plan') }}" class="btn--industries-primary btn--industries-lg">
-                    Create My Free Action Plan
+            <div class="seoly-whyus__col reveal reveal--delay-1">
+                <h4><i class="fa-solid fa-star"></i> Why Choose Us</h4>
+                <ul>
+                    <li>No technical knowledge required</li>
+                    <li>Built by social media professionals</li>
+                    <li>500+ businesses already trust PULSE</li>
+                    <li>Transparent pricing, no hidden fees</li>
+                    <li>Cancel any time — no lock-in</li>
+                </ul>
+            </div>
+            <div class="seoly-whyus__col reveal reveal--delay-2">
+                <h4><i class="fa-solid fa-trophy"></i> Benefits for You</h4>
+                <ul>
+                    <li>Save 10+ hours per week on social media</li>
+                    <li>Grow followers with consistent posting</li>
+                    <li>Never miss peak engagement windows</li>
+                    <li>Build brand credibility that converts</li>
+                    <li>See measurable growth from week one</li>
+                </ul>
+            </div>
+        </div>
+
+        {{-- Partner / platform logos --}}
+        <div class="seoly-partners reveal">
+            <div class="seoly-partners__item">
+                <i class="fa-brands fa-meta"></i>
+                <span>Meta Business Partners</span>
+            </div>
+            <div class="seoly-partners__item">
+                <i class="fa-brands fa-instagram"></i>
+                <span>Instagram Partner</span>
+            </div>
+            <div class="seoly-partners__item">
+                <i class="fa-brands fa-tiktok"></i>
+                <span>TikTok Marketing Partner</span>
+            </div>
+            <div class="seoly-partners__item">
+                <i class="fa-brands fa-linkedin"></i>
+                <span>LinkedIn Partner</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{{-- ══════════════════════════════════════════════════
+     SECTION 5: TESTIMONIAL — full-width indigo stripe
+     ══════════════════════════════════════════════════ --}}
+<section class="seoly-testimonial">
+    <div class="container">
+        <div class="seoly-testimonial__inner">
+            <div class="seoly-testimonial__quote-col">
+                <i class="fa-solid fa-quote-left seoly-testimonial__icon" aria-hidden="true"></i>
+                <blockquote class="seoly-testimonial__quote">
+                    "Exceptional Results! Our social accounts have grown significantly since we started using PULSE. The scheduling tools are unparalleled, and our engagement has never been higher. Highly recommended for any business serious about social media."
+                </blockquote>
+                <div class="seoly-testimonial__author">
+                    <div class="seoly-testimonial__avatar">SC</div>
+                    <div>
+                        <strong>Sofia C.</strong>
+                        <span>Restaurant Owner &mdash; Hospitality Industry</span>
+                    </div>
+                </div>
+                <div class="seoly-testimonial__dots" aria-hidden="true">
+                    <span class="active"></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <div class="seoly-testimonial__rating-col">
+                <p class="seoly-testimonial__rating-label">Excellent</p>
+                <div class="seoly-testimonial__stars" aria-label="4.9 out of 5 stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <p class="seoly-testimonial__score">4.9 out of 5</p>
+                <p class="seoly-testimonial__platform">
+                    <i class="fa-solid fa-shield-check"></i> Trustpilot
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- ══════════════════════════════════════════════════
+     SECTION 6: PRICING — 3 indigo plan cards
+     ══════════════════════════════════════════════════ --}}
+<section class="seoly-pricing" id="pricing">
+    <div class="container">
+        <div class="seoly-pricing__head reveal">
+            <span class="seoly-badge seoly-badge--outline">Pricing</span>
+            <h2>Plans for Every Business</h2>
+            <p>Start free. Upgrade as you grow. No hidden fees, no long-term contracts.</p>
+        </div>
+
+        <div class="seoly-pricing__cards">
+        @forelse($plans->take(3) as $index => $plan)
+            <div class="seoly-pricing-card {{ $index === 1 ? 'seoly-pricing-card--featured' : '' }} reveal {{ $index === 1 ? '' : ($index === 0 ? '' : 'reveal--delay-2') }}">
+                @if($index === 1)
+                <div class="seoly-pricing-card__popular">Most Popular</div>
+                @endif
+                <div class="seoly-pricing-card__icon">
+                    <i class="fa-solid {{ $index === 0 ? 'fa-seedling' : ($index === 1 ? 'fa-rocket' : 'fa-crown') }}"></i>
+                </div>
+                <h3 class="seoly-pricing-card__name">{{ __($plan->name) }}</h3>
+                <div class="seoly-pricing-card__price">
+                    @if($plan->price == 0)
+                        <span class="seoly-pricing-card__amount">Free</span>
+                    @else
+                        <span class="seoly-pricing-card__currency">$</span>
+                        <span class="seoly-pricing-card__amount">{{ number_format($plan->price, 2) }}</span>
+                        <span class="seoly-pricing-card__period">/{{ $plan->type == 1 ? 'mo' : 'yr' }}</span>
+                    @endif
+                </div>
+                <a href="{{ route('user.register') }}" class="seoly-pricing-card__cta">
+                    {{ $plan->price == 0 ? 'Start Free' : 'Get Started' }}
                 </a>
-                <span class="home__action-plan-promo__note">Average completion time: Under 3 minutes.</span>
+                @if($plan->features)
+                <ul class="seoly-pricing-card__features">
+                    @foreach(explode("\n", $plan->features) as $feature)
+                        @if(trim($feature))
+                        <li><i class="fa-solid fa-check"></i> {{ trim($feature) }}</li>
+                        @endif
+                    @endforeach
+                </ul>
+                @endif
             </div>
-        </div>
-    </div>
-</section>
-<!--==========================  Action Plan Promo End  ==========================-->
-
-<!--==========================  Trust Bar  ==========================-->
-<section class="home__trust">
-    <div class="container">
-        <ul class="home__trust__list">
-            <li class="reveal">
-                <span class="home__trust__num">500+</span>
-                <span class="home__trust__label">Businesses Served</span>
-            </li>
-            <li class="reveal reveal--delay-1">
-                <span class="home__trust__num">30+</span>
-                <span class="home__trust__label">Industries Covered</span>
-            </li>
-            <li class="reveal reveal--delay-2">
-                <span class="home__trust__num">10M+</span>
-                <span class="home__trust__label">Posts Scheduled</span>
-            </li>
-            <li class="reveal reveal--delay-3">
-                <span class="home__trust__num">8</span>
-                <span class="home__trust__label">Platforms Supported</span>
-            </li>
-        </ul>
-    </div>
-</section>
-<!--==========================  Trust Bar End  ==========================-->
-
-<!--==========================  How It Works  ==========================-->
-<section class="home__steps" id="how-it-works">
-    <div class="container">
-        <div class="home__steps__head reveal">
-            <span class="home__eyebrow">Simple Process</span>
-            <h2 class="home__steps__title">Up and Running in Four Steps</h2>
-            <p class="home__steps__sub">No technical setup. No agency fees. No guesswork — just a consistent social presence from day one.</p>
-        </div>
-        <div class="home__steps__grid">
-            <div class="home__steps__item reveal">
-                <span class="home__steps__num">01</span>
-                <div class="home__steps__icon">
-                    <i class="fa-solid fa-plug-circle-check"></i>
+        @empty
+            {{-- Static fallback if no plans in DB --}}
+            <div class="seoly-pricing-card reveal">
+                <div class="seoly-pricing-card__icon"><i class="fa-solid fa-seedling"></i></div>
+                <h3 class="seoly-pricing-card__name">Starter</h3>
+                <div class="seoly-pricing-card__price">
+                    <span class="seoly-pricing-card__amount">Free</span>
                 </div>
-                <h3 class="home__steps__name">Connect Your Accounts</h3>
-                <p class="home__steps__desc">Link Instagram, TikTok, Facebook, X, LinkedIn and more in minutes. One-time setup — every channel in a single dashboard.</p>
-            </div>
-            <div class="home__steps__arrow" aria-hidden="true">&#8594;</div>
-            <div class="home__steps__item reveal reveal--delay-1">
-                <span class="home__steps__num">02</span>
-                <div class="home__steps__icon">
-                    <i class="fa-solid fa-pen-nib"></i>
-                </div>
-                <h3 class="home__steps__name">Compose Your Content</h3>
-                <p class="home__steps__desc">Write once in the PULSE composer and tailor captions per platform. Upload images, add hashtags, and preview every post before it goes live.</p>
-            </div>
-            <div class="home__steps__arrow" aria-hidden="true">&#8594;</div>
-            <div class="home__steps__item reveal reveal--delay-2">
-                <span class="home__steps__num">03</span>
-                <div class="home__steps__icon">
-                    <i class="fa-solid fa-calendar-check"></i>
-                </div>
-                <h3 class="home__steps__name">Schedule &amp; Queue</h3>
-                <p class="home__steps__desc">Pick the date and time — or let PULSE suggest peak engagement windows. Queue weeks of content in an afternoon and never scramble again.</p>
-            </div>
-            <div class="home__steps__arrow" aria-hidden="true">&#8594;</div>
-            <div class="home__steps__item reveal reveal--delay-3">
-                <span class="home__steps__num">04</span>
-                <div class="home__steps__icon">
-                    <i class="fa-solid fa-arrow-trend-up"></i>
-                </div>
-                <h3 class="home__steps__name">Auto-Publish &amp; Grow</h3>
-                <p class="home__steps__desc">PULSE fires every post at the right moment across every platform — automatically. Your brand stays visible while you focus on running your business.</p>
-            </div>
-        </div>
-    </div>
-</section>
-<!--==========================  How It Works End  ==========================-->
-
-<!--==========================  Feature Cards  ==========================-->
-@includeIf('Template::sections.feature')
-<!--==========================  Feature Cards End  ==========================-->
-
-<!--==========================  Industries Showcase  ==========================-->
-<section class="home__industries">
-    <div class="container">
-        <div class="home__industries__head reveal">
-            <span class="home__eyebrow">Built For You</span>
-            <h2 class="home__industries__title">Every Industry. One Platform.</h2>
-            <p class="home__industries__sub">PULSE is built for the businesses that show up every single day.</p>
-        </div>
-        <div class="home__industries__grid">
-            <a href="{{ route('industries') }}" class="home__industries__card home__industries__card--img reveal"
-               style="--ind-bg: url('{{ asset('assets/presets/default/images/industries/restaurants.webp') }}')">
-                <span class="home__industries__card__label">Restaurants</span>
-            </a>
-            <a href="{{ route('industries') }}" class="home__industries__card home__industries__card--img reveal reveal--delay-1"
-               style="--ind-bg: url('{{ asset('assets/presets/default/images/industries/real-estate.webp') }}')">
-                <span class="home__industries__card__label">Real Estate</span>
-            </a>
-            <a href="{{ route('industries') }}" class="home__industries__card home__industries__card--img reveal reveal--delay-2"
-               style="--ind-bg: url('{{ asset('assets/presets/default/images/industries/hotels.webp') }}')">
-                <span class="home__industries__card__label">Hotels</span>
-            </a>
-            <a href="{{ route('industries') }}" class="home__industries__card home__industries__card--img reveal reveal--delay-3"
-               style="--ind-bg: url('{{ asset('assets/presets/default/images/industries/contractors.webp') }}')">
-                <span class="home__industries__card__label">Contractors</span>
-            </a>
-            <a href="{{ route('industries') }}" class="home__industries__card home__industries__card--img reveal reveal--delay-4"
-               style="--ind-bg: url('{{ asset('assets/presets/default/images/industries/content-creators.webp') }}')">
-                <span class="home__industries__card__label">Content Creators</span>
-            </a>
-            <a href="{{ route('industries') }}" class="home__industries__card home__industries__card--img reveal reveal--delay-5"
-               style="--ind-bg: url('{{ asset('assets/presets/default/images/industries/small-business.webp') }}')">
-                <span class="home__industries__card__label">Small Business</span>
-            </a>
-            <a href="{{ route('industries') }}" class="home__industries__card reveal">
-                <span class="home__industries__card__icon"><i class="fa-solid fa-scale-balanced"></i></span>
-                <span class="home__industries__card__label">Law Firms</span>
-            </a>
-            <a href="{{ route('industries') }}" class="home__industries__card reveal reveal--delay-1">
-                <span class="home__industries__card__icon"><i class="fa-solid fa-dumbbell"></i></span>
-                <span class="home__industries__card__label">Fitness</span>
-            </a>
-            <a href="{{ route('industries') }}" class="home__industries__card reveal reveal--delay-2">
-                <span class="home__industries__card__icon"><i class="fa-solid fa-heart-pulse"></i></span>
-                <span class="home__industries__card__label">Medical</span>
-            </a>
-        </div>
-        <div class="home__industries__cta reveal">
-            <a href="{{ route('industries') }}" class="btn--industries-ghost">View All Industries &rarr;</a>
-        </div>
-    </div>
-</section>
-<!--==========================  Industries Showcase End  ==========================-->
-
-<!--==========================  Before / After  ==========================-->
-<section class="home__beforeafter">
-    <div class="container">
-        <div class="home__beforeafter__head reveal">
-            <span class="home__eyebrow">The Difference</span>
-            <h2 class="home__beforeafter__title">Your Social Media — Before &amp; After PULSE</h2>
-            <p class="home__beforeafter__strapline">Two realities. One decision.</p>
-        </div>
-        <div class="home__beforeafter__grid">
-            <div class="home__beforeafter__col home__beforeafter__col--before reveal reveal--delay-1">
-                <div class="home__beforeafter__col__header">
-                    <span class="home__beforeafter__badge home__beforeafter__badge--before">
-                        <i class="fa-solid fa-triangle-exclamation"></i>&ensp;Without PULSE
-                    </span>
-                </div>
-                <ul class="home__beforeafter__list">
-                    <li><span class="home__beforeafter__x">&#10005;</span> Logging into five different apps every single day</li>
-                    <li><span class="home__beforeafter__x">&#10005;</span> Going quiet for weeks and losing your audience</li>
-                    <li><span class="home__beforeafter__x">&#10005;</span> Inconsistent tone and branding across platforms</li>
-                    <li><span class="home__beforeafter__x">&#10005;</span> No strategy — just winging it and hoping for the best</li>
-                    <li><span class="home__beforeafter__x">&#10005;</span> Watching competitors grow while you fall behind</li>
-                    <li><span class="home__beforeafter__x">&#10005;</span> Wasting 10+ hours a week on repetitive tasks</li>
-                    <li><span class="home__beforeafter__x">&#10005;</span> Analytics scattered across dashboards you never check</li>
+                <a href="{{ route('user.register') }}" class="seoly-pricing-card__cta">Start Free</a>
+                <ul class="seoly-pricing-card__features">
+                    <li><i class="fa-solid fa-check"></i> 3 Social Accounts</li>
+                    <li><i class="fa-solid fa-check"></i> 10 Scheduled Posts</li>
+                    <li><i class="fa-solid fa-check"></i> Basic Analytics</li>
+                    <li><i class="fa-solid fa-check"></i> Email Support</li>
                 </ul>
             </div>
-            <div class="home__beforeafter__col home__beforeafter__col--after reveal reveal--delay-2">
-                <div class="home__beforeafter__col__header">
-                    <span class="home__beforeafter__badge home__beforeafter__badge--after">
-                        <i class="fa-solid fa-bolt"></i>&ensp;With PULSE
-                    </span>
+            <div class="seoly-pricing-card seoly-pricing-card--featured reveal">
+                <div class="seoly-pricing-card__popular">Most Popular</div>
+                <div class="seoly-pricing-card__icon"><i class="fa-solid fa-rocket"></i></div>
+                <h3 class="seoly-pricing-card__name">Business</h3>
+                <div class="seoly-pricing-card__price">
+                    <span class="seoly-pricing-card__currency">$</span>
+                    <span class="seoly-pricing-card__amount">119.99</span>
+                    <span class="seoly-pricing-card__period">/mo</span>
                 </div>
-                <ul class="home__beforeafter__list">
-                    <li><span class="home__beforeafter__check">&#10003;</span> Every platform managed from one clean dashboard</li>
-                    <li><span class="home__beforeafter__check">&#10003;</span> Content scheduled weeks ahead — never go quiet again</li>
-                    <li><span class="home__beforeafter__check">&#10003;</span> Consistent brand voice and visuals on every channel</li>
-                    <li><span class="home__beforeafter__check">&#10003;</span> A professional posting strategy delivering real results</li>
-                    <li><span class="home__beforeafter__check">&#10003;</span> Growing audience and engagement while you run your business</li>
-                    <li><span class="home__beforeafter__check">&#10003;</span> Hours reclaimed each week — time back in your day</li>
-                    <li><span class="home__beforeafter__check">&#10003;</span> Unified analytics across all platforms in one view</li>
+                <a href="{{ route('user.register') }}" class="seoly-pricing-card__cta">Get Started</a>
+                <ul class="seoly-pricing-card__features">
+                    <li><i class="fa-solid fa-check"></i> Full SEO Strategy</li>
+                    <li><i class="fa-solid fa-check"></i> Monthly Auditing</li>
+                    <li><i class="fa-solid fa-check"></i> On-Page Optimisation</li>
+                    <li><i class="fa-solid fa-check"></i> Blog Content Creation</li>
+                    <li><i class="fa-solid fa-check"></i> Keyword Targeting</li>
+                    <li><i class="fa-solid fa-check"></i> Expert Support</li>
                 </ul>
             </div>
-        </div>
-        <figure class="home__beforeafter__testimonial reveal reveal--delay-3">
-            <svg class="home__beforeafter__quote-mark" aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 20C14 14.477 18.477 10 24 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M6 26C6 20.477 10.477 16 16 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M6 26C6 31.523 10.477 36 16 36C19.866 36 23.247 33.975 25.124 30.938" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M14 20C14 25.523 18.477 30 24 30C27.866 30 31.247 27.975 33.124 24.938" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-            <blockquote class="home__beforeafter__blockquote">
-                I used to spend three hours every Monday planning content across Instagram, TikTok, and LinkedIn — copy-pasting between apps and second-guessing every caption. Six months with PULSE and I'm done by Sunday evening. My engagement is up 60% and I'm actually present with clients instead of glued to my phone.
-            </blockquote>
-            <figcaption class="home__beforeafter__figcaption">
-                <div class="home__beforeafter__avatar" aria-hidden="true">MT</div>
-                <div class="home__beforeafter__figcaption__text">
-                    <span class="home__beforeafter__author">Marcus T.</span>
-                    <span class="home__beforeafter__role">Personal Trainer &amp; Online Coach &mdash; PULSE member since 2023</span>
+            <div class="seoly-pricing-card reveal reveal--delay-2">
+                <div class="seoly-pricing-card__icon"><i class="fa-solid fa-crown"></i></div>
+                <h3 class="seoly-pricing-card__name">Ultimate</h3>
+                <div class="seoly-pricing-card__price">
+                    <span class="seoly-pricing-card__currency">$</span>
+                    <span class="seoly-pricing-card__amount">159.99</span>
+                    <span class="seoly-pricing-card__period">/mo</span>
                 </div>
-            </figcaption>
-        </figure>
-        <div class="home__beforeafter__bottom-cta reveal reveal--delay-4">
-            <a href="{{ url('/user/register') }}" class="btn--industries-primary">Start Your Free Trial</a>
-            <span class="home__beforeafter__bottom-note">No credit card required &middot; Cancel any time</span>
+                <a href="{{ route('user.register') }}" class="seoly-pricing-card__cta">Get Started</a>
+                <ul class="seoly-pricing-card__features">
+                    <li><i class="fa-solid fa-check"></i> Advanced SEO Strategy</li>
+                    <li><i class="fa-solid fa-check"></i> Priority Support</li>
+                    <li><i class="fa-solid fa-check"></i> Monthly Strategy Calls</li>
+                    <li><i class="fa-solid fa-check"></i> Backlink Outreach</li>
+                    <li><i class="fa-solid fa-check"></i> Video Blog Creating</li>
+                    <li><i class="fa-solid fa-check"></i> Link Building</li>
+                    <li><i class="fa-solid fa-check"></i> PR &amp; Marketing</li>
+                </ul>
+            </div>
+        @endforelse
+        </div>
+
+        <div class="seoly-pricing__link reveal">
+            <a href="{{ route('pricing') }}">See full plan details &rarr;</a>
         </div>
     </div>
 </section>
-<!--==========================  Before / After End  ==========================-->
 
-<!--==========================  Final CTA  ==========================-->
-<section class="home__finalcta">
+{{-- ══════════════════════════════════════════════════
+     SECTION 7: FAQ — two-column accordion
+     ══════════════════════════════════════════════════ --}}
+<section class="seoly-faq" id="faq">
     <div class="container">
-        <h2 class="reveal">Ready to Build Your Social Media Presence?</h2>
-        <p class="reveal reveal--delay-1">Join 500+ businesses already growing with PULSE. Get started in minutes.</p>
-        <div class="cl-hero__ctas reveal reveal--delay-2">
-            <a href="{{ url('/user/register') }}" class="cl-btn cl-btn--primary">Start Free Today</a>
-            <a href="{{ route('pricing') }}" class="cl-btn cl-btn--ghost" style="color:#ffffff !important; border-color:rgba(255,255,255,0.3)">View Pricing &rarr;</a>
+        <div class="seoly-faq__head reveal">
+            <div>
+                <p class="seoly-faq__pre">Do you have</p>
+                <h2>Any questions?</h2>
+            </div>
+            <a href="{{ route('faq') }}" class="seoly-btn seoly-btn--ghost seoly-btn--sm">More details &rarr;</a>
+        </div>
+
+        <div class="seoly-faq__grid">
+            @forelse($faqs as $i => $faq)
+            <div class="seoly-faq__item reveal {{ $i % 2 == 1 ? 'reveal--delay-1' : '' }}">
+                <button class="seoly-faq__q" aria-expanded="false">
+                    {{ __($faq->data_values->question ?? 'Question') }}
+                    <i class="fa-solid fa-chevron-down seoly-faq__icon" aria-hidden="true"></i>
+                </button>
+                <div class="seoly-faq__a" hidden>
+                    <p>{{ __($faq->data_values->answer ?? 'Answer') }}</p>
+                </div>
+            </div>
+            @empty
+            @php
+            $staticFaqs = [
+                ['q' => 'What is PULSE and why is it important?',   'a' => 'PULSE is a multi-platform social media scheduler that publishes your content to Instagram, TikTok, LinkedIn, Facebook, and more — automatically. Consistent posting is the single biggest driver of social media growth.'],
+                ['q' => 'How long does it take to see results?',     'a' => 'Most users see measurable follower and engagement growth within 30 days of consistent posting. PULSE makes it easy to maintain a publishing cadence your audience can rely on.'],
+                ['q' => 'Can you guarantee results?',                'a' => 'We guarantee consistent, automated publishing across all your connected platforms. Growth results depend on your content quality and audience, but staying consistent is the foundation — and PULSE handles that for you.'],
+                ['q' => 'What will your service cost my business?',  'a' => 'PULSE starts completely free. Paid plans start from $119.99/month and scale with your needs. There are no setup fees and you can cancel any time.'],
+                ['q' => 'Do you optimise timing for each platform?', 'a' => 'Yes. PULSE lets you schedule posts at any time you choose, and our platform data helps you identify peak engagement windows for each social network.'],
+                ['q' => 'How do you report on results?',             'a' => 'Your PULSE dashboard shows reach, engagement, follower growth, and publishing history across all connected accounts — updated in real time.'],
+                ['q' => 'What kind of support do you provide?',      'a' => 'All plans include email support. Business and Ultimate plans include priority support with faster response times and dedicated account assistance.'],
+                ['q' => 'What if I need to cancel my plan?',         'a' => 'You can cancel any time from your account dashboard — no questions asked, no penalties. Your plan stays active until the end of your billing period.'],
+            ];
+            @endphp
+            @foreach($staticFaqs as $i => $faq)
+            <div class="seoly-faq__item reveal {{ $i % 2 == 1 ? 'reveal--delay-1' : '' }}">
+                <button class="seoly-faq__q" aria-expanded="{{ $i === 0 ? 'true' : 'false' }}">
+                    {{ $faq['q'] }}
+                    <i class="fa-solid fa-chevron-down seoly-faq__icon" aria-hidden="true"></i>
+                </button>
+                <div class="seoly-faq__a" {{ $i === 0 ? '' : 'hidden' }}>
+                    <p>{{ $faq['a'] }}</p>
+                </div>
+            </div>
+            @endforeach
+            @endforelse
         </div>
     </div>
 </section>
-<!--==========================  Final CTA End  ==========================-->
 
-{{-- Sticky floating CTA (appears after scrolling past hero) --}}
-<div class="home__sticky-cta" id="home-sticky-cta">
-    <span class="home__sticky-cta__text">Start scheduling in minutes</span>
-    <a href="{{ url('/user/register') }}" class="home__sticky-cta__btn">Get Started Free</a>
-</div>
+{{-- ══════════════════════════════════════════════════
+     SECTION 8: CONTACT — info cards + form
+     ══════════════════════════════════════════════════ --}}
+<section class="seoly-contact" id="contact">
+    <div class="container">
+        <div class="seoly-contact__head reveal">
+            <span class="seoly-badge seoly-badge--outline">Get In Touch</span>
+            <h2>Get In Touch With Us Today</h2>
+            <p>Have a question or want to get started? We're happy to help from {{ $contact->data_values->office_hour ?? '9am – 6pm Mon–Fri' }}.</p>
+        </div>
+
+        <div class="seoly-contact__grid">
+
+            {{-- Info cards --}}
+            <div class="seoly-contact__info">
+                @if($contact->data_values->address ?? false)
+                <div class="seoly-contact__info-card">
+                    <div class="seoly-contact__info-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                        <strong>Office Address</strong>
+                        <span>{{ __($contact->data_values->address) }}</span>
+                    </div>
+                </div>
+                @endif
+                @if($contact->data_values->email_address ?? false)
+                <div class="seoly-contact__info-card">
+                    <div class="seoly-contact__info-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                        <strong>Email Address</strong>
+                        <span>{{ __($contact->data_values->email_address) }}</span>
+                    </div>
+                </div>
+                @endif
+                @if($contact->data_values->phone ?? false)
+                <div class="seoly-contact__info-card">
+                    <div class="seoly-contact__info-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div>
+                        <strong>Phone Number</strong>
+                        <span>{{ __($contact->data_values->phone) }}</span>
+                    </div>
+                </div>
+                @endif
+                {{-- Fallback info if CMS empty --}}
+                @if(!($contact->data_values->address ?? false) && !($contact->data_values->email_address ?? false))
+                <div class="seoly-contact__info-card">
+                    <div class="seoly-contact__info-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <div>
+                        <strong>Email Address</strong>
+                        <span>hello@voxahouse.com</span>
+                    </div>
+                </div>
+                <div class="seoly-contact__info-card">
+                    <div class="seoly-contact__info-icon"><i class="fa-solid fa-clock"></i></div>
+                    <div>
+                        <strong>Office Hours</strong>
+                        <span>Monday – Friday, 9am – 6pm</span>
+                    </div>
+                </div>
+                @endif
+            </div>
+
+            {{-- Contact form --}}
+            <div class="seoly-contact__form-wrap">
+                <form action="{{ route('contact') }}" method="POST" class="seoly-contact__form">
+                    @csrf
+                    <div class="seoly-contact__form-row">
+                        <div class="seoly-contact__form-group">
+                            <label for="contact_name">First Name</label>
+                            <input type="text" id="contact_name" name="name" placeholder="Your first name" required>
+                        </div>
+                        <div class="seoly-contact__form-group">
+                            <label for="contact_email">Email Address</label>
+                            <input type="email" id="contact_email" name="email" placeholder="your@email.com" required>
+                        </div>
+                    </div>
+                    <div class="seoly-contact__form-group">
+                        <label for="contact_subject">Subject</label>
+                        <input type="text" id="contact_subject" name="subject" placeholder="How can we help?" required>
+                    </div>
+                    <div class="seoly-contact__form-group">
+                        <label for="contact_message">Message</label>
+                        <textarea id="contact_message" name="message" rows="5" placeholder="Tell us about your business and what you need..." required></textarea>
+                    </div>
+                    <button type="submit" class="seoly-btn seoly-btn--primary seoly-btn--full">Send Message</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@endsection
 
 @push('script')
 <script>
-(function () {
-    'use strict';
+// ── FAQ accordion ──────────────────────────────────────────────
+document.querySelectorAll('.seoly-faq__q').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        var item = btn.closest('.seoly-faq__item');
+        var ans  = item.querySelector('.seoly-faq__a');
+        var open = btn.getAttribute('aria-expanded') === 'true';
 
-    /* ── Reveal animations (IntersectionObserver) ── */
-    var revEls = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
-        var revObs = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-                if (e.isIntersecting) {
-                    e.target.classList.add('is-visible');
-                    revObs.unobserve(e.target);
-                }
-            });
-        }, { threshold: 0.12 });
-        revEls.forEach(function (el) { revObs.observe(el); });
-    } else {
-        revEls.forEach(function (el) { el.classList.add('is-visible'); });
-    }
-
-    /* ── Sticky CTA after hero scrolled past ── */
-    var hero      = document.querySelector('.cl-hero');
-    var stickyBar = document.getElementById('home-sticky-cta');
-    if (hero && stickyBar) {
-        var stickyObs = new IntersectionObserver(function (entries) {
-            stickyBar.classList.toggle('is-visible', !entries[0].isIntersecting);
-        }, { threshold: 0 });
-        stickyObs.observe(hero);
-    }
-
-    /* ── Mobile footer accordion ── */
-    document.querySelectorAll('.footer__v2__acc-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            var content = document.getElementById(btn.getAttribute('aria-controls'));
-            var icon    = btn.querySelector('.footer__v2__acc-icon');
-            var open    = btn.getAttribute('aria-expanded') === 'true';
-            btn.setAttribute('aria-expanded', String(!open));
-            if (content) content.classList.toggle('is-open');
-            if (icon)    icon.style.transform = open ? '' : 'rotate(180deg)';
+        // Close all
+        document.querySelectorAll('.seoly-faq__q').forEach(function(b) {
+            b.setAttribute('aria-expanded', 'false');
+            var a = b.closest('.seoly-faq__item').querySelector('.seoly-faq__a');
+            if (a) a.hidden = true;
         });
-    });
 
-    /* ── Count-up on trust numbers ── */
-    var nums = document.querySelectorAll('.home__trust__num');
-    if ('IntersectionObserver' in window) {
-        var numObs = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-                if (!e.isIntersecting) return;
-                numObs.unobserve(e.target);
-                var el  = e.target;
-                var raw = el.textContent.trim();
-                var suffix = raw.replace(/[0-9,]/g, '');
-                var target = parseInt(raw.replace(/[^0-9]/g, ''), 10);
-                if (isNaN(target)) return;
-                var start = 0, duration = 1600;
-                var startTime = null;
-                function step(now) {
-                    if (!startTime) startTime = now;
-                    var pct = Math.min((now - startTime) / duration, 1);
-                    var eased = 1 - Math.pow(1 - pct, 3);
-                    el.textContent = Math.round(eased * target).toLocaleString() + suffix;
-                    if (pct < 1) requestAnimationFrame(step);
-                }
-                requestAnimationFrame(step);
-            });
-        }, { threshold: 0.5 });
-        nums.forEach(function (n) { numObs.observe(n); });
-    }
-})();
+        // Toggle current
+        if (!open) {
+            btn.setAttribute('aria-expanded', 'true');
+            if (ans) ans.hidden = false;
+        }
+    });
+});
+
+// Open first item by default
+var firstBtn = document.querySelector('.seoly-faq__q');
+if (firstBtn && firstBtn.getAttribute('aria-expanded') !== 'true') {
+    firstBtn.click();
+}
+
+// Reveal on scroll is handled globally by main.js IntersectionObserver (.reveal → .is-visible)
 </script>
 @endpush
-
-@endsection

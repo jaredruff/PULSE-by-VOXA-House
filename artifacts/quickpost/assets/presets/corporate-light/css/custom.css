@@ -199,252 +199,291 @@ a:hover { color: var(--cl-accent-hover); }
 }
 
 /* ═══════════════════════════════════════════════════
-   HERO — light gradient with floating blobs
+   SEOLY BADGE — shared pill utility
    ═══════════════════════════════════════════════════ */
-.cl-hero {
+.seoly-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+.seoly-badge--accent {
+    background: var(--cl-accent-mid);
+    color: var(--cl-accent);
+    border: 1px solid rgba(79,70,229,0.22);
+}
+.seoly-badge--outline {
+    background: transparent;
+    color: var(--cl-accent);
+    border: 1.5px solid rgba(79,70,229,0.35);
+}
+
+/* ═══════════════════════════════════════════════════
+   SEOLY BUTTON SYSTEM
+   ═══════════════════════════════════════════════════ */
+.seoly-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border-radius: var(--cl-radius-sm);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+.seoly-btn--primary {
+    background-color: var(--cl-accent);
+    color: #ffffff !important;
+    border-color: var(--cl-accent);
+    box-shadow: 0 4px 14px rgba(79,70,229,0.25);
+}
+.seoly-btn--primary:hover {
+    background-color: var(--cl-accent-hover);
+    border-color: var(--cl-accent-hover);
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(79,70,229,0.35);
+}
+.seoly-btn--ghost {
+    background: transparent;
+    color: var(--cl-text-heading) !important;
+    border-color: var(--cl-border);
+}
+.seoly-btn--ghost:hover {
+    border-color: var(--cl-accent);
+    color: var(--cl-accent) !important;
+    background: var(--cl-accent-light);
+}
+.seoly-btn--sm { padding: 9px 20px; font-size: 14px; }
+.seoly-btn--full { width: 100%; }
+@media screen and (max-width: 575px) { .seoly-btn--primary, .seoly-btn--ghost { width: 100%; justify-content: center; } }
+
+/* ═══════════════════════════════════════════════════
+   SEOLY HERO — two-column, person in circle
+   ═══════════════════════════════════════════════════ */
+.seoly-hero {
     position: relative;
     overflow: hidden;
     background: linear-gradient(145deg, #EEF2FF 0%, #FFFFFF 55%, #F0FDF4 100%);
     padding: 120px 0 96px;
 }
-@media screen and (max-width: 991px) { .cl-hero { padding: 96px 0 72px; } }
-@media screen and (max-width: 575px) { .cl-hero { padding: 80px 0 56px; } }
+@media screen and (max-width: 991px) { .seoly-hero { padding: 96px 0 72px; } }
+@media screen and (max-width: 575px) { .seoly-hero { padding: 80px 0 60px; } }
 
-.cl-hero__blob {
+/* ── Hero background blobs ── */
+.seoly-hero__blob {
     position: absolute;
     border-radius: 50%;
     filter: blur(80px);
     pointer-events: none;
     z-index: 0;
 }
-.cl-hero__blob--1 {
+.seoly-hero__blob--1 {
     width: 600px; height: 600px;
     background: rgba(99,102,241,0.14);
     top: -150px; right: -100px;
 }
-.cl-hero__blob--2 {
+.seoly-hero__blob--2 {
     width: 420px; height: 420px;
     background: rgba(16,185,129,0.08);
     bottom: -80px; left: -60px;
 }
-.cl-hero > .container { position: relative; z-index: 1; }
+.seoly-hero > .container { position: relative; z-index: 1; }
 
 /* ── Two-column hero grid ── */
-.cl-hero__grid {
+.seoly-hero__grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 60px;
+    gap: 64px;
     align-items: center;
+    min-height: 520px;
 }
 @media screen and (max-width: 991px) {
-    .cl-hero__grid { grid-template-columns: 1fr; gap: 48px; }
-    .cl-hero__visual { order: -1; }
+    .seoly-hero__grid { grid-template-columns: 1fr; gap: 48px; }
+    .seoly-hero__right { order: -1; }
 }
 
-.cl-hero__copy { text-align: left; }
-@media screen and (max-width: 575px) { .cl-hero__copy { text-align: center; } }
+/* ── Left copy column ── */
+.seoly-hero__left { text-align: left; }
+@media screen and (max-width: 575px) { .seoly-hero__left { text-align: center; } }
 
-.cl-hero__eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--cl-accent-mid);
-    color: var(--cl-accent);
-    border: 1px solid rgba(79,70,229,0.22);
-    padding: 6px 16px;
-    border-radius: 100px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    margin-bottom: 24px;
-    text-transform: uppercase;
-}
-
-.cl-hero__copy h1 {
+.seoly-hero__left h1 {
     font-size: clamp(36px, 4vw, 56px);
-    font-weight: 700;
+    font-weight: 800;
     color: var(--cl-text-heading);
     line-height: 1.1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     margin: 0 0 20px;
     max-width: 560px;
 }
-
-.cl-hero__copy p {
+.seoly-hero__left p {
     font-size: 18px;
     color: var(--cl-text-body);
     max-width: 480px;
     margin: 0 0 36px;
     line-height: 1.7;
 }
-@media screen and (max-width: 575px) { .cl-hero__copy p { font-size: 16px; margin: 0 auto 36px; } }
-@media screen and (max-width: 575px) { .cl-hero__copy h1 { margin: 0 auto 20px; } }
+@media screen and (max-width: 575px) {
+    .seoly-hero__left h1 { margin: 0 auto 20px; font-size: 32px; }
+    .seoly-hero__left p  { font-size: 16px; margin: 0 auto 36px; }
+}
 
-.cl-hero__ctas {
+/* ── Hero CTAs ── */
+.seoly-hero__ctas {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
     gap: 14px;
     flex-wrap: wrap;
-    margin-bottom: 36px;
+    margin-bottom: 40px;
 }
-@media screen and (max-width: 575px) { .cl-hero__ctas { justify-content: center; } }
+@media screen and (max-width: 575px) { .seoly-hero__ctas { justify-content: center; } }
 
-/* ── Dashboard mockup illustration ── */
-.cl-hero__visual {
+/* ── Hero stats row ── */
+.seoly-hero__stats {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+}
+@media screen and (max-width: 575px) { .seoly-hero__stats { justify-content: center; } }
+.seoly-hero__stat {
+    display: flex;
+    flex-direction: column;
+    padding: 0 24px 0 0;
+    margin-right: 24px;
+}
+.seoly-hero__stat strong {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--cl-text-heading);
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+.seoly-hero__stat span {
+    font-size: 12px;
+    color: var(--cl-text-muted);
+    font-weight: 500;
+    margin-top: 3px;
+}
+.seoly-hero__stat-sep {
+    width: 1px;
+    height: 36px;
+    background: var(--cl-border);
+    margin-right: 24px;
+}
+@media screen and (max-width: 575px) { .seoly-hero__stat-sep { display: none; } }
+
+/* ── Right visual column: circle + floating cards ── */
+.seoly-hero__right {
     display: flex;
     justify-content: center;
     align-items: center;
 }
-.cl-mockup {
-    background: #ffffff;
-    border-radius: 16px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.12), 0 4px 16px rgba(79,70,229,0.10);
-    overflow: hidden;
-    width: 100%;
-    max-width: 480px;
-    border: 1px solid rgba(79,70,229,0.10);
-}
-.cl-mockup__topbar {
-    background: #F8FAFC;
-    border-bottom: 1px solid #E2E8F0;
-    padding: 10px 14px;
+.seoly-hero__circle-wrap {
+    position: relative;
     display: flex;
+    justify-content: center;
     align-items: center;
-    gap: 6px;
+    width: 440px;
+    height: 480px;
+    max-width: 100%;
 }
-.cl-mockup__dot {
-    display: inline-block;
-    width: 10px; height: 10px;
+.seoly-hero__circle {
+    width: 380px;
+    height: 380px;
     border-radius: 50%;
-}
-.cl-mockup__dot--r { background: #FF5F57; }
-.cl-mockup__dot--y { background: #FEBC2E; }
-.cl-mockup__dot--g { background: #28C840; }
-.cl-mockup__url {
-    margin-left: 10px;
-    font-size: 11px;
-    color: #94A3B8;
-    font-family: monospace;
-    background: #EEF2FF;
-    padding: 3px 10px;
-    border-radius: 20px;
-}
-.cl-mockup__body {
+    background: linear-gradient(135deg, #EEF2FF 0%, #C7D2FE 100%);
+    overflow: hidden;
     display: flex;
-    height: 280px;
+    align-items: flex-end;
+    justify-content: center;
+    box-shadow: 0 20px 60px rgba(79,70,229,0.18);
+    flex-shrink: 0;
 }
-.cl-mockup__sidebar {
-    width: 52px;
-    background: #F1F5F9;
-    border-right: 1px solid #E2E8F0;
+.seoly-hero__circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+@media screen and (max-width: 575px) {
+    .seoly-hero__circle-wrap { width: 280px; height: 320px; }
+    .seoly-hero__circle { width: 260px; height: 260px; }
+}
+
+/* ── Floating mini-cards ── */
+.seoly-hero__float-card {
+    position: absolute;
+    background: #ffffff;
+    border-radius: var(--cl-radius-sm);
+    box-shadow: var(--cl-shadow-lg);
+    padding: 12px 18px;
     display: flex;
-    flex-direction: column;
     align-items: center;
     gap: 10px;
-    padding: 16px 10px;
+    border: 1px solid var(--cl-border);
+    white-space: nowrap;
+    animation: seoly-float 3.5s ease-in-out infinite;
 }
-.cl-mockup__nav-item {
-    display: block;
-    width: 28px; height: 6px;
-    border-radius: 3px;
-    background: #CBD5E1;
+.seoly-hero__float-card--top {
+    top: 20px;
+    right: -20px;
+    animation-delay: 0s;
 }
-.cl-mockup__nav-item--active {
-    background: var(--cl-accent);
-    height: 28px;
-    border-radius: 6px;
+.seoly-hero__float-card--bottom {
+    bottom: 40px;
+    left: -10px;
+    animation-delay: 1.75s;
 }
-.cl-mockup__main {
-    flex: 1;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    overflow: hidden;
-}
-.cl-mockup__stat-row {
-    display: flex;
-    gap: 10px;
-}
-.cl-mockup__stat {
-    flex: 1;
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
+.seoly-hero__float-card__icon {
+    width: 36px; height: 36px;
     border-radius: 8px;
-    padding: 10px 12px;
+    background: var(--cl-accent-light);
     display: flex;
-    flex-direction: column;
-    gap: 3px;
+    align-items: center;
+    justify-content: center;
+    color: var(--cl-accent);
+    font-size: 16px;
+    flex-shrink: 0;
 }
-.cl-mockup__stat-num {
-    font-size: 18px;
+.seoly-hero__float-card strong {
+    display: block;
+    font-size: 14px;
     font-weight: 700;
     color: var(--cl-text-heading);
     line-height: 1;
 }
-.cl-mockup__stat-num--up { color: #10B981; font-size: 14px; }
-.cl-mockup__stat-lbl { font-size: 10px; color: #94A3B8; font-weight: 500; }
-.cl-mockup__chart {
-    flex: 1;
-    display: flex;
-    align-items: flex-end;
-    gap: 5px;
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
-    border-radius: 8px;
-    padding: 10px;
-}
-.cl-mockup__bar {
-    flex: 1;
-    background: #E2E8F0;
-    border-radius: 3px 3px 0 0;
-}
-.cl-mockup__bar--accent { background: var(--cl-accent); }
-.cl-mockup__queue {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-.cl-mockup__queue-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
-    border-radius: 6px;
-    padding: 6px 10px;
-}
-.cl-mockup__platform {
-    display: inline-block;
-    width: 16px; height: 16px;
-    border-radius: 4px;
-    flex: 0 0 auto;
-}
-.cl-mockup__platform--ig { background: linear-gradient(135deg, #f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
-.cl-mockup__platform--li { background: #0077B5; }
-.cl-mockup__platform--tw { background: #000000; }
-.cl-mockup__queue-line {
+.seoly-hero__float-card span {
     display: block;
-    height: 6px;
-    border-radius: 3px;
-    background: #E2E8F0;
-    flex: 1;
+    font-size: 11px;
+    color: var(--cl-text-muted);
+    margin-top: 2px;
 }
-.cl-mockup__queue-line--w70 { max-width: 70%; }
-.cl-mockup__queue-line--w55 { max-width: 55%; }
-.cl-mockup__queue-line--w65 { max-width: 65%; }
-.cl-mockup__badge {
-    font-size: 9px;
-    font-weight: 700;
-    padding: 2px 6px;
-    border-radius: 4px;
-    white-space: nowrap;
-    flex: 0 0 auto;
-    letter-spacing: 0.04em;
+.seoly-hero__float-card__platforms {
+    display: flex;
+    gap: 6px;
+    font-size: 18px;
 }
-.cl-mockup__badge--scheduled { background: rgba(79,70,229,0.1); color: var(--cl-accent); }
-.cl-mockup__badge--published  { background: rgba(16,185,129,0.1); color: #059669; }
+.seoly-hero__float-card:last-child span { font-size: 12px; color: var(--cl-text-body); font-weight: 500; }
+@keyframes seoly-float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-8px); }
+}
+@media screen and (max-width: 575px) {
+    .seoly-hero__float-card { display: none; }
+}
 
 /* ── Capability ticker ── */
 .cl-ticker {
@@ -521,19 +560,6 @@ a:hover { color: var(--cl-accent-hover); }
     background-color: var(--cl-accent-light);
 }
 .cl-btn--sm { padding: 9px 18px; font-size: 14px; }
-
-.cl-hero__trust {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 22px;
-    flex-wrap: wrap;
-    font-size: 13px;
-    color: var(--cl-text-muted);
-    font-weight: 500;
-}
-.cl-hero__trust span { display: flex; align-items: center; gap: 6px; }
-.cl-hero__trust i { color: #10B981; font-size: 13px; }
 
 /* ── Logo marquee ── */
 .cl-logos {
@@ -1772,4 +1798,872 @@ a.scroll-top:hover { background: var(--cl-accent-hover); color: #ffffff; transfo
     border: 1px solid var(--cl-border);
     box-shadow: var(--cl-shadow-lg);
     color: var(--cl-text-body);
+}
+
+/* ═══════════════════════════════════════════════════
+   SEOLY FEATURES — intro split + 3 cards
+   ═══════════════════════════════════════════════════ */
+.seoly-features {
+    padding: var(--cl-section-y) 0;
+    background: var(--cl-bg);
+}
+
+.seoly-features__intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: end;
+    margin-bottom: 60px;
+}
+@media screen and (max-width: 767px) {
+    .seoly-features__intro { grid-template-columns: 1fr; gap: 20px; margin-bottom: 40px; }
+}
+
+.seoly-features__intro-left h2 {
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 800;
+    color: var(--cl-text-heading);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 8px 0 0;
+}
+
+.seoly-features__intro-right p {
+    font-size: 17px;
+    color: var(--cl-text-body);
+    line-height: 1.75;
+    margin: 0;
+    padding-bottom: 8px;
+}
+
+.seoly-features__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+@media screen and (max-width: 991px) { .seoly-features__cards { grid-template-columns: 1fr; gap: 20px; } }
+@media screen and (max-width: 767px) { .seoly-features__cards { grid-template-columns: 1fr; } }
+
+.seoly-feat-card {
+    background: var(--cl-bg);
+    border: 1.5px solid var(--cl-border);
+    border-radius: var(--cl-radius-lg);
+    padding: 36px 32px;
+    transition: box-shadow 0.25s, border-color 0.25s, transform 0.25s;
+}
+.seoly-feat-card:hover {
+    box-shadow: var(--cl-shadow-lg);
+    border-color: rgba(79,70,229,0.25);
+    transform: translateY(-4px);
+}
+
+.seoly-feat-card__icon {
+    width: 56px; height: 56px;
+    border-radius: var(--cl-radius-sm);
+    background: var(--cl-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #fff;
+    margin-bottom: 24px;
+}
+
+.seoly-feat-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--cl-text-heading);
+    margin: 0 0 12px;
+}
+
+.seoly-feat-card p {
+    font-size: 15px;
+    color: var(--cl-text-body);
+    line-height: 1.7;
+    margin: 0 0 24px;
+}
+
+.seoly-feat-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cl-accent);
+    text-decoration: none;
+    transition: gap 0.2s;
+}
+.seoly-feat-card__link:hover { gap: 12px; color: var(--cl-accent-hover); }
+
+/* ═══════════════════════════════════════════════════
+   SEOLY ABOUT — person photo left, copy right
+   ═══════════════════════════════════════════════════ */
+.seoly-about {
+    padding: var(--cl-section-y) 0;
+    background: var(--cl-bg-muted);
+}
+
+.seoly-about__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+@media screen and (max-width: 991px) {
+    .seoly-about__grid { grid-template-columns: 1fr; gap: 48px; }
+    .seoly-about__visual { order: -1; }
+}
+
+/* ── Left visual ── */
+.seoly-about__visual {
+    display: flex;
+    justify-content: center;
+}
+.seoly-about__circle-wrap {
+    position: relative;
+    width: 400px;
+    height: 440px;
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.seoly-about__circle {
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #E0E7FF 0%, #C7D2FE 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    box-shadow: 0 20px 60px rgba(79,70,229,0.15);
+    flex-shrink: 0;
+}
+.seoly-about__circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+@media screen and (max-width: 575px) {
+    .seoly-about__circle-wrap { width: 260px; height: 300px; }
+    .seoly-about__circle { width: 240px; height: 240px; }
+}
+
+.seoly-about__exp-badge {
+    position: absolute;
+    bottom: 30px;
+    right: 0;
+    background: var(--cl-accent);
+    color: #fff;
+    border-radius: var(--cl-radius-sm);
+    padding: 14px 20px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(79,70,229,0.35);
+    min-width: 110px;
+}
+.seoly-about__exp-badge strong {
+    display: block;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+}
+.seoly-about__exp-badge span {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.85;
+    margin-top: 4px;
+}
+
+/* ── Right content ── */
+.seoly-about__content h2 {
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 800;
+    color: var(--cl-text-heading);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 8px 0 20px;
+}
+.seoly-about__content > p {
+    font-size: 16px;
+    color: var(--cl-text-body);
+    line-height: 1.75;
+    margin: 0 0 28px;
+}
+
+.seoly-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.seoly-checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--cl-text-body);
+    line-height: 1.5;
+}
+.seoly-checklist li i {
+    color: var(--cl-accent);
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.seoly-about__ctas {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* ═══════════════════════════════════════════════════
+   SEOLY WHY CHOOSE US — 3 cols + partner logos
+   ═══════════════════════════════════════════════════ */
+.seoly-whyus {
+    padding: var(--cl-section-y) 0;
+    background: var(--cl-bg);
+}
+
+.seoly-whyus__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+}
+.seoly-whyus__head h2 {
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 800;
+    color: var(--cl-text-heading);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 8px 0 0;
+}
+
+.seoly-whyus__cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-bottom: 56px;
+}
+@media screen and (max-width: 767px) {
+    .seoly-whyus__cols { grid-template-columns: 1fr; gap: 24px; }
+}
+
+.seoly-whyus__col {
+    background: var(--cl-bg-subtle);
+    border-radius: var(--cl-radius-lg);
+    padding: 32px 28px;
+    border: 1.5px solid var(--cl-border);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.seoly-whyus__col:hover {
+    border-color: rgba(79,70,229,0.25);
+    box-shadow: var(--cl-shadow-md);
+}
+
+.seoly-whyus__col h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--cl-text-heading);
+    margin: 0 0 20px;
+}
+.seoly-whyus__col h4 i {
+    color: var(--cl-accent);
+    font-size: 15px;
+}
+
+.seoly-whyus__col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.seoly-whyus__col ul li {
+    font-size: 14px;
+    color: var(--cl-text-body);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.5;
+}
+.seoly-whyus__col ul li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--cl-accent);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.2;
+}
+
+/* ── Partner logos row ── */
+.seoly-partners {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+    padding: 32px 0 8px;
+    border-top: 1.5px solid var(--cl-border);
+}
+
+.seoly-partners__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--cl-text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+}
+.seoly-partners__item:hover { color: var(--cl-text-heading); }
+.seoly-partners__item i {
+    font-size: 26px;
+    color: var(--cl-text-muted);
+    transition: color 0.2s;
+}
+.seoly-partners__item:hover i { color: var(--cl-accent); }
+
+/* ═══════════════════════════════════════════════════
+   SEOLY TESTIMONIAL — indigo full-width stripe
+   ═══════════════════════════════════════════════════ */
+.seoly-testimonial {
+    background: linear-gradient(135deg, #4338CA 0%, #4F46E5 50%, #6366F1 100%);
+    padding: 80px 0;
+    overflow: hidden;
+}
+
+.seoly-testimonial__inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+@media screen and (max-width: 767px) {
+    .seoly-testimonial__inner { grid-template-columns: 1fr; gap: 36px; }
+    .seoly-testimonial__rating-col { border-top: 1px solid rgba(255,255,255,0.2); padding-top: 32px; }
+}
+
+.seoly-testimonial__icon {
+    font-size: 48px;
+    color: rgba(255,255,255,0.25);
+    margin-bottom: 20px;
+    display: block;
+}
+
+.seoly-testimonial__quote {
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.6;
+    margin: 0 0 32px;
+    font-style: normal;
+}
+
+.seoly-testimonial__author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.seoly-testimonial__avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+}
+.seoly-testimonial__author strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+}
+.seoly-testimonial__author span {
+    display: block;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 2px;
+}
+
+.seoly-testimonial__dots {
+    display: flex;
+    gap: 8px;
+    margin-top: 28px;
+}
+.seoly-testimonial__dots span {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    display: block;
+    transition: background 0.2s;
+}
+.seoly-testimonial__dots span.active {
+    background: rgba(255,255,255,0.9);
+    width: 24px;
+    border-radius: 4px;
+}
+
+/* ── Right rating column ── */
+.seoly-testimonial__rating-col {
+    text-align: center;
+}
+.seoly-testimonial__rating-label {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 12px;
+}
+.seoly-testimonial__stars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 28px;
+    color: #FBBF24;
+    margin-bottom: 10px;
+}
+.seoly-testimonial__score {
+    font-size: 15px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 600;
+    margin: 0 0 16px;
+}
+.seoly-testimonial__platform {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    margin: 0;
+}
+.seoly-testimonial__platform i { font-size: 14px; }
+
+/* ═══════════════════════════════════════════════════
+   SEOLY PRICING — 3 indigo plan cards on homepage
+   ═══════════════════════════════════════════════════ */
+.seoly-pricing {
+    padding: var(--cl-section-y) 0;
+    background: var(--cl-bg-muted);
+}
+
+.seoly-pricing__head {
+    text-align: center;
+    margin-bottom: 56px;
+}
+.seoly-pricing__head h2 {
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 800;
+    color: var(--cl-text-heading);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 8px 0 16px;
+}
+.seoly-pricing__head p {
+    font-size: 17px;
+    color: var(--cl-text-body);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.seoly-pricing__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+@media screen and (max-width: 991px) { .seoly-pricing__cards { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; } }
+
+.seoly-pricing-card {
+    background: var(--cl-accent);
+    border-radius: var(--cl-radius-lg);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    color: rgba(255,255,255,0.85);
+    transition: transform 0.25s, box-shadow 0.25s;
+    display: flex;
+    flex-direction: column;
+}
+.seoly-pricing-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 56px rgba(79,70,229,0.35);
+}
+
+.seoly-pricing-card--featured {
+    background: #3730A3;
+    box-shadow: 0 16px 48px rgba(79,70,229,0.30);
+    transform: scale(1.03);
+}
+.seoly-pricing-card--featured:hover {
+    transform: scale(1.03) translateY(-6px);
+}
+
+.seoly-pricing-card__popular {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.seoly-pricing-card__icon {
+    width: 52px; height: 52px;
+    border-radius: var(--cl-radius-sm);
+    background: rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 24px;
+}
+
+.seoly-pricing-card__name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 16px;
+}
+
+.seoly-pricing-card__price {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    margin-bottom: 28px;
+}
+.seoly-pricing-card__currency {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+}
+.seoly-pricing-card__amount {
+    font-size: 40px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+.seoly-pricing-card__period {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 500;
+    margin-left: 4px;
+}
+
+.seoly-pricing-card__cta {
+    display: block;
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.4);
+    color: #fff !important;
+    text-align: center;
+    padding: 12px 24px;
+    border-radius: var(--cl-radius-sm);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+    margin-bottom: 28px;
+}
+.seoly-pricing-card__cta:hover {
+    background: rgba(255,255,255,0.25);
+    border-color: rgba(255,255,255,0.6);
+    color: #fff !important;
+}
+.seoly-pricing-card--featured .seoly-pricing-card__cta {
+    background: #fff;
+    border-color: #fff;
+    color: var(--cl-accent) !important;
+}
+.seoly-pricing-card--featured .seoly-pricing-card__cta:hover {
+    background: rgba(255,255,255,0.9);
+    color: var(--cl-accent) !important;
+}
+
+.seoly-pricing-card__features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+.seoly-pricing-card__features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.4;
+}
+.seoly-pricing-card__features li i {
+    color: rgba(255,255,255,0.9);
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.seoly-pricing__link {
+    text-align: center;
+    margin-top: 40px;
+}
+.seoly-pricing__link a {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cl-accent);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.seoly-pricing__link a:hover { color: var(--cl-accent-hover); }
+
+/* ═══════════════════════════════════════════════════
+   SEOLY FAQ — two-column accordion
+   ═══════════════════════════════════════════════════ */
+.seoly-faq {
+    padding: var(--cl-section-y) 0;
+    background: var(--cl-bg);
+}
+
+.seoly-faq__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 52px;
+    flex-wrap: wrap;
+}
+.seoly-faq__pre {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cl-accent);
+    margin: 0 0 4px;
+}
+.seoly-faq__head h2 {
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 800;
+    color: var(--cl-text-heading);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.seoly-faq__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 40px;
+}
+@media screen and (max-width: 767px) {
+    .seoly-faq__grid { grid-template-columns: 1fr; }
+}
+
+.seoly-faq__item {
+    border-bottom: 1.5px solid var(--cl-border);
+}
+.seoly-faq__q {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 20px 0;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cl-text-heading);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    transition: color 0.2s;
+}
+.seoly-faq__q:hover { color: var(--cl-accent); }
+.seoly-faq__q[aria-expanded="true"] { color: var(--cl-accent); }
+
+.seoly-faq__icon {
+    flex-shrink: 0;
+    font-size: 13px;
+    transition: transform 0.3s ease;
+}
+.seoly-faq__q[aria-expanded="true"] .seoly-faq__icon { transform: rotate(180deg); }
+
+.seoly-faq__a {
+    padding: 0 0 20px;
+}
+.seoly-faq__a p {
+    font-size: 15px;
+    color: var(--cl-text-body);
+    line-height: 1.75;
+    margin: 0;
+}
+
+/* ═══════════════════════════════════════════════════
+   SEOLY CONTACT — info cards + form
+   ═══════════════════════════════════════════════════ */
+.seoly-contact {
+    padding: var(--cl-section-y) 0;
+    background: var(--cl-bg-muted);
+}
+
+.seoly-contact__head {
+    text-align: center;
+    margin-bottom: 56px;
+}
+.seoly-contact__head h2 {
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 800;
+    color: var(--cl-text-heading);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 8px 0 16px;
+}
+.seoly-contact__head p {
+    font-size: 17px;
+    color: var(--cl-text-body);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.seoly-contact__grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 48px;
+    align-items: start;
+}
+@media screen and (max-width: 991px) {
+    .seoly-contact__grid { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* ── Info cards ── */
+.seoly-contact__info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.seoly-contact__info-card {
+    background: var(--cl-bg);
+    border: 1.5px solid var(--cl-border);
+    border-radius: var(--cl-radius);
+    padding: 24px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.seoly-contact__info-card:hover {
+    border-color: rgba(79,70,229,0.25);
+    box-shadow: var(--cl-shadow-md);
+}
+.seoly-contact__info-icon {
+    width: 44px; height: 44px;
+    border-radius: var(--cl-radius-sm);
+    background: var(--cl-accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cl-accent);
+    font-size: 18px;
+    flex-shrink: 0;
+}
+.seoly-contact__info-card strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cl-text-heading);
+    margin-bottom: 4px;
+}
+.seoly-contact__info-card span {
+    font-size: 14px;
+    color: var(--cl-text-body);
+    line-height: 1.5;
+}
+
+/* ── Contact form ── */
+.seoly-contact__form-wrap {
+    background: var(--cl-bg);
+    border: 1.5px solid var(--cl-border);
+    border-radius: var(--cl-radius-lg);
+    padding: 40px 36px;
+    box-shadow: var(--cl-shadow-sm);
+}
+@media screen and (max-width: 575px) { .seoly-contact__form-wrap { padding: 28px 20px; } }
+
+.seoly-contact__form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+@media screen and (max-width: 575px) { .seoly-contact__form-row { grid-template-columns: 1fr; } }
+
+.seoly-contact__form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+.seoly-contact__form-row .seoly-contact__form-group { margin-bottom: 0; }
+
+.seoly-contact__form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cl-text-heading);
+    letter-spacing: 0.01em;
+}
+.seoly-contact__form-group input,
+.seoly-contact__form-group textarea {
+    width: 100%;
+    background: var(--cl-bg-subtle);
+    border: 1.5px solid var(--cl-border);
+    border-radius: var(--cl-radius-sm);
+    padding: 13px 16px;
+    font-size: 14px;
+    color: var(--cl-text-heading);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+    resize: vertical;
+}
+.seoly-contact__form-group input:focus,
+.seoly-contact__form-group textarea:focus {
+    outline: none;
+    border-color: var(--cl-accent);
+    box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+    background: #fff;
+}
+.seoly-contact__form-group input::placeholder,
+.seoly-contact__form-group textarea::placeholder {
+    color: var(--cl-text-muted);
 }
