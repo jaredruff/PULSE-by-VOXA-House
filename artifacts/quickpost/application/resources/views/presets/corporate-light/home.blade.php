@@ -1,13 +1,14 @@
 @extends('Template::layouts.frontend')
 @section('content')
 @php
-    $bannerContent  = getContent('banner.content', true);
-    $contact        = getContent('contact_us.content', true);
-    $faqs           = getContent('faq.content', false, 8);
-    $plans          = App\Models\Plan::where('status', 1)->orderBy('price')->get();
-    $featContent    = getContent('feature.content', true);
-    $featElements   = getContent('feature.element', false, 3);
-    $featHeroImages = ['card-scheduler.jpg', 'card-multiplatform.jpg', 'card-analytics.jpg'];
+    $bannerContent    = getContent('banner.content', true);
+    $contact          = getContent('contact_us.content', true);
+    $faqs             = getContent('faq.content', false, 8);
+    $plans            = App\Models\Plan::where('status', 1)->orderBy('price')->get();
+    $featContent      = getContent('feature.content', true);
+    $featElements     = getContent('feature.element', false, 3);
+    $featHeroImages   = ['card-scheduler.jpg', 'card-multiplatform.jpg', 'card-analytics.jpg'];
+    $planHeroImages   = ['card-categories.jpg', 'card-multiplatform.jpg', 'card-analytics.jpg'];
     $activeTemplateTrue = 'assets/presets/corporate-light/';
 @endphp
 
@@ -351,90 +352,83 @@
 
         <div class="seoly-pricing__cards">
         @forelse($plans->take(3) as $index => $plan)
-            <div class="seoly-pricing-card {{ $index === 1 ? 'seoly-pricing-card--featured' : '' }} reveal {{ $index === 1 ? '' : ($index === 0 ? '' : 'reveal--delay-2') }}">
+            <div class="seoly-pricing-card {{ $index === 1 ? 'seoly-pricing-card--featured' : '' }} reveal {{ $index === 2 ? 'reveal--delay-2' : '' }}">
                 @if($index === 1)
                 <div class="seoly-pricing-card__popular">Most Popular</div>
                 @endif
-                <div class="seoly-pricing-card__icon">
-                    <i class="fa-solid {{ $index === 0 ? 'fa-seedling' : ($index === 1 ? 'fa-rocket' : 'fa-crown') }}"></i>
+
+                {{-- High-impact photo header --}}
+                <div class="seoly-pricing-card__photo"
+                     style="background-image: url('{{ asset('assets/images/frontend/feature-hero/' . ($planHeroImages[$index] ?? 'card-ai.jpg')) }}')">
                 </div>
-                <h3 class="seoly-pricing-card__name">{{ __($plan->name) }}</h3>
-                <div class="seoly-pricing-card__price">
-                    @if($plan->price == 0)
-                        <span class="seoly-pricing-card__amount">Free</span>
-                    @else
-                        <span class="seoly-pricing-card__currency">$</span>
-                        <span class="seoly-pricing-card__amount">{{ number_format($plan->price, 2) }}</span>
-                        <span class="seoly-pricing-card__period">/{{ $plan->type == 1 ? 'mo' : 'yr' }}</span>
+
+                {{-- Card body — all plan info --}}
+                <div class="seoly-pricing-card__body">
+                    <h3 class="seoly-pricing-card__name">{{ __($plan->name) }}</h3>
+                    @if($plan->description)
+                    <p class="seoly-pricing-card__desc">{{ __($plan->description) }}</p>
                     @endif
-                </div>
-                <a href="{{ route('user.register') }}" class="seoly-pricing-card__cta">
-                    {{ $plan->price == 0 ? 'Start Free' : 'Get Started' }}
-                </a>
-                @if($plan->features)
-                <ul class="seoly-pricing-card__features">
-                    @foreach(explode("\n", $plan->features) as $feature)
-                        @if(trim($feature))
-                        <li><i class="fa-solid fa-check"></i> {{ trim($feature) }}</li>
+
+                    <div class="seoly-pricing-card__price">
+                        @if($plan->price == 0)
+                            <span class="seoly-pricing-card__amount">Free</span>
+                        @else
+                            <span class="seoly-pricing-card__currency">$</span>
+                            <span class="seoly-pricing-card__amount">{{ number_format($plan->price, 2) }}</span>
+                            <span class="seoly-pricing-card__period">/{{ $plan->type == 1 ? 'mo' : 'yr' }}</span>
                         @endif
-                    @endforeach
-                </ul>
-                @endif
+                    </div>
+
+                    @if($plan->features)
+                    <ul class="seoly-pricing-card__features">
+                        @foreach(explode("\n", $plan->features) as $feature)
+                            @if(trim($feature))
+                            <li><i class="fa-solid fa-check"></i> {{ trim($feature) }}</li>
+                            @endif
+                        @endforeach
+                    </ul>
+                    @endif
+
+                    <a href="{{ route('user.register') }}" class="seoly-pricing-card__cta">
+                        {{ $plan->price == 0 ? 'Start Free' : 'Get Started' }}
+                    </a>
+                </div>
             </div>
         @empty
-            {{-- Static fallback if no plans in DB --}}
-            <div class="seoly-pricing-card reveal">
-                <div class="seoly-pricing-card__icon"><i class="fa-solid fa-seedling"></i></div>
-                <h3 class="seoly-pricing-card__name">Starter</h3>
-                <div class="seoly-pricing-card__price">
-                    <span class="seoly-pricing-card__amount">Free</span>
-                </div>
-                <a href="{{ route('user.register') }}" class="seoly-pricing-card__cta">Start Free</a>
-                <ul class="seoly-pricing-card__features">
-                    <li><i class="fa-solid fa-check"></i> 3 Social Accounts</li>
-                    <li><i class="fa-solid fa-check"></i> 10 Scheduled Posts</li>
-                    <li><i class="fa-solid fa-check"></i> Basic Analytics</li>
-                    <li><i class="fa-solid fa-check"></i> Email Support</li>
-                </ul>
-            </div>
-            <div class="seoly-pricing-card seoly-pricing-card--featured reveal">
+            {{-- Static fallback --}}
+            @foreach([
+                ['img'=>'card-categories.jpg',   'name'=>'Free Plan',  'price'=>null,   'desc'=>'Perfect for getting started.',         'cta'=>'Start Free',  'featured'=>false, 'feats'=>['10 Scheduled Posts/mo','3 Social Profiles','Basic Analytics','Email Support']],
+                ['img'=>'card-multiplatform.jpg', 'name'=>'Business',   'price'=>'119.99','desc'=>'For growing teams and brands.',       'cta'=>'Get Started', 'featured'=>true,  'feats'=>['Unlimited Scheduled Posts','10 Social Profiles','Advanced Analytics','Priority Support','AI Captions']],
+                ['img'=>'card-analytics.jpg',     'name'=>'Pro',        'price'=>'199.99','desc'=>'For agencies managing multiple accounts.','cta'=>'Get Started','featured'=>false,'feats'=>['Unlimited Posts','30 Social Profiles','White-label Reports','Dedicated Manager','API Access']],
+            ] as $i => $fp)
+            <div class="seoly-pricing-card {{ $fp['featured'] ? 'seoly-pricing-card--featured' : '' }} reveal {{ $i === 2 ? 'reveal--delay-2' : '' }}">
+                @if($fp['featured'])
                 <div class="seoly-pricing-card__popular">Most Popular</div>
-                <div class="seoly-pricing-card__icon"><i class="fa-solid fa-rocket"></i></div>
-                <h3 class="seoly-pricing-card__name">Business</h3>
-                <div class="seoly-pricing-card__price">
-                    <span class="seoly-pricing-card__currency">$</span>
-                    <span class="seoly-pricing-card__amount">119.99</span>
-                    <span class="seoly-pricing-card__period">/mo</span>
+                @endif
+                <div class="seoly-pricing-card__photo"
+                     style="background-image: url('{{ asset('assets/images/frontend/feature-hero/' . $fp['img']) }}')">
                 </div>
-                <a href="{{ route('user.register') }}" class="seoly-pricing-card__cta">Get Started</a>
-                <ul class="seoly-pricing-card__features">
-                    <li><i class="fa-solid fa-check"></i> Full SEO Strategy</li>
-                    <li><i class="fa-solid fa-check"></i> Monthly Auditing</li>
-                    <li><i class="fa-solid fa-check"></i> On-Page Optimisation</li>
-                    <li><i class="fa-solid fa-check"></i> Blog Content Creation</li>
-                    <li><i class="fa-solid fa-check"></i> Keyword Targeting</li>
-                    <li><i class="fa-solid fa-check"></i> Expert Support</li>
-                </ul>
-            </div>
-            <div class="seoly-pricing-card reveal reveal--delay-2">
-                <div class="seoly-pricing-card__icon"><i class="fa-solid fa-crown"></i></div>
-                <h3 class="seoly-pricing-card__name">Ultimate</h3>
-                <div class="seoly-pricing-card__price">
-                    <span class="seoly-pricing-card__currency">$</span>
-                    <span class="seoly-pricing-card__amount">159.99</span>
-                    <span class="seoly-pricing-card__period">/mo</span>
+                <div class="seoly-pricing-card__body">
+                    <h3 class="seoly-pricing-card__name">{{ $fp['name'] }}</h3>
+                    <p class="seoly-pricing-card__desc">{{ $fp['desc'] }}</p>
+                    <div class="seoly-pricing-card__price">
+                        @if(!$fp['price'])
+                            <span class="seoly-pricing-card__amount">Free</span>
+                        @else
+                            <span class="seoly-pricing-card__currency">$</span>
+                            <span class="seoly-pricing-card__amount">{{ $fp['price'] }}</span>
+                            <span class="seoly-pricing-card__period">/mo</span>
+                        @endif
+                    </div>
+                    <ul class="seoly-pricing-card__features">
+                        @foreach($fp['feats'] as $f)
+                        <li><i class="fa-solid fa-check"></i> {{ $f }}</li>
+                        @endforeach
+                    </ul>
+                    <a href="{{ route('user.register') }}" class="seoly-pricing-card__cta">{{ $fp['cta'] }}</a>
                 </div>
-                <a href="{{ route('user.register') }}" class="seoly-pricing-card__cta">Get Started</a>
-                <ul class="seoly-pricing-card__features">
-                    <li><i class="fa-solid fa-check"></i> Advanced SEO Strategy</li>
-                    <li><i class="fa-solid fa-check"></i> Priority Support</li>
-                    <li><i class="fa-solid fa-check"></i> Monthly Strategy Calls</li>
-                    <li><i class="fa-solid fa-check"></i> Backlink Outreach</li>
-                    <li><i class="fa-solid fa-check"></i> Video Blog Creating</li>
-                    <li><i class="fa-solid fa-check"></i> Link Building</li>
-                    <li><i class="fa-solid fa-check"></i> PR &amp; Marketing</li>
-                </ul>
             </div>
+            @endforeach
         @endforelse
         </div>
 

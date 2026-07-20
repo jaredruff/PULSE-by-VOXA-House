@@ -2323,70 +2323,102 @@ a.scroll-top:hover { background: var(--cl-accent-hover); color: #ffffff; transfo
 }
 @media screen and (max-width: 991px) { .seoly-pricing__cards { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; } }
 
+/* ── Card shell ── */
 .seoly-pricing-card {
     background: var(--cl-accent);
     border-radius: var(--cl-radius-lg);
-    padding: 40px 32px;
+    padding: 0;
     position: relative;
     overflow: hidden;
     color: rgba(255,255,255,0.85);
-    transition: transform 0.25s, box-shadow 0.25s;
+    transition: transform 0.28s, box-shadow 0.28s;
     display: flex;
     flex-direction: column;
+    box-shadow: 0 8px 32px rgba(19,28,31,0.14);
 }
 .seoly-pricing-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 24px 56px rgba(19,28,31,0.25);
+    transform: translateY(-8px);
+    box-shadow: 0 28px 60px rgba(19,28,31,0.28);
 }
 
 .seoly-pricing-card--featured {
-    background: #3730A3;
-    box-shadow: 0 16px 48px rgba(19,28,31,0.08);
-    transform: scale(1.03);
+    background: #1a2528;
+    box-shadow: 0 16px 52px rgba(19,28,31,0.22);
+    transform: scale(1.04);
 }
 .seoly-pricing-card--featured:hover {
-    transform: scale(1.03) translateY(-6px);
+    transform: scale(1.04) translateY(-8px);
 }
 
+/* ── "Most Popular" badge ── */
 .seoly-pricing-card__popular {
     position: absolute;
-    top: 20px;
-    right: 20px;
-    background: rgba(255,255,255,0.2);
-    border: 1px solid rgba(255,255,255,0.35);
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+    background: var(--cl-gold);
+    border: none;
     border-radius: 100px;
-    padding: 4px 12px;
-    font-size: 11px;
+    padding: 5px 14px;
+    font-size: 10px;
     font-weight: 700;
-    color: #fff;
-    letter-spacing: 0.06em;
+    color: #0f172a;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
-.seoly-pricing-card__icon {
-    width: 52px; height: 52px;
-    border-radius: var(--cl-radius-sm);
-    background: rgba(255,255,255,0.15);
+/* ── Photo header ── */
+.seoly-pricing-card__photo {
+    width: 100%;
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+    flex: 0 0 auto;
+    position: relative;
+}
+.seoly-pricing-card__photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0)     30%,
+        rgba(19,28,31,0.55) 70%,
+        rgba(19,28,31,1)   100%
+    );
+    pointer-events: none;
+}
+
+/* ── Body (below photo) ── */
+.seoly-pricing-card__body {
+    padding: 24px 32px 36px;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    color: #fff;
-    margin-bottom: 24px;
+    flex-direction: column;
+    flex: 1;
 }
 
 .seoly-pricing-card__name {
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 700;
     color: #fff;
-    margin: 0 0 16px;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+}
+
+.seoly-pricing-card__desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    margin: 0 0 20px;
+    line-height: 1.5;
 }
 
 .seoly-pricing-card__price {
     display: flex;
     align-items: baseline;
     gap: 2px;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
 }
 .seoly-pricing-card__currency {
     font-size: 22px;
@@ -2394,69 +2426,75 @@ a.scroll-top:hover { background: var(--cl-accent-hover); color: #ffffff; transfo
     color: #fff;
 }
 .seoly-pricing-card__amount {
-    font-size: 40px;
+    font-size: 42px;
     font-weight: 800;
     color: #fff;
     line-height: 1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
 }
 .seoly-pricing-card__period {
-    font-size: 15px;
-    color: rgba(255,255,255,0.65);
+    font-size: 14px;
+    color: rgba(255,255,255,0.50);
     font-weight: 500;
     margin-left: 4px;
 }
 
-.seoly-pricing-card__cta {
-    display: block;
-    background: rgba(255,255,255,0.15);
-    border: 1.5px solid rgba(255,255,255,0.4);
-    color: #fff !important;
-    text-align: center;
-    padding: 12px 24px;
-    border-radius: var(--cl-radius-sm);
-    font-size: 15px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background 0.2s, border-color 0.2s;
-    margin-bottom: 28px;
-}
-.seoly-pricing-card__cta:hover {
-    background: rgba(255,255,255,0.25);
-    border-color: rgba(255,255,255,0.6);
-    color: #fff !important;
-}
-.seoly-pricing-card--featured .seoly-pricing-card__cta {
-    background: #fff;
-    border-color: #fff;
-    color: var(--cl-accent) !important;
-}
-.seoly-pricing-card--featured .seoly-pricing-card__cta:hover {
-    background: rgba(255,255,255,0.9);
-    color: var(--cl-accent) !important;
-}
-
+/* ── Feature list ── */
 .seoly-pricing-card__features {
     list-style: none;
     padding: 0;
-    margin: 0;
+    margin: 0 0 28px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 11px;
     flex: 1;
 }
 .seoly-pricing-card__features li {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 10px;
-    font-size: 14px;
-    color: rgba(255,255,255,0.85);
-    line-height: 1.4;
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.80);
+    line-height: 1.45;
 }
 .seoly-pricing-card__features li i {
-    color: rgba(255,255,255,0.9);
-    font-size: 13px;
+    color: var(--cl-gold);
+    font-size: 12px;
     flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* ── CTA button ── */
+.seoly-pricing-card__cta {
+    display: block;
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.30);
+    color: #fff !important;
+    text-align: center;
+    padding: 13px 24px;
+    border-radius: var(--cl-radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.22s, border-color 0.22s;
+    margin-top: auto;
+}
+.seoly-pricing-card__cta:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.55);
+    color: #fff !important;
+}
+.seoly-pricing-card--featured .seoly-pricing-card__cta {
+    background: var(--cl-gold);
+    border-color: var(--cl-gold);
+    color: #0f172a !important;
+}
+.seoly-pricing-card--featured .seoly-pricing-card__cta:hover {
+    background: #a8883c;
+    border-color: #a8883c;
+    color: #0f172a !important;
 }
 
 .seoly-pricing__link {
