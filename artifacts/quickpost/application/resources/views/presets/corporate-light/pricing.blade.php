@@ -10,40 +10,36 @@
 @endphp
 
 {{-- ═══════════════════════════════════════════════════════════════════════
-     PRICING HERO — full-bleed image, scrim, headline, toggle at bottom
+     PRICING HEADER — light section, dark text on white/indigo-tinted bg
      ═══════════════════════════════════════════════════════════════════════ --}}
-<section class="pricing__hero">
-    <div class="pricing__hero__media">
-        <img src="{{ asset($activeTemplateTrue . 'images/pricing/hero.jpg') }}" alt="Social media creator">
-    </div>
-    <div class="pricing__hero__scrim"></div>
-    <div class="pricing__hero__inner">
-        <div class="container">
-            <div class="pricing__hero__content">
-                <span class="pricing__hero__overline">SOCIAL MEDIA MANAGEMENT</span>
-                <h1 class="pricing__hero__headline">Scale Your Social&nbsp;Media.<br>Dominate Every Platform.</h1>
-                <p class="pricing__hero__sub">Simple, transparent pricing for creators and teams of every&nbsp;size. No hidden fees. Cancel anytime.</p>
+<section class="pricing__light-header">
+    <div class="pricing__light-header__blob pricing__light-header__blob--1" aria-hidden="true"></div>
+    <div class="pricing__light-header__blob pricing__light-header__blob--2" aria-hidden="true"></div>
+    <div class="container">
+        <div class="pricing__light-header__inner">
+            <span class="pricing__light-header__overline">SOCIAL MEDIA MANAGEMENT</span>
+            <h1 class="pricing__light-header__headline">Simple, Transparent&nbsp;Pricing.</h1>
+            <p class="pricing__light-header__sub">No hidden fees. No long contracts. Cancel any time. Choose the plan that fits your team.</p>
 
-                {{-- Monthly / Yearly toggle — hidden when only one plan type exists --}}
-                @if($showToggle)
-                <div class="pricing__wrap">
-                    <ul class="nav nav-pills custom--tab pricing-toggle pricing-toggle--hero" id="pills-tab" role="tablist">
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link {{ $defaultTab === 'monthly' ? 'active' : '' }}" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="{{ $defaultTab === 'monthly' ? 'true' : 'false' }}">@lang('Monthly')</button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link {{ $defaultTab === 'yearly' ? 'active' : '' }}" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="{{ $defaultTab === 'yearly' ? 'true' : 'false' }}">@lang('Yearly') <span class="pricing-toggle__save">@lang('Save 20%')</span></button>
-                        </li>
-                    </ul>
-                </div>
-                @endif
-
-                {{-- Trust micro-line --}}
-                <p class="pricing__hero__trust">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#B89A68" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    4.9 rated &nbsp;&middot;&nbsp; 2,300+ creators &nbsp;&middot;&nbsp; 14-day money-back guarantee
-                </p>
+            {{-- Monthly / Yearly toggle — hidden when only one plan type exists --}}
+            @if($showToggle)
+            <div class="pricing__wrap">
+                <ul class="nav nav-pills custom--tab pricing-toggle" id="pills-tab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link {{ $defaultTab === 'monthly' ? 'active' : '' }}" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="{{ $defaultTab === 'monthly' ? 'true' : 'false' }}">@lang('Monthly')</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link {{ $defaultTab === 'yearly' ? 'active' : '' }}" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="{{ $defaultTab === 'yearly' ? 'true' : 'false' }}">@lang('Yearly') <span class="pricing-toggle__save">@lang('Save 20%')</span></button>
+                    </li>
+                </ul>
             </div>
+            @endif
+
+            {{-- Trust micro-line --}}
+            <p class="pricing__light-header__trust">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#4F46E5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                4.9 rated &nbsp;&middot;&nbsp; 2,300+ creators &nbsp;&middot;&nbsp; 14-day money-back guarantee
+            </p>
         </div>
     </div>
 </section>

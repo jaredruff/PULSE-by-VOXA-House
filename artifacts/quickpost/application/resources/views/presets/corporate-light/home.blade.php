@@ -9,25 +9,140 @@
     <div class="cl-hero__blob cl-hero__blob--1" aria-hidden="true"></div>
     <div class="cl-hero__blob cl-hero__blob--2" aria-hidden="true"></div>
     <div class="container">
-        <span class="cl-hero__eyebrow reveal">{{ __($bannerContent->data_values->title ?? 'PULSE by VOXA House') }}</span>
-        <h1 class="reveal">{!! __($bannerContent->data_values->heading ?? 'Build the Pulse<br>of Your Business') !!}</h1>
-        <p class="reveal reveal--delay-1">{{ __($bannerContent->data_values->subheading ?? 'Done-for-you social media scheduling. Consistent posting without the stress.') }}</p>
-        <div class="cl-hero__ctas reveal reveal--delay-2">
-            <a href="{{ url($bannerContent->data_values->primary_button_url ?? '/user/register') }}" class="cl-btn cl-btn--primary">
-                {{ __($bannerContent->data_values->primary_button_text ?? 'Start Growing Today') }}
-            </a>
-            <a href="{{ url($bannerContent->data_values->secondary_button_url ?? '/pricing') }}" class="cl-btn cl-btn--ghost">
-                {{ __($bannerContent->data_values->secondary_button_text ?? 'View Pricing') }} &rarr;
-            </a>
-        </div>
-        <div class="cl-hero__trust reveal reveal--delay-3">
-            <span><i class="fa-solid fa-circle-check"></i> 14-day free trial</span>
-            <span><i class="fa-solid fa-circle-check"></i> No credit card required</span>
-            <span><i class="fa-solid fa-circle-check"></i> Cancel any time</span>
+        <div class="cl-hero__grid">
+            {{-- Left: copy --}}
+            <div class="cl-hero__copy">
+                <span class="cl-hero__eyebrow reveal">{{ __($bannerContent->data_values->title ?? 'Social Media Scheduling') }}</span>
+                <h1 class="reveal">{!! __($bannerContent->data_values->heading ?? 'Schedule Smarter.<br>Grow Every Platform.') !!}</h1>
+                <p class="reveal reveal--delay-1">{{ __($bannerContent->data_values->subheading ?? 'Plan, schedule, and publish to every social network from one powerful dashboard. Done-for-you consistency, every day.') }}</p>
+                <div class="cl-hero__ctas reveal reveal--delay-2">
+                    <a href="{{ url($bannerContent->data_values->primary_button_url ?? '/user/register') }}" class="cl-btn cl-btn--primary">
+                        {{ __($bannerContent->data_values->primary_button_text ?? 'Start Free Trial') }}
+                    </a>
+                    <a href="{{ url($bannerContent->data_values->secondary_button_url ?? '/pricing') }}" class="cl-btn cl-btn--ghost">
+                        {{ __($bannerContent->data_values->secondary_button_text ?? 'View Pricing') }} &rarr;
+                    </a>
+                </div>
+                <div class="cl-hero__trust reveal reveal--delay-3">
+                    <span><i class="fa-solid fa-circle-check"></i> 14-day free trial</span>
+                    <span><i class="fa-solid fa-circle-check"></i> No credit card required</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Cancel any time</span>
+                </div>
+            </div>
+            {{-- Right: dashboard mockup illustration --}}
+            <div class="cl-hero__visual reveal reveal--delay-1" aria-hidden="true">
+                <div class="cl-mockup">
+                    <div class="cl-mockup__topbar">
+                        <span class="cl-mockup__dot cl-mockup__dot--r"></span>
+                        <span class="cl-mockup__dot cl-mockup__dot--y"></span>
+                        <span class="cl-mockup__dot cl-mockup__dot--g"></span>
+                        <span class="cl-mockup__url">app.pulse.io/dashboard</span>
+                    </div>
+                    <div class="cl-mockup__body">
+                        <div class="cl-mockup__sidebar">
+                            <span class="cl-mockup__nav-item cl-mockup__nav-item--active"></span>
+                            <span class="cl-mockup__nav-item"></span>
+                            <span class="cl-mockup__nav-item"></span>
+                            <span class="cl-mockup__nav-item"></span>
+                            <span class="cl-mockup__nav-item"></span>
+                        </div>
+                        <div class="cl-mockup__main">
+                            <div class="cl-mockup__stat-row">
+                                <div class="cl-mockup__stat">
+                                    <span class="cl-mockup__stat-num">2.4k</span>
+                                    <span class="cl-mockup__stat-lbl">Posts Sent</span>
+                                </div>
+                                <div class="cl-mockup__stat">
+                                    <span class="cl-mockup__stat-num cl-mockup__stat-num--up">↑ 18%</span>
+                                    <span class="cl-mockup__stat-lbl">Engagement</span>
+                                </div>
+                                <div class="cl-mockup__stat">
+                                    <span class="cl-mockup__stat-num">8</span>
+                                    <span class="cl-mockup__stat-lbl">Platforms</span>
+                                </div>
+                            </div>
+                            <div class="cl-mockup__chart">
+                                <span class="cl-mockup__bar" style="height:45%"></span>
+                                <span class="cl-mockup__bar" style="height:65%"></span>
+                                <span class="cl-mockup__bar" style="height:50%"></span>
+                                <span class="cl-mockup__bar" style="height:80%"></span>
+                                <span class="cl-mockup__bar" style="height:60%"></span>
+                                <span class="cl-mockup__bar cl-mockup__bar--accent" style="height:90%"></span>
+                                <span class="cl-mockup__bar" style="height:70%"></span>
+                            </div>
+                            <div class="cl-mockup__queue">
+                                <div class="cl-mockup__queue-item">
+                                    <span class="cl-mockup__platform cl-mockup__platform--ig"></span>
+                                    <span class="cl-mockup__queue-line cl-mockup__queue-line--w70"></span>
+                                    <span class="cl-mockup__badge cl-mockup__badge--scheduled">Scheduled</span>
+                                </div>
+                                <div class="cl-mockup__queue-item">
+                                    <span class="cl-mockup__platform cl-mockup__platform--li"></span>
+                                    <span class="cl-mockup__queue-line cl-mockup__queue-line--w55"></span>
+                                    <span class="cl-mockup__badge cl-mockup__badge--published">Published</span>
+                                </div>
+                                <div class="cl-mockup__queue-item">
+                                    <span class="cl-mockup__platform cl-mockup__platform--tw"></span>
+                                    <span class="cl-mockup__queue-line cl-mockup__queue-line--w65"></span>
+                                    <span class="cl-mockup__badge cl-mockup__badge--scheduled">Scheduled</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 <!--==========================  Hero Section End  ==========================-->
+
+<!--==========================  Capability Ticker  ==========================-->
+<div class="cl-ticker" aria-hidden="true">
+    <div class="cl-ticker__track">
+        <span class="cl-ticker__item"><i class="fa-brands fa-instagram"></i> Instagram</span>
+        <span class="cl-ticker__sep">·</span>
+        <span class="cl-ticker__item"><i class="fa-brands fa-x-twitter"></i> X / Twitter</span>
+        <span class="cl-ticker__sep">·</span>
+        <span class="cl-ticker__item"><i class="fa-brands fa-linkedin"></i> LinkedIn</span>
+        <span class="cl-ticker__sep">·</span>
+        <span class="cl-ticker__item"><i class="fa-brands fa-facebook"></i> Facebook</span>
+        <span class="cl-ticker__sep">·</span>
+        <span class="cl-ticker__item"><i class="fa-brands fa-tiktok"></i> TikTok</span>
+        <span class="cl-ticker__sep">·</span>
+        <span class="cl-ticker__item"><i class="fa-brands fa-youtube"></i> YouTube</span>
+        <span class="cl-ticker__sep">·</span>
+        <span class="cl-ticker__item"><i class="fa-solid fa-calendar-check"></i> Auto-scheduling</span>
+        <span class="cl-ticker__sep">·</span>
+        <span class="cl-ticker__item"><i class="fa-solid fa-chart-line"></i> Analytics</span>
+        <span class="cl-ticker__sep">·</span>
+        <span class="cl-ticker__item"><i class="fa-solid fa-users"></i> Team Collaboration</span>
+        <span class="cl-ticker__sep">·</span>
+        <span class="cl-ticker__item"><i class="fa-solid fa-file-image"></i> Media Library</span>
+        <span class="cl-ticker__sep">·</span>
+        {{-- Duplicate for seamless loop --}}
+        <span class="cl-ticker__item"><i class="fa-brands fa-instagram"></i> Instagram</span>
+        <span class="cl-ticker__sep">·</span>
+        <span class="cl-ticker__item"><i class="fa-brands fa-x-twitter"></i> X / Twitter</span>
+        <span class="cl-ticker__sep">·</span>
+        <span class="cl-ticker__item"><i class="fa-brands fa-linkedin"></i> LinkedIn</span>
+        <span class="cl-ticker__sep">·</span>
+        <span class="cl-ticker__item"><i class="fa-brands fa-facebook"></i> Facebook</span>
+        <span class="cl-ticker__sep">·</span>
+        <span class="cl-ticker__item"><i class="fa-brands fa-tiktok"></i> TikTok</span>
+        <span class="cl-ticker__sep">·</span>
+        <span class="cl-ticker__item"><i class="fa-brands fa-youtube"></i> YouTube</span>
+        <span class="cl-ticker__sep">·</span>
+        <span class="cl-ticker__item"><i class="fa-solid fa-calendar-check"></i> Auto-scheduling</span>
+        <span class="cl-ticker__sep">·</span>
+        <span class="cl-ticker__item"><i class="fa-solid fa-chart-line"></i> Analytics</span>
+        <span class="cl-ticker__sep">·</span>
+        <span class="cl-ticker__item"><i class="fa-solid fa-users"></i> Team Collaboration</span>
+        <span class="cl-ticker__sep">·</span>
+        <span class="cl-ticker__item"><i class="fa-solid fa-file-image"></i> Media Library</span>
+        <span class="cl-ticker__sep">·</span>
+    </div>
+</div>
+<!--==========================  Capability Ticker End  ==========================-->
 
 <!--==========================  Logo Marquee  ==========================-->
 <div class="cl-logos" aria-label="Trusted by">
