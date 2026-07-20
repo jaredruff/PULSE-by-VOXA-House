@@ -1,10 +1,13 @@
 @extends('Template::layouts.frontend')
 @section('content')
 @php
-    $bannerContent = getContent('banner.content', true);
-    $contact       = getContent('contact_us.content', true);
-    $faqs          = getContent('faq.content', false, 8);
-    $plans         = App\Models\Plan::where('status', 1)->orderBy('price')->get();
+    $bannerContent  = getContent('banner.content', true);
+    $contact        = getContent('contact_us.content', true);
+    $faqs           = getContent('faq.content', false, 8);
+    $plans          = App\Models\Plan::where('status', 1)->orderBy('price')->get();
+    $featContent    = getContent('feature.content', true);
+    $featElements   = getContent('feature.element', false, 3);
+    $featHeroImages = ['card-scheduler.jpg', 'card-multiplatform.jpg', 'card-analytics.jpg'];
     $activeTemplateTrue = 'assets/presets/corporate-light/';
 @endphp
 
@@ -144,32 +147,38 @@
             </div>
         </div>
 
-        {{-- 3 feature cards --}}
-        <div class="seoly-features__cards">
-            <div class="seoly-feat-card reveal">
-                <div class="seoly-feat-card__icon">
-                    <i class="fa-solid fa-calendar-days"></i>
+        {{-- 3 feature cards — photography layout --}}
+        <div class="row gy-4 justify-content-center">
+            @forelse($featElements as $item)
+            <div class="col-md-4 col-sm-6 features__card__col reveal {{ $loop->index === 1 ? 'reveal--delay-1' : ($loop->index === 2 ? 'reveal--delay-2' : '') }}">
+                <div class="key__feature__single features__card">
+                    <div class="features__card__photo"
+                         style="background-image: url('{{ asset('assets/images/frontend/feature-hero/' . ($featHeroImages[$loop->index] ?? 'card-ai.jpg')) }}')">
+                    </div>
+                    <h4>{{ __($item->data_values->title) }}</h4>
+                    <p>{{ __($item->data_values->description) }}</p>
+                    <a href="{{ route('features') }}" class="features__card__link">@lang('Learn More') &rarr;</a>
                 </div>
-                <h3>Smart Scheduling</h3>
-                <p>Queue weeks of content in minutes. PULSE publishes at peak engagement times across every platform — automatically, every day.</p>
-                <a href="{{ route('features') }}" class="seoly-feat-card__link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
             </div>
-            <div class="seoly-feat-card reveal reveal--delay-1">
-                <div class="seoly-feat-card__icon">
-                    <i class="fa-solid fa-pen-to-square"></i>
+            @empty
+            {{-- Static fallback with photography --}}
+            @foreach([
+                ['img' => 'card-scheduler.jpg',    'title' => 'Smart Scheduling',         'desc' => 'Queue weeks of content in minutes. PULSE publishes at peak engagement times across every platform — automatically, every day.'],
+                ['img' => 'card-multiplatform.jpg', 'title' => 'Multi-Platform Composer',  'desc' => 'Write once, publish everywhere. Tailor captions, hashtags, and media per platform in one unified composer with live previews.'],
+                ['img' => 'card-analytics.jpg',     'title' => 'Analytics & Insights',     'desc' => 'Track reach, engagement, and follower growth across all channels. See exactly what\'s working and double down on what drives results.'],
+            ] as $i => $card)
+            <div class="col-md-4 col-sm-6 features__card__col reveal {{ $i === 1 ? 'reveal--delay-1' : ($i === 2 ? 'reveal--delay-2' : '') }}">
+                <div class="key__feature__single features__card">
+                    <div class="features__card__photo"
+                         style="background-image: url('{{ asset('assets/images/frontend/feature-hero/' . $card['img']) }}')">
+                    </div>
+                    <h4>{{ $card['title'] }}</h4>
+                    <p>{{ $card['desc'] }}</p>
+                    <a href="{{ route('features') }}" class="features__card__link">Learn More &rarr;</a>
                 </div>
-                <h3>Multi-Platform Composer</h3>
-                <p>Write once, publish everywhere. Tailor captions, hashtags, and media per platform in one unified composer with live previews.</p>
-                <a href="{{ route('features') }}" class="seoly-feat-card__link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
             </div>
-            <div class="seoly-feat-card reveal reveal--delay-2">
-                <div class="seoly-feat-card__icon">
-                    <i class="fa-solid fa-chart-line"></i>
-                </div>
-                <h3>Analytics &amp; Insights</h3>
-                <p>Track reach, engagement, and follower growth across all channels. See exactly what's working and double down on what drives results.</p>
-                <a href="{{ route('features') }}" class="seoly-feat-card__link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
+            @endforeach
+            @endforelse
         </div>
 
     </div>

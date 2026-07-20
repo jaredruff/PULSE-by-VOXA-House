@@ -1805,7 +1805,7 @@ a.scroll-top:hover { background: var(--cl-accent-hover); color: #ffffff; transfo
    ═══════════════════════════════════════════════════ */
 .seoly-features {
     padding: var(--cl-section-y) 0;
-    background: var(--cl-bg);
+    background: var(--cl-bg-muted);
 }
 
 .seoly-features__intro {
