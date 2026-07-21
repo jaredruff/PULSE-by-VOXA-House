@@ -92,10 +92,20 @@ a:hover { color: var(--cl-accent-hover); }
     width: auto !important;
 }
 .header__area .header__logo--center a img {
-    max-width: 130px !important;
+    max-width: 120px !important;
     width: auto !important;
     height: auto !important;
     display: block !important;
+    filter: invert(1);
+    animation: logo-pulse 2.4s ease-in-out infinite;
+    transform-origin: center center;
+}
+
+@keyframes logo-pulse {
+    0%   { transform: scale(1);    opacity: 1; }
+    45%  { transform: scale(1.06); opacity: 0.80; }
+    55%  { transform: scale(1.06); opacity: 0.80; }
+    100% { transform: scale(1);    opacity: 1; }
 }
 /* Hide the left split nav — we use the right nav for all items */
 .header__main--split .header__menu--left { display: none !important; }

@@ -458,8 +458,7 @@ function siteLogo($type = null)
 {
     $version = '?v=' . urlencode(gs('updated_at'));;
     $name = $type ? "/logo_{$type}.png" : '/logo.png';
-    // return getImage(getFilePath('logoIcon') . $name ) . $version;
-    return getImage(getFilePath('logoIcon') . $name );
+    return getImage(getFilePath('logoIcon') . $name ) . $version;
 }
 
 function siteFavicon()
