@@ -138,7 +138,7 @@
 
     {{-- Left: full-height edge-to-edge photo --}}
     <div class="seoly-ap__photo" aria-hidden="true">
-        <img src="{{ asset('assets/images/frontend/hero/slide-3-lawyer.webp') }}" alt="">
+        <img src="{{ asset('assets/presets/corporate-light/images/action-plan.png') }}" alt="Social Media Action Plan">
         <div class="seoly-ap__photo__scrim"></div>
     </div>
 
