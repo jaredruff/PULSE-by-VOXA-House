@@ -7,6 +7,15 @@
     $showToggle = $hasMonthly && $hasYearly;
     // Default active tab: monthly if it has plans, otherwise yearly
     $defaultTab = $hasMonthly ? 'monthly' : 'yearly';
+    // Hero images for pricing card photo headers (cycles if more plans than images)
+    $cardImages = [
+        'card-categories.jpg',
+        'card-multiplatform.jpg',
+        'card-analytics.jpg',
+        'card-scheduler.jpg',
+        'card-templates.jpg',
+        'card-ai.jpg',
+    ];
 @endphp
 
 {{-- ═══════════════════════════════════════════════════════════════════════
@@ -91,184 +100,142 @@
                     @if(gs('free_post_status'))
                     <div class="col-xl-4 col-md-6 reveal">
                         <div class="pricing__card">
-                            <div class="pricing__topbar">
-                                <span class="pricing__plan-dot pricing__plan-dot--free"></span>
-                                <h5>@lang('Free Plan')</h5>
-                                <p>{{ gs('featured_text') }}</p>
-                                <div class="pricing__price">
-                                    <h3>@lang('Free')</h3>
+                            <div class="pricing__card__photo"
+                                 style="background-image: url('{{ asset('assets/images/frontend/feature-hero/'.$cardImages[0]) }}')">
+                            </div>
+                            <div class="pricing__card__body">
+                                <div class="pricing__topbar">
+                                    <h5>@lang('Free Plan')</h5>
+                                    <p>{{ gs('featured_text') }}</p>
+                                    <div class="pricing__price">
+                                        <h3>@lang('Free')</h3>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="pricing__include">
-                                <span>@lang('What\'s Included')</span>
-                            </div>
-                            <div class="pricing__content">
-                                <ul>
-                                    <li>
-                                        <i class="fa-solid fa-circle-check pricing__check"></i> {{ gs('schedule_post_count') }} @lang('Scheduled Posts per Month')
-                                    </li>
-                                    <li>
-                                        <i class="fa-solid fa-circle-check pricing__check"></i> {{ gs('connected_profile') }} @lang('Connected Social Profiles')
-                                    </li>
+                                <div class="pricing__include">
+                                    <span>@lang('What\'s Included')</span>
+                                </div>
+                                <div class="pricing__content">
+                                    <ul>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check pricing__check"></i> {{ gs('schedule_post_count') }} @lang('Scheduled Posts per Month')
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check pricing__check"></i> {{ gs('connected_profile') }} @lang('Connected Social Profiles')
+                                        </li>
 
-                                    @php
-                                        $platformBadgeClasses = [
-                                            'facebook'  => 'bg--facebook',
-                                            'instagram' => 'bg--instagram',
-                                            'linkedin'  => 'bg--linkedin',
-                                            'twitter'   => 'bg--twitter',
-                                            'tiktok'    => 'bg--tiktok',
-                                            'youtube'   => 'bg--youtube',
-                                        ];
-                                        $activePlatforms = getActivePlatformNames();
-                                    @endphp
+                                        @php
+                                            $activePlatforms = getActivePlatformNames();
+                                        @endphp
 
-                                    @if(count($activePlatforms) > 0)
-                                    <li>
-                                        <i class="fa-solid fa-circle-check pricing__check"></i> @lang('Platform Access')
-                                        <div class="d-flex flex-wrap gap-2 mt-2">
-                                            @forelse($activePlatforms as $platform)
-                                                @php
-                                                    $key = strtolower(trim($platform));
-                                                    $badgeClass = $platformBadgeClasses[$key] ?? 'bg--default';
-                                                @endphp
-                                                <span class="badge {{ $badgeClass }} custom--badge">
-                                                    {{ ucfirst($platform) }}
-                                                </span>
+                                        @if(count($activePlatforms) > 0)
+                                        <li>
+                                            <i class="fa-solid fa-circle-check pricing__check"></i> @lang('Platform Access'):
+                                            {{ implode(', ', array_map('ucfirst', $activePlatforms)) }}
+                                        </li>
+                                        @endif
+
+                                        @php
+                                            $gContents = is_array(gs('plan_contents')) ? gs('plan_contents') : json_decode(gs('plan_contents'), true);
+                                        @endphp
+                                        @if(!empty($gContents))
+                                        <div class="pricing__features-overflow">
+                                            @forelse($gContents as $gdata)
+                                                <li><i class="fa-solid fa-circle-check pricing__check"></i> {{ __($gdata) }}</li>
                                             @empty
-                                                <span class="text-muted">@lang('No platforms available')</span>
                                             @endforelse
                                         </div>
-                                    </li>
+                                        <button class="pricing__expand-btn" type="button" aria-expanded="false">
+                                            @lang('Show all features') &darr;
+                                        </button>
+                                        @endif
+                                    </ul>
+
+                                    @if(auth()->user())
+                                    <a href="{{ auth()->user()->free_plan_used ? 'javascript:void(0)' : route('user.free.plan.subscription') }}" class="btn pricing__cta-btn pricing__cta-btn--outline w-100" data-plan-name="@lang('Free Plan')">{{ auth()->user()->free_plan_used ? __('SUBSCRIBED') : __('GET STARTED FREE') }}</a>
+                                    @else
+                                    <a href="{{ route('user.free.plan.subscription') }}" class="btn pricing__cta-btn pricing__cta-btn--outline w-100" data-plan-name="@lang('Free Plan')">@lang('GET STARTED FREE')</a>
                                     @endif
 
-                                    @php
-                                        $gContents = is_array(gs('plan_contents')) ? gs('plan_contents') : json_decode(gs('plan_contents'), true);
-                                    @endphp
-                                    @if(!empty($gContents))
-                                    <div class="pricing__features-overflow">
-                                        @forelse($gContents as $gdata)
-                                            <li><i class="fa-solid fa-circle-check pricing__check"></i> {{ __($gdata) }}</li>
-                                        @empty
-                                        @endforelse
-                                    </div>
-                                    <button class="pricing__expand-btn" type="button" aria-expanded="false">
-                                        @lang('Show all features') &darr;
-                                    </button>
-                                    @endif
-                                </ul>
-
-                                @if(auth()->user())
-                                <a href="{{ auth()->user()->free_plan_used ? 'javascript:void(0)' : route('user.free.plan.subscription') }}" class="btn pricing__cta-btn pricing__cta-btn--outline w-100" data-plan-name="@lang('Free Plan')">{{ auth()->user()->free_plan_used ? __('SUBSCRIBED') : __('GET STARTED FREE') }}</a>
-                                @else
-                                <a href="{{ route('user.free.plan.subscription') }}" class="btn pricing__cta-btn pricing__cta-btn--outline w-100" data-plan-name="@lang('Free Plan')">@lang('GET STARTED FREE')</a>
-                                @endif
-
-                                <p class="pricing__reassurance">@lang('No credit card required · Cancel anytime')</p>
+                                    <p class="pricing__reassurance">@lang('No credit card required · Cancel anytime')</p>
+                                </div>
                             </div>
                         </div>
                     </div>
                     @endif
 
                     @forelse($plans->where('type', Status::PLAN_MONTHLY) as $index => $plan)
-                    @php
-                    $colors = ['bg--success', 'bg--danger', 'bg--warning', 'bg--pink', 'bg--primary'];
-                    $dotClass = $colors[$index % count($colors)];
-                    @endphp
+                    @php $cardImg = $cardImages[($index + (gs('free_post_status') ? 1 : 0)) % count($cardImages)]; @endphp
 
                     <div class="col-xl-4 col-md-6 reveal">
                         <div class="pricing__card{{ $plan->feature_status ? ' pricing__card--featured' : '' }}">
                             @if($plan->feature_status)
                                 <span class="pricing__label">@lang('Most Popular')</span>
                             @endif
-                            <div class="pricing__topbar">
-                                <span class="pricing__plan-dot {{ $index ? $dotClass : 'bg--info' }}"></span>
-                                <h5>{{ __($plan->name) }}</h5>
-                                <p>{{ __($plan->short_description) }}</p>
-                                <div class="pricing__price">
-                                    <h3>{{ __($general->cur_sym) }}{{ showAmount($plan->price, 2) }}<span>/{{ $plan->type == 1 ? trans('mon') : trans('yer') }}</span></h3>
+                            <div class="pricing__card__photo"
+                                 style="background-image: url('{{ asset('assets/images/frontend/feature-hero/'.$cardImg) }}')">
+                            </div>
+                            <div class="pricing__card__body">
+                                <div class="pricing__topbar">
+                                    <h5>{{ __($plan->name) }}</h5>
+                                    <p>{{ __($plan->short_description) }}</p>
+                                    <div class="pricing__price">
+                                        <h3>{{ __($general->cur_sym) }}{{ showAmount($plan->price, 2) }}<span>/{{ $plan->type == 1 ? trans('mon') : trans('yer') }}</span></h3>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="pricing__include">
-                                <span>@lang('What\'s Included')</span>
-                            </div>
-                            <div class="pricing__content">
-                                <ul>
-                                    <li>
-                                        <i class="fa-solid fa-circle-check pricing__check"></i> {{ $plan->schedule_post }} @lang('Scheduled Posts per Month')
-                                    </li>
-                                    <li>
-                                        <i class="fa-solid fa-circle-check pricing__check"></i> {{ $plan->connected_profile }} @lang('Connected Social Profiles')
-                                    </li>
+                                <div class="pricing__include">
+                                    <span>@lang('What\'s Included')</span>
+                                </div>
+                                <div class="pricing__content">
+                                    <ul>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check pricing__check"></i> {{ $plan->schedule_post }} @lang('Scheduled Posts per Month')
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check pricing__check"></i> {{ $plan->connected_profile }} @lang('Connected Social Profiles')
+                                        </li>
 
-                                    @php
-                                        $platforms = getPlatformNames($plan->platform_access);
-                                        $platformBadgeClasses = [
-                                            'facebook'  => 'bg--facebook',
-                                            'instagram' => 'bg--instagram',
-                                            'linkedin'  => 'bg--linkedin',
-                                            'twitter'   => 'bg--twitter',
-                                            'tiktok'    => 'bg--tiktok',
-                                            'youtube'   => 'bg--youtube',
-                                        ];
-                                    @endphp
-
-                                    @if(count($platforms) > 0)
-                                    <li>
-                                        <i class="fa-solid fa-circle-check pricing__check"></i> @lang('Platforms Supported')
-                                        <div class="d-flex flex-wrap gap-2 mt-2">
-                                            @forelse($platforms as $platform)
-                                                @php
-                                                    $key = strtolower(trim($platform));
-                                                    $badgeClass = $platformBadgeClasses[$key] ?? 'bg--default';
-                                                @endphp
-                                                <span class="badge {{ $badgeClass }} custom--badge">
-                                                    {{ ucfirst($platform) }}
-                                                </span>
-                                            @empty
-                                                <span class="text-muted">@lang('No platforms available')</span>
-                                            @endforelse
-                                        </div>
-                                    </li>
-                                    @endif
-
-                                    @if($plan->schedule_status)
-                                        <li><i class="fa-solid fa-circle-check pricing__check"></i> @lang('Scheduled Publishing')</li>
-                                    @else
-                                        <li><i class="fa-solid fa-circle-xmark pricing__cross"></i> @lang('Scheduled Publishing not available')</li>
-                                    @endif
-
-                                    <div class="pricing__features-overflow">
-                                        @if($plan->ai_assistant_status)
-                                            <li><i class="fa-solid fa-circle-check pricing__check"></i> @lang('AI Caption Generation') &mdash; {{ $plan->generated_content_count }} @lang('credits')</li>
-                                        @else
-                                            <li><i class="fa-solid fa-circle-xmark pricing__cross"></i> @lang('AI Caption Generation not available')</li>
+                                        @php $platforms = getPlatformNames($plan->platform_access); @endphp
+                                        @if(count($platforms) > 0)
+                                        <li>
+                                            <i class="fa-solid fa-circle-check pricing__check"></i> @lang('Platforms'):
+                                            {{ implode(', ', array_map('ucfirst', $platforms)) }}
+                                        </li>
                                         @endif
 
-                                        @php
-                                            $contents = is_array($plan->contents) ? $plan->contents : json_decode($plan->contents, true);
-                                        @endphp
+                                        @if($plan->schedule_status)
+                                            <li><i class="fa-solid fa-circle-check pricing__check"></i> @lang('Scheduled Publishing')</li>
+                                        @else
+                                            <li><i class="fa-solid fa-circle-xmark pricing__cross"></i> @lang('Scheduled Publishing not available')</li>
+                                        @endif
 
-                                        @forelse($contents as $data)
-                                            <li><i class="fa-solid fa-circle-check pricing__check"></i> {{ __($data) }}</li>
-                                        @empty
-                                        @endforelse
+                                        <div class="pricing__features-overflow">
+                                            @if($plan->ai_assistant_status)
+                                                <li><i class="fa-solid fa-circle-check pricing__check"></i> @lang('AI Caption Generation') &mdash; {{ $plan->generated_content_count }} @lang('credits')</li>
+                                            @else
+                                                <li><i class="fa-solid fa-circle-xmark pricing__cross"></i> @lang('AI Caption Generation not available')</li>
+                                            @endif
+
+                                            @php $contents = is_array($plan->contents) ? $plan->contents : json_decode($plan->contents, true); @endphp
+                                            @forelse($contents as $data)
+                                                <li><i class="fa-solid fa-circle-check pricing__check"></i> {{ __($data) }}</li>
+                                            @empty
+                                            @endforelse
+                                        </div>
+                                        <button class="pricing__expand-btn" type="button" aria-expanded="false">
+                                            @lang('Show all features') &darr;
+                                        </button>
+                                    </ul>
+
+                                    @if(auth()->check() && auth()->user()->plan_id == $plan->id)
+                                        <span class="btn pricing__cta-btn pricing__cta-btn--outline w-100" data-plan-name="{{ __($plan->name) }}">@lang('SUBSCRIBED')</span>
+                                    @else
+                                        <a href="{{ route('user.plan.payment', $plan->id) }}" class="btn w-100 {{ $plan->feature_status ? 'pricing__cta-btn--gold' : 'pricing__cta-btn pricing__cta-btn--outline' }}" data-plan-name="{{ __($plan->name) }}">@lang('GET STARTED')</a>
+                                    @endif
+
+                                    <p class="pricing__reassurance">@lang('No credit card required · Cancel anytime')</p>
+                                    <div class="pricing__guarantee">
+                                        <i class="fa-solid fa-shield-halved"></i> @lang('14-day money-back guarantee')
                                     </div>
-                                    <button class="pricing__expand-btn" type="button" aria-expanded="false">
-                                        @lang('Show all features') &darr;
-                                    </button>
-                                </ul>
-
-                                @if(auth()->check() && auth()->user()->plan_id == $plan->id)
-                                    <span class="btn pricing__cta-btn pricing__cta-btn--outline w-100" data-plan-name="{{ __($plan->name) }}">@lang('SUBSCRIBED')</span>
-                                @else
-                                    <a href="{{ route('user.plan.payment', $plan->id) }}" class="btn w-100 {{ $plan->feature_status ? 'pricing__cta-btn--gold' : 'pricing__cta-btn pricing__cta-btn--outline' }}" data-plan-name="{{ __($plan->name) }}">@lang('GET STARTED')</a>
-                                @endif
-
-                                <p class="pricing__reassurance">@lang('No credit card required · Cancel anytime')</p>
-
-                                <div class="pricing__guarantee">
-                                    <i class="fa-solid fa-shield-halved"></i> @lang('14-day money-back guarantee')
                                 </div>
                             </div>
                         </div>
@@ -287,105 +254,78 @@
             <div class="tab-pane fade{{ $defaultTab === 'yearly' ? ' show active' : '' }}" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
                 <div class="row g-4 justify-content-center pricing__card-row" id="pricing-row-yearly">
                     @forelse($plans->where('type', Status::PLAN_YEARLY) as $index => $plan)
-
-                    @php
-                        $colors = ['bg--success', 'bg--danger', 'bg--warning', 'bg--pink', 'bg--primary'];
-                        $dotClass = $colors[$index % count($colors)];
-                    @endphp
+                    @php $cardImg = $cardImages[$index % count($cardImages)]; @endphp
 
                     <div class="col-xl-4 col-md-6 reveal">
                         <div class="pricing__card{{ $plan->feature_status ? ' pricing__card--featured' : '' }}">
                             @if($plan->feature_status)
                                 <span class="pricing__label">@lang('Most Popular')</span>
                             @endif
-                            <div class="pricing__topbar">
-                                <span class="pricing__plan-dot {{ $index ? $dotClass : 'bg--info' }}"></span>
-                                <h5>{{ __($plan->name) }}</h5>
-                                <p>{{ __($plan->short_description) }}</p>
-                                <div class="pricing__price">
-                                    <h3>{{ __($general->cur_sym) }}{{ showAmount($plan->price, 2) }}<span>/{{ $plan->type == 1 ? trans('mon') : trans('yer') }}</span></h3>
+                            <div class="pricing__card__photo"
+                                 style="background-image: url('{{ asset('assets/images/frontend/feature-hero/'.$cardImg) }}')">
+                            </div>
+                            <div class="pricing__card__body">
+                                <div class="pricing__topbar">
+                                    <h5>{{ __($plan->name) }}</h5>
+                                    <p>{{ __($plan->short_description) }}</p>
+                                    <div class="pricing__price">
+                                        <h3>{{ __($general->cur_sym) }}{{ showAmount($plan->price, 2) }}<span>/{{ $plan->type == 1 ? trans('mon') : trans('yer') }}</span></h3>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="pricing__include">
-                                <span>@lang('What\'s Included')</span>
-                            </div>
-                            <div class="pricing__content">
-                                <ul>
-                                    <li>
-                                        <i class="fa-solid fa-circle-check pricing__check"></i> {{ $plan->schedule_post }} @lang('Scheduled Posts per Month')
-                                    </li>
-                                    <li>
-                                        <i class="fa-solid fa-circle-check pricing__check"></i> {{ $plan->connected_profile }} @lang('Connected Social Profiles')
-                                    </li>
+                                <div class="pricing__include">
+                                    <span>@lang('What\'s Included')</span>
+                                </div>
+                                <div class="pricing__content">
+                                    <ul>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check pricing__check"></i> {{ $plan->schedule_post }} @lang('Scheduled Posts per Month')
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check pricing__check"></i> {{ $plan->connected_profile }} @lang('Connected Social Profiles')
+                                        </li>
 
-                                    @php
-                                        $platforms = getPlatformNames($plan->platform_access);
-                                        $platformBadgeClasses = [
-                                            'facebook'  => 'bg--facebook',
-                                            'instagram' => 'bg--instagram',
-                                            'linkedin'  => 'bg--linkedin',
-                                            'twitter'   => 'bg--twitter',
-                                            'tiktok'    => 'bg--tiktok',
-                                            'youtube'   => 'bg--youtube',
-                                        ];
-                                    @endphp
-
-                                    @if(count($platforms) > 0)
-                                    <li>
-                                        <i class="fa-solid fa-circle-check pricing__check"></i> @lang('Platforms Supported')
-                                        <div class="d-flex flex-wrap gap-2 mt-2">
-                                            @forelse($platforms as $platform)
-                                                @php
-                                                    $key = strtolower(trim($platform));
-                                                    $badgeClass = $platformBadgeClasses[$key] ?? 'bg--default';
-                                                @endphp
-                                                <span class="badge {{ $badgeClass }} custom--badge">
-                                                    {{ ucfirst($platform) }}
-                                                </span>
-                                            @empty
-                                                <span class="text-muted">@lang('No platforms available')</span>
-                                            @endforelse
-                                        </div>
-                                    </li>
-                                    @endif
-
-                                    @if($plan->schedule_status)
-                                        <li><i class="fa-solid fa-circle-check pricing__check"></i> @lang('Scheduled Publishing')</li>
-                                    @else
-                                        <li><i class="fa-solid fa-circle-xmark pricing__cross"></i> @lang('Scheduled Publishing not available')</li>
-                                    @endif
-
-                                    <div class="pricing__features-overflow">
-                                        @if($plan->ai_assistant_status)
-                                            <li><i class="fa-solid fa-circle-check pricing__check"></i> @lang('AI Caption Generation') &mdash; {{ $plan->generated_content_count }} @lang('credits')</li>
-                                        @else
-                                            <li><i class="fa-solid fa-circle-xmark pricing__cross"></i> @lang('AI Caption Generation not available')</li>
+                                        @php $platforms = getPlatformNames($plan->platform_access); @endphp
+                                        @if(count($platforms) > 0)
+                                        <li>
+                                            <i class="fa-solid fa-circle-check pricing__check"></i> @lang('Platforms'):
+                                            {{ implode(', ', array_map('ucfirst', $platforms)) }}
+                                        </li>
                                         @endif
 
-                                        @php
-                                            $contents = is_array($plan->contents) ? $plan->contents : json_decode($plan->contents, true);
-                                        @endphp
+                                        @if($plan->schedule_status)
+                                            <li><i class="fa-solid fa-circle-check pricing__check"></i> @lang('Scheduled Publishing')</li>
+                                        @else
+                                            <li><i class="fa-solid fa-circle-xmark pricing__cross"></i> @lang('Scheduled Publishing not available')</li>
+                                        @endif
 
-                                        @forelse($contents as $data)
-                                            <li><i class="fa-solid fa-circle-check pricing__check"></i> {{ __($data) }}</li>
-                                        @empty
-                                        @endforelse
+                                        <div class="pricing__features-overflow">
+                                            @if($plan->ai_assistant_status)
+                                                <li><i class="fa-solid fa-circle-check pricing__check"></i> @lang('AI Caption Generation') &mdash; {{ $plan->generated_content_count }} @lang('credits')</li>
+                                            @else
+                                                <li><i class="fa-solid fa-circle-xmark pricing__cross"></i> @lang('AI Caption Generation not available')</li>
+                                            @endif
+
+                                            @php $contents = is_array($plan->contents) ? $plan->contents : json_decode($plan->contents, true); @endphp
+                                            @forelse($contents as $data)
+                                                <li><i class="fa-solid fa-circle-check pricing__check"></i> {{ __($data) }}</li>
+                                            @empty
+                                            @endforelse
+                                        </div>
+                                        <button class="pricing__expand-btn" type="button" aria-expanded="false">
+                                            @lang('Show all features') &darr;
+                                        </button>
+                                    </ul>
+
+                                    @if(auth()->check() && auth()->user()->plan_id == $plan->id)
+                                        <span class="btn pricing__cta-btn pricing__cta-btn--outline w-100" data-plan-name="{{ __($plan->name) }}">@lang('SUBSCRIBED')</span>
+                                    @else
+                                        <a href="{{ route('user.plan.payment', $plan->id) }}" class="btn w-100 {{ $plan->feature_status ? 'pricing__cta-btn--gold' : 'pricing__cta-btn pricing__cta-btn--outline' }}" data-plan-name="{{ __($plan->name) }}">@lang('GET STARTED')</a>
+                                    @endif
+
+                                    <p class="pricing__reassurance">@lang('No credit card required · Cancel anytime')</p>
+                                    <div class="pricing__guarantee">
+                                        <i class="fa-solid fa-shield-halved"></i> @lang('14-day money-back guarantee')
                                     </div>
-                                    <button class="pricing__expand-btn" type="button" aria-expanded="false">
-                                        @lang('Show all features') &darr;
-                                    </button>
-                                </ul>
-
-                                @if(auth()->check() && auth()->user()->plan_id == $plan->id)
-                                    <span class="btn pricing__cta-btn pricing__cta-btn--outline w-100" data-plan-name="{{ __($plan->name) }}">@lang('SUBSCRIBED')</span>
-                                @else
-                                    <a href="{{ route('user.plan.payment', $plan->id) }}" class="btn w-100 {{ $plan->feature_status ? 'pricing__cta-btn--gold' : 'pricing__cta-btn pricing__cta-btn--outline' }}" data-plan-name="{{ __($plan->name) }}">@lang('GET STARTED')</a>
-                                @endif
-
-                                <p class="pricing__reassurance">@lang('No credit card required · Cancel anytime')</p>
-
-                                <div class="pricing__guarantee">
-                                    <i class="fa-solid fa-shield-halved"></i> @lang('14-day money-back guarantee')
                                 </div>
                             </div>
                         </div>
@@ -466,13 +406,20 @@
 
                         @if(gs('free_post_status'))
                         <th class="pricing__compare__plan-col" scope="col">
+                            <div class="pricing__compare__photo"
+                                 style="background-image: url('{{ asset('assets/images/frontend/feature-hero/'.$cardImages[0]) }}')">
+                            </div>
                             <span class="pricing__compare__plan-name">Free</span>
                             <span class="pricing__compare__plan-price">$0<small>/mo</small></span>
                         </th>
                         @endif
 
                         @foreach($plans->where('type', Status::PLAN_MONTHLY)->sortBy('price') as $cmpPlan)
+                        @php $cmpImg = $cardImages[($loop->index + (gs('free_post_status') ? 1 : 0)) % count($cardImages)]; @endphp
                         <th class="pricing__compare__plan-col{{ $cmpPlan->feature_status ? ' pricing__compare__plan-col--featured' : '' }}" scope="col">
+                            <div class="pricing__compare__photo"
+                                 style="background-image: url('{{ asset('assets/images/frontend/feature-hero/'.$cmpImg) }}')">
+                            </div>
                             @if($cmpPlan->feature_status)
                                 <span class="pricing__compare__popular-badge">Most Popular</span>
                             @endif
@@ -616,7 +563,11 @@
                         <th class="pricing__compare__label-col" scope="col">Features</th>
 
                         @foreach($yearlyPlansForTable as $cmpPlan)
+                        @php $cmpImg = $cardImages[$loop->index % count($cardImages)]; @endphp
                         <th class="pricing__compare__plan-col{{ $cmpPlan->feature_status ? ' pricing__compare__plan-col--featured' : '' }}" scope="col">
+                            <div class="pricing__compare__photo"
+                                 style="background-image: url('{{ asset('assets/images/frontend/feature-hero/'.$cmpImg) }}')">
+                            </div>
                             @if($cmpPlan->feature_status)
                                 <span class="pricing__compare__popular-badge">Most Popular</span>
                             @endif
