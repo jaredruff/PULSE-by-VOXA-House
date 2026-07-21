@@ -4422,12 +4422,22 @@ td.pricing__compare__label-col {
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     object-position: center center;
     display: block;
-    background: #0a0a0a;
+    transition: transform 0.8s ease;
 }
-.seoly-ap__photo__scrim { display: none; }
+.seoly-ap:hover .seoly-ap__photo img { transform: scale(1.03); }
+.seoly-ap__photo__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        transparent 55%,
+        rgba(19,28,31,0.60) 100%
+    );
+    z-index: 1;
+}
 
 /* ── Right content panel ── */
 .seoly-ap__body {
