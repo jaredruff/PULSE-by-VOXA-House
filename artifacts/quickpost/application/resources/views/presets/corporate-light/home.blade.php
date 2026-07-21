@@ -132,6 +132,63 @@
 </div>
 
 {{-- ══════════════════════════════════════════════════
+     INDUSTRIES — light-mode photo-card grid
+     ══════════════════════════════════════════════════ --}}
+<section class="seoly-industries" id="industries">
+    <div class="container">
+
+        {{-- Section header --}}
+        <div class="seoly-industries__head reveal">
+            <span class="seoly-badge seoly-badge--gold">Built for You</span>
+            <h2>Every Industry.<br>One Platform.</h2>
+            <p>PULSE is built for the businesses that show up every single day.</p>
+        </div>
+
+        {{-- 3×2 photo card grid --}}
+        <div class="seoly-industries__grid">
+            @foreach([
+                ['img' => 'restaurants.webp',     'label' => 'Restaurants'],
+                ['img' => 'real-estate.webp',      'label' => 'Real Estate'],
+                ['img' => 'hotels.webp',           'label' => 'Hotels'],
+                ['img' => 'contractors.webp',      'label' => 'Contractors'],
+                ['img' => 'content-creators.webp', 'label' => 'Content Creators'],
+                ['img' => 'small-business.webp',   'label' => 'Small Business'],
+            ] as $i => $ind)
+            <a href="{{ route('industries') }}"
+               class="seoly-industries__card reveal {{ $i >= 3 ? 'reveal--delay-' . ($i - 2) : '' }}">
+                <div class="seoly-industries__card__photo"
+                     style="background-image:url('{{ asset('assets/presets/default/images/industries/' . $ind['img']) }}')">
+                </div>
+                <span class="seoly-industries__card__label">{{ $ind['label'] }}</span>
+            </a>
+            @endforeach
+        </div>
+
+        {{-- Icon-only bottom row --}}
+        <div class="seoly-industries__icons reveal">
+            @foreach([
+                ['icon' => 'fa-scale-balanced', 'label' => 'Law Firms'],
+                ['icon' => 'fa-dumbbell',        'label' => 'Fitness'],
+                ['icon' => 'fa-stethoscope',     'label' => 'Medical'],
+            ] as $ic)
+            <a href="{{ route('industries') }}" class="seoly-industries__icon-card">
+                <i class="fa-solid {{ $ic['icon'] }}"></i>
+                <span>{{ $ic['label'] }}</span>
+            </a>
+            @endforeach
+        </div>
+
+        {{-- CTA --}}
+        <div class="seoly-industries__cta reveal">
+            <a href="{{ route('industries') }}" class="seoly-btn seoly-btn--ghost">
+                View All Industries &rarr;
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{{-- ══════════════════════════════════════════════════
      ACTION PLAN — split: full-height image left, copy right
      ══════════════════════════════════════════════════ --}}
 <section class="seoly-ap">
