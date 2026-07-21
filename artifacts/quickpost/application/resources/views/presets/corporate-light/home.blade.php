@@ -63,8 +63,8 @@
             <div class="seoly-hero__right reveal reveal--delay-1">
                 <div class="seoly-hero__circle-wrap">
                     <div class="seoly-hero__circle">
-                        <img src="{{ asset('assets/images/frontend/hero/slide-4-model.webp') }}"
-                             alt="Social media professional">
+                        <img src="{{ asset('assets/images/frontend/hero/slide-4-social.jpg') }}"
+                             alt="Social media management" style="object-position: center 30%;">
                     </div>
                     {{-- Floating stat card --}}
                     <div class="seoly-hero__float-card seoly-hero__float-card--top">
