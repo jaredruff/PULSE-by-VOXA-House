@@ -4374,3 +4374,17 @@ td.pricing__compare__label-col {
     .contact__wrap { padding: 24px 20px; }
     .contact__map { height: 280px; }
 }
+
+/* Editorial date badge (blog cards) */
+.badge--editorial {
+    display: inline-block;
+    background: var(--cl-accent-light) !important;
+    color: var(--cl-accent) !important;
+    border: 1px solid var(--cl-border) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    padding: 4px 10px !important;
+    border-radius: 4px !important;
+    margin-bottom: 10px;
+}

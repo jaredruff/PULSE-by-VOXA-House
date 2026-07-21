@@ -8,11 +8,7 @@
         </div>
         <div class="blog__content">
 
-            @php
-                $classes = ['warning', 'success', 'danger', 'info', 'primary'];
-            @endphp
-
-            <span class="badge badge--{{ $classes[$index % count($classes)] }}">{{ showDateTime($item->created_at, 'd M, Y') }}</span>
+            <span class="badge badge--editorial">{{ showDateTime($item->created_at, 'd M, Y') }}</span>
             <h5><a href="{{ route('blog.details', ['slug' => slug($item->data_values->title), 'id' => $item->id])}}">{{ __($item->data_values->title) }}</a>
             </h5>
             <a href="{{ route('blog.details', ['slug' => slug($item->data_values->title), 'id' => $item->id])}}">@lang('Continue Reading') <i class="fa-solid fa-angle-right"></i></a>
