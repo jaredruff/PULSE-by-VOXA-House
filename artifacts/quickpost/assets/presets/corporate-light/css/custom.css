@@ -4390,104 +4390,184 @@ td.pricing__compare__label-col {
 }
 
 /* ═══════════════════════════════════════════════════
-   HOMEPAGE — Action Plan promo section
+   HOMEPAGE — Action Plan split module
+   Left: edge-to-edge full-height photo
+   Right: dark content panel
    ═══════════════════════════════════════════════════ */
 
 .seoly-ap {
-    position: relative;
-    background: #131C1F;
-    padding: 96px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 620px;
     overflow: hidden;
 }
-.seoly-ap__glow {
+
+/* ── Left photo panel ── */
+.seoly-ap__photo {
+    position: relative;
+    overflow: hidden;
+}
+.seoly-ap__photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform 0.8s ease;
+}
+.seoly-ap:hover .seoly-ap__photo img { transform: scale(1.03); }
+.seoly-ap__photo__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        transparent 55%,
+        rgba(19,28,31,0.60) 100%
+    );
+    z-index: 1;
+}
+
+/* ── Right content panel ── */
+.seoly-ap__body {
+    background: #131C1F;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+.seoly-ap__body::before {
+    content: '';
     position: absolute;
     width: 500px; height: 500px;
     border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,154,104,0.12) 0%, transparent 65%);
+    top: -180px; right: -180px;
     pointer-events: none;
 }
-.seoly-ap__glow--left {
-    background: radial-gradient(circle, rgba(184,154,104,0.14) 0%, transparent 70%);
-    top: -140px; left: -140px;
-}
-.seoly-ap__glow--right {
-    background: radial-gradient(circle, rgba(184,154,104,0.10) 0%, transparent 70%);
-    bottom: -160px; right: -100px;
-}
-.seoly-ap__inner {
+.seoly-ap__body-inner {
     position: relative;
     z-index: 1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 72px;
-    align-items: start;
+    padding: 72px 64px;
+    max-width: 520px;
 }
 
-/* Left: copy */
-.seoly-ap__copy { }
+/* Eyebrow pill */
+.seoly-ap__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cl-gold);
+    background: rgba(184,154,104,0.12);
+    border: 1px solid rgba(184,154,104,0.28);
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 22px;
+}
+
+/* Headline */
 .seoly-ap__heading {
-    font-size: 44px;
+    font-size: 40px;
     font-weight: 700;
     color: #fff;
     line-height: 1.1;
     letter-spacing: -0.02em;
-    margin: 20px 0 18px;
+    margin: 0 0 18px;
 }
+
+/* Sub copy */
 .seoly-ap__sub {
-    font-size: 16px;
-    color: rgba(255,255,255,0.60);
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
     line-height: 1.75;
-    margin-bottom: 28px;
-    max-width: 440px;
+    margin: 0 0 32px;
 }
-.seoly-ap__bullets {
-    list-style: none;
-    padding: 0; margin: 0 0 36px;
-    display: flex;
-    flex-direction: column;
+
+/* 2×2 deliverable grid */
+.seoly-ap__deliverables {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 12px;
+    margin-bottom: 36px;
 }
-.seoly-ap__bullets li {
+.seoly-ap__deliverable {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--cl-radius-sm);
+    padding: 14px;
+    transition: background 0.15s, border-color 0.15s;
+}
+.seoly-ap__deliverable:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(184,154,104,0.25);
+}
+.seoly-ap__deliverable-icon {
+    width: 34px; height: 34px;
+    border-radius: 6px;
+    background: rgba(184,154,104,0.14);
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-size: 15px;
-    color: rgba(255,255,255,0.75);
-    line-height: 1.5;
-}
-.seoly-ap__bullets li i {
-    color: var(--cl-gold);
-    font-size: 13px;
+    justify-content: center;
     flex: 0 0 auto;
 }
+.seoly-ap__deliverable-icon i { color: var(--cl-gold); font-size: 13px; }
+.seoly-ap__deliverable > div { min-width: 0; }
+.seoly-ap__deliverable > div strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 3px;
+    line-height: 1.3;
+}
+.seoly-ap__deliverable > div p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.40);
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* CTA row */
 .seoly-ap__ctas {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
     flex-wrap: wrap;
 }
 .seoly-ap__note {
-    font-size: 13px;
-    color: rgba(255,255,255,0.40);
+    font-size: 12px;
+    color: rgba(255,255,255,0.32);
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
+    flex-wrap: wrap;
 }
-.seoly-ap__note i { color: var(--cl-gold); }
+.seoly-ap__note i { color: var(--cl-gold); font-size: 11px; }
 
 /* Gold CTA button */
 .seoly-btn--gold {
     background: var(--cl-gold);
     color: #131C1F !important;
     font-weight: 700;
-    padding: 14px 32px;
+    padding: 13px 28px;
     border-radius: var(--cl-radius-sm);
     text-decoration: none;
-    font-size: 15px;
+    font-size: 14px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
     transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
     border: none;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
 }
 .seoly-btn--gold:hover {
     background: #a8883c;
@@ -4496,64 +4576,28 @@ td.pricing__compare__label-col {
     color: #131C1F !important;
 }
 
-/* Right: deliverable cards */
-.seoly-ap__cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-}
-.seoly-ap__card {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.10);
-    border-radius: var(--cl-radius);
-    padding: 20px;
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    transition: background 0.2s, border-color 0.2s;
-}
-.seoly-ap__card:hover {
-    background: rgba(255,255,255,0.08);
-    border-color: rgba(184,154,104,0.30);
-}
-.seoly-ap__card__icon {
-    width: 38px; height: 38px;
-    border-radius: var(--cl-radius-sm);
-    background: rgba(184,154,104,0.15);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-}
-.seoly-ap__card__icon i {
-    color: var(--cl-gold);
-    font-size: 15px;
-}
-.seoly-ap__card > div { flex: 1 1 auto; min-width: 0; }
-.seoly-ap__card > div strong {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    color: #fff;
-    margin-bottom: 4px;
-    line-height: 1.3;
-}
-.seoly-ap__card > div p {
-    font-size: 12px;
-    color: rgba(255,255,255,0.45);
-    line-height: 1.55;
-    margin: 0;
-}
-
-/* Responsive */
-@media screen and (max-width: 991px) {
-    .seoly-ap__inner { grid-template-columns: 1fr; gap: 48px; }
+/* ── Responsive ── */
+@media screen and (max-width: 1199px) {
+    .seoly-ap__body-inner { padding: 60px 48px; }
     .seoly-ap__heading { font-size: 34px; }
 }
+@media screen and (max-width: 991px) {
+    /* Stack: photo on top, content below */
+    .seoly-ap { grid-template-columns: 1fr; min-height: auto; }
+    .seoly-ap__photo { height: 340px; position: relative; }
+    .seoly-ap__photo img { position: absolute; }
+    .seoly-ap__photo__scrim {
+        background: linear-gradient(to bottom, transparent 55%, rgba(19,28,31,0.60) 100%);
+    }
+    .seoly-ap__body-inner { padding: 52px 36px; max-width: 100%; }
+    .seoly-ap__heading { font-size: 30px; }
+}
 @media screen and (max-width: 575px) {
-    .seoly-ap { padding: 64px 0; }
-    .seoly-ap__heading { font-size: 28px; }
-    .seoly-ap__cards { grid-template-columns: 1fr; }
+    .seoly-ap__photo { height: 260px; }
+    .seoly-ap__body-inner { padding: 40px 24px; }
+    .seoly-ap__heading { font-size: 26px; }
+    .seoly-ap__deliverables { grid-template-columns: 1fr; }
+    .seoly-ap__note { display: none; }
 }
 
 /* ═══════════════════════════════════════════════════
