@@ -5405,3 +5405,473 @@ td.pricing__compare__label-col {
     background: rgba(255,255,255,0.12);
     color: #fff;
 }
+
+/* ═══════════════════════════════════════════════════
+   AUTH SPLIT LAYOUT — dark editorial (photo left / form right)
+   Scope: .auth__split — never leaks outside auth pages
+   ═══════════════════════════════════════════════════ */
+
+/* ── Outer container ── */
+.auth__split {
+    display: flex;
+    flex-direction: row;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: #0a0a0a;
+}
+
+/* ── Photo panel (left 60%) ── */
+.auth__split__photo {
+    flex: 0 0 60%;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+.auth__split__photo--desktop,
+.auth__split__photo--mobile {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.auth__split__photo--mobile { display: none; }
+
+.auth__split__scrim {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, hsl(0 0% 0% / 0.52) 0%, hsl(0 0% 0% / 0.05) 40%, hsl(0 0% 0% / 0.65) 100%),
+        linear-gradient(90deg,  hsl(0 0% 0% / 0.28) 0%, transparent 60%);
+    z-index: 1;
+}
+
+.auth__split__logo {
+    position: absolute;
+    top: 44px; left: 52px;
+    z-index: 2;
+}
+.auth__split__logo img { height: 32px; width: auto; display: block; }
+
+.auth__split__tagline {
+    position: absolute;
+    bottom: 60px; left: 52px; right: 52px;
+    z-index: 2;
+}
+.auth__split__tagline p {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 3rem;
+    line-height: 1.1;
+    color: hsl(0 0% 96%);
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+.auth__split__tagline p em { font-style: normal; color: var(--cl-gold); }
+
+/* ── Form panel (right 40%) ── */
+.auth__split__form {
+    flex: 0 0 40%;
+    background-color: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow-y: auto;
+    padding: 60px 52px;
+}
+
+.auth__split__form__inner { width: 100%; max-width: 360px; }
+.auth__split__form--register .auth__split__form__inner { max-width: 440px; }
+
+/* ── Header ── */
+.auth__split .login__header { margin-bottom: 44px; }
+.auth__split .login__header h2 {
+    font-family: "Poppins", sans-serif;
+    font-size: 1.75rem; font-weight: 700;
+    color: hsl(0 0% 95%) !important;
+    margin-bottom: 6px; line-height: 1.2;
+    text-align: left; text-transform: none; letter-spacing: 0;
+}
+.auth__split .login__header p {
+    font-family: "Poppins", sans-serif;
+    color: hsl(0 0% 50%) !important;
+    font-size: 0.8125rem; margin-bottom: 0;
+    text-align: left; letter-spacing: 0.06em;
+    text-transform: uppercase; font-weight: 400;
+}
+
+/* ── Field labels ── */
+.auth__split label {
+    font-family: "Poppins", sans-serif;
+    color: hsl(0 0% 52%) !important;
+    font-size: 0.6875rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    margin-bottom: 0 !important;
+    display: block;
+}
+
+/* ── Underline inputs ── */
+.auth__field { position: relative; margin-bottom: 0; }
+.auth__field input {
+    width: 100%; display: block;
+    margin: 8px 0 0;
+    border: none !important;
+    border-bottom: 1px solid hsl(0 0% 28%) !important;
+    border-radius: 0 !important;
+    padding: 10px 0 !important;
+    background-color: transparent !important;
+    color: hsl(0 0% 92%) !important;
+    font-family: "Poppins", sans-serif !important;
+    font-size: 0.9375rem !important;
+    transition: border-bottom-color 0.2s ease !important;
+    outline: none !important; box-shadow: none !important;
+    caret-color: var(--cl-gold);
+}
+.auth__field input::placeholder { color: hsl(0 0% 35%) !important; }
+.auth__field input:focus {
+    border-bottom-color: var(--cl-gold) !important;
+    outline: none !important; box-shadow: none !important;
+}
+.auth__field .password-show-hide {
+    position: absolute; right: 0; bottom: 10px;
+    cursor: pointer; color: hsl(0 0% 45%); font-size: 0.9rem;
+}
+
+/* ── 2-col field row (register) ── */
+.auth__field__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+
+/* ── Autofill ── */
+.auth__split input:-webkit-autofill,
+.auth__split input:-webkit-autofill:hover,
+.auth__split input:-webkit-autofill:focus,
+.auth__split input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #0a0a0a inset !important;
+    -webkit-text-fill-color: hsl(0 0% 92%) !important;
+    caret-color: var(--cl-gold) !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ── Footer row (remember + forgot) ── */
+.auth__split .login__footer {
+    padding: 18px 0 24px;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.auth__split .remember_wrapper { display: flex; align-items: center; gap: 8px; }
+.auth__split .form--check .form-check-input {
+    box-shadow: none !important;
+    background-color: transparent;
+    border: 1px solid hsl(0 0% 40%) !important;
+    border-radius: 3px !important;
+    width: 14px; height: 14px; margin-top: 0;
+    position: relative; flex-shrink: 0;
+    accent-color: var(--cl-gold);
+}
+.auth__split .form--check .form-check-input:checked {
+    background-color: var(--cl-gold) !important;
+    border-color: var(--cl-gold) !important;
+}
+.auth__split .form-check-label.remember,
+.auth__split label.remember {
+    color: hsl(0 0% 52%) !important;
+    font-size: 0.8125rem !important; font-weight: 400 !important;
+    letter-spacing: 0 !important; text-transform: none !important;
+    line-height: 1.4;
+}
+.auth__split .login__footer a {
+    color: hsl(0 0% 50%);
+    font-family: "Poppins", sans-serif;
+    font-size: 0.8125rem; font-weight: 400;
+    transition: color 0.15s ease; text-decoration: none;
+}
+.auth__split .login__footer a:hover { color: var(--cl-gold); text-decoration: none; }
+
+/* ── Agree checkbox (register) ── */
+.auth__agree { margin-bottom: 24px; }
+.auth__agree .form-check { display: flex; align-items: flex-start; gap: 8px; }
+.auth__agree .form-check-input {
+    box-shadow: none !important;
+    background-color: transparent;
+    border: 1px solid hsl(0 0% 40%) !important;
+    border-radius: 3px !important;
+    width: 14px; height: 14px; margin-top: 3px;
+    flex-shrink: 0; accent-color: var(--cl-gold);
+}
+.auth__agree .form-check-input:checked {
+    background-color: var(--cl-gold) !important;
+    border-color: var(--cl-gold) !important;
+}
+.auth__agree .form-check-label {
+    color: hsl(0 0% 52%) !important;
+    font-size: 0.8125rem !important; font-weight: 400 !important;
+    letter-spacing: 0 !important; text-transform: none !important;
+    line-height: 1.5;
+}
+.auth__agree .form-check-label a { color: var(--cl-gold); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Submit button — cream pill ── */
+.btn--auth-submit {
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px; width: 100%; border: none;
+    border-radius: 9999px; padding: 14px 28px;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.8125rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    background: hsl(0 0% 94%);
+    color: #0a0a0a;
+    transition: background-color 0.18s ease, transform 0.12s ease;
+    cursor: pointer;
+}
+.btn--auth-submit::after { content: "→"; font-size: 1rem; line-height: 1; font-weight: 400; letter-spacing: 0; }
+.btn--auth-submit:hover { background: #ffffff; color: #0a0a0a; }
+.btn--auth-submit:active { transform: translateY(1px); }
+
+/* ── Or divider ── */
+.auth__split .auth__or {
+    display: flex; align-items: center; gap: 12px;
+    margin: 28px 0 20px;
+}
+.auth__split .auth__or::before,
+.auth__split .auth__or::after {
+    content: ""; flex: 1; height: 1px; background: hsl(0 0% 20%);
+}
+.auth__split .auth__or span {
+    font-family: "Poppins", sans-serif;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: hsl(0 0% 40%); flex-shrink: 0;
+}
+
+/* ── Social login buttons ── */
+.auth__social__list {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: row; flex-wrap: wrap;
+    gap: 8px; justify-content: center;
+}
+.auth__social__list li { flex: 1 1 auto; min-width: 0; }
+.auth__social__btn {
+    display: flex; align-items: center; justify-content: center;
+    gap: 7px; width: 100%; padding: 9px 14px;
+    border: 1px solid hsl(0 0% 26%);
+    border-radius: 9999px; background: transparent;
+    color: hsl(0 0% 80%) !important;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.8125rem; font-weight: 500;
+    letter-spacing: 0.02em; text-decoration: none !important;
+    transition: border-color 0.15s ease, color 0.15s ease;
+    cursor: pointer; white-space: nowrap;
+}
+.auth__social__btn:hover { border-color: hsl(0 0% 50%); color: hsl(0 0% 95%) !important; text-decoration: none !important; }
+.auth__social__icon { width: 16px; height: 16px; flex-shrink: 0; }
+.auth__social__icon--fa { width: 16px; height: 16px; text-align: center; font-size: 0.9375rem; color: #1877F2; }
+.auth__social__icon--tiktok { color: hsl(0 0% 90%); }
+
+/* ── Switch link ── */
+.auth__split__switch { margin-top: 28px; text-align: center; }
+.auth__split__switch p { font-family: "Poppins", sans-serif; font-size: 0.8125rem; color: hsl(0 0% 45%) !important; margin: 0; }
+.auth__split__switch a { color: var(--cl-gold) !important; text-decoration: none; font-weight: 600; transition: opacity 0.15s ease; }
+.auth__split__switch a:hover { opacity: 0.8; text-decoration: none !important; }
+
+/* ── Code input boxes (2FA/email verify) ── */
+.auth__split .code-input {
+    background-color: hsl(0 0% 14%) !important;
+    border-color: hsl(0 0% 28%) !important;
+    color: hsl(0 0% 92%) !important;
+    font-family: "Poppins", monospace;
+}
+.auth__split .code-input::placeholder { color: hsl(0 0% 40%) !important; }
+.auth__split .code-input:focus {
+    border-color: var(--cl-gold) !important;
+    outline: none !important; box-shadow: none !important;
+}
+
+/* ── Mobile: full-screen photo + bottom-sheet form ── */
+@media (max-width: 768px) {
+    .auth__split { display: block; min-height: 100vh; position: relative; overflow: hidden; }
+    .auth__split__photo { position: fixed; inset: 0; flex: none; min-height: 100vh; height: 100vh; z-index: 0; }
+    .auth__split__photo--desktop { display: none; }
+    .auth__split__photo--mobile  { display: block; }
+    .auth__split__logo  { top: 36px; left: 28px; z-index: 2; }
+    .auth__split__logo img { height: 26px; }
+    .auth__split__tagline { display: none; }
+    .auth__split__form {
+        position: fixed; bottom: 0; left: 0; right: 0;
+        height: auto; min-height: 60vh; max-height: 88vh;
+        flex: none; width: 100%;
+        padding: 32px 28px 40px;
+        padding-bottom: max(40px, env(safe-area-inset-bottom, 40px));
+        border-radius: 20px 20px 0 0;
+        border-top: 1px solid hsl(0 0% 100% / 0.08);
+        background-color: hsl(0 0% 5% / 0.92);
+        backdrop-filter: blur(24px) saturate(1.4);
+        -webkit-backdrop-filter: blur(24px) saturate(1.4);
+        overflow-y: auto; -webkit-overflow-scrolling: touch;
+        z-index: 10; align-items: flex-start; justify-content: flex-start;
+    }
+    .auth__split__form__inner,
+    .auth__split__form--register .auth__split__form__inner { width: 100%; max-width: none; }
+    .auth__field__row { grid-template-columns: 1fr; gap: 0; }
+    .auth__split .login__header { margin-bottom: 24px; }
+    .auth__social__wrapper { display: block !important; }
+}
+
+@media (max-width: 480px) {
+    .auth__split__form {
+        padding: 28px 20px 36px;
+        padding-bottom: max(36px, env(safe-area-inset-bottom, 36px));
+    }
+    .auth__split .login__header h2 { font-size: 1.4rem; }
+}
+
+/* ═══════════════════════════════════════════════════
+   MOBILE POLISH — 375-575px fixes
+   ═══════════════════════════════════════════════════ */
+
+/* ── 1. Global section vertical rhythm ── */
+@media screen and (max-width: 575px) {
+    :root { --cl-section-y: 60px; }
+}
+
+/* ── 2. Hero section mobile polish ── */
+@media screen and (max-width: 575px) {
+    /* Tighten stats row so items don't spill on very narrow phones */
+    .seoly-hero__stat { padding: 0 12px 0 0; margin-right: 12px; }
+    .seoly-hero__stat strong { font-size: 22px; }
+    .seoly-hero__stat span   { font-size: 11px; }
+    /* Ensure subtitle & h1 auto-margin centres correctly */
+    .seoly-hero__left p { max-width: 100%; }
+    /* Circle: use center-crop for social-phone image */
+    .seoly-hero__circle img { object-position: center 30%; }
+    /* Hero grid gap tighter on phone */
+    .seoly-hero__grid { gap: 32px; }
+}
+
+/* ── 3. Industries section icon cards — keep 3-across on mobile ── */
+@media screen and (max-width: 575px) {
+    .seoly-industries__icons {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+    .seoly-industries__icon-card {
+        padding: 16px 8px;
+        gap: 8px;
+    }
+    .seoly-industries__icon-card i   { font-size: 20px; }
+    .seoly-industries__icon-card span { font-size: 10px; letter-spacing: 0.04em; }
+    /* Slightly shorter photo card on smallest phones */
+    .seoly-industries__card__photo { height: 180px; }
+    /* Head margin tighter */
+    .seoly-industries__head { margin-bottom: 36px; }
+}
+
+/* ── 4. About section — hide overflow badge on very narrow phones ── */
+@media screen and (max-width: 400px) {
+    .seoly-about__exp-badge { display: none; }
+}
+
+/* ── 5. Partners row — tighter gap on mobile ── */
+@media screen and (max-width: 575px) {
+    .seoly-partners { gap: 24px; padding: 24px 0 8px; }
+    .seoly-partners__item { font-size: 13px; }
+    .seoly-partners__item i { font-size: 22px; }
+}
+
+/* ── 6. Final CTA — smaller type on mobile ── */
+@media screen and (max-width: 575px) {
+    .home__finalcta { padding: 60px 0; }
+    .home__finalcta h2 { font-size: 26px; margin-bottom: 12px; }
+    .home__finalcta p  { font-size: 15px; margin-bottom: 28px; }
+}
+
+/* ── 7. Before/After — tighter padding on mobile ── */
+@media screen and (max-width: 575px) {
+    .home__beforeafter__col { padding: 24px 20px; }
+    .home__beforeafter__head { margin-bottom: 36px; }
+    .home__beforeafter__title { font-size: 26px; }
+    .home__beforeafter__bottom-cta { margin-top: 32px; }
+}
+
+/* ── 8. Trust bar — tighter cell padding on mobile ── */
+@media screen and (max-width: 575px) {
+    .home__trust__list li { padding: 18px 12px; }
+    .home__trust__num { font-size: 34px; }
+    .home__trust__label { font-size: 12px; }
+    .home__trust { padding: 40px 0; }
+}
+
+/* ── 9. Steps section — tighter heading on mobile ── */
+@media screen and (max-width: 575px) {
+    .home__steps__title { font-size: 26px; }
+    .home__steps__sub   { font-size: 15px; }
+    .home__steps__head  { margin-bottom: 36px; }
+    .home__steps__item  { padding: 24px 18px; }
+}
+
+/* ── 10. Features card section — tighter head ── */
+@media screen and (max-width: 575px) {
+    .key__topbar { margin-bottom: 32px; flex-direction: column; align-items: flex-start; }
+}
+
+/* ── 11. Testimonial section — tighter on mobile ── */
+@media screen and (max-width: 575px) {
+    .seoly-testimonial { padding: 52px 0; }
+    .seoly-testimonial__quote { font-size: 17px; }
+}
+
+/* ── 12. Pricing cards — ensure full-width on tiny screens ── */
+@media screen and (max-width: 575px) {
+    .seoly-pricing__cards { max-width: 100%; }
+    .seoly-pricing__head  { margin-bottom: 36px; }
+}
+
+/* ── 13. FAQ section — tighter on mobile ── */
+@media screen and (max-width: 575px) {
+    .seoly-faq { padding: 60px 0; }
+    .seoly-faq__head { margin-bottom: 32px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .seoly-faq__q { font-size: 15px; padding: 16px 0; }
+}
+
+/* ── 14. Contact section — tighter on mobile ── */
+@media screen and (max-width: 575px) {
+    .seoly-contact__head { margin-bottom: 36px; }
+    .seoly-contact__head h2 { font-size: clamp(22px, 6vw, 32px); }
+}
+
+/* ── 15. Global section heading — readable on small phones ── */
+@media screen and (max-width: 575px) {
+    .section__heading h2,
+    .section__title {
+        font-size: clamp(22px, 6.5vw, 30px) !important;
+    }
+}
+
+/* ── 16. Overflow guard — blobs & decorations ── */
+.seoly-hero,
+.seoly-about,
+.seoly-whyus,
+.seoly-testimonial,
+.seoly-pricing,
+.seoly-faq,
+.seoly-contact,
+.home__steps,
+.home__beforeafter,
+.home__finalcta,
+.seoly-industries {
+    overflow-x: hidden;
+}
+
+/* ── 17. Auth — 320px micro-phone insurance ── */
+@media (max-width: 380px) {
+    .auth__split__form {
+        padding: 24px 16px 32px;
+        padding-bottom: max(32px, env(safe-area-inset-bottom, 32px));
+    }
+    .auth__split .login__header h2 { font-size: 1.2rem; }
+}
+
