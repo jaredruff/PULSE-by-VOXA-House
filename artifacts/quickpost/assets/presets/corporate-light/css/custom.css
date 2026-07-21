@@ -4388,3 +4388,170 @@ td.pricing__compare__label-col {
     border-radius: 4px !important;
     margin-bottom: 10px;
 }
+
+/* ═══════════════════════════════════════════════════
+   HOMEPAGE — Action Plan promo section
+   ═══════════════════════════════════════════════════ */
+
+.seoly-ap {
+    position: relative;
+    background: #131C1F;
+    padding: 96px 0;
+    overflow: hidden;
+}
+.seoly-ap__glow {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.seoly-ap__glow--left {
+    background: radial-gradient(circle, rgba(184,154,104,0.14) 0%, transparent 70%);
+    top: -140px; left: -140px;
+}
+.seoly-ap__glow--right {
+    background: radial-gradient(circle, rgba(184,154,104,0.10) 0%, transparent 70%);
+    bottom: -160px; right: -100px;
+}
+.seoly-ap__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: start;
+}
+
+/* Left: copy */
+.seoly-ap__copy { }
+.seoly-ap__heading {
+    font-size: 44px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 20px 0 18px;
+}
+.seoly-ap__sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.60);
+    line-height: 1.75;
+    margin-bottom: 28px;
+    max-width: 440px;
+}
+.seoly-ap__bullets {
+    list-style: none;
+    padding: 0; margin: 0 0 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.seoly-ap__bullets li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.5;
+}
+.seoly-ap__bullets li i {
+    color: var(--cl-gold);
+    font-size: 13px;
+    flex: 0 0 auto;
+}
+.seoly-ap__ctas {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.seoly-ap__note {
+    font-size: 13px;
+    color: rgba(255,255,255,0.40);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.seoly-ap__note i { color: var(--cl-gold); }
+
+/* Gold CTA button */
+.seoly-btn--gold {
+    background: var(--cl-gold);
+    color: #131C1F !important;
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: var(--cl-radius-sm);
+    text-decoration: none;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    border: none;
+}
+.seoly-btn--gold:hover {
+    background: #a8883c;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(184,154,104,0.35);
+    color: #131C1F !important;
+}
+
+/* Right: deliverable cards */
+.seoly-ap__cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+.seoly-ap__card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: var(--cl-radius);
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: background 0.2s, border-color 0.2s;
+}
+.seoly-ap__card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(184,154,104,0.30);
+}
+.seoly-ap__card__icon {
+    width: 38px; height: 38px;
+    border-radius: var(--cl-radius-sm);
+    background: rgba(184,154,104,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+}
+.seoly-ap__card__icon i {
+    color: var(--cl-gold);
+    font-size: 15px;
+}
+.seoly-ap__card > div { flex: 1 1 auto; min-width: 0; }
+.seoly-ap__card > div strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+.seoly-ap__card > div p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.55;
+    margin: 0;
+}
+
+/* Responsive */
+@media screen and (max-width: 991px) {
+    .seoly-ap__inner { grid-template-columns: 1fr; gap: 48px; }
+    .seoly-ap__heading { font-size: 34px; }
+}
+@media screen and (max-width: 575px) {
+    .seoly-ap { padding: 64px 0; }
+    .seoly-ap__heading { font-size: 28px; }
+    .seoly-ap__cards { grid-template-columns: 1fr; }
+}

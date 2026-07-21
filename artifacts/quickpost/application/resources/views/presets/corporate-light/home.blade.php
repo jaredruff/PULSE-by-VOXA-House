@@ -340,7 +340,65 @@
 </section>
 
 {{-- ══════════════════════════════════════════════════
-     SECTION 6: PRICING — 3 indigo plan cards
+     SECTION 6: ACTION PLAN — full-bleed dark promo
+     ══════════════════════════════════════════════════ --}}
+<section class="seoly-ap">
+    <div class="seoly-ap__glow seoly-ap__glow--left"  aria-hidden="true"></div>
+    <div class="seoly-ap__glow seoly-ap__glow--right" aria-hidden="true"></div>
+    <div class="container">
+        <div class="seoly-ap__inner">
+
+            {{-- Left: copy --}}
+            <div class="seoly-ap__copy reveal">
+                <span class="seoly-badge seoly-badge--gold">
+                    <i class="fa-solid fa-rocket"></i> Free Tool
+                </span>
+                <h2 class="seoly-ap__heading">Get Your Free<br>Social Media<br>Action Plan</h2>
+                <p class="seoly-ap__sub">Answer a few quick questions about your business and we'll generate a personalised roadmap — exactly what to post, where, and how often to grow your audience and turn followers into customers.</p>
+                <ul class="seoly-ap__bullets">
+                    <li><i class="fa-solid fa-check"></i> Personalised posting schedule per platform</li>
+                    <li><i class="fa-solid fa-check"></i> Content strategy & brand voice guide</li>
+                    <li><i class="fa-solid fa-check"></i> Growth opportunities specific to your industry</li>
+                    <li><i class="fa-solid fa-check"></i> Delivered as a downloadable PDF report</li>
+                </ul>
+                <div class="seoly-ap__ctas">
+                    <a href="{{ route('action-plan') }}" class="seoly-btn seoly-btn--gold">
+                        Create My Action Plan &rarr;
+                    </a>
+                    <span class="seoly-ap__note">
+                        <i class="fa-solid fa-clock"></i> Under 3 minutes
+                    </span>
+                </div>
+            </div>
+
+            {{-- Right: deliverable cards --}}
+            <div class="seoly-ap__cards reveal reveal--delay-1">
+                @foreach([
+                    ['icon' => 'fa-calendar-days',     'title' => 'Posting Schedule',      'desc' => 'Exact days & times for max reach on each platform'],
+                    ['icon' => 'fa-layer-group',        'title' => 'Platform Picks',        'desc' => 'Which platforms deserve your time — and which to skip'],
+                    ['icon' => 'fa-pen-nib',            'title' => 'Content Strategy',      'desc' => 'A clear framework for content that works in your industry'],
+                    ['icon' => 'fa-chart-line',         'title' => 'Growth Opportunities',  'desc' => 'Specific gaps in your market you can move into right now'],
+                    ['icon' => 'fa-users',              'title' => 'Audience Profile',      'desc' => 'A deep profile of your ideal customer to speak directly to them'],
+                    ['icon' => 'fa-hashtag',            'title' => 'Hashtag Strategy',      'desc' => 'Curated hashtag sets proven to expand organic reach'],
+                ] as $card)
+                <div class="seoly-ap__card">
+                    <span class="seoly-ap__card__icon">
+                        <i class="fa-solid {{ $card['icon'] }}"></i>
+                    </span>
+                    <div>
+                        <strong>{{ $card['title'] }}</strong>
+                        <p>{{ $card['desc'] }}</p>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{{-- ══════════════════════════════════════════════════
+     SECTION 7: PRICING — 3 indigo plan cards
      ══════════════════════════════════════════════════ --}}
 <section class="seoly-pricing" id="pricing">
     <div class="container">
