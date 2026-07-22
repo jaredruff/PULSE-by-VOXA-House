@@ -24,8 +24,8 @@ class CronController extends Controller
         $general->save();
 
         $this->subscriptionUpdate();
-        $this->socialAccountUpdate();
         $this->refreshToken();
+        $this->socialAccountUpdate();
     }
 
     protected function getServiceClassForAccount($account)
@@ -41,20 +41,31 @@ class CronController extends Controller
 
     public function refreshToken()
     {
-        $accounts = SocialAccount::active()->whereNotNull('refresh_token')->get();
+        // Proactive: refresh tokens expiring within 7 days so they never hit the expiry deadline.
+        // Runs BEFORE socialAccountUpdate() so accounts aren't disabled before we can refresh them.
+        $accounts = SocialAccount::active()
+            ->whereNotNull('refresh_token')
+            ->where('expired_at', '<=', now()->addDays(7))
+            ->get();
 
         foreach ($accounts as $account) {
             $serviceClass = $this->getServiceClassForAccount($account);
             if (!$serviceClass) {
-                Log::warning("Refresh token skipped: Service class [{$serviceClass}] not found for platform [{$account->platform->name}] (Account ID: {$account->id})");
+                Log::warning("Refresh token skipped: Service class not found for platform [{$account->platform->name}] (Account ID: {$account->id})");
                 continue;
             }
             $platform = new $serviceClass();
 
-            if (in_array($account->platform_id, [Status::YOUTUBE,Status::LINKEDIN,Status::TWITTER,Status::TIKTOK], true)) {
+            if (in_array($account->platform_id, [
+                Status::FACEBOOK,
+                Status::INSTAGRAM,
+                Status::LINKEDIN,
+                Status::TWITTER,
+                Status::TIKTOK,
+                Status::YOUTUBE,
+            ], true)) {
                 try {
-                    $data = $platform->refreshAccessToken($account);
-
+                    $platform->refreshAccessToken($account);
                     Log::info("Access token refreshed successfully for account ID {$account->id} ({$account->platform->name}).");
                 } catch (\Throwable $e) {
                     Log::error("Failed to refresh token for account ID {$account->id} ({$account->platform->name}): {$e->getMessage()}");

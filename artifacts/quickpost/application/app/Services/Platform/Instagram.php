@@ -66,6 +66,33 @@ class Instagram
         }
     }
 
+    public function refreshAccessToken($account)
+    {
+        // Instagram uses the same Facebook Graph API long-lived token mechanism.
+        $appId        = gs()->social_app_credential->facebook->client_id;
+        $clientSecret = gs()->social_app_credential->facebook->client_secret;
+        $accessToken  = $account->access_token;
+
+        $response = CurlRequest::curlContent(
+            "https://graph.facebook.com/oauth/access_token?grant_type=fb_exchange_token&client_id={$appId}&client_secret={$clientSecret}&fb_exchange_token={$accessToken}"
+        );
+
+        $data = json_decode($response, true);
+        if ($data && isset($data['access_token'])) {
+            $account->access_token = $data['access_token'];
+            $account->expired_at   = isset($data['expires_in'])
+                ? now()->addSeconds($data['expires_in'])
+                : now()->addDays(60);
+            $account->save();
+
+            Log::info("Instagram access token refreshed for account ID {$account->id}.");
+            return $data['access_token'];
+        }
+
+        Log::error("Instagram token refresh failed for account ID {$account->id}: {$response}");
+        return null;
+    }
+
 
     public function publishPost($post, $socialAccount)
     {
