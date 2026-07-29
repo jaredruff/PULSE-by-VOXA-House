@@ -25,6 +25,14 @@ class VideoGeneratorService
      */
     public function generateEpisode(VideoSeriesEpisode $episode): bool
     {
+        // Hard guard: refuse to start if the user's own OpenAI key is not configured.
+        // This prevents any call to api.openai.com (or any proxy) when no key is set,
+        // so no Replit AI integration credits or external service credits are ever consumed.
+        if (empty(trim($this->openaiKey))) {
+            $this->fail($episode, 'OpenAI API key is not configured. Go to Admin → Settings → AI Settings and add your key.');
+            return false;
+        }
+
         $series = $episode->series;
 
         try {
