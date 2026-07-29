@@ -1902,12 +1902,28 @@ a.scroll-top:hover { background: var(--cl-accent-hover); color: #ffffff; transfo
 .text--pink    { color: var(--cl-accent) !important; }
 .text--success { color: #10B981 !important; }
 .text--danger  { color: #EF4444 !important; }
-.bg--facebook  { background-color: #1877F2 !important; color: #fff !important; }
-.bg--instagram { background: linear-gradient(135deg,#f58529,#dd2a7b,#8134af) !important; color: #fff !important; }
-.bg--linkedin  { background-color: #0A66C2 !important; color: #fff !important; }
-.bg--twitter   { background-color: #000 !important; color: #fff !important; }
-.bg--tiktok    { background-color: #010101 !important; color: #fff !important; }
-.bg--youtube   { background-color: #FF0000 !important; color: #fff !important; }
+/* Platform badge chips — neutral style; no garish brand colours in the light theme */
+.bg--facebook,
+.bg--instagram,
+.bg--linkedin,
+.bg--twitter,
+.bg--tiktok,
+.bg--youtube  {
+    background: var(--cl-bg-subtle) !important;
+    border: 1px solid var(--cl-border) !important;
+    color: var(--cl-text-body) !important;
+}
+/* Inside dark pricing card bodies keep them consistent with the card palette */
+.pricing__card__body .bg--facebook,
+.pricing__card__body .bg--instagram,
+.pricing__card__body .bg--linkedin,
+.pricing__card__body .bg--twitter,
+.pricing__card__body .bg--tiktok,
+.pricing__card__body .bg--youtube {
+    background: rgba(255,255,255,0.10) !important;
+    border: 1px solid rgba(255,255,255,0.20) !important;
+    color: rgba(255,255,255,0.75) !important;
+}
 .pricing__area { background: var(--cl-bg-muted); }
 .cookies-card {
     background: var(--cl-bg);
@@ -3090,6 +3106,18 @@ a.scroll-top:hover { background: var(--cl-accent-hover); color: #ffffff; transfo
     position: relative;
     flex: 0 0 auto;
     clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%);
+}
+.pricing__compare__photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0)       20%,
+        rgba(19,28,31,0.45) 65%,
+        rgba(19,28,31,0.90) 100%
+    );
+    pointer-events: none;
 }
 
 /* Plan name / price below photo */
