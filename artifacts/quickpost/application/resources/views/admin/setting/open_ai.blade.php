@@ -64,6 +64,27 @@
                                     </div>
                                 </div>
                             </div>
+                                            <div class="row gy-4 mb-4 pb-3">
+                                <h5 class="mb-2">@lang('AI Video Series (Shotstack)')</h5>
+                                <p class="text-muted small mb-2">@lang('Required for automated video rendering. Get your API key at') <a href="https://shotstack.io" target="_blank">shotstack.io</a>.</p>
+
+                                <div class="col-md-12 col-xs-12">
+                                    <label>@lang('Shotstack API Key')</label>
+                                    <input class="form-control" type="text" name="shotstack_api_key"
+                                           placeholder="ss-sandbox-..." value="{{ $general->shotstack_api_key ?? '' }}">
+                                </div>
+                                <div class="col-md-4 col-sm-6">
+                                    <div class="form-group d-flex justify-content-between align-items-center">
+                                        <label class="fw--500 mb-0">@lang('Enable Video Series')</label>
+                                        <label class="switch m-0">
+                                            <input type="checkbox" class="toggle-switch" name="video_series_status"
+                                                   {{ ($general->video_series_status ?? 0) ? 'checked' : '' }}>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="row">
                                 <div class="col text-end">
                                     <button type="submit" class="btn btn--primary">@lang('Save Changes')</button>

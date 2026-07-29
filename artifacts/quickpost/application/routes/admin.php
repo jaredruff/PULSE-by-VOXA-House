@@ -320,6 +320,14 @@ Route::middleware(['admin'])->group(function () {
     Route::middleware('admin.permission:settings')->get('seo', 'FrontendController@seoEdit')->name('seo');
 
 
+    // Video Series Management
+    Route::middleware('admin.permission:post-management')->controller('VideoSeriesController')->prefix('video-series')->name('video-series.')->group(function () {
+        Route::get('/',             'index')->name('index');
+        Route::post('/{id}/pause',  'pause')->name('pause');
+        Route::post('/{id}/resume', 'resume')->name('resume');
+        Route::post('/{id}/delete', 'destroy')->name('destroy');
+    });
+
     // Action Plan Submissions
     Route::middleware('admin.permission:action-plan-management')->controller('AdminActionPlanController')->prefix('action-plan')->name('action-plan.')->group(function () {
         Route::get('/', 'index')->name('index');

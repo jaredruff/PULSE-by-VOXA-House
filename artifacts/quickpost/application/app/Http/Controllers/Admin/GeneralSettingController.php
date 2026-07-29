@@ -347,6 +347,8 @@ class GeneralSettingController extends Controller
         $general->per_image_credit = $request->per_image_credit ?? 0;
         $general->per_credit_price = $request->per_credit_price ?? 0;
         $general->image_generate_status = $request->image_generate_status ? Status::ENABLE : Status::DISABLE;
+        $general->shotstack_api_key = $request->shotstack_api_key ?? null;
+        $general->video_series_status = $request->video_series_status ? Status::ENABLE : Status::DISABLE;
         $general->save();
 
         Cache::put('GeneralSetting', $general);

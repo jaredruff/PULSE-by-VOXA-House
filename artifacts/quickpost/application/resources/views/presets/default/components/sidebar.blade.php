@@ -44,6 +44,17 @@
             </li>
             <li><a href="{{ route('user.analytics') }}" class="{{ menuActive('user.analytics') }}"><i class="fa-solid fa-users"></i> @lang('Analytics')</a></li>
 
+            <li>
+                <a href="{{ route('user.video-series.index') }}" class="{{ menuActive(['user.video-series.*']) }}">
+                    <i class="fa-solid fa-film"></i>
+                    @lang('Video Series')
+                    @php $vsCount = \App\Models\VideoSeries::where('user_id', auth()->id())->where('status', \App\Models\VideoSeries::STATUS_ACTIVE)->count(); @endphp
+                    @if($vsCount > 0)
+                        <span class="badge badge--primary ms-1" style="font-size:.65rem;padding:2px 6px;">{{ $vsCount }}</span>
+                    @endif
+                </a>
+            </li>
+
 
             <li>
                 <a href="#deposits" class="{{ menuActive(['user.deposit', 'user.deposit.history']) }}" data-bs-toggle="collapse" role="button" aria-expanded="{{ request()->routeIs(['user.deposit', 'user.deposit.history']) ? 'true' : 'false' }}" aria-controls="collapseExample">

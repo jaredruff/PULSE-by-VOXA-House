@@ -121,6 +121,18 @@ Route::middleware('auth')->name('user.')->group(function () {
             });
 
 
+            // Video Series
+            Route::controller('VideoSeriesController')->name('video-series.')->prefix('video-series')->group(function(){
+                Route::get('/',              'index')->name('index');
+                Route::get('/create',        'create')->name('create');
+                Route::post('/store',        'store')->name('store');
+                Route::get('/{id}',          'show')->name('show');
+                Route::post('/{id}/pause',   'pause')->name('pause');
+                Route::post('/{id}/resume',  'resume')->name('resume');
+                Route::delete('/{id}',       'destroy')->name('destroy');
+                Route::post('/episode/{episodeId}/retry', 'retryEpisode')->name('episode.retry');
+            });
+
             // Social Account Post
             Route::controller('SocialAccountController')->name('social.account.')->prefix('social-account')->group(function(){
                 Route::get('/', 'index')->name('index');

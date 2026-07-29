@@ -115,6 +115,13 @@
                         <span class="menu-title">@lang('Social Accounts')</span>
                     </a>
                 </li>
+
+                <li class="sidebar-menu-item {{ menuActive('admin.video-series.*') }}">
+                    <a href="{{ route('admin.video-series.index') }}" class="nav-link">
+                        <i class="menu-icon fa-solid fa-film"></i>
+                        <span class="menu-title">@lang('Video Series')</span>
+                    </a>
+                </li>
                 @endadminHas
 
 
