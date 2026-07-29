@@ -119,14 +119,34 @@
         font-size: .85rem; color: #fde047;
     }
     .vs-warning a { color: #facc15; font-weight: 600; }
+
+    /* Blocking error banner (Shotstack not configured) */
+    .vs-error-block {
+        background: rgba(239,68,68,.1); border: 1.5px solid rgba(239,68,68,.4);
+        border-radius: 10px; padding: 16px 18px; margin-bottom: 24px;
+        font-size: .875rem; color: #fca5a5;
+    }
+    .vs-error-block strong { color: #f87171; }
+    .vs-error-block a { color: #fb923c; font-weight: 600; }
+    .vs-error-block .veb-title { font-size: 1rem; font-weight: 700; color: #f87171; margin-bottom: 6px; }
+    .vs-error-block ul { margin: 8px 0 0 0; padding-left: 1.2em; }
+    .vs-error-block ul li { margin-bottom: 3px; }
 </style>
 
 <div class="vs-wizard">
     @if(!$shotstackConfigured)
-    <div class="vs-warning">
-        <strong>⚠ Video rendering not configured.</strong>
-        The Shotstack API key has not been set up by the admin. Videos will be created with AI scripts &amp; images but <em>without</em> final video assembly.
-        <a href="{{ route('admin.setting.openai') }}">Configure now →</a>
+    <div class="vs-error-block" id="vsBlockerBanner">
+        <div class="veb-title">🚫 Video Series Unavailable</div>
+        <p>The <strong>Shotstack API key</strong> has not been configured by the admin.
+        Without it, the AI pipeline cannot produce a playable video — and <em>no AI credits will be spent</em> until this is resolved.</p>
+        <ul>
+            <li>Ask your administrator to add the Shotstack key at
+                <a href="{{ route('admin.setting.openai') }}">Admin → Settings → AI Settings</a>.</li>
+            <li>Once the key is saved, return here to create your series.</li>
+        </ul>
+        <p style="margin-top:8px;font-size:.8rem;color:rgba(255,255,255,.45);">
+            The form below is disabled until Shotstack is configured.
+        </p>
     </div>
     @endif
 
@@ -442,6 +462,16 @@
     $('#btnBack').on('click', function() {
         if (currentStep > 1) { currentStep--; updateUI(); }
     });
+
+    // Block form submission if Shotstack is not configured
+    @if(!$shotstackConfigured)
+    // Disable all interactive form controls
+    $('#vsWizard input, #vsWizard select, #vsWizard textarea').prop('disabled', true);
+    $('#btnNext').prop('disabled', true).css({'opacity': '0.35', 'cursor': 'not-allowed', 'pointer-events': 'none'});
+    $('#btnBack').prop('disabled', true).css({'opacity': '0.35', 'cursor': 'not-allowed', 'pointer-events': 'none'});
+    // Prevent accidental form submission
+    $('#vsWizard').on('submit', function(e) { e.preventDefault(); return false; });
+    @endif
 
     updateUI();
 })(jQuery);

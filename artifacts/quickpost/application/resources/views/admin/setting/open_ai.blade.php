@@ -66,12 +66,32 @@
                             </div>
                                             <div class="row gy-4 mb-4 pb-3">
                                 <h5 class="mb-2">@lang('AI Video Series (Shotstack)')</h5>
-                                <p class="text-muted small mb-2">@lang('Required for automated video rendering. Get your API key at') <a href="https://shotstack.io" target="_blank">shotstack.io</a>.</p>
+                                <p class="text-muted small mb-2">
+                                    @lang('Shotstack renders AI-generated scripts, TTS audio, and DALL-E images into a final .mp4 video.')
+                                    @lang('Get your API key at') <a href="https://shotstack.io" target="_blank">shotstack.io</a>.
+                                </p>
+
+                                @if(empty($general->shotstack_api_key ?? ''))
+                                <div class="col-md-12">
+                                    <div class="alert alert-danger d-flex align-items-start gap-2 py-2 px-3" style="font-size:.85rem;">
+                                        <i class="fa-solid fa-circle-exclamation mt-1"></i>
+                                        <div>
+                                            <strong>@lang('Shotstack key is not set.')</strong>
+                                            @lang('Users cannot create video series and no AI credits will be consumed until this key is saved.')
+                                        </div>
+                                    </div>
+                                </div>
+                                @endif
 
                                 <div class="col-md-12 col-xs-12">
-                                    <label>@lang('Shotstack API Key')</label>
+                                    <label>@lang('Shotstack API Key') <span class="text-danger">*</span></label>
                                     <input class="form-control" type="text" name="shotstack_api_key"
                                            placeholder="ss-sandbox-..." value="{{ $general->shotstack_api_key ?? '' }}">
+                                    <small class="text-muted mt-1 d-block">
+                                        <strong>@lang('Required for:')</strong> TikTok, Instagram Reels, YouTube Shorts (all platforms that receive .mp4 video files).
+                                        <br>
+                                        <strong>@lang('Without this key:')</strong> @lang('The wizard is blocked and no AI credits (GPT, TTS, DALL-E) are spent.')
+                                    </small>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
                                     <div class="form-group d-flex justify-content-between align-items-center">

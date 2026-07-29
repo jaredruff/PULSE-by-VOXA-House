@@ -33,6 +33,15 @@ class VideoGeneratorService
             return false;
         }
 
+        // Hard guard: refuse to start if the Shotstack API key is not configured.
+        // Without Shotstack, the AI pipeline (GPT script, TTS audio, DALL-E images) would
+        // run and consume credits, but no playable video could be produced.
+        // Failing here ensures zero AI credits are spent in that scenario.
+        if (empty(trim($this->shotstackKey ?? ''))) {
+            $this->fail($episode, 'Shotstack API key is not configured. Video rendering requires Shotstack. Go to Admin → Settings → AI Settings and add your Shotstack key.');
+            return false;
+        }
+
         $series = $episode->series;
 
         try {
