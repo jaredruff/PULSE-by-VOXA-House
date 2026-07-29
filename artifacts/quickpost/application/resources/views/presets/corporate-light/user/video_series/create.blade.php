@@ -451,19 +451,19 @@
             <div class="vs-art-carousel" id="artCarousel">
                 @php
                 $artStyles = [
-                    ['painting',       'Painting',       'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=300&h=420&fit=crop&q=80'],
-                    ['dark_fantasy',   'Dark Fantasy',   'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=300&h=420&fit=crop&q=80'],
-                    ['realism',        'Realism',        'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=300&h=420&fit=crop&q=80'],
-                    ['fantastic',      'Fantastic',      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=420&fit=crop&q=80'],
-                    ['lego',           'Lego',           'https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=300&h=420&fit=crop&q=80'],
-                    ['polaroid',       'Polaroid',       'https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=300&h=420&fit=crop&q=80'],
-                    ['retro',          'Retro',          'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=420&fit=crop&q=80'],
-                    ['ghibli',         'Ghibli',         'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=300&h=420&fit=crop&q=80'],
-                    ['anime',          'Anime',          'https://images.unsplash.com/photo-1617472600073-7dc99da70f1b?w=300&h=420&fit=crop&q=80'],
-                    ['mythology',      'Mythology',      'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=300&h=420&fit=crop&q=80'],
-                    ['pixel_art',      'Pixel Art',      'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=300&h=420&fit=crop&q=80'],
-                    ['modern_cartoon', 'Modern Cartoon', 'https://images.unsplash.com/photo-1609163587799-ecaff504b081?w=300&h=420&fit=crop&q=80'],
-                    ['disney',         'Disney',         'https://images.unsplash.com/photo-1563340945-a7e14d64ab48?w=300&h=420&fit=crop&q=80'],
+                    ['painting',       'Painting',       '/images/art-styles/painting.jpg'],
+                    ['dark_fantasy',   'Dark Fantasy',   '/images/art-styles/dark-fantasy.jpg'],
+                    ['realism',        'Realism',        '/images/art-styles/realism.jpg'],
+                    ['fantastic',      'Fantastic',      '/images/art-styles/fantastic.jpg'],
+                    ['lego',           'Lego',           '/images/art-styles/lego.jpg'],
+                    ['polaroid',       'Polaroid',       '/images/art-styles/polaroid.jpg'],
+                    ['retro',          'Retro',          '/images/art-styles/retro.jpg'],
+                    ['ghibli',         'Ghibli',         '/images/art-styles/ghibli.jpg'],
+                    ['anime',          'Anime',          '/images/art-styles/anime.jpg'],
+                    ['mythology',      'Mythology',      '/images/art-styles/mythology.jpg'],
+                    ['pixel_art',      'Pixel Art',      '/images/art-styles/pixel-art.jpg'],
+                    ['modern_cartoon', 'Modern Cartoon', '/images/art-styles/modern-cartoon.jpg'],
+                    ['disney',         'Disney',         '/images/art-styles/disney.jpg'],
                 ];
                 @endphp
                 @foreach($artStyles as [$slug, $label, $imgUrl])
