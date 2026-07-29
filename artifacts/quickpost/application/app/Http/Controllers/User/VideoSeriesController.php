@@ -59,7 +59,7 @@ class VideoSeriesController extends Controller
             'topic'          => 'required|string|max:500',
             'content_style'  => 'required|in:educational,storytelling,entertainment,motivational',
             'voice_tone'     => 'required|in:energetic,calm,professional,friendly',
-            'visual_style'   => 'required|in:cinematic,minimal,bold,nature',
+            'visual_style'   => 'required|in:painting,dark_fantasy,realism,fantastic,lego,polaroid,retro,ghibli,anime,mythology,pixel_art,modern_cartoon,disney,cinematic,minimal,bold,nature',
             'caption_style'  => 'required|in:bold_stroke,red_highlight,sleek,karaoke,majestic,beast,elegant,pixel,clarity',
             'video_duration' => 'required|in:15-30s,30-60s,60-70s',
             'publish_time'   => 'required|date_format:H:i',

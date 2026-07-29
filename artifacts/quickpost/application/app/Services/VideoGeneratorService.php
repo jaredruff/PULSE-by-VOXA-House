@@ -275,12 +275,27 @@ Keep the script concise enough to fit the {$duration} duration when read aloud.{
     private function generateImages(object $series, string $script): array
     {
         $stylePrompts = [
-            'cinematic' => 'cinematic film still, dramatic lighting, shallow depth of field',
-            'minimal'   => 'clean minimal composition, white background, simple geometric shapes',
-            'bold'      => 'bold vibrant colors, high contrast, graphic design style',
-            'nature'    => 'natural scenery, golden hour lighting, peaceful landscape',
+            // FacelessReels art style set
+            'painting'        => 'oil painting art style, impressionist brushstrokes, rich textures and warm palette, museum-quality fine art',
+            'dark_fantasy'    => 'dark fantasy digital art, dramatic epic lighting, dark moody atmosphere, mythical creatures and heroes',
+            'realism'         => 'ultra-realistic photography, professional photoshoot, cinematic natural lighting, sharp high-resolution',
+            'fantastic'       => 'fantastical magical world, vibrant surreal colors, underwater kingdoms or floating sky realms, wonder and awe',
+            'lego'            => 'LEGO toy photography style, plastic brick construction, bright playful colorful miniature scenes',
+            'polaroid'        => 'polaroid photography aesthetic, warm faded vintage tones, soft vignette, nostalgic analog film grain',
+            'retro'           => 'retro 80s synthwave aesthetic, neon pink and cyan glow, vintage analog grain, sunset horizon',
+            'ghibli'          => 'Studio Ghibli anime animation style, soft watercolor sky backgrounds, whimsical lush nature, peaceful atmosphere',
+            'anime'           => 'anime illustration style, clean bold linework, vibrant saturated colors, manga-inspired dramatic scene',
+            'mythology'       => 'epic ancient mythology scene, gods and warriors, dramatic thunder and lightning, classical Greek grandeur',
+            'pixel_art'       => 'pixel art style, 8-bit retro video game aesthetic, chunky grid pixels, vibrant flat limited colors',
+            'modern_cartoon'  => 'modern cartoon illustration, bold black outlines, bright flat colors, contemporary animated TV series style',
+            'disney'          => 'Disney animated movie style, magical warm glowing light, sparkle and wonder, fairy tale storybook atmosphere',
+            // Legacy styles (backward compat)
+            'cinematic'       => 'cinematic film still, dramatic moody lighting, shallow depth of field, professional Hollywood look',
+            'minimal'         => 'clean minimal composition, white negative space, simple geometric shapes, modern graphic design',
+            'bold'            => 'bold vibrant colors, ultra high contrast, graphic poster design style',
+            'nature'          => 'natural scenery, golden hour warm lighting, lush peaceful landscape',
         ];
-        $styleHint = $stylePrompts[$series->visual_style] ?? 'professional photography style';
+        $styleHint = $stylePrompts[$series->visual_style] ?? 'professional photography style, cinematic lighting';
 
         $prompt  = "Create a visually striking background image for a faceless video about \"{$series->topic}\". Style: {$styleHint}. No text or faces.";
         $numImgs = 3;
