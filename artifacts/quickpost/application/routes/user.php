@@ -130,7 +130,9 @@ Route::middleware('auth')->name('user.')->group(function () {
                 Route::post('/{id}/pause',   'pause')->name('pause');
                 Route::post('/{id}/resume',  'resume')->name('resume');
                 Route::delete('/{id}',       'destroy')->name('destroy');
-                Route::post('/episode/{episodeId}/retry', 'retryEpisode')->name('episode.retry');
+                Route::post('/episode/{episodeId}/retry',      'retryEpisode')->name('episode.retry');
+                Route::post('/episode/{episodeId}/approve',    'approveEpisode')->name('episode.approve');
+                Route::post('/episode/{episodeId}/regenerate', 'regenerateEpisode')->name('episode.regenerate');
             });
 
             // Social Account Post

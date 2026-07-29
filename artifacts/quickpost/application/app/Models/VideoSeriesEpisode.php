@@ -11,6 +11,7 @@ class VideoSeriesEpisode extends Model
     const STATUS_READY      = 2;
     const STATUS_PUBLISHED  = 3;
     const STATUS_FAILED     = 4;
+    const STATUS_REVIEW     = 5;
 
     protected $fillable = [
         'series_id', 'episode_number', 'script', 'audio_url', 'image_urls',
@@ -37,6 +38,7 @@ class VideoSeriesEpisode extends Model
             self::STATUS_READY      => 'Ready',
             self::STATUS_PUBLISHED  => 'Published',
             self::STATUS_FAILED     => 'Failed',
+            self::STATUS_REVIEW     => 'Review Script',
             default                 => 'Unknown',
         };
     }
@@ -49,6 +51,7 @@ class VideoSeriesEpisode extends Model
             self::STATUS_READY      => '<span class="badge badge--success">Ready</span>',
             self::STATUS_PUBLISHED  => '<span class="badge badge--primary">Published</span>',
             self::STATUS_FAILED     => '<span class="badge badge--danger">Failed</span>',
+            self::STATUS_REVIEW     => '<span class="badge badge--warning">Review Script</span>',
             default                 => '<span class="badge badge--secondary">Unknown</span>',
         };
     }

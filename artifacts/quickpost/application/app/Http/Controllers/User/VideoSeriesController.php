@@ -152,6 +152,42 @@ class VideoSeriesController extends Controller
         return redirect()->back()->withNotify($notify);
     }
 
+    public function approveEpisode($episodeId)
+    {
+        $episode = VideoSeriesEpisode::whereHas('series', fn($q) => $q->where('user_id', auth()->id()))
+            ->where('status', VideoSeriesEpisode::STATUS_REVIEW)
+            ->findOrFail($episodeId);
+
+        try {
+            $service = new VideoGeneratorService();
+            $service->produceEpisode($episode);
+        } catch (\Throwable $e) {
+            Log::error("Approve episode {$episodeId} error: {$e->getMessage()}");
+        }
+
+        $notify[] = ['success', 'Script approved! Audio and video are now being produced.'];
+        return redirect()->back()->withNotify($notify);
+    }
+
+    public function regenerateEpisode(Request $request, $episodeId)
+    {
+        $episode = VideoSeriesEpisode::whereHas('series', fn($q) => $q->where('user_id', auth()->id()))
+            ->where('status', VideoSeriesEpisode::STATUS_REVIEW)
+            ->findOrFail($episodeId);
+
+        $userNotes = $request->input('notes');
+
+        try {
+            $service = new VideoGeneratorService();
+            $service->regenerateScript($episode, $userNotes ?: null);
+        } catch (\Throwable $e) {
+            Log::error("Regenerate episode {$episodeId} error: {$e->getMessage()}");
+        }
+
+        $notify[] = ['success', 'New script generated. Please review before approving.'];
+        return redirect()->back()->withNotify($notify);
+    }
+
     // ─── Helpers ────────────────────────────────────────────────────────────
 
     public static function queueNextEpisode(VideoSeries $series): VideoSeriesEpisode

@@ -76,6 +76,11 @@
                     <td>{{ $episode->scheduled_at ? showDateTime($episode->scheduled_at, 'd M Y, H:i') : '—' }}</td>
                     <td>{{ $episode->published_at ? showDateTime($episode->published_at, 'd M Y, H:i') : '—' }}</td>
                     <td>
+                        @if($episode->status == \App\Models\VideoSeriesEpisode::STATUS_REVIEW)
+                        <button class="btn btn--info btn-sm" data-bs-toggle="modal" data-bs-target="#reviewModal{{ $episode->id }}">
+                            <i class="fa-solid fa-file-lines"></i> @lang('Review Script')
+                        </button>
+                        @endif
                         @if($episode->status == \App\Models\VideoSeriesEpisode::STATUS_FAILED)
                         <form action="{{ route('user.video-series.episode.retry', $episode->id) }}" method="POST" style="display:inline">
                             @csrf
@@ -104,4 +109,47 @@
         @endif
     </div>
 </div>
+
+{{-- Script Review Modals --}}
+@foreach($episodes as $episode)
+@if($episode->status == \App\Models\VideoSeriesEpisode::STATUS_REVIEW)
+<div class="modal fade" id="reviewModal{{ $episode->id }}" tabindex="-1" aria-labelledby="reviewModalLabel{{ $episode->id }}" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="reviewModalLabel{{ $episode->id }}">
+                    <i class="fa-solid fa-file-lines me-2"></i>@lang('Review Script') — @lang('Episode') #{{ $episode->episode_number }}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="p-3 rounded mb-4" style="background:var(--body-bg, #f8f9fa); white-space:pre-wrap; font-size:.95rem; line-height:1.7; border:1px solid var(--border-color, #dee2e6);">{{ $episode->script }}</div>
+
+                {{-- Approve --}}
+                <form action="{{ route('user.video-series.episode.approve', $episode->id) }}" method="POST" class="mb-4">
+                    @csrf
+                    <button type="submit" class="btn btn--success w-100">
+                        <i class="fa-solid fa-circle-check me-1"></i> @lang('Approve — Start Audio & Video Production')
+                    </button>
+                </form>
+
+                <hr>
+
+                {{-- Regenerate --}}
+                <form action="{{ route('user.video-series.episode.regenerate', $episode->id) }}" method="POST">
+                    @csrf
+                    <div class="form-group mb-3">
+                        <label class="form-label">@lang('Optional notes for the new script')</label>
+                        <input type="text" name="notes" class="form-control" placeholder="@lang('e.g. make it shorter, more energetic, focus on benefits')">
+                    </div>
+                    <button type="submit" class="btn btn--warning w-100">
+                        <i class="fa-solid fa-rotate-right me-1"></i> @lang('Regenerate Script')
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@endif
+@endforeach
 @endsection

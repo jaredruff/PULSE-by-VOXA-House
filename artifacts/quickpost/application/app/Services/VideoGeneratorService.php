@@ -20,41 +20,103 @@ class VideoGeneratorService
     }
 
     /**
-     * Full generation pipeline for one episode.
-     * Sets status to GENERATING and saves the Shotstack render ID.
+     * Phase 1: Generate the narration script and pause for user review.
+     * Sets status to STATUS_REVIEW so the user can approve or regenerate.
      */
     public function generateEpisode(VideoSeriesEpisode $episode): bool
     {
         // Hard guard: refuse to start if the user's own OpenAI key is not configured.
-        // This prevents any call to api.openai.com (or any proxy) when no key is set,
-        // so no Replit AI integration credits or external service credits are ever consumed.
         if (empty(trim($this->openaiKey))) {
             $this->fail($episode, 'OpenAI API key is not configured. Go to Admin → Settings → AI Settings and add your key.');
-            return false;
-        }
-
-        // Hard guard: refuse to start if the Shotstack API key is not configured.
-        // Without Shotstack, the AI pipeline (GPT script, TTS audio, DALL-E images) would
-        // run and consume credits, but no playable video could be produced.
-        // Failing here ensures zero AI credits are spent in that scenario.
-        if (empty(trim($this->shotstackKey ?? ''))) {
-            $this->fail($episode, 'Shotstack API key is not configured. Video rendering requires Shotstack. Go to Admin → Settings → AI Settings and add your Shotstack key.');
             return false;
         }
 
         $series = $episode->series;
 
         try {
-            // 1. Generate narration script via GPT
             $script = $this->generateScript($series);
             if (!$script) {
                 $this->fail($episode, 'Script generation failed.');
                 return false;
             }
+
             $episode->script = $script;
+            $episode->status = VideoSeriesEpisode::STATUS_REVIEW;
             $episode->save();
 
-            // 2. Generate TTS audio via OpenAI
+            userNotification(
+                $series->user_id,
+                "Episode #{$episode->episode_number} for series \"{$series->name}\" is ready for your review.",
+                urlPath('user.video-series.show', $series->id)
+            );
+
+            return true;
+
+        } catch (\Throwable $e) {
+            Log::error("VideoGeneratorService::generateEpisode error for episode {$episode->id}: {$e->getMessage()}");
+            $this->fail($episode, $e->getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Regenerate only the script with optional user notes, then return to STATUS_REVIEW.
+     */
+    public function regenerateScript(VideoSeriesEpisode $episode, ?string $userNotes = null): bool
+    {
+        if (empty(trim($this->openaiKey))) {
+            $this->fail($episode, 'OpenAI API key is not configured.');
+            return false;
+        }
+
+        $series = $episode->series;
+
+        try {
+            $script = $this->generateScript($series, $userNotes);
+            if (!$script) {
+                $this->fail($episode, 'Script regeneration failed.');
+                return false;
+            }
+
+            $episode->script = $script;
+            $episode->status = VideoSeriesEpisode::STATUS_REVIEW;
+            $episode->save();
+
+            return true;
+
+        } catch (\Throwable $e) {
+            Log::error("VideoGeneratorService::regenerateScript error for episode {$episode->id}: {$e->getMessage()}");
+            $this->fail($episode, $e->getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Phase 2: User-approved — run TTS, image generation, and Shotstack render.
+     * Hard guard: requires Shotstack key before spending any TTS/DALL-E credits.
+     */
+    public function produceEpisode(VideoSeriesEpisode $episode): bool
+    {
+        if (empty(trim($this->openaiKey))) {
+            $this->fail($episode, 'OpenAI API key is not configured. Go to Admin → Settings → AI Settings and add your key.');
+            return false;
+        }
+
+        if (empty(trim($this->shotstackKey ?? ''))) {
+            $this->fail($episode, 'Shotstack API key is not configured. Video rendering requires Shotstack. Go to Admin → Settings → AI Settings and add your Shotstack key.');
+            return false;
+        }
+
+        $series = $episode->series;
+        $script = $episode->script;
+
+        if (empty($script)) {
+            $this->fail($episode, 'No approved script found. Please generate a script first.');
+            return false;
+        }
+
+        try {
+            // 1. Generate TTS audio via OpenAI
             $audioPath = $this->generateAudio($script, $episode->id);
             if (!$audioPath) {
                 $this->fail($episode, 'Audio generation failed.');
@@ -63,12 +125,12 @@ class VideoGeneratorService
             $episode->audio_url = $audioPath;
             $episode->save();
 
-            // 3. Generate scene images via DALL-E
+            // 2. Generate scene images via DALL-E
             $imageUrls = $this->generateImages($series, $script);
             $episode->image_urls = $imageUrls;
             $episode->save();
 
-            // 4. Submit Shotstack render job
+            // 3. Submit Shotstack render job
             if ($this->shotstackKey) {
                 $renderId = $this->submitShotstackRender($episode, $series, $audioPath, $imageUrls);
                 if ($renderId) {
@@ -77,7 +139,7 @@ class VideoGeneratorService
                     $episode->save();
                     return true;
                 }
-                // Shotstack failed — fall through to ready-without-video
+                // Shotstack submit failed — fall through to ready-without-video
                 Log::warning("Shotstack render submit failed for episode {$episode->id}. Marking ready without video.");
             }
 
@@ -87,7 +149,7 @@ class VideoGeneratorService
             return true;
 
         } catch (\Throwable $e) {
-            Log::error("VideoGeneratorService::generateEpisode error for episode {$episode->id}: {$e->getMessage()}");
+            Log::error("VideoGeneratorService::produceEpisode error for episode {$episode->id}: {$e->getMessage()}");
             $this->fail($episode, $e->getMessage());
             return false;
         }
@@ -141,7 +203,7 @@ class VideoGeneratorService
 
     // ─── Private helpers ────────────────────────────────────────────────────
 
-    private function generateScript(object $series): ?string
+    private function generateScript(object $series, ?string $userNotes = null): ?string
     {
         $durationMap = [
             '15-30s'  => '15-30 seconds',
@@ -150,10 +212,12 @@ class VideoGeneratorService
         ];
         $duration = $durationMap[$series->video_duration] ?? '30-60 seconds';
 
+        $notesLine = $userNotes ? "\nAdditional instructions from the creator: {$userNotes}" : '';
+
         $prompt = "Write a short, engaging narration script for a faceless {$series->content_style} video about: \"{$series->topic}\".
 Style: {$series->content_style}. Tone: {$series->voice_tone}. Duration: {$duration}.
 Structure: hook (5s) → main content → strong CTA. Use simple language. No stage directions. Plain text only.
-Keep the script concise enough to fit the {$duration} duration when read aloud.";
+Keep the script concise enough to fit the {$duration} duration when read aloud.{$notesLine}";
 
         $response = Http::withHeaders([
             'Authorization' => 'Bearer ' . $this->openaiKey,

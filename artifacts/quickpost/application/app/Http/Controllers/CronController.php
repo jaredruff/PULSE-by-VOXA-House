@@ -406,9 +406,13 @@ class CronController extends Controller
 
     private function scheduleNextEpisode(VideoSeries $series): void
     {
-        // Only queue next if there's no pending/generating episode already
+        // Only queue next if there's no pending/generating/review episode already
         $alreadyQueued = VideoSeriesEpisode::where('series_id', $series->id)
-            ->whereIn('status', [VideoSeriesEpisode::STATUS_PENDING, VideoSeriesEpisode::STATUS_GENERATING])
+            ->whereIn('status', [
+                VideoSeriesEpisode::STATUS_PENDING,
+                VideoSeriesEpisode::STATUS_GENERATING,
+                VideoSeriesEpisode::STATUS_REVIEW,
+            ])
             ->exists();
 
         if (!$alreadyQueued) {
