@@ -185,17 +185,10 @@ class VideoSeriesController extends Controller
 
     private function canUseVideoSeries(): bool
     {
-        // Feature must be enabled by admin globally.
-        // When enabled globally, all users can access it.
-        // If the app uses plan-based gating (SaaS), also require an active plan —
-        // but only when plans are actually configured (planCount > 0).
+        // Admin must have the feature toggled on globally; then the user must also have an active plan
         if (!(bool) gs('video_series_status')) {
             return false;
         }
-        $plansExist = \App\Models\Plan::where('status', 1)->count() > 0;
-        if ($plansExist) {
-            return (bool) activePlan();
-        }
-        return true; // No plans configured — feature is open to all users
+        return (bool) activePlan();
     }
 }

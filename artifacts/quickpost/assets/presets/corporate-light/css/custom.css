@@ -1790,7 +1790,10 @@ a:hover { color: var(--cl-accent-hover); }
         justify-content: space-between;
     }
     .footer__v2__acc-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
-    .footer__v2__acc-content.is-open { max-height: 400px; }
+    .footer__v2__acc-content.is-open,
+    .footer__v2__col--open .footer__v2__acc-content { max-height: 400px; }
+    .footer__v2__col--open .footer__v2__acc-icon { transform: rotate(180deg); }
+    .footer__v2__acc-icon { transition: transform 0.3s ease; }
     .footer__v2__col__list { padding: 16px 0; }
     .footer__v2__brand { grid-column: auto; padding-bottom: 24px; border-bottom: 1px solid var(--cl-border); }
     .footer__v2__bottom { flex-direction: column; align-items: flex-start; }
@@ -5753,7 +5756,7 @@ td.pricing__compare__label-col {
 
 /* ── 1. Global section vertical rhythm ── */
 @media screen and (max-width: 575px) {
-    :root { --cl-section-y: 60px; }
+    :root { --cl-section-y: 56px; }
 }
 
 /* ── 2. Hero section mobile polish ── */
@@ -5891,5 +5894,58 @@ td.pricing__compare__label-col {
         padding-bottom: max(32px, env(safe-area-inset-bottom, 32px));
     }
     .auth__split .login__header h2 { font-size: 1.2rem; }
+}
+
+/* ── 18. Footer link tap targets — 44px minimum ── */
+.footer__v2__col__list li a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 4px 0;
+}
+
+/* ── 19. Offcanvas nav tap targets — comfortable 44px+ touch zones ── */
+.offcanvas__menu ul li a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+}
+
+/* ── 20. Logo marquee — tighter on small phones ── */
+@media screen and (max-width: 575px) {
+    .cl-logos { padding: 28px 0; }
+    .cl-logos__label { margin-bottom: 14px; }
+    .cl-logos__track { gap: 32px; }
+    .cl-logos__track img { height: 22px; }
+}
+
+/* ── 21. Capability ticker — readable on narrow screens ── */
+@media screen and (max-width: 575px) {
+    .cl-ticker { padding: 12px 0; }
+    .cl-ticker__item { font-size: 12px; padding: 0 14px; }
+    .cl-ticker__item i { font-size: 13px; }
+}
+
+/* ── 22. Pricing featured card — reset scale on mobile to avoid overflow ── */
+@media screen and (max-width: 991px) {
+    .seoly-pricing-card--featured { transform: scale(1); }
+    .seoly-pricing-card--featured:hover { transform: translateY(-8px); }
+}
+
+/* ── 23. Industries grid — keep 2-col on small tablet, 1-col on phone ── */
+@media screen and (min-width: 576px) and (max-width: 767px) {
+    .seoly-industries__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── 24. Auth form switch link — ensure reachable at bottom of panel ── */
+.auth__split__switch {
+    padding-bottom: 8px;
+}
+
+/* ── 25. FAQ answer text edge padding on mobile ── */
+@media screen and (max-width: 575px) {
+    .seoly-faq__a p { padding-right: 8px; }
+    .seoly-faq__a { padding: 0 0 16px; }
 }
 
