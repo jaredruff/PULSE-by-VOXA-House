@@ -3444,6 +3444,63 @@ td.pricing__compare__label-col {
 .features__sticky-cta svg { flex: 0 0 auto; }
 @media screen and (max-width: 575px) { .features__sticky-cta { display: none; } }
 
+/* ── Feature card icon (img variant) sizing ── */
+.features__card__icon {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    border-radius: var(--cl-radius) var(--cl-radius) 0 0;
+    flex: 0 0 auto;
+    position: relative;
+}
+.features__card__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+.features__card__icon::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--cl-radius) var(--cl-radius) 0 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0)    40%,
+        rgba(0,0,0,0.18) 70%,
+        rgba(0,0,0,0.38) 100%
+    );
+    pointer-events: none;
+}
+
+/* ── Features hero: center content at phone widths ── */
+@media screen and (max-width: 575px) {
+    .features__hero__content {
+        text-align: center;
+        margin: 0 auto;
+    }
+    .features__hero__sub { max-width: 100%; }
+    .features__hero__breadcrumb { justify-content: center; }
+}
+
+/* ── Features section header: tighter at phone widths ── */
+@media screen and (max-width: 575px) {
+    .features__section__header { margin-bottom: 36px; }
+    .features__section__sub { font-size: 15px; }
+}
+
+/* ── Features CTA block: full-width button + tighter padding ── */
+@media screen and (max-width: 575px) {
+    .features__cta__block  { padding: 40px 20px; }
+    .features__cta__heading { font-size: 22px; }
+    .features__cta__sub    { font-size: 15px; }
+    .features__cta__btn    { width: 100%; justify-content: center; }
+}
+@media screen and (max-width: 400px) {
+    .features__cta__block { padding: 32px 16px; }
+}
+
 /* ═══════════════════════════════════════════════════
    FEATURE DETAIL PAGE
    ═══════════════════════════════════════════════════ */
@@ -3726,6 +3783,55 @@ td.pricing__compare__label-col {
     transition: background 0.2s;
 }
 .feat__detail__sidebar__cta__btn:hover { background: #a8883c; }
+
+/* ── Feature detail: mobile polish (375-575px) ── */
+
+/* Hero content centred on phones */
+@media screen and (max-width: 575px) {
+    .feat__detail__hero .features__hero__content {
+        text-align: center;
+        margin: 0 auto;
+    }
+    .feat__detail__hero .features__hero__breadcrumb { justify-content: center; }
+}
+
+/* Heading scale-down */
+@media screen and (max-width: 575px) {
+    .feat__detail__heading { font-size: 24px; }
+    .feat__detail__desc    { font-size: 15px; }
+}
+
+/* Walkthrough: tighter padding at very small screens */
+@media screen and (max-width: 400px) {
+    .feat__detail__walkthrough { padding: 20px 14px; }
+    .feat__detail__walkthrough__title { font-size: 18px; }
+}
+
+/* Step text must not overflow its flex container */
+.feat__detail__step > div { min-width: 0; flex: 1 1 0; }
+
+/* CTA row: stack vertically; button full-width on phones */
+@media screen and (max-width: 575px) {
+    .feat__detail__cta {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+    .feat__detail__cta__btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .feat__detail__back__link { text-align: center; }
+}
+
+/* Sidebar CTA button full-width on phones */
+@media screen and (max-width: 575px) {
+    .feat__detail__sidebar__cta__btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+}
 
 /* ═══════════════════════════════════════════════════
    INDUSTRIES PAGE
