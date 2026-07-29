@@ -1431,7 +1431,7 @@ a:hover { color: var(--cl-accent-hover); }
     background: #1a2528 !important;
 }
 
-/* ── Photo header ── */
+/* ── Photo header — sharp diagonal slant at bottom (no gradient fade) ── */
 .pricing__card__photo {
     width: 100%;
     height: 210px;
@@ -1439,18 +1439,8 @@ a:hover { color: var(--cl-accent-hover); }
     background-position: center;
     flex: 0 0 auto;
     position: relative;
-}
-.pricing__card__photo::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        to bottom,
-        rgba(0,0,0,0)       25%,
-        rgba(19,28,31,0.55) 68%,
-        rgba(19,28,31,1)    100%
-    );
-    pointer-events: none;
+    clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%);
+    /* No ::after gradient — the diagonal clip creates the artistic edge */
 }
 
 /* ── Body below photo ── */
