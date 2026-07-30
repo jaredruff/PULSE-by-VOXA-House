@@ -338,6 +338,73 @@
 .vs-nav .btn-next:disabled,
 .vs-nav .btn-back:disabled { opacity: .4; cursor: not-allowed; }
 
+/* ── Niche picker (step 1) ──────────────────────── */
+.vs-niche-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.vs-niche-tab {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #e5e7eb;
+    background: #fff;
+    color: #6b7280;
+    font-weight: 600;
+    font-size: .9rem;
+    cursor: pointer;
+    transition: all .18s;
+}
+.vs-niche-tab.active {
+    border-color: #7c3aed;
+    background: #faf5ff;
+    color: #7c3aed;
+}
+.vs-niche-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: border-color .18s, background .18s;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+.vs-niche-row:hover { border-color: #a855f7; background: #faf5ff; }
+.vs-niche-row.selected { border-color: #7c3aed; background: #faf5ff; box-shadow: 0 0 0 3px rgba(124,58,237,.1); }
+.vs-niche-row__info { flex: 1; min-width: 0; }
+.vs-niche-row__name { font-weight: 700; font-size: .95rem; color: #111827; }
+.vs-niche-row__desc { font-size: .8rem; color: #6b7280; margin-top: 3px; line-height: 1.4; }
+.vs-niche-row__check {
+    display: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #7c3aed;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: 12px;
+}
+.vs-niche-row.selected .vs-niche-row__check { display: flex; }
+.vs-niche-custom { margin-top: 0; }
+.vs-error {
+    color: #dc2626;
+    font-size: .85rem;
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #fef2f2;
+    border: 1.5px solid #fecaca;
+    border-radius: 8px;
+}
+
 /* ── Warning / error banners ────────────────────── */
 .vs-warning {
     background: #fffbeb;
@@ -371,19 +438,49 @@
             @endfor
         </div>
 
-        <!-- ══ STEP 1 — Topic & Niche ══ -->
+        <!-- ══ STEP 1 — Choose Your Niche ══ -->
         <div class="vs-step" id="step1">
             <div class="vs-step__header">
                 <div class="header-row">
-                    <h3>@lang('Topic &amp; Niche')</h3>
+                    <h3>@lang('Choose your niche')</h3>
                     <span class="step-badge">Step 1 of 8</span>
                 </div>
-                <p>@lang('What is your video series about? Be specific for better AI results.')</p>
+                <p>@lang('Select a preset or describe your own niche')</p>
             </div>
-            <div class="mb-3">
-                <label class="form-label">@lang('Series Topic')</label>
-                <textarea name="topic" class="form-control" rows="4"
-                    placeholder="e.g. Productivity tips for remote workers, History of ancient civilisations, Daily motivational stories..." required></textarea>
+
+            {{-- Tab switcher --}}
+            <div class="vs-niche-tabs">
+                <button type="button" class="vs-niche-tab active" data-tab="presets">✨ @lang('Presets')</button>
+                <button type="button" class="vs-niche-tab" data-tab="custom">✏ @lang('Custom')</button>
+            </div>
+
+            {{-- Presets tab pane --}}
+            <div class="vs-niche-presets" id="nichePresetsPane">
+                @foreach([
+                    ['Scary stories',     'Scary stories that give you goosebumps'],
+                    ['History',           'Viral videos about history spanning from ancient times to the modern day.'],
+                    ['Greek Mythology',   'Shocking and dramatic stories from Greek mythology.'],
+                    ['Historical Figures','Life story in one minute videos about the most important historical figures.'],
+                    ['True Crime',        'Viral videos about true crime stories.'],
+                    ['Stoic Motivation',  'Viral videos about stoic philosophy and life lessons.'],
+                    ['Good morals',       'Viral videos that teach people good morals and life lessons.'],
+                ] as [$name, $desc])
+                <div class="vs-niche-row" data-description="{{ $desc }}">
+                    <div class="vs-niche-row__info">
+                        <div class="vs-niche-row__name">{{ $name }}</div>
+                        <div class="vs-niche-row__desc">{{ $desc }}</div>
+                    </div>
+                    <div class="vs-niche-row__check">✓</div>
+                </div>
+                @endforeach
+                <div class="vs-error" id="nicheError" style="display:none">@lang('Please select a niche or type your own.')</div>
+            </div>
+
+            {{-- Custom tab pane --}}
+            <div class="vs-niche-custom" id="nicheCustomPane" style="display:none">
+                <textarea id="nicheCustomText" class="form-control" rows="4"
+                    placeholder="e.g. Productivity tips for remote workers, History of ancient civilisations, Daily motivational stories..."></textarea>
+                <div class="vs-error" id="nicheErrorCustom" style="display:none">@lang('Please describe your niche.')</div>
             </div>
         </div>
 
@@ -641,6 +738,9 @@
             </div>
         </div>
 
+        <!-- Hidden topic value — always submitted -->
+        <input type="hidden" name="topic" id="nicheTopicValue">
+
         <!-- ─── Navigation ─────────────────────────── -->
         <div class="vs-nav">
             <button type="button" class="btn-back" id="btnBack" style="display:none">← @lang('Back')</button>
@@ -704,9 +804,51 @@
         if ($(this).find('input[type=checkbox]').prop('checked')) $(this).addClass('selected');
     });
 
+    // Step 1: niche tab switcher
+    $(document).on('click', '.vs-niche-tab', function () {
+        var tab = $(this).data('tab');
+        $('.vs-niche-tab').removeClass('active');
+        $(this).addClass('active');
+        if (tab === 'presets') {
+            $('#nichePresetsPane').show();
+            $('#nicheCustomPane').hide();
+            $('#nicheCustomText').val('');
+        } else {
+            $('#nichePresetsPane').hide();
+            $('#nicheCustomPane').show();
+            $('.vs-niche-row').removeClass('selected');
+        }
+        $('#nicheTopicValue').val('');
+        $('#nicheError, #nicheErrorCustom').hide();
+    });
+
+    // Step 1: preset row selection
+    $(document).on('click', '.vs-niche-row', function () {
+        $('.vs-niche-row').removeClass('selected');
+        $(this).addClass('selected');
+        $('#nicheTopicValue').val($(this).data('description'));
+        $('#nicheError').hide();
+    });
+
+    // Step 1: custom textarea mirrors hidden field
+    $(document).on('input', '#nicheCustomText', function () {
+        $('#nicheTopicValue').val($(this).val());
+        if ($(this).val().trim()) $('#nicheErrorCustom').hide();
+    });
+
     $('#btnNext').on('click.wizard', function () {
-        if (currentStep === 1 && !$('[name=topic]').val().trim()) {
-            $('[name=topic]').focus(); return;
+        if (currentStep === 1) {
+            var topicVal = $('#nicheTopicValue').val().trim();
+            if (!topicVal) {
+                var activeTab = $('.vs-niche-tab.active').data('tab');
+                if (activeTab === 'presets') {
+                    $('#nicheError').show();
+                } else {
+                    $('#nicheErrorCustom').show();
+                    $('#nicheCustomText').focus();
+                }
+                return;
+            }
         }
         if (currentStep === 4 && !$('input[name=visual_style]:checked').length) {
             return; // must pick an art style
