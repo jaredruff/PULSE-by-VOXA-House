@@ -1,0 +1,708 @@
+# Caregiver Resource Fundraising Landing Page Outline
+
+## 1. Announcement Bar
+
+**Purpose:** Immediately connect the campaign to the upcoming event.
+
+**Suggested copy:**
+
+**The White Gala is coming — join the founding campaign supporting caregivers and families.**
+
+Links:
+
+* Get Gala Updates
+* Become a Sponsor
+* Support the Campaign
+
+---
+
+# 2. Hero Section
+
+## Headline
+
+**No Caregiver Should Have to Figure It All Out Alone.**
+
+## Supporting Copy
+
+Caregiver Resource is building a centralized platform to help families organize care, coordinate support, access trusted resources, and manage the responsibilities that can arrive without warning.
+
+Through community outreach, founding supporters, local partnerships, and the upcoming White Gala presented by VOXA House, we are building a stronger support system for caregivers.
+
+## Primary Calls to Action
+
+**Become a Founding Supporter**
+
+**Join the White Gala List**
+
+Secondary text link:
+
+**See What We’re Building**
+
+## Recommended Visual
+
+A high-impact photograph showing a real caregiver helping a parent, spouse, child, or family member.
+
+The image should feel:
+
+* Personal
+* Modern
+* Hopeful
+* Human
+* Editorial rather than clinical
+
+---
+
+# 3. Campaign Introduction
+
+## Section Label
+
+**The Caregiver Resource Founding Campaign**
+
+## Headline
+
+**Caregiving Can Happen to Anyone.**
+
+## Copy
+
+A medical emergency, serious diagnosis, accident, surgery, disability, or aging parent can suddenly place an entire family into a caregiving situation.
+
+One day, life feels normal. The next, someone is responsible for medications, appointments, transportation, meals, medical information, household responsibilities, finances, and communication between family members.
+
+Most people are not prepared for that moment.
+
+Caregiver Resource is being built to make that journey more organized, connected, and manageable.
+
+## Call to Action
+
+**Join the Movement**
+
+---
+
+# 4. The Problem Section
+
+## Headline
+
+**Caregivers Are Often Asked to Manage Everything at Once.**
+
+Use a bold visual grid showing the responsibilities caregivers face.
+
+### Care Coordination
+
+Appointments, doctors, medications, schedules, medical records, and instructions.
+
+### Daily Care
+
+Meals, transportation, household tasks, mobility, personal care, and safety.
+
+### Family Communication
+
+Keeping relatives, caregivers, nurses, and medical providers informed.
+
+### Financial Pressure
+
+Missed work, unexpected expenses, caregiver compensation, insurance, and benefits.
+
+### Emotional Strain
+
+Stress, isolation, exhaustion, fear, and the pressure of making important decisions.
+
+## Highlighted Statement
+
+> Caregivers should not have to search across dozens of websites, notebooks, text messages, and disconnected systems to manage one person’s care.
+
+---
+
+# 5. The Caregiver Story Moment
+
+## Headline
+
+**For Many Families, Caregiving Begins With a Phone Call.**
+
+## Suggested Narrative
+
+It may be a call from the hospital.
+
+A parent has had a heart attack. A spouse has experienced a stroke. A child has been injured. A loved one is being discharged and can no longer safely manage life alone.
+
+The family is handed paperwork, instructions, prescriptions, appointments, and responsibilities—but rarely a complete system for managing what happens next.
+
+Caregiver Resource is being created for that moment.
+
+## Calls to Action
+
+**Share Your Caregiving Story**
+
+**Nominate a Caregiver**
+
+Include privacy options:
+
+* Share publicly
+* Share anonymously
+* Share privately with the team
+
+---
+
+# 6. The Solution Section
+
+## Section Label
+
+**One Connected Caregiving Platform**
+
+## Headline
+
+**A Better Way to Organize Care and Support the Entire Family.**
+
+Present the platform through six large feature cards.
+
+### Organize Daily Care
+
+Manage medications, appointments, vital signs, meals, and daily responsibilities.
+
+### Coordinate the Care Team
+
+Assign tasks, share schedules, manage caregiving shifts, and keep family members informed.
+
+### Prepare for Emergencies
+
+Store emergency contacts, important medical information, and prewritten emergency messages.
+
+### Access Trusted Resources
+
+Find information related to healthcare, insurance, transportation, home support, veterans services, and caregiver assistance.
+
+### Manage the Home and Lifestyle
+
+Plan meals, coordinate transportation, improve accessibility, and manage essential household needs.
+
+### Support the Caregiver
+
+Connect caregivers with wellness resources, education, financial guidance, work-from-home opportunities, and community support.
+
+## Call to Action
+
+**Explore the Caregiver Resource Vision**
+
+---
+
+# 7. Platform Preview Section
+
+## Headline
+
+**See What We’re Building**
+
+Display high-quality application mockups or screenshots.
+
+Recommended previews:
+
+* Main caregiver dashboard
+* Medication schedule
+* Vitals tracker
+* Care team calendar
+* Meal planning
+* Emergency contacts
+* Resource directory
+* Caregiver stories and journaling
+* Technology and wearables
+* Financial tracking
+
+## Important Transparency Note
+
+Some platform features are currently in development. Founding support will help complete, test, improve, and expand the tools available to caregivers and families.
+
+## Call to Action
+
+**Become an Early Supporter**
+
+---
+
+# 8. Where Support Goes
+
+## Section Label
+
+**Help Us Build the Infrastructure**
+
+## Headline
+
+**Your Support Helps Turn the Vision Into a Working Resource.**
+
+Display a visual breakdown of the campaign priorities.
+
+### Platform Development
+
+Designing, building, testing, and maintaining the caregiver management platform.
+
+### Resource Library
+
+Developing practical guides, checklists, educational materials, and trusted service directories.
+
+### Accessibility
+
+Making the platform easier to use for older adults, caregivers, people with disabilities, and families under stress.
+
+### Family Pilot Program
+
+Recruiting caregivers and families to test the platform and provide meaningful feedback.
+
+### Community Outreach
+
+Printing collateral, hosting workshops, attending local events, and bringing information directly into communities.
+
+### Caregiver Storytelling
+
+Documenting and sharing caregiver experiences to educate the public and reduce isolation.
+
+### White Gala Production
+
+Creating an event that recognizes caregivers, introduces the mission, and brings supporters together.
+
+## Call to Action
+
+**Support the Campaign**
+
+---
+
+# 9. Founding Supporter Levels
+
+## Headline
+
+**Become Part of the Founding Community**
+
+### Friend of Caregivers — $25
+
+* Founding supporter updates
+* Digital supporter badge
+* Name listed on the supporter wall, when requested
+
+### Caregiver Advocate — $100
+
+* All previous benefits
+* Founding supporter recognition
+* Early platform updates
+
+### Family Champion — $250
+
+* All previous benefits
+* White Gala supporter listing
+* Invitation to selected campaign briefings
+
+### Care Circle Sponsor — $500
+
+* All previous benefits
+* Sponsor profile on the campaign page
+* Recognition during campaign activities
+
+### Founding Partner — $1,000+
+
+* Prominent founding recognition
+* Early platform demonstration
+* White Gala recognition
+* Partner spotlight
+
+### Community Sponsor — $2,500+
+
+* Gala sponsorship benefits
+* Campaign visibility
+* Community partner recognition
+* Reserved gala participation benefits
+
+### Presenting Partner — $10,000+
+
+* Top campaign recognition
+* Prominent White Gala placement
+* Year-round partnership visibility
+* Custom activation opportunities
+
+## Additional Giving Options
+
+* Monthly supporter
+* Custom contribution
+* In-kind contribution
+* Sponsor a caregiver
+* Sponsor a community event
+* Sponsor printed outreach materials
+
+## Call to Action
+
+**Choose Your Support Level**
+
+---
+
+# 10. Hybrid Community Campaign Section
+
+## Section Label
+
+**Online and In the Community**
+
+## Headline
+
+**We’re Bringing the Campaign Directly to the People Who Need It.**
+
+## Copy
+
+This campaign is not limited to social media or online fundraising. We are creating a hybrid community movement that combines digital outreach with direct, local engagement.
+
+Our team and community ambassadors will distribute resources and campaign materials through:
+
+* Libraries
+* Hospitals and clinics
+* Assisted living communities
+* Skilled nursing facilities
+* Rehabilitation centers
+* Senior centers
+* Veterans organizations
+* Faith communities
+* Pharmacies
+* Community centers
+* Local businesses
+* Caregiver events
+* Health fairs
+* Family resource programs
+
+## Supporting Copy
+
+Every flyer, postcard, brochure, poster, and conversation will connect people to the campaign, local resources, caregiver stories, volunteer opportunities, and the White Gala.
+
+## Calls to Action
+
+**Become a Community Ambassador**
+
+**Request Campaign Materials**
+
+**Become a Distribution Partner**
+
+---
+
+# 11. Community Partner Section
+
+## Headline
+
+**Help Us Reach More Caregivers**
+
+## Copy
+
+Community organizations can help by displaying campaign materials, sharing resources, hosting workshops, referring caregivers, sponsoring events, or introducing the campaign to their members.
+
+## Partner Categories
+
+* Healthcare providers
+* Home-health agencies
+* Hospice organizations
+* Senior living communities
+* Veterans organizations
+* Transportation services
+* Meal providers
+* Accessibility contractors
+* Financial institutions
+* Legal professionals
+* Universities and colleges
+* Social work and nursing programs
+* Local businesses
+* Faith-based organizations
+
+## Calls to Action
+
+**Become a Community Partner**
+
+**Invite Us to Speak**
+
+---
+
+# 12. White Gala Feature Section
+
+## Section Label
+
+**Presented by VOXA House**
+
+## Headline
+
+**The White Gala**
+
+## Supporting Headline
+
+**An Evening Honoring Caregivers and Building What Comes Next.**
+
+## Copy
+
+The White Gala will bring caregivers, families, community leaders, healthcare professionals, businesses, sponsors, and supporters together for an evening centered on recognition, storytelling, connection, and action.
+
+The event will serve as a major public milestone for the Caregiver Resource campaign.
+
+## Gala Page Actions
+
+* Join the event update list
+* Become a sponsor
+* Nominate a caregiver
+* Volunteer
+* Request early ticket access
+* Become a vendor or partner
+* Submit a caregiver story
+* Join the media list
+
+## Calls to Action
+
+**Get White Gala Updates**
+
+**Sponsor the White Gala**
+
+---
+
+# 13. Caregiver Recognition Section
+
+## Headline
+
+**Honor a Caregiver Who Deserves to Be Seen**
+
+## Copy
+
+Caregivers often work quietly, without recognition, compensation, or public support.
+
+We want to recognize the people who continue showing up for their families and communities every day.
+
+Selected caregiver stories may be featured through the campaign, digital content, community events, and the White Gala—with the caregiver’s permission.
+
+## Call to Action
+
+**Nominate a Caregiver**
+
+---
+
+# 14. Volunteer and Ambassador Section
+
+## Headline
+
+**There Is a Place for You in This Movement**
+
+## Volunteer Opportunities
+
+* Community ambassadors
+* Collateral distribution
+* Caregiver outreach
+* Event support
+* Sponsor outreach
+* Content creation
+* Photography and video
+* Story interviews
+* Resource research
+* Community workshops
+* White Gala volunteers
+* Technology testing
+
+## Call to Action
+
+**Join the Campaign Team**
+
+---
+
+# 15. Campaign Progress Section
+
+## Headline
+
+**Follow the Movement as It Grows**
+
+Use live or regularly updated counters.
+
+Suggested metrics:
+
+* Founding supporters
+* Community partners
+* Caregiver stories collected
+* Volunteers registered
+* Locations displaying materials
+* Pilot families
+* White Gala supporters
+* Funds raised
+
+## Suggested Copy
+
+Transparency matters. We will continue sharing what has been completed, what is in development, where support is being used, and what comes next.
+
+## Call to Action
+
+**Receive Campaign Updates**
+
+---
+
+# 16. Founding Supporter Wall
+
+## Headline
+
+**Thank You to Our Founding Community**
+
+Include categories for:
+
+* Individual supporters
+* Family champions
+* Community partners
+* Corporate sponsors
+* In-kind contributors
+* Volunteers
+* Healthcare advisors
+* White Gala partners
+
+Allow supporters to select:
+
+* Display full name
+* Display first name and last initial
+* Display organization
+* Remain anonymous
+
+---
+
+# 17. Frequently Asked Questions
+
+Include the following questions:
+
+### What is Caregiver Resource?
+
+A developing platform and community initiative designed to help caregivers organize care, access resources, coordinate support, and manage daily responsibilities.
+
+### Is the platform available now?
+
+The platform is in development. The campaign will support continued design, development, testing, community research, and caregiver pilot programs.
+
+### Who will Caregiver Resource serve?
+
+Family caregivers, professional caregivers, patients, older adults, veterans, people with disabilities, and families navigating sudden or long-term care needs.
+
+### How will contributions be used?
+
+Contributions will support technology development, caregiver resources, accessibility, pilot testing, storytelling, outreach, community programming, and campaign activities.
+
+### Is my contribution tax-deductible?
+
+This answer should be based on the organization legally receiving the contribution. Do not publish tax-deductibility language until it has been confirmed.
+
+### Can my company sponsor the campaign?
+
+Yes. Companies may support the campaign, the White Gala, community outreach, platform development, or specific caregiver programs.
+
+### Can I volunteer without making a contribution?
+
+Yes. People can support the movement by volunteering, sharing stories, distributing materials, making introductions, or becoming community ambassadors.
+
+### Can I request materials for my organization?
+
+Yes. Approved organizations can request brochures, flyers, postcards, posters, or digital campaign materials.
+
+### How can I nominate a caregiver?
+
+Complete the caregiver nomination form and indicate whether the story may be shared publicly, anonymously, or privately.
+
+---
+
+# 18. Final Call-to-Action Section
+
+## Headline
+
+**Help Build What Caregivers Have Been Missing.**
+
+## Copy
+
+Caregiving affects entire families. With the right support, people can feel more organized, informed, connected, and prepared.
+
+Help us build a resource that meets caregivers where they are—online, at home, and throughout the community.
+
+## Primary Buttons
+
+**Become a Founding Supporter**
+
+**Join the White Gala List**
+
+## Secondary Buttons
+
+**Volunteer**
+
+**Share Your Story**
+
+**Become a Partner**
+
+---
+
+# 19. Footer
+
+Include:
+
+### Caregiver Resource
+
+* About
+* Platform Vision
+* Resources
+* Stories
+* Technology and Wearables
+* Contact
+
+### Get Involved
+
+* Support the Campaign
+* Volunteer
+* Become a Partner
+* Request Materials
+* Nominate a Caregiver
+
+### White Gala
+
+* Event Updates
+* Sponsorship
+* Volunteer
+* Media
+* Caregiver Nominations
+
+### Contact
+
+* Email
+* Phone
+* Social media
+* Mailing address
+* Sponsor inquiry contact
+
+### Legal
+
+* Privacy policy
+* Terms
+* Contribution policy
+* Accessibility statement
+* Medical disclaimer
+* Refund or cancellation policy
+* Tax and organizational disclosure
+
+---
+
+# Recommended Page Navigation
+
+Use a sticky navigation bar with:
+
+* The Mission
+* What We’re Building
+* Community Campaign
+* White Gala
+* Stories
+* Ways to Help
+* Donate
+
+Keep a visible **Support the Campaign** button in the navigation on both mobile and desktop.
+
+---
+
+# Recommended Mobile Button Bar
+
+Because most campaign visitors may arrive from flyers, postcards, social media, or QR codes, add a fixed mobile action bar with three buttons:
+
+**Support**
+
+**Join**
+
+**Gala**
+
+---
+
+# Primary Conversion Paths
+
+Every visitor should be guided into one of these five actions:
+
+1. **Donate or become a monthly supporter**
+2. **Join the campaign update list**
+3. **Register for White Gala updates**
+4. **Volunteer or become a community ambassador**
+5. **Become a sponsor or community partner**
+
+The page should feel like the beginning of a movement—not simply a request for money.
