@@ -6055,3 +6055,152 @@ td.pricing__compare__label-col {
     .seoly-faq__a { padding: 0 0 16px; }
 }
 
+/* ── 26. Video Clipping Coming Soon teaser ─────────────────────────── */
+.seoly-vc-teaser {
+    background: linear-gradient(135deg, #0f0c29 0%, #1a1150 52%, #24243e 100%);
+    padding: 96px 0;
+    position: relative;
+    overflow: hidden;
+}
+.seoly-vc-teaser::before {
+    content: '';
+    position: absolute;
+    top: -140px;
+    right: -140px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99,102,241,0.18) 0%, transparent 68%);
+    pointer-events: none;
+}
+.seoly-vc-teaser::after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    left: -100px;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(251,191,36,0.07) 0%, transparent 70%);
+    pointer-events: none;
+}
+.seoly-vc-teaser__inner {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 64px;
+    align-items: center;
+}
+
+/* Icon ring */
+.seoly-vc-teaser__visual {
+    display: flex;
+    justify-content: center;
+}
+.seoly-vc-teaser__ring {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    flex-shrink: 0;
+}
+.seoly-vc-teaser__ring__icon {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: rgba(99,102,241,0.1);
+    border: 2px dashed rgba(99,102,241,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+    color: #a5b4fc;
+}
+.seoly-vc-teaser__orb {
+    position: absolute;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    background: #1e1b4b;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.45);
+    border: 2px solid rgba(99,102,241,0.45);
+}
+.seoly-vc-teaser__orb--1 { top: -14px;  left: 50%; transform: translateX(-50%); color: #fff; }
+.seoly-vc-teaser__orb--2 { bottom: 22px; right: -18px; color: #E1306C; }
+.seoly-vc-teaser__orb--3 { bottom: 22px; left: -18px;  color: #FF0000; }
+
+/* Badge */
+.seoly-vc-teaser__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(251,191,36,0.14);
+    border: 1px solid rgba(251,191,36,0.4);
+    color: #fbbf24;
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+/* Copy */
+.seoly-vc-teaser__heading {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+.seoly-vc-teaser__sub {
+    color: rgba(255,255,255,0.72);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+/* Platform pills */
+.seoly-vc-teaser__platforms {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.seoly-vc-teaser__platforms li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.16);
+    color: rgba(255,255,255,0.85);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .seoly-vc-teaser__inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        text-align: center;
+    }
+    .seoly-vc-teaser__visual { justify-content: center; }
+    .seoly-vc-teaser__platforms { justify-content: center; }
+    .seoly-vc-teaser__badge { margin-left: auto; margin-right: auto; }
+}
+@media (max-width: 575px) {
+    .seoly-vc-teaser { padding: 64px 0; }
+    .seoly-vc-teaser__ring { width: 180px; height: 180px; }
+    .seoly-vc-teaser__ring__icon { font-size: 52px; }
+    .seoly-vc-teaser__orb { width: 42px; height: 42px; font-size: 18px; }
+    .seoly-vc-teaser__cta { width: 100%; justify-content: center; text-align: center; }
+}
+

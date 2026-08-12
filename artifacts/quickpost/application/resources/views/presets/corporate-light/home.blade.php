@@ -412,6 +412,56 @@
 </section>
 
 {{-- ══════════════════════════════════════════════════
+     VIDEO CLIPPING — Coming Soon teaser
+     ══════════════════════════════════════════════════ --}}
+<section class="seoly-vc-teaser">
+    <div class="container">
+        <div class="seoly-vc-teaser__inner">
+
+            {{-- Left: icon device with orbiting platform bubbles --}}
+            <div class="seoly-vc-teaser__visual reveal">
+                <div class="seoly-vc-teaser__ring">
+                    <div class="seoly-vc-teaser__ring__icon">
+                        <i class="fa-solid fa-scissors" aria-hidden="true"></i>
+                    </div>
+                    <span class="seoly-vc-teaser__orb seoly-vc-teaser__orb--1" aria-hidden="true">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </span>
+                    <span class="seoly-vc-teaser__orb seoly-vc-teaser__orb--2" aria-hidden="true">
+                        <i class="fa-brands fa-instagram"></i>
+                    </span>
+                    <span class="seoly-vc-teaser__orb seoly-vc-teaser__orb--3" aria-hidden="true">
+                        <i class="fa-brands fa-youtube"></i>
+                    </span>
+                </div>
+            </div>
+
+            {{-- Right: copy --}}
+            <div class="seoly-vc-teaser__content reveal reveal--delay-1">
+                <span class="seoly-vc-teaser__badge">
+                    <i class="fa-solid fa-bolt" aria-hidden="true"></i> Coming Soon
+                </span>
+                <h2 class="seoly-vc-teaser__heading">Video Clipping<br>for Social Media</h2>
+                <p class="seoly-vc-teaser__sub">
+                    Turn your long-form videos into scroll-stopping short clips — automatically.
+                    PULSE will detect your best moments, cut them to platform spec, and schedule
+                    them to TikTok, Reels, and YouTube Shorts without you lifting a finger.
+                </p>
+                <ul class="seoly-vc-teaser__platforms">
+                    <li><i class="fa-brands fa-tiktok" aria-hidden="true"></i> TikTok</li>
+                    <li><i class="fa-brands fa-instagram" aria-hidden="true"></i> Reels</li>
+                    <li><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube Shorts</li>
+                </ul>
+                <a href="{{ route('contact') }}" class="seoly-btn seoly-btn--gold seoly-vc-teaser__cta">
+                    <i class="fa-solid fa-bell" aria-hidden="true"></i> Join the Waitlist
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{{-- ══════════════════════════════════════════════════
      SECTION 5: TESTIMONIAL — full-width indigo stripe
      ══════════════════════════════════════════════════ --}}
 <section class="seoly-testimonial">

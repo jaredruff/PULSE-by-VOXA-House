@@ -486,6 +486,56 @@
 </section>
 <!--==========================  Dashboard Showcase End  ==========================-->
 
+<!--==========================  Video Clipping Coming Soon  ==========================-->
+<section class="home__vc-teaser">
+    <div class="home__vc-teaser__glow" aria-hidden="true"></div>
+    <div class="container">
+        <div class="home__vc-teaser__inner">
+
+            {{-- Icon device --}}
+            <div class="home__vc-teaser__visual reveal">
+                <div class="home__vc-teaser__ring">
+                    <div class="home__vc-teaser__ring__icon">
+                        <i class="fa-solid fa-scissors" aria-hidden="true"></i>
+                    </div>
+                    <span class="home__vc-teaser__orb home__vc-teaser__orb--1" aria-hidden="true">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </span>
+                    <span class="home__vc-teaser__orb home__vc-teaser__orb--2" aria-hidden="true">
+                        <i class="fa-brands fa-instagram"></i>
+                    </span>
+                    <span class="home__vc-teaser__orb home__vc-teaser__orb--3" aria-hidden="true">
+                        <i class="fa-brands fa-youtube"></i>
+                    </span>
+                </div>
+            </div>
+
+            {{-- Copy --}}
+            <div class="home__vc-teaser__content reveal reveal--delay-1">
+                <span class="home__vc-teaser__badge">
+                    <i class="fa-solid fa-bolt" aria-hidden="true"></i> Coming Soon
+                </span>
+                <h2 class="home__vc-teaser__heading">Video Clipping<br>for Social Media</h2>
+                <p class="home__vc-teaser__sub">
+                    Turn your long-form videos into scroll-stopping short clips — automatically.
+                    PULSE will detect your best moments, cut them to platform spec, and schedule
+                    them to TikTok, Reels, and YouTube Shorts without you lifting a finger.
+                </p>
+                <ul class="home__vc-teaser__platforms">
+                    <li><i class="fa-brands fa-tiktok" aria-hidden="true"></i> TikTok</li>
+                    <li><i class="fa-brands fa-instagram" aria-hidden="true"></i> Reels</li>
+                    <li><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube Shorts</li>
+                </ul>
+                <a href="{{ route('contact') }}" class="btn--industries-primary home__vc-teaser__cta">
+                    <i class="fa-solid fa-bell" aria-hidden="true"></i> Join the Waitlist
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!--==========================  Video Clipping Coming Soon End  ==========================-->
+
 <!--==========================  Testimonials  ==========================-->
 <section class="home__testimonials">
     <div class="container">
