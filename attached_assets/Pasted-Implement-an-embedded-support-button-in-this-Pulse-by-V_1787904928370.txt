@@ -1,0 +1,105 @@
+Implement an embedded support button in this Pulse by VOXA House website project only.
+
+Website:
+https://pulse.voxahouse.com/
+
+Spark support form:
+https://spark.bdrt.net/client-support/11f2fff5-4f4a-43c0-aa0b-0ebbfa1fe9a4
+
+IMPORTANT:
+- Modify only this Pulse by VOXA House website project.
+- Do not modify the Spark Feedback Portal.
+- Do not modify the VOXA House website project.
+- Do not modify any other website project.
+- Do not create or change any client record.
+- Do not change the provided Spark support link.
+- Pulse by VOXA House must use its own separate support link.
+- I will perform the manual testing myself.
+
+1. BUTTON
+
+Add a button with the exact visible text:
+
+“Ask Your Support”
+
+The button must use this exact link:
+
+https://spark.bdrt.net/client-support/11f2fff5-4f4a-43c0-aa0b-0ebbfa1fe9a4
+
+Use an accessible anchor or equivalent:
+
+<a
+  href="https://spark.bdrt.net/client-support/11f2fff5-4f4a-43c0-aa0b-0ebbfa1fe9a4"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Ask Your Support for help with the Pulse by VOXA House website"
+>
+  Ask Your Support
+</a>
+
+2. PLACEMENT
+
+Place the button in the top-right section of the Pulse by VOXA House website header/navigation menu, alongside the existing top-right buttons.
+
+Requirements:
+- Place it beside the existing header and navigation actions.
+- Match the current header alignment, button height, spacing, and layout.
+- Do not place it in the footer as the primary location.
+- Do not use an intrusive popup.
+- Do not use a floating button unless the Pulse website already uses that design pattern.
+- Do not cover or overlap existing menu items.
+- On mobile, place it inside the mobile navigation menu or mobile header actions.
+- Preserve the current mobile navigation behavior.
+- Treat Pulse as its own website project, even if it shares branding with VOXA House.
+
+3. DESIGN
+
+Make the button blend with the Pulse by VOXA House website’s own design.
+
+Requirements:
+- Inspect the Pulse project’s existing styling.
+- Use Pulse’s existing color palette and accent/CTA colors.
+- Do not automatically copy VOXA House styling unless the Pulse project already uses the same design tokens.
+- Match the existing Pulse typography, font weight, border radius, height, padding, spacing, and shadows.
+- Make the button slightly noticeable but not overly obvious.
+- Do not make it look like an advertisement or third-party widget.
+- Do not make it more prominent than Pulse’s primary CTA.
+- Do not use generic Spark blue styling.
+- Do not use flashing, pulsing, or distracting animation.
+- Keep the exact visible text “Ask Your Support”.
+- Add a clear keyboard focus state.
+- Maintain readable text contrast and accessibility.
+- Changing this button must not affect the VOXA House project.
+
+4. PERFORMANCE
+
+Make sure adding the button does not affect Pulse by VOXA House’s performance.
+
+Requirements:
+- Prefer a lightweight static anchor and scoped CSS.
+- Do not add a large JavaScript library or unnecessary package.
+- Do not make an API request before the button appears.
+- Do not load the Spark support page until the user clicks.
+- Do not block the initial page render.
+- Do not add render-blocking scripts.
+- Do not create layout shift in the header.
+- Reuse existing Pulse components, styles, and design tokens.
+- Do not load unnecessary external assets or third-party scripts.
+- Keep the implementation isolated to the Pulse project.
+- Do not affect VOXA House or any other project.
+
+5. FUNCTIONALITY
+
+When clicked:
+- Keep the Pulse by VOXA House website open in the original tab.
+- Open the exact Pulse Spark support form in a new browser tab.
+- Do not open the support form in an iframe.
+- Do not redirect the current tab.
+- Do not ask the visitor to select Pulse by VOXA House again.
+- Do not use the VOXA House support link.
+
+Use:
+- target="_blank"
+- rel="noopener noreferrer"
+
+Apply the implementation only to the Pulse by VOXA House website project.

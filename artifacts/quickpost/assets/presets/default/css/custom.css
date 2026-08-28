@@ -588,6 +588,50 @@ html, body { overflow-x: hidden; max-width: 100%; }
     color: var(--pulse-gold);
 }
 
+.pulse-support-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 7px 12px;
+    border: 1px solid var(--pulse-border);
+    border-radius: 2px;
+    color: var(--pulse-text-primary) !important;
+    background: var(--pulse-gold-a06);
+    font-family: var(--body-font);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.pulse-support-link:hover,
+.pulse-support-link:focus-visible {
+    color: var(--pulse-gold-light) !important;
+    border-color: var(--pulse-gold);
+    background: var(--pulse-gold-a15);
+    text-decoration: none;
+}
+
+.pulse-support-link:focus-visible {
+    outline: 2px solid var(--pulse-gold);
+    outline-offset: 3px;
+}
+
+.pulse-support-link--mobile {
+    width: 100%;
+    margin-top: 4px;
+}
+@media screen and (max-width: 991px) {
+    .header__area .pulse-support-link {
+        display: none;
+    }
+}
+
 .header__area .header__main .menu__open {
     color: hsl(0 0% 92%);
 }
@@ -627,6 +671,10 @@ html, body { overflow-x: hidden; max-width: 100%; }
 
 .offcanvas__login a:hover {
     color: var(--pulse-gold);
+}
+
+.offcanvas__widgets .pulse-support-link--mobile {
+    color: var(--pulse-text-primary) !important;
 }
 
 /* ==========================================================

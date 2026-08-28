@@ -36,6 +36,13 @@
                 <a href="{{ route('user.home') }}"><i class="fa-solid fa-house"></i> @lang('Dashboard')</a>
                 @endguest
             </div>
+            <a
+                class="pulse-support-link pulse-support-link--mobile"
+                href="https://spark.bdrt.net/client-support/11f2fff5-4f4a-43c0-aa0b-0ebbfa1fe9a4"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ask Your Support for help with the Pulse by VOXA House website"
+            >Ask Your Support</a>
         </div>
         <div class="offcanvas__menu">
             <ul>
@@ -117,6 +124,13 @@
                                 <a href="{{ route('user.home') }}"><i class="fa-solid fa-house"></i></a>
                             @endguest
                         </div>
+                        <a
+                            class="pulse-support-link"
+                            href="https://spark.bdrt.net/client-support/11f2fff5-4f4a-43c0-aa0b-0ebbfa1fe9a4"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Ask Your Support for help with the Pulse by VOXA House website"
+                        >Ask Your Support</a>
                     </div>
                     <span class="menu__open"><i class="fa-solid fa-bars"></i></span>
                 </div>
