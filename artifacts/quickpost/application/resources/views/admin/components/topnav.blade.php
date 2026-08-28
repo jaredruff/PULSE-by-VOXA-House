@@ -27,6 +27,16 @@
             </li>
 
             <li>
+                <a
+                    class="admin-support-link"
+                    href="https://spark.bdrt.net/client-support/11f2fff5-4f4a-43c0-aa0b-0ebbfa1fe9a4"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Ask Your Support for help with the Pulse by VOXA House website"
+                >Ask Your Support</a>
+            </li>
+
+            <li>
                 <button id="admin-theme-toggle" title="@lang('Toggle dark mode')">
                     <i id="admin-theme-icon" class="fa-solid fa-moon"></i>
                 </button>
