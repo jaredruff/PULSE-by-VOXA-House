@@ -5,8 +5,8 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Switches the site mail configuration from php (built-in mail()) to Resend,
- * and updates the sender address to pulse@voxahouse.com — a domain that is
- * verified in the Resend account and allows real email delivery.
+ * and updates the sender address to pulse@bdrt.net — a domain that is
+ * verified in the configured Resend account and allows real email delivery.
  *
  * Background:
  *  - The RESEND_KEY secret and services.resend.key config were already in place.
@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\DB;
  *  - The only blockers were: (1) mail_config still said "php" instead of
  *    "resend", and (2) email_from used @gmail.com which Resend rejects as an
  *    unverified sending domain.
- *  - voxahouse.com is verified in Resend (confirmed via /domains API).
+ *  - bdrt.net is verified in Resend; voxahouse.com is not.
  *
  * Idempotent: safe to re-run; only touches mail_config and email_from when
  * the current value matches the "before" state.
@@ -40,8 +40,8 @@ return new class extends Migration
         }
 
         // Update sender address to the verified Resend domain
-        if ($gs->email_from === 'pulsebyvoxahouse@gmail.com') {
-            $updates['email_from'] = 'pulse@voxahouse.com';
+        if (in_array($gs->email_from, ['pulsebyvoxahouse@gmail.com', 'pulse@voxahouse.com'], true)) {
+            $updates['email_from'] = 'pulse@bdrt.net';
         }
 
         if ($updates) {
@@ -64,7 +64,7 @@ return new class extends Migration
             $updates['mail_config'] = json_encode($mailConfig);
         }
 
-        if ($gs->email_from === 'pulse@voxahouse.com') {
+        if ($gs->email_from === 'pulse@bdrt.net') {
             $updates['email_from'] = 'pulsebyvoxahouse@gmail.com';
         }
 
