@@ -17,20 +17,20 @@
     <div class="admin__auth__form">
         <div class="admin__auth__form__inner">
             <div class="login__header">
-                <h2>@lang('Recover Account')</h2>
-                <p>@lang('Enter your email address below')</p>
+                <h2>@lang('Account Recovery')</h2>
+                <p>@lang("Enter your email or username and we'll send you a reset code.")</p>
             </div>
             <div class="login__body w-100">
                 <form action="{{ route('admin.password.reset') }}" method="POST">
                     @csrf
                     <div class="field mb-3">
-                        <label>@lang('Email Address')</label>
+                        <label>@lang('Username or Email')</label>
                         <div class="position-relative">
-                            <input type="email" name="email" placeholder="@lang('Enter email address')" value="{{ old('email') }}" required>
+                            <input type="text" name="identifier" placeholder="@lang('Enter username or email')" value="{{ old('identifier') }}" autocomplete="username" required>
                         </div>
                     </div>
                     <div class="field">
-                        <button type="submit" class="sign-in">@lang('Send Reset Email')</button>
+                        <button type="submit" class="sign-in">@lang('Send Reset Code') →</button>
                     </div>
                     <div class="login__footer d-flex justify-content-center mt-2">
                         <a href="{{ route('admin.login') }}">@lang('← Back to Sign In')</a>

@@ -62,11 +62,20 @@ class ForgotPasswordController extends Controller implements HasMiddleware
 
     public function sendResetCodeEmail(Request $request)
     {
-        $request->validate(['email' => 'required|email']);
+        $request->validate([
+            'identifier' => 'required|string|max:255',
+        ]);
 
-        $admin = Admin::where('email', $request->email)->first();
+        $identifier = trim($request->input('identifier'));
+        $normalizedIdentifier = strtolower($identifier);
+        $admin = Admin::whereRaw('LOWER(email) = ?', [$normalizedIdentifier])
+            ->orWhereRaw('LOWER(username) = ?', [$normalizedIdentifier])
+            ->first();
+
         if (!$admin) {
-            return back()->withErrors(['Email Not Available']);
+            return back()->withErrors([
+                'identifier' => 'Couldn’t find any account with this information.',
+            ])->withInput();
         }
 
         $code = verificationCode(6);
