@@ -5048,6 +5048,35 @@ html, body { overflow-x: hidden; max-width: 100%; }
   color: var(--dash-primary) !important;
 }
 
+.dashboard-support-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid var(--dash-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dash-text-muted) !important;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.dashboard-support-link:hover,
+.dashboard-support-link:focus-visible {
+  color: var(--dash-primary) !important;
+  border-color: var(--dash-primary);
+  background: rgba(var(--dash-primary-rgb), 0.08);
+}
+
+.dashboard-support-link:focus-visible {
+  outline: 2px solid var(--dash-primary);
+  outline-offset: 2px;
+}
+
 .notification__btn {
   color: var(--dash-text-muted) !important;
   background: transparent !important;

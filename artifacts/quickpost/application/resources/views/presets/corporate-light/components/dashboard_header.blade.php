@@ -11,6 +11,13 @@
         <h4>@lang('Content Credit') <span>{{ showAmount(auth()->user()->content_credit, 2) }}</span></h4>
     </div>
     <div class="dashboard__header__widgets">
+        <a
+            class="dashboard-support-link"
+            href="https://spark.bdrt.net/client-support/11f2fff5-4f4a-43c0-aa0b-0ebbfa1fe9a4"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ask Your Support for help with the Pulse by VOXA House website"
+        ><i class="fa-solid fa-life-ring" aria-hidden="true"></i><span>Ask Your Support</span></a>
         <a href="{{ route('home') }}" class="ds__home"><i class="fa-solid fa-house"></i></a>
         <button class="dash-theme-toggle" id="dash-theme-toggle" title="@lang('Toggle dark mode')">
             <i id="dash-theme-icon" class="fa-solid fa-moon"></i>
