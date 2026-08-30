@@ -17,6 +17,7 @@ use App\Rules\FileTypeValidate;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 
 class AdminController extends Controller
 {
@@ -69,7 +70,17 @@ class AdminController extends Controller
         });
 
 
-        $depositsRaw = Deposit::selectRaw("SUM(amount) as amount, MONTHNAME(created_at) as month_name, MONTH(created_at) as month_num")
+        $driver = DB::connection()->getDriverName();
+        $monthNameExpression = $driver === 'pgsql'
+            ? "TRIM(TO_CHAR(created_at, 'Month'))"
+            : 'MONTHNAME(created_at)';
+        $monthNumberExpression = $driver === 'pgsql'
+            ? 'EXTRACT(MONTH FROM created_at)'
+            : 'MONTH(created_at)';
+
+        $depositsRaw = Deposit::selectRaw(
+            "SUM(amount) as amount, {$monthNameExpression} as month_name, {$monthNumberExpression} as month_num"
+        )
             ->whereYear('created_at', now()->year)
             ->where('status', Status::PAYMENT_SUCCESS)
             ->groupBy('month_name', 'month_num')

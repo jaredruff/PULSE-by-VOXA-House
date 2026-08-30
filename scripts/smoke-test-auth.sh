@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Smoke test: registration → profile → dashboard, then login → dashboard
 # Verifies the two critical auth flows work after any app restart.
-# Cleans up the test user when done (via PHP + PDO since sqlite3 CLI may not be installed).
+# Cleans up the test user through Laravel using the same configured database.
 #
 # Routes under test:
 #   POST /user/register           — creates a new account
@@ -11,8 +11,8 @@
 #   GET  /user/logout             — session teardown
 set -euo pipefail
 
-BASE_URL="http://localhost:80"
-DB="artifacts/quickpost/application/database/database.sqlite"
+BASE_URL="${BASE_URL:-http://localhost:80}"
+APP_DIR="${APP_DIR:-artifacts/quickpost/application}"
 COOKIE_JAR=$(mktemp)
 HEADER_DUMP=$(mktemp)
 TIMESTAMP=$(date +%s)
@@ -28,18 +28,20 @@ fail() { echo "[smoke] ✗ $*" >&2; FAIL=$((FAIL+1)); }
 
 cleanup() {
   rm -f "$COOKIE_JAR" "$HEADER_DUMP" 2>/dev/null || true
-  if [ -f "$DB" ]; then
-    php -r "
+  (
+    cd "$APP_DIR"
+    TEST_EMAIL="$TEST_EMAIL" php -r '
       try {
-        \$db = new PDO('sqlite:${DB}');
-        \$st = \$db->prepare('DELETE FROM users WHERE email=?');
-        \$st->execute(['${TEST_EMAIL}']);
-        echo '[smoke] Cleaned up test user — ' . \$st->rowCount() . ' row(s) deleted.' . PHP_EOL;
-      } catch (Exception \$e) {
-        echo '[smoke] Warning: could not clean up test user: ' . \$e->getMessage() . PHP_EOL;
+          require "vendor/autoload.php";
+          $app = require "bootstrap/app.php";
+          $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+          $deleted = App\Models\User::where("email", getenv("TEST_EMAIL"))->delete();
+          echo "[smoke] Cleaned up test user — {$deleted} row(s) deleted." . PHP_EOL;
+      } catch (Throwable $exception) {
+          echo "[smoke] Warning: could not clean up test user: {$exception->getMessage()}" . PHP_EOL;
       }
-    " 2>/dev/null || log "Warning: PHP cleanup failed"
-  fi
+    '
+  ) 2>/dev/null || log "Warning: Laravel cleanup failed"
 }
 trap cleanup EXIT
 

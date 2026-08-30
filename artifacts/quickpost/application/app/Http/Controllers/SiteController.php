@@ -18,6 +18,7 @@ use App\Models\SupportMessage;
 use App\Models\AdminNotification;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\DB;
 
 
 use App\Models\SocialAccount;
@@ -164,9 +165,15 @@ class SiteController extends Controller
 
     public function blogSearch(Request $request){
         $query = $request->get('q', '');
+        $driver = DB::connection()->getDriverName();
+        $titleExpression = match ($driver) {
+            'pgsql' => "(data_values::jsonb ->> 'title')",
+            'mysql', 'mariadb' => "JSON_UNQUOTE(JSON_EXTRACT(data_values, '$.title'))",
+            default => "json_extract(data_values, '$.title')",
+        };
 
         $blogs = \App\Models\Frontend::where('data_keys', 'blog.element')
-            ->whereRaw("JSON_UNQUOTE(JSON_EXTRACT(data_values, '$.title')) LIKE ?", ["%{$query}%"])
+            ->whereRaw("{$titleExpression} LIKE ?", ["%{$query}%"])
             ->latest()
             ->take(5)
             ->get();

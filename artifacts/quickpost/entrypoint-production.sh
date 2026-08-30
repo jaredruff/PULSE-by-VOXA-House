@@ -20,6 +20,16 @@ mkdir -p storage/framework/cache/data storage/framework/sessions storage/framewo
 
 php artisan config:clear >/dev/null 2>&1 || true
 
+# Autoscale filesystems are ephemeral. Import the bundled SQLite dataset into
+# persistent PostgreSQL exactly once, then apply only future Laravel migrations.
+export DB_CONNECTION=pgsql
+if [ -n "${DB_URL:-}" ] && [ -n "${DATABASE_URL:-}" ] && [ "${DB_URL}" != "${DATABASE_URL}" ]; then
+    echo "QuickPost startup failed: DB_URL and DATABASE_URL point to different databases." >&2
+    exit 1
+fi
+export DB_URL="${DB_URL:-${DATABASE_URL:?QuickPost startup failed: DATABASE_URL is not set.}}"
+php ../scripts/import-sqlite-to-postgres.php database/database.sqlite --migrate
+
 cd ..
 (sh scheduler.sh &)
 exec php -S 0.0.0.0:"${PORT}" -t . router.php
