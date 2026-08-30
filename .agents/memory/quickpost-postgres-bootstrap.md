@@ -17,3 +17,16 @@ would produce an incompatible application schema.
 PostgreSQL importer. Once that import has preserved the `migrations` table,
 apply new Laravel migrations normally. Never rerun the one-time import over a
 non-empty target.
+
+Production startup dependencies must be tracked deployment assets. In
+particular, do not make the entrypoint depend on `.env.production` or a raw
+`.sqlite` file covered by `.gitignore`; configure Laravel from managed process
+environment variables and package any one-time seed in a non-ignored format.
+
+**Why:** Replit deployment builds exclude ignored files. Depending on one makes
+the process exit before binding its port, which surfaces as an Autoscale
+readiness timeout rather than a useful application error.
+
+**How to apply:** Before publishing an entrypoint change, use `git check-ignore`
+on every file it reads, then cold-start the exact production command from an
+empty target and verify the expected port opens.

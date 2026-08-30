@@ -4,19 +4,24 @@
 
 The retained rollback source is:
 
-- `application/database/database.sqlite`
-- SHA-256 at the final rehearsal: `cd95fcfc982f5c521339379912d3176fa6d5aec4373b07722f26636061042d6b`
+- `database-seed.sqlite.gz` (deployment-safe compressed snapshot)
+- Local working copy: `application/database/database.sqlite`
+- Uncompressed seed SHA-256: `ac68f2457fcb2031468562c68b058fb26365cd61c3d6023ce1698074e200d335`
+- Compressed seed SHA-256: `0894b5f9318e178ee1c1122e01452b788df0b7f7b8f38e9168194a90b1494d1e`
 - 53 application tables
-- 598 total SQLite rows before excluding disposable runtime data
-- 595 rows imported into PostgreSQL
+- 604 total SQLite rows before excluding disposable runtime data
+- 601 rows imported into PostgreSQL
 
-The source file remains unchanged after deployment startup. The importer reads
-it only when bootstrapping an empty PostgreSQL database.
+The compressed source remains unchanged after deployment startup. The
+entrypoint expands it to a temporary file, the importer reads that file, and
+the entrypoint removes it before serving requests.
 
 ## Startup behavior
 
-`entrypoint-production.sh` selects PostgreSQL for the production process and
-runs `scripts/import-sqlite-to-postgres.php` before Laravel migrations.
+`entrypoint-production.sh` configures Laravel from managed process environment
+variables, selects PostgreSQL, and runs
+`scripts/import-sqlite-to-postgres.php` before Laravel migrations. It does not
+depend on ignored `.env` files.
 
 The importer:
 
