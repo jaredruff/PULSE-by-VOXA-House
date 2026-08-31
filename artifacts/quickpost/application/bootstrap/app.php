@@ -4,6 +4,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\View;
 
@@ -94,6 +95,33 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         });
         $exceptions->respond(function (Response $response) {
+            $isLoginSubmission = request()->isMethod('post')
+                && (request()->is('user/login') || request()->is('admin'));
+
+            if ($response->getStatusCode() === 419 && $isLoginSubmission) {
+                Log::warning('Login CSRF token mismatch', [
+                    'path' => request()->path(),
+                    'host' => request()->getHost(),
+                    'has_session_cookie' => request()->hasCookie(config('session.cookie')),
+                    'has_form_token' => request()->filled('_token'),
+                    'has_header_token' => request()->hasHeader('X-CSRF-TOKEN')
+                        || request()->hasHeader('X-XSRF-TOKEN'),
+                    'session_driver' => config('session.driver'),
+                    'session_connection' => config('session.connection'),
+                ]);
+
+                if (request()->hasSession()) {
+                    request()->session()->invalidate();
+                    request()->session()->regenerateToken();
+                }
+
+                $loginRoute = request()->is('admin') ? 'admin.login' : 'user.login';
+
+                return redirect()->route($loginRoute)->withNotify([
+                    ['error', 'Your login session expired and was refreshed. Please sign in again.'],
+                ]);
+            }
+
             if ($response->getStatusCode() === 401) {
                 if (request()->is('api/*')) {
                     $notify[] = 'Unauthorized request';
