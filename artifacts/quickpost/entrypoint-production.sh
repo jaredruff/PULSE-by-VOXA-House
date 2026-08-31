@@ -31,9 +31,6 @@ if [ -z "${APP_KEY:-}" ]; then
     export APP_KEY
 fi
 
-# Remove any stale build-time file so process environment remains authoritative.
-rm -f .env
-
 mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/framework/testing storage/app/public storage/app/private/public storage/logs bootstrap/cache
 
 php artisan config:clear >/dev/null 2>&1 || true

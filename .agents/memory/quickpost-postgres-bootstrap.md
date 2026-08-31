@@ -30,3 +30,15 @@ readiness timeout rather than a useful application error.
 **How to apply:** Before publishing an entrypoint change, use `git check-ignore`
 on every file it reads, then cold-start the exact production command from an
 empty target and verify the expected port opens.
+
+Do not delete a local `.env` from the production entrypoint. Laravel keeps
+already-exported process variables authoritative, so deletion is unnecessary
+in production and breaks the development workflow when rehearsing locally.
+
+**Why:** A local production rehearsal removed the ignored development config,
+leaving Laravel without an encryption key and causing every route to return
+HTTP 500 until the file was restored.
+
+**How to apply:** Export all production overrides before Laravel boots, leave
+workspace environment files untouched, and restore/restart the development
+workflow after any production-command rehearsal.
