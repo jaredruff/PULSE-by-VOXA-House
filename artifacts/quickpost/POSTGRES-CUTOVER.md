@@ -29,15 +29,18 @@ The importer:
    race. The same lock remains held through Laravel's migration phase.
 2. Exits successfully when `quickpost_data_imports` contains a completed
    import marker.
-3. Refuses to touch a non-empty, unmarked PostgreSQL database.
-4. Recreates the actual vendor schema from SQLite, rather than relying on the
+3. Seeds an exact, completely empty schema pre-provisioned by Replit Publish
+   without dropping or recreating those tables.
+4. Refuses to touch any non-empty or structurally different unmarked database.
+5. Recreates the actual vendor schema from SQLite when the target has no
+   schema, rather than relying on the
    incomplete historical Laravel migrations.
-5. Preserves IDs, timestamps, unique indexes, declared foreign keys, CHECK
+6. Preserves IDs, timestamps, unique indexes, declared foreign keys, CHECK
    constraints, and Laravel migration history.
-6. Leaves cache, sessions, queued jobs, failed jobs, and password-reset tokens
+7. Leaves cache, sessions, queued jobs, failed jobs, and password-reset tokens
    empty.
-7. Resets PostgreSQL identity sequences after inserting explicit IDs.
-8. Records the source checksum and per-table imported row counts.
+8. Resets PostgreSQL identity sequences after inserting explicit IDs.
+9. Records the source checksum and per-table imported row counts.
 
 After the one-time import, `php artisan migrate --force` applies only future
 Laravel migrations.

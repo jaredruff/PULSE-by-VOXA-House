@@ -42,3 +42,14 @@ HTTP 500 until the file was restored.
 **How to apply:** Export all production overrides before Laravel boots, leave
 workspace environment files untouched, and restore/restart the development
 workflow after any production-command rehearsal.
+
+Replit Publish can pre-provision production with the complete development
+schema, including an empty import-marker table, without copying seed rows.
+
+**Why:** Treating any existing table as a nonempty database made the guarded
+importer abort even though every pre-provisioned table was empty, preventing
+QuickPost from opening its port.
+
+**How to apply:** Permit in-place seeding only when the target table and column
+sets exactly match the seed and every application table is empty. Insert in
+foreign-key dependency order; continue refusing nonempty or mismatched targets.
