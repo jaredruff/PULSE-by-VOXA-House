@@ -12,3 +12,4 @@
 - [QuickPost theme fallback — all three registration points](quickpost-theme-fallback.md) — activeTemplate() helper fallback alone is not enough; AppServiceProvider also registers Template/UserTemplate view namespaces using the raw slug, which must get the same is_dir fallback or "View [home] not found" 500s follow.
 - [Resend sender-domain verification](resend-sender-domain-verification.md) — trust the live Resend domains API over migration comments; verification is account-specific and can drift.
 - [QuickPost PostgreSQL bootstrap](quickpost-postgres-bootstrap.md) — historical Laravel migrations omit vendor-schema columns; bootstrap PostgreSQL from the live SQLite schema, then resume normal migrations.
+- [Autoscale Laravel sessions](autoscale-laravel-sessions.md) — file-backed sessions can cause intermittent 419 login failures across instances; use the persistent database session driver.

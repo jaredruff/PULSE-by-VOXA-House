@@ -17,6 +17,10 @@ it only when bootstrapping an empty PostgreSQL database.
 
 `entrypoint-production.sh` selects PostgreSQL for the production process and
 runs `scripts/import-sqlite-to-postgres.php` before Laravel migrations.
+It also forces `SESSION_DRIVER=database` and `SESSION_CONNECTION=pgsql`.
+Autoscale instances must never use file-backed sessions: a login page and its
+POST can reach different instances, causing Laravel to return 419 when the CSRF
+session is unavailable on the second instance.
 
 The importer:
 
