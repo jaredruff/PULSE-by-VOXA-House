@@ -1,35 +1,20 @@
 #!/bin/sh
 # Production entrypoint for QuickPost.
-# Production configuration comes from the process environment. Do not depend
-# on ignored .env files because they are not included in deployment builds.
+# .env is gitignored (and .env.production is a committed template with a
+# placeholder for APP_URL), so we materialize .env here from the deployed
+# domain on every start. This also survives custom-domain / redeploy churn.
 set -e
 
-ARTIFACT_DIR=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
-cd "${ARTIFACT_DIR}/application"
+cd "$(dirname "$0")/application"
 
 DOMAIN=$(echo "$REPLIT_DOMAINS" | cut -d',' -f1)
 if [ -n "$DOMAIN" ]; then
-  export APP_URL="https://${DOMAIN}${BASE_PATH}"
+  APP_URL="https://${DOMAIN}${BASE_PATH}"
 else
-  export APP_URL="http://localhost:${PORT}${BASE_PATH}"
+  APP_URL="http://localhost:${PORT}${BASE_PATH}"
 fi
 
-export APP_NAME="${APP_NAME:-QuickPost}"
-export APP_ENV=production
-export APP_DEBUG=false
-export APP_TIMEZONE="${APP_TIMEZONE:-UTC}"
-export LOG_CHANNEL="${LOG_CHANNEL:-stack}"
-export LOG_LEVEL="${LOG_LEVEL:-error}"
-export CACHE_STORE="${CACHE_STORE:-file}"
-export QUEUE_CONNECTION="${QUEUE_CONNECTION:-sync}"
-export SESSION_DRIVER="${SESSION_DRIVER:-file}"
-export DEBUGBAR_ENABLED=false
-
-if [ -z "${APP_KEY:-}" ]; then
-    : "${SESSION_SECRET:?QuickPost startup failed: SESSION_SECRET is not set.}"
-    APP_KEY="base64:$(php -r 'echo base64_encode(hash("sha256", getenv("SESSION_SECRET"), true));')"
-    export APP_KEY
-fi
+sed "s#__APP_URL__#${APP_URL}#" .env.production > .env
 
 mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/framework/testing storage/app/public storage/app/private/public storage/logs bootstrap/cache
 
@@ -43,13 +28,7 @@ if [ -n "${DB_URL:-}" ] && [ -n "${DATABASE_URL:-}" ] && [ "${DB_URL}" != "${DAT
     exit 1
 fi
 export DB_URL="${DB_URL:-${DATABASE_URL:?QuickPost startup failed: DATABASE_URL is not set.}}"
-
-SEED_FILE=$(mktemp "${TMPDIR:-/tmp}/quickpost-seed.XXXXXX.sqlite")
-trap 'rm -f "${SEED_FILE}"' EXIT HUP INT TERM
-gzip -dc "${ARTIFACT_DIR}/database-seed.sqlite.gz" > "${SEED_FILE}"
-php ../scripts/import-sqlite-to-postgres.php "${SEED_FILE}" --migrate
-rm -f "${SEED_FILE}"
-trap - EXIT HUP INT TERM
+php ../scripts/import-sqlite-to-postgres.php database/database.sqlite --migrate
 
 cd ..
 (sh scheduler.sh &)

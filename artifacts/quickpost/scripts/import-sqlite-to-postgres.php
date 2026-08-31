@@ -13,8 +13,7 @@ declare(strict_types=1);
  * It is safe to invoke on every production start:
  *   - an advisory lock serializes concurrent starts;
  *   - a checksum marker makes completed imports a no-op;
- *   - an exact, empty schema pre-provisioned by Publish can be seeded in place;
- *   - any non-empty or structurally different unmarked target is rejected.
+ *   - a non-empty, unmarked target is rejected rather than overwritten.
  */
 
 const IMPORT_MARKER_TABLE = 'quickpost_data_imports';
@@ -223,22 +222,6 @@ function tableCheckConstraints(PDO $sqlite, string $table): array
     return array_values(array_unique(array_map('trim', $matches[1] ?? [])));
 }
 
-function sourceIdentityColumn(array $columns): ?string
-{
-    $primaryColumns = array_values(array_filter(
-        $columns,
-        fn(array $column): bool => (int) $column['pk'] > 0
-    ));
-
-    if (count($primaryColumns) !== 1
-        || !str_contains(strtoupper((string) $primaryColumns[0]['type']), 'INT')
-    ) {
-        return null;
-    }
-
-    return (string) $primaryColumns[0]['name'];
-}
-
 function createTargetTable(PDO $sqlite, PDO $postgres, string $table): array
 {
     $columns = tableColumns($sqlite, $table);
@@ -299,98 +282,6 @@ function createTargetTable(PDO $sqlite, PDO $postgres, string $table): array
     );
 
     return [$columns, $identityColumn];
-}
-
-function validateEmptyPreprovisionedTarget(
-    PDO $sqlite,
-    PDO $postgres,
-    array $sourceTables,
-    array $targetTables
-): void {
-    $expectedTables = array_merge($sourceTables, [IMPORT_MARKER_TABLE]);
-    sort($expectedTables);
-    $actualTables = $targetTables;
-    sort($actualTables);
-
-    if ($actualTables !== $expectedTables) {
-        throw new RuntimeException(
-            'PostgreSQL target schema does not exactly match the QuickPost seed; refusing to modify it.'
-        );
-    }
-
-    foreach ($sourceTables as $table) {
-        $sourceColumns = array_map(
-            fn(array $column): string => (string) $column['name'],
-            tableColumns($sqlite, $table)
-        );
-        $targetColumnsStatement = $postgres->prepare(
-            "SELECT column_name
-             FROM information_schema.columns
-             WHERE table_schema = 'public' AND table_name = ?
-             ORDER BY ordinal_position"
-        );
-        $targetColumnsStatement->execute([$table]);
-        $targetColumns = $targetColumnsStatement->fetchAll(PDO::FETCH_COLUMN);
-
-        if ($sourceColumns !== $targetColumns) {
-            throw new RuntimeException(
-                "PostgreSQL table {$table} does not match the QuickPost seed columns; refusing to modify it."
-            );
-        }
-
-        $hasRows = (bool) $postgres->query(
-            'SELECT EXISTS (SELECT 1 FROM ' . quoteIdentifier($table) . ' LIMIT 1)'
-        )->fetchColumn();
-        if ($hasRows) {
-            throw new RuntimeException(
-                "PostgreSQL table {$table} already contains data; refusing to seed an unmarked target."
-            );
-        }
-    }
-}
-
-function insertionOrder(PDO $sqlite, array $tables): array
-{
-    $knownTables = array_fill_keys($tables, true);
-    $dependencies = [];
-
-    foreach ($tables as $table) {
-        $foreignKeys = $sqlite->query(
-            'PRAGMA foreign_key_list(' . sqlitePragmaIdentifier($table) . ')'
-        )->fetchAll();
-        $dependencies[$table] = array_values(array_unique(array_filter(
-            array_map(fn(array $foreignKey): string => (string) $foreignKey['table'], $foreignKeys),
-            fn(string $dependency): bool => $dependency !== $table && isset($knownTables[$dependency])
-        )));
-    }
-
-    $ordered = [];
-    $completed = [];
-    while (count($ordered) < count($tables)) {
-        $madeProgress = false;
-        foreach ($tables as $table) {
-            if (isset($completed[$table])) {
-                continue;
-            }
-            $pendingDependencies = array_filter(
-                $dependencies[$table],
-                fn(string $dependency): bool => !isset($completed[$dependency])
-            );
-            if ($pendingDependencies) {
-                continue;
-            }
-            $ordered[] = $table;
-            $completed[$table] = true;
-            $madeProgress = true;
-        }
-        if (!$madeProgress) {
-            throw new RuntimeException(
-                'QuickPost seed contains cyclic foreign keys that cannot be inserted safely.'
-            );
-        }
-    }
-
-    return $ordered;
 }
 
 function importRows(PDO $sqlite, PDO $postgres, string $table, array $columns, bool $skipRows): int
@@ -522,20 +413,6 @@ try {
     $postgres->exec("SET client_encoding TO 'UTF8'");
     $postgres->query("SELECT pg_advisory_lock(hashtext('quickpost-sqlite-import-v1'))");
 
-    $sourceChecksum = hash_file('sha256', $sourcePath);
-    $tables = sqliteTables($sqlite);
-    $skipRowTables = [
-        'admin_password_resets',
-        'cache',
-        'cache_locks',
-        'failed_jobs',
-        'job_batches',
-        'jobs',
-        'password_reset_tokens',
-        'password_resets',
-        'sessions',
-    ];
-
     $targetTables = $postgres->query(
         "SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename"
     )->fetchAll(PDO::FETCH_COLUMN);
@@ -555,12 +432,25 @@ try {
     }
 
     $unexpectedTables = array_values(array_diff($targetTables, [IMPORT_MARKER_TABLE]));
-    $preprovisionedTarget = false;
     if ($unexpectedTables) {
-        validateEmptyPreprovisionedTarget($sqlite, $postgres, $tables, $targetTables);
-        $preprovisionedTarget = true;
-        echo "QuickPost detected an empty Publish-provisioned schema; seeding it in place.\n";
+        throw new RuntimeException(
+            'PostgreSQL target is non-empty but has no completed import marker; refusing to overwrite it.'
+        );
     }
+
+    $sourceChecksum = hash_file('sha256', $sourcePath);
+    $tables = sqliteTables($sqlite);
+    $skipRowTables = [
+        'admin_password_resets',
+        'cache',
+        'cache_locks',
+        'failed_jobs',
+        'job_batches',
+        'jobs',
+        'password_reset_tokens',
+        'password_resets',
+        'sessions',
+    ];
 
     $postgres->beginTransaction();
     $rowCounts = [];
@@ -568,19 +458,14 @@ try {
     $tableColumns = [];
 
     foreach ($tables as $table) {
-        if ($preprovisionedTarget) {
-            $columns = tableColumns($sqlite, $table);
-            $identityColumn = sourceIdentityColumn($columns);
-        } else {
-            [$columns, $identityColumn] = createTargetTable($sqlite, $postgres, $table);
-        }
+        [$columns, $identityColumn] = createTargetTable($sqlite, $postgres, $table);
         $tableColumns[$table] = $columns;
         if ($identityColumn !== null) {
             $identityColumns[$table] = $identityColumn;
         }
     }
 
-    foreach (insertionOrder($sqlite, $tables) as $table) {
+    foreach ($tables as $table) {
         $rowCounts[$table] = importRows(
             $sqlite,
             $postgres,
@@ -590,14 +475,12 @@ try {
         );
     }
 
-    if (!$preprovisionedTarget) {
-        foreach ($tables as $table) {
-            createIndexes($sqlite, $postgres, $table);
-        }
+    foreach ($tables as $table) {
+        createIndexes($sqlite, $postgres, $table);
+    }
 
-        foreach ($tables as $table) {
-            createForeignKeys($sqlite, $postgres, $table);
-        }
+    foreach ($tables as $table) {
+        createForeignKeys($sqlite, $postgres, $table);
     }
 
     foreach ($identityColumns as $table => $column) {
@@ -612,17 +495,15 @@ try {
         );
     }
 
-    if (!$preprovisionedTarget) {
-        $postgres->exec(
-            'CREATE TABLE ' . quoteIdentifier(IMPORT_MARKER_TABLE) . ' ('
-            . '"id" bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY, '
-            . '"source_checksum" varchar(64) NOT NULL UNIQUE, '
-            . '"source_path" text NOT NULL, '
-            . '"row_counts" text NOT NULL, '
-            . '"imported_at" timestamp without time zone NOT NULL DEFAULT CURRENT_TIMESTAMP'
-            . ')'
-        );
-    }
+    $postgres->exec(
+        'CREATE TABLE ' . quoteIdentifier(IMPORT_MARKER_TABLE) . ' ('
+        . '"id" bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY, '
+        . '"source_checksum" varchar(64) NOT NULL UNIQUE, '
+        . '"source_path" text NOT NULL, '
+        . '"row_counts" text NOT NULL, '
+        . '"imported_at" timestamp without time zone NOT NULL DEFAULT CURRENT_TIMESTAMP'
+        . ')'
+    );
     $marker = $postgres->prepare(
         'INSERT INTO ' . quoteIdentifier(IMPORT_MARKER_TABLE)
         . ' ("source_checksum", "source_path", "row_counts") VALUES (?, ?, ?)'
