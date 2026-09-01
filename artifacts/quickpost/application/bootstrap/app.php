@@ -31,6 +31,10 @@ return Application::configure(basePath: dirname(__DIR__))
 
                 Route::middleware(['web', 'maintenance'])->prefix('user')->group(base_path('routes/user.php'));
                 Route::middleware(['web', 'maintenance'])->group(base_path('routes/web.php'));
+                Route::middleware(['api', 'spark.integration', 'throttle:120,1'])
+                    ->prefix('integrations/spark/v1')
+                    ->name('spark.integration.')
+                    ->group(base_path('routes/spark.php'));
 
             });
         }
@@ -82,6 +86,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'demo' => \App\Http\Middleware\Demo::class,
             'registration.complete' => \App\Http\Middleware\RegistrationStep::class,
             'plan.check' => \App\Http\Middleware\PlanChecker::class,
+            'spark.integration' => \App\Http\Middleware\AuthenticateSparkIntegration::class,
         ]);
 
         $middleware->validateCsrfTokens(
@@ -90,9 +95,7 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(function () {
-            if (request()->is('api/*')) {
-                return true;
-            }
+            return request()->is('api/*') || request()->is('integrations/spark/*');
         });
         $exceptions->respond(function (Response $response) {
             $isLoginSubmission = request()->isMethod('post')

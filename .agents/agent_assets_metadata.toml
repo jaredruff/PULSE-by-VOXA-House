@@ -1,5 +1,4 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "bhnG2dnRlMwU0NItvcv9P"
@@ -72,3 +71,17 @@ id = "sDpqeqFrY9-QByAJMnTZK"
 uri = "file://artifacts/quickpost/assets/presets/default/images/industries/cta-bg.png"
 type = "image"
 title = "generated_image"
+
+[[outputs]]
+id = "7NWr5AOiFcJozd-iIQ66g"
+uri = "file://artifacts/quickpost/SPARK-INTEGRATION-API.md"
+type = "text"
+title = "PULSE → Spark Support API Contract"
+description = "Developer handoff for authentication, change-feed polling, conversation retrieval, idempotent replies, status updates, and error handling."
+logical_id = "5c2a15a9-1238-48be-bc2b-8568a1b18439"
+content_hash = "sha256:a27133aa7b630d914a6990851e4782b5018f57b9dd84a525c6d28989262833b5"
+size = 5118
+mtime_ms = 1788290394462
+storage_uri = "gcs://replit-rams-assets-picard/rams/assets/repl:4858c66e-c1a3-4381-99d6-e3ea3d4b07dd/5c2a15a9-1238-48be-bc2b-8568a1b18439/c0326d15-f242-431f-a41d-01f6ddf0372d"
+storage_version_token = "1788290581392663"
+content_type = "text/markdown"

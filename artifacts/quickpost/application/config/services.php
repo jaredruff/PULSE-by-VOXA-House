@@ -47,4 +47,9 @@ return [
         'redirect' => env('INSTAGRAM_REDIRECT_URI'),
     ],
 
+    'spark' => [
+        'integration_secret' => env('SPARK_INTEGRATION_SECRET'),
+        'reply_admin_id' => env('SPARK_REPLY_ADMIN_ID'),
+    ],
+
 ];

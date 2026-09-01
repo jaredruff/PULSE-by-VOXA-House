@@ -8,6 +8,20 @@ use Illuminate\Database\Eloquent\Model;
 
 class SupportTicket extends Model
 {
+    protected static function booted(): void
+    {
+        static::saved(function (SupportTicket $ticket) {
+            SparkTicketEvent::create(['support_ticket_id' => $ticket->id]);
+        });
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'last_reply' => 'datetime',
+        ];
+    }
+
     public function fullname(): Attribute
     {
         return new Attribute(
