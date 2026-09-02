@@ -13,3 +13,4 @@
 - [Resend sender-domain verification](resend-sender-domain-verification.md) — trust the live Resend domains API over migration comments; verification is account-specific and can drift.
 - [QuickPost PostgreSQL bootstrap](quickpost-postgres-bootstrap.md) — historical Laravel migrations omit vendor-schema columns; bootstrap PostgreSQL from the live SQLite schema, then resume normal migrations.
 - [Autoscale Laravel sessions](autoscale-laravel-sessions.md) — file-backed sessions can cause intermittent 419 login failures across instances; use the persistent database session driver.
+- [Support integration change feeds](support-integration-change-feeds.md) — use monotonic database events, not updated_at cursors, so rapid edits and replies cannot be skipped.
