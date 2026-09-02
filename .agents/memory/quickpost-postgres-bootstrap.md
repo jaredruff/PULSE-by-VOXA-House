@@ -17,3 +17,15 @@ would produce an incompatible application schema.
 PostgreSQL importer. Once that import has preserved the `migrations` table,
 apply new Laravel migrations normally. Never rerun the one-time import over a
 non-empty target.
+
+New table-creation migrations should also tolerate the table already existing
+when the migration-history row is absent.
+
+**Why:** Publishing can promote a development schema into production separately
+from Laravel's runtime migration history. A startup migration that blindly
+creates a promoted table then crashes with PostgreSQL `Duplicate table`, which
+prevents the web port from opening and makes publishing time out.
+
+**How to apply:** Guard new integration table creation with
+`Schema::hasTable()`, then use a separate forward migration for additive
+columns, backfills, and indexes.
