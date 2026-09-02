@@ -5,10 +5,12 @@ namespace App\Http\Controllers\Integration;
 use App\Constants\Status;
 use App\Http\Controllers\Controller;
 use App\Models\Admin;
+use App\Models\AdminNotification;
 use App\Models\SparkMessageLink;
 use App\Models\SparkTicketEvent;
 use App\Models\SupportMessage;
 use App\Models\SupportTicket;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -37,6 +39,12 @@ class SparkTicketController extends Controller
         Status::PRIORITY_LOW => 'low',
         Status::PRIORITY_MEDIUM => 'medium',
         Status::PRIORITY_HIGH => 'high',
+    ];
+
+    private const PRIORITY_VALUES = [
+        'low' => Status::PRIORITY_LOW,
+        'medium' => Status::PRIORITY_MEDIUM,
+        'high' => Status::PRIORITY_HIGH,
     ];
 
     public function health(): JsonResponse
@@ -103,6 +111,116 @@ class SparkTicketController extends Controller
                     : ($validated['cursor'] ?? null),
             ],
         ]);
+    }
+
+    public function store(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'external_ticket_id' => ['required', 'string', 'max:128'],
+            'external_ticket_url' => ['nullable', 'url', 'max:2048'],
+            'requester_name' => ['required', 'string', 'max:255'],
+            'requester_email' => ['required', 'email', 'max:255'],
+            'subject' => ['required', 'string', 'max:255'],
+            'priority' => ['nullable', Rule::in(['low', 'medium', 'high'])],
+            'external_message_id' => ['required', 'string', 'max:128'],
+            'message' => ['required', 'string', 'max:20000'],
+        ]);
+
+        $user = User::query()->where('email', $validated['requester_email'])->first();
+        $priority = self::PRIORITY_VALUES[$validated['priority'] ?? 'medium'];
+
+        [$supportTicket, $message, $link, $created, $messageCreated] = DB::transaction(function () use ($validated, $user, $priority) {
+            $supportTicket = SupportTicket::query()
+                ->where('spark_ticket_id', $validated['external_ticket_id'])
+                ->lockForUpdate()
+                ->first();
+
+            $created = false;
+            if (!$supportTicket) {
+                $supportTicket = new SupportTicket();
+                $supportTicket->user_id = $user?->id ?? 0;
+                $supportTicket->ticket = $this->newTicketNumber();
+                $supportTicket->name = $validated['requester_name'];
+                $supportTicket->email = $validated['requester_email'];
+                $supportTicket->subject = $validated['subject'];
+                $supportTicket->last_reply = now();
+                $supportTicket->status = Status::TICKET_OPEN;
+                $supportTicket->priority = $priority;
+                $supportTicket->spark_ticket_id = $validated['external_ticket_id'];
+                $supportTicket->spark_ticket_url = $validated['external_ticket_url'] ?? null;
+                $supportTicket->save();
+                $created = true;
+            } elseif (
+                isset($validated['external_ticket_url'])
+                && $supportTicket->spark_ticket_url !== $validated['external_ticket_url']
+            ) {
+                $supportTicket->spark_ticket_url = $validated['external_ticket_url'];
+                $supportTicket->save();
+            }
+
+            DB::table('spark_message_links')->insertOrIgnore([
+                'support_ticket_id' => $supportTicket->id,
+                'support_message_id' => null,
+                'external_message_id' => $validated['external_message_id'],
+                'sender_name' => null,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            $link = SparkMessageLink::query()
+                ->where('external_message_id', $validated['external_message_id'])
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($link->support_ticket_id !== $supportTicket->id) {
+                throw new HttpResponseException(response()->json([
+                    'error' => [
+                        'code' => 'idempotency_conflict',
+                        'message' => 'That external message ID belongs to another ticket.',
+                    ],
+                ], 409));
+            }
+
+            $messageCreated = false;
+            if ($link->support_message_id) {
+                $message = SupportMessage::query()
+                    ->with(['admin', 'attachments'])
+                    ->findOrFail($link->support_message_id);
+            } else {
+                $message = new SupportMessage();
+                $message->support_ticket_id = $supportTicket->id;
+                $message->message = $validated['message'];
+                $message->save();
+
+                $link->support_message_id = $message->id;
+                $link->save();
+                $messageCreated = true;
+            }
+
+            return [$supportTicket, $message, $link, $created, $messageCreated];
+        });
+
+        if ($created && $user) {
+            $notification = new AdminNotification();
+            $notification->user_id = $user->id;
+            $notification->title = 'New support ticket has opened';
+            $notification->click_url = urlPath('admin.ticket.view', $supportTicket->id);
+            $notification->save();
+        }
+
+        $supportTicket->loadCount('supportMessage')->load('user');
+        $message->loadMissing(['admin', 'attachments']);
+
+        return response()->json([
+            'data' => [
+                ...$this->serializeTicketSummary($supportTicket),
+                'initial_message' => $this->serializeMessage($message, $link),
+            ],
+            'meta' => [
+                'created' => $created,
+                'idempotent_replay' => !$messageCreated,
+            ],
+        ], $created ? 201 : 200);
     }
 
     public function show(string $ticket): JsonResponse
@@ -289,6 +407,15 @@ class SparkTicketController extends Controller
         return SupportTicket::query()->findOrFail($ticket);
     }
 
+    private function newTicketNumber(): int
+    {
+        do {
+            $number = random_int(100000, 999999);
+        } while (SupportTicket::query()->where('ticket', $number)->exists());
+
+        return $number;
+    }
+
     private function replyAdmin(): ?Admin
     {
         $configuredAdminId = config('services.spark.reply_admin_id');
@@ -336,6 +463,8 @@ class SparkTicketController extends Controller
             'subject' => $ticket->subject,
             'status' => self::STATUS_NAMES[$ticket->status] ?? 'unknown',
             'priority' => self::PRIORITY_NAMES[$ticket->priority] ?? 'unknown',
+            'spark_ticket_id' => $ticket->spark_ticket_id,
+            'spark_ticket_url' => $ticket->spark_ticket_url,
             'message_count' => isset($ticket->support_message_count)
                 ? (int) $ticket->support_message_count
                 : $ticket->supportMessage()->count(),
@@ -353,7 +482,7 @@ class SparkTicketController extends Controller
             'id' => (string) $message->id,
             'external_message_id' => $link?->external_message_id,
             'sender' => [
-                'type' => $link ? 'spark_admin' : ($isAdmin ? 'pulse_admin' : 'requester'),
+                'type' => $link && $isAdmin ? 'spark_admin' : ($isAdmin ? 'pulse_admin' : 'requester'),
                 'name' => $link?->sender_name
                     ?? ($isAdmin ? $message->admin?->name : $message->ticket?->name),
             ],

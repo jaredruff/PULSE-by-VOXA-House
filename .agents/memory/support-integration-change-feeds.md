@@ -17,3 +17,15 @@ reliable ticket timestamp transition.
 message, or attachment mutation. Consumers persist the last event cursor,
 refetch the referenced complete thread, and upsert by the stable internal
 ticket ID.
+
+Spark's public support form is the ticket-entry point. After Spark creates a
+ticket, its backend must import it into PULSE through the authenticated API and
+PULSE associates it with an existing user by exact email match.
+
+**Why:** A static external support link cannot create a PULSE dashboard record
+by itself. Users still need the imported thread in PULSE so they can reply and
+track status without using the Spark admin interface.
+
+**How to apply:** Keep the shared secret server-side, make Spark's creation
+callback idempotent with stable external ticket/message IDs, and preserve the
+email-matching requirement in integration changes.

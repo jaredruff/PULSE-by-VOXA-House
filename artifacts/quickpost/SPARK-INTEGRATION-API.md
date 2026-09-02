@@ -2,10 +2,11 @@
 
 ## Purpose
 
-This API lets the Spark Admin Feedback Portal read PULSE support tickets and
-their complete message threads, post admin replies back into PULSE, and update
-ticket status. PULSE remains the system of record for the user-facing
-conversation, so replies posted by Spark appear in the existing PULSE dashboard.
+This API lets the Spark Admin Feedback Portal create a matching PULSE support
+ticket after a user submits through Spark, read complete message threads, post
+admin replies back into PULSE, and update ticket status. PULSE remains the
+system of record for the user-facing conversation after import, so replies
+posted by Spark appear in the existing PULSE dashboard.
 
 ## Base URL
 
@@ -33,17 +34,21 @@ request logs.
 
 ## Recommended synchronization flow
 
-1. Spark calls `GET /tickets` and stores `meta.next_cursor`.
-2. Spark repeats the request with `?cursor=<next_cursor>` until `has_more` is
+1. After Spark creates a ticket from its support form, Spark calls
+   `POST /tickets` once with its ticket ID, requester email, and initial message.
+2. PULSE matches the requester to an existing PULSE user by email and returns
+   the stable PULSE `ticket.id` that Spark must store.
+3. Spark calls `GET /tickets` and stores `meta.next_cursor`.
+4. Spark repeats the request with `?cursor=<next_cursor>` until `has_more` is
    false.
-3. Spark periodically calls the endpoint again with its last cursor. A
+5. Spark periodically calls the endpoint again with its last cursor. A
    nonempty final page still returns a cursor; an empty page echoes the supplied
    cursor.
-4. When a Spark agent replies, Spark calls
+6. When a Spark agent replies, Spark calls
    `POST /tickets/{ticket_id}/replies` with a stable, unique Spark message ID.
-5. PULSE stores the reply in the same thread the requester sees and marks the
+7. PULSE stores the reply in the same thread the requester sees and marks the
    ticket `answered`.
-6. Ticket, message, and attachment changes append a monotonic change event, so
+8. Ticket, message, and attachment changes append a monotonic change event, so
    the conversation appears in Spark's next incremental poll even when several
    changes happen within the same second.
 
@@ -69,6 +74,36 @@ Response:
   }
 }
 ```
+
+### Import a newly created Spark ticket
+
+Spark must call this immediately after its support form successfully creates a
+ticket:
+
+```http
+POST /tickets
+Content-Type: application/json
+
+{
+  "external_ticket_id": "spark-ticket-84321",
+  "external_ticket_url": "https://spark.bdrt.net/tickets/84321",
+  "requester_name": "Demo Customer",
+  "requester_email": "customer@example.com",
+  "subject": "Scheduled post did not publish",
+  "priority": "medium",
+  "external_message_id": "spark-message-1001",
+  "message": "My scheduled post is still pending."
+}
+```
+
+- `external_ticket_id` and `external_message_id` are required stable Spark IDs.
+- `external_ticket_url` is optional.
+- `priority` is optional: `low`, `medium`, or `high`; default is `medium`.
+- PULSE matches `requester_email` to the user's PULSE account. When it matches,
+  the ticket appears in that user's `/ticket` dashboard.
+- First creation returns `201`. Retrying the same IDs returns `200` without
+  creating a duplicate ticket or message.
+- Spark must save the returned PULSE `data.id` and use it for reply/status URLs.
 
 ### List changed tickets
 
@@ -162,6 +197,7 @@ Laravel validation errors use:
     ]
   }
 }
+```
 
 Relevant HTTP statuses:
 
@@ -178,5 +214,8 @@ Relevant HTTP statuses:
   v1.
 - Spark uses polling for changes. A webhook can be added after the Spark team
   provides an authenticated callback URL and delivery contract.
-- Ticket creation remains in the existing PULSE support-ticket UI. Spark reads
-  and replies to those tickets through this API.
+- The PULSE “Ask Your Support” button opens Spark's support form. Spark must call
+  `POST /tickets` after creation; a static link alone cannot create a PULSE
+  record.
+- Requester email must match the PULSE account email for the ticket to appear in
+  that user's dashboard.

@@ -13,7 +13,9 @@
     <div class="dashboard__header__widgets">
         <a
             class="dashboard-support-link"
-            href="{{ route('ticket.open') }}"
+            href="https://spark.bdrt.net/client-support/11f2fff5-4f4a-43c0-aa0b-0ebbfa1fe9a4"
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="Ask Your Support for help with the Pulse by VOXA House website"
         ><i class="fa-solid fa-life-ring" aria-hidden="true"></i><span>Ask Your Support</span></a>
         <a href="{{ route('home') }}" class="ds__home"><i class="fa-solid fa-house"></i></a>
