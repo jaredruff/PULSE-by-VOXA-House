@@ -609,7 +609,7 @@ function activePlan()
         $plan->ai_assistant_status         = Status::NO;
         $plan->generated_content_count = 0;
         $plan->schedule_status      = Status::NO;
-        $plan->platform_access      = [Platform::where('status', Status::ENABLE)->pluck('id')->toArray()];
+        $plan->platform_access      = json_encode(Platform::where('status', Status::ENABLE)->pluck('id')->map(fn ($id) => (string) $id)->values()->toArray());
     } else {
         $plan = null;
     }

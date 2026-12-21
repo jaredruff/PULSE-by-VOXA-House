@@ -144,7 +144,6 @@ class PostController extends Controller
         $platformIds = json_decode($plan->platform_access, true) ?? [];
 
 
-        $platformIds = json_decode(auth()->user()->plan->platform_access, true) ?? [];
         $accounts = SocialAccount::active()->with('platform')
             ->whereHas('platform', function ($query) use ($platformIds) {
                 $query->where('status', Status::ENABLE)

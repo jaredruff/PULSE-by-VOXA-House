@@ -23,6 +23,10 @@ class AnalyticController extends Controller
         } else {
             $account = SocialAccount::active()->where('user_id', $user->id)->first();
         }
+        if (!$account) {
+            $notify[] = ["info", "Connect a social account to see analytics"];
+            return to_route("user.social.account.index")->withNotify($notify);
+        }
         $pageTitle = $account->platform->name . ' Analytics';
 
         switch ($account->platform_id ?? null) {
