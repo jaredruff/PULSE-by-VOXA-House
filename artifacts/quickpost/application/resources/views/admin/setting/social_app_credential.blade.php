@@ -45,7 +45,7 @@
                                                         <button type="button" data-type="{{ $key }}" class="btn btn-sm helpBtn" title="@lang('Help')">
                                                             <i class="fa-solid fa-question"></i>
                                                         </button>
-                                                        <button class="btn btn-sm editBtn" data-client_id="{{ $credential->client_id }}" data-client_secret="{{ $credential->client_secret }}" @if($key == 'youtube') data-api_key="{{ $credential->api_key }}" @endif data-key="{{ $key }}" data-action="{{ route('admin.setting.social_app.credentials.update', $key) }}" data-callbackurl="{{ route('user.social.account.connect.callback', $key) }}" title="@lang('Configure')">
+                                                        <button class="btn btn-sm editBtn" data-client_id="{{ $credential->client_id }}" data-client_secret="{{ $credential->client_secret }}" @if($key == 'youtube') data-api_key="{{ $credential->api_key }}" @endif data-key="{{ $key }}" data-action="{{ route('admin.setting.social_app.credentials.update', $key) }}" data-callbackurl="{{ route('user.social.account.connect.callback', $key == 'linkedin' ? 'linkedin-openid' : $key) }}" title="@lang('Configure')">
                                                             <i class="fa-solid fa-gears"></i>
                                                         </button>
 

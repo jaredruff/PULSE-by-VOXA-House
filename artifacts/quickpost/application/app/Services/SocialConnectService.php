@@ -23,7 +23,8 @@ class SocialConnectService
 
     public function __construct(string $provider)
     {
-        $this->provider = $provider;
+        // LinkedIn uses the OpenID Connect driver; accept both names so connect, reconnect and callback agree.
+        $this->provider = $provider === 'linkedin' ? 'linkedin-openid' : $provider;
         $this->configureProvider();
     }
 
@@ -39,7 +40,7 @@ class SocialConnectService
             'facebook' => Socialite::driver('facebook')->scopes($scopes)->redirect(),
             'instagram' => Socialite::driver('facebook')
                         ->scopes([
-                            'instagram_basic',
+                            'instagram_basic', 'instagram_content_publish',
                             'pages_show_list',
                             'business_management',
                             'instagram_manage_messages',
@@ -47,7 +48,7 @@ class SocialConnectService
                             'pages_read_user_content'
                         ])
                         ->redirect(),
-            'linkedin' => Socialite::driver('linkedin-openid')->scopes(['openid','profile','email','w_member_social'])->redirect(),
+            'linkedin', 'linkedin-openid' => Socialite::driver('linkedin-openid')->scopes(['openid','profile','email','w_member_social'])->redirect(),
             'youtube' => Socialite::driver('google')->scopes([
                 'openid',
                 'https://www.googleapis.com/auth/userinfo.email',
@@ -132,12 +133,12 @@ class SocialConnectService
                 'pages_read_user_content','public_profile'
             ],
             'instagram' => [
-                'instagram_basic', 'pages_show_list', 'business_management',
+                'instagram_basic', 'instagram_content_publish', 'pages_show_list', 'business_management',
                 'instagram_manage_messages', 'pages_read_engagement',
                 'pages_read_user_content'
             ],
             'linkedin-openid' => ['openid','profile','email','w_member_social','r_events','rw_events'],
-            'twitter' => ['tweet.read','tweet.write','users.read','offline.access','+media.write'],
+            'twitter' => ['tweet.read','tweet.write','users.read','offline.access','media.write'],
             'youtube' => [
                 'openid',
                 'https://www.googleapis.com/auth/userinfo.email',
