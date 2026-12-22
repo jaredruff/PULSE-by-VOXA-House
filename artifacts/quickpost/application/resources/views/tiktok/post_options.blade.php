@@ -99,9 +99,9 @@
                 var yourBrand = $('#ttYourBrand').is(':checked');
                 var branded = $('#ttBranded').is(':checked');
                 $('#ttDiscloseBox').toggleClass('d-none', !on);
-                $('#ttPrivacy option[value="SELF_ONLY"]').prop('disabled', on && branded);
-                if (on && branded && $('#ttPrivacy').val() === 'SELF_ONLY') {
-                    $('#ttPrivacy').prop('selectedIndex', 0);
+                $('select[name="tiktok[privacy_level]"] option[value="SELF_ONLY"]').prop('disabled', on && branded);
+                if (on && branded && $('select[name="tiktok[privacy_level]"]').val() === 'SELF_ONLY') {
+                    $('select[name="tiktok[privacy_level]"]').prop('selectedIndex', 0);
                 }
                 $('#ttPrivateHint').toggleClass('d-none', !(on && branded));
                 var note = '';
@@ -135,7 +135,7 @@
                 blocked = errs.join(' ');
                 $('#ttError').toggleClass('d-none', !blocked).text(blocked);
 
-                var $sel = $('#ttPrivacy'), prev = $sel.val();
+                var $sel = $('select[name="tiktok[privacy_level]"]'), prev = $sel.val();
                 $sel.find('option').not(':first').remove();
                 (opts || []).forEach(function(o) {
                     $sel.append($('<option>').val(o.value).text(o.label));
@@ -179,7 +179,7 @@
             function problem() {
                 if (!selectedTiktok().length) return '';
                 if (blocked) return blocked;
-                if (!$('#ttPrivacy').val()) return 'Choose who can view this TikTok video.';
+                if (!$('select[name="tiktok[privacy_level]"]').val()) return 'Choose who can view this TikTok video.';
                 if ($('#ttDisclose').is(':checked') && !$('#ttYourBrand').is(':checked') && !$('#ttBranded').is(':checked')) {
                     return 'You need to indicate if your content promotes yourself, a third party, or both.';
                 }
