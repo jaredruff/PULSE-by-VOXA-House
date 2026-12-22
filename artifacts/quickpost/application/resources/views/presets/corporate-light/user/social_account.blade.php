@@ -94,6 +94,7 @@
                                         </div>
                                         <div class="table__plt">
                                             <h4>{{ $data->profile_name }}</h4>
+@if ($data->platform_id == 5 && $data->id)<a href="{{ route('user.tiktok.profile', $data->id) }}" class="small d-inline-block mb-1"><i class="fa-brands fa-tiktok"></i> @lang('View TikTok profile & videos')</a>@endif
                                             <p>{{ $data?->platform?->name ?? '' }}</p>
                                         </div>
                                     </div>

@@ -146,6 +146,9 @@
                         </div>
 
 
+                        @include('tiktok.post_options')
+
+
                         <div class="col-lg-12 text-end">
                             <div class="template__form d-flex align-items-center justify-content-end gap-2 flex-wrap">
                                 <button type="submit" class="btn btn--base submit-btn" data-type="post_now"><i class="fa-solid fa-paper-plane"></i> @lang('Post Now')</button>

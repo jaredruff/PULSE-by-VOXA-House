@@ -136,6 +136,10 @@ Route::middleware('auth')->name('user.')->group(function () {
             });
 
             // Social Account Post
+            Route::controller('TiktokController')->name('tiktok.')->prefix('tiktok')->group(function(){
+                Route::get('profile/{id}', 'profile')->name('profile');
+                Route::get('creator-info/{id}', 'creatorInfo')->name('creator.info');
+            });
             Route::controller('SocialAccountController')->name('social.account.')->prefix('social-account')->group(function(){
                 Route::get('/', 'index')->name('index');
                    Route::middleware('plan.check')->group(function () {

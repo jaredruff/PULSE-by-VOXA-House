@@ -93,15 +93,19 @@ class Tiktok
     protected function uploadVideo(string $videoPath, string $accessToken, ?string $description = null)
     {
         $fileSize = file_exists($videoPath) ? filesize($videoPath) : 0;
+        // TikTok requires a creator info check before every post; options come from the post form.
+        $opts = TiktokApi::postOptions($accessToken);
 
         $response = Http::withToken($accessToken)
             ->post('https://open.tiktokapis.com/v2/post/publish/video/init/', [
                 'post_info' => [
                     'title' => $description ?? 'My TikTok Video',
-                    'privacy_level' => 'SELF_ONLY',
-                    'disable_duet' => false,
-                    'disable_comment' => false,
-                    'disable_stitch' => false,
+                    'privacy_level' => $opts['privacy_level'],
+                    'disable_duet' => $opts['disable_duet'],
+                    'disable_comment' => $opts['disable_comment'],
+                    'disable_stitch' => $opts['disable_stitch'],
+                    'brand_content_toggle' => $opts['brand_content_toggle'],
+                    'brand_organic_toggle' => $opts['brand_organic_toggle'],
                 ],
                 'source_info' => [
                     'source' => 'PULL_FROM_URL',
@@ -167,8 +171,9 @@ class Tiktok
     {
         $credentials = gs()->social_app_credential->tiktok;
 
-        $response = Http::asForm()->post('https://open-api.tiktok.com/oauth/refresh_token/', [
+        $response = Http::asForm()->post('https://open.tiktokapis.com/v2/oauth/token/', [
             'client_key' => $credentials->client_id,
+            'client_secret' => $credentials->client_secret,
             'grant_type' => 'refresh_token',
             'refresh_token' => $account->refresh_token,
         ]);
