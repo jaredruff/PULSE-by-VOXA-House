@@ -35,7 +35,7 @@ class SocialConnectService
 
         return match ($this->provider) {
             'tiktok' => Socialite::driver('tiktok')->scopes(['user.info.basic','user.info.profile','user.info.stats','video.list','video.publish','video.upload'])->redirect(),
-            'twitter' => Socialite::driver('twitter-oauth-2')->scopes(['tweet.read', 'users.read', 'tweet.write', 'offline.access', 'media.upload'])->redirect(),
+            'twitter' => Socialite::driver('twitter-oauth-2')->scopes(['tweet.read', 'users.read', 'tweet.write', 'offline.access', 'media.write'])->redirect(),
             'facebook' => Socialite::driver('facebook')->scopes($scopes)->redirect(),
             'instagram' => Socialite::driver('facebook')
                         ->scopes([
