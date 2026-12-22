@@ -43,7 +43,8 @@ class SocialAccountController extends Controller
         }
 
 
-        if(!checkPlanPlatform($provider)){
+        // Reconnect buttons send 'linkedin-openid'; plans list the platform as 'linkedin'.
+        if(!checkPlanPlatform($provider === 'linkedin-openid' ? 'linkedin' : $provider)){
             $notify[] = ['error', 'Your subscripton plan does not support this platform. You need to upgrade your plan.'];
             return to_route('user.social.account.index')->withNotify($notify);
         }
