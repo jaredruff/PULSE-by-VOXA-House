@@ -160,100 +160,82 @@ class Twitter
 
     private function uploadImage($filePath, $bearerToken)
     {
-        $url = "https://upload.x.com/1.1/media/upload.json";
-
+        // X API v2 one-shot media upload (OAuth2 user token with the media.write scope).
+        // The old upload.x.com/1.1 endpoint does not accept OAuth2 user tokens.
+        $ext = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
+        $category = $ext === 'gif' ? 'tweet_gif' : 'tweet_image';
         $response = Http::withToken($bearerToken)
-            ->attach('media', fopen($filePath, 'r'))
-            ->post($url);
+            ->timeout(120)
+            ->attach('media', fopen($filePath, 'r'), basename($filePath))
+            ->post('https://api.x.com/2/media/upload', ['media_category' => $category]);
 
         if ($response->failed()) {
             throw new \Exception("Image upload failed: " . $response->body());
         }
-
-        $data = $response->json();
-        if (!isset($data['media_id_string'])) {
-            throw new \Exception("Image upload missing media_id: " . $response->body());
+        $mediaId = $response->json('data.id');
+        if (!$mediaId) {
+            throw new \Exception("Image upload missing media id: " . $response->body());
         }
-
-        return $data['media_id_string'];
+        return (string) $mediaId;
     }
 
     private function uploadVideo($filePath, $bearerToken)
     {
-        $url = "https://upload.x.com/1.1/media/upload.json";
-
-        // INIT
-        $init = [
-            'command' => 'INIT',
-            'media_type' => 'video/mp4',
-            'total_bytes' => filesize($filePath),
-            'media_category' => 'tweet_video'
-        ];
-
-        $initResp = Http::withToken($bearerToken)
-            ->asForm()
-            ->post($url, $init);
-
-        if ($initResp->failed()) {
-            throw new \Exception("Video INIT failed: " . $initResp->body());
+        // X API v2 chunked upload: initialize -> append (4 MB chunks) -> finalize -> poll status.
+        $base = 'https://api.x.com/2/media/upload';
+        $init = Http::withToken($bearerToken)
+            ->timeout(60)
+            ->asJson()
+            ->post($base . '/initialize', [
+                'media_type' => 'video/mp4',
+                'total_bytes' => filesize($filePath),
+                'media_category' => 'tweet_video',
+            ]);
+        $mediaId = $init->json('data.id');
+        if ($init->failed() || !$mediaId) {
+            throw new \Exception("Video upload initialize failed: " . $init->body());
         }
 
-        $mediaId = $initResp->json('media_id_string');
-
-        // APPEND chunks
-        $chunkSize = 5 * 1024 * 1024;
         $handle = fopen($filePath, 'rb');
         $segmentIndex = 0;
-
-        while (!feof($handle)) {
-            $chunk = fread($handle, $chunkSize);
-            $tmpFile = tempnam(sys_get_temp_dir(), 'tw_chunk_');
-            file_put_contents($tmpFile, $chunk);
-
-            $appendParams = [
-                'command' => 'APPEND',
-                'media_id' => $mediaId,
-                'segment_index' => $segmentIndex
-            ];
-
-            $resp = \Illuminate\Support\Facades\Http::withToken($bearerToken)
-                ->attach('media', fopen($tmpFile, 'r'))
-                ->post($url, $appendParams);
-
-            if ($resp->failed()) {
-                throw new \Exception("Video APPEND failed: " . $resp->body());
+        try {
+            while (!feof($handle)) {
+                $chunk = fread($handle, 4 * 1024 * 1024);
+                if ($chunk === false || $chunk === '') {
+                    break;
+                }
+                $resp = Http::withToken($bearerToken)
+                    ->timeout(120)
+                    ->attach('media', $chunk, 'chunk' . $segmentIndex . '.mp4')
+                    ->post($base . '/' . $mediaId . '/append', ['segment_index' => $segmentIndex]);
+                if ($resp->failed()) {
+                    throw new \Exception("Video upload append {$segmentIndex} failed: " . $resp->body());
+                }
+                $segmentIndex++;
             }
-
-            unlink($tmpFile);
-            $segmentIndex++;
+        } finally {
+            fclose($handle);
         }
 
-        fclose($handle);
-
-        // FINALIZE
-        $final = ['command' => 'FINALIZE', 'media_id' => $mediaId];
-        $finalResp = Http::withToken($bearerToken)
-            ->asForm()
-            ->post($url, $final);
-
-        if ($finalResp->failed()) {
-            throw new \Exception("Video FINALIZE failed: " . $finalResp->body());
+        $final = Http::withToken($bearerToken)->timeout(60)->post($base . '/' . $mediaId . '/finalize');
+        if ($final->failed()) {
+            throw new \Exception("Video upload finalize failed: " . $final->body());
         }
 
-        // Poll until processing finishes
-        $processing = $finalResp->json('processing_info');
-        $attempts = 0;
-
-        while ($processing && in_array($processing['state'], ['pending', 'in_progress']) && $attempts < 20) {
-            sleep($processing['check_after_secs'] ?? 5);
-            $statusResp = Http::withToken($bearerToken)
-                ->get($url, ['command' => 'STATUS', 'media_id' => $mediaId]);
-
-            $processing = $statusResp->json('processing_info');
-            $attempts++;
+        $info = $final->json('data.processing_info');
+        $tries = 0;
+        while (is_array($info) && in_array($info['state'] ?? '', ['pending', 'in_progress'], true) && $tries < 40) {
+            sleep(max(1, min(10, (int) ($info['check_after_secs'] ?? 3))));
+            $status = Http::withToken($bearerToken)
+                ->timeout(30)
+                ->get($base, ['command' => 'STATUS', 'media_id' => $mediaId]);
+            $info = $status->json('data.processing_info');
+            $tries++;
         }
-
-        return $mediaId;
+        if (is_array($info) && ($info['state'] ?? '') === 'failed') {
+            throw new \Exception("Video processing failed: " . json_encode($info));
+        }
+        return (string) $mediaId;
     }
 
     private function postTweet($status, $mediaIds = [], $bearerToken)
