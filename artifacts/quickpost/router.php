@@ -28,6 +28,26 @@ if ($uri === '' || $uri === false) {
     $uri = '/';
 }
 
+// Security guard: never serve app internals straight from disk.
+// Blocks /application/ (.env with APP_KEY, logs, SQLite DB, vendor code),
+// /scripts, /docs, dotfiles, path traversal, backups/config/data files outside
+// /assets and /public, and any PHP file other than the root entry files.
+$guardUri = strtolower(preg_replace('#/+#', '/', str_replace('\\', '/', $uri)));
+$guardIsPublicAsset = (bool) preg_match('#^/(assets|public)/#', $guardUri);
+if (
+    strpos($guardUri, '..') !== false
+    || strpos($guardUri, "\0") !== false
+    || preg_match('#^/(application|scripts|docs|node_modules|vendor)(/|$)#', $guardUri)
+    || (preg_match('#/\.#', $guardUri) && strpos($guardUri, '/.well-known/') !== 0)
+    || (!$guardIsPublicAsset && preg_match('#\.(env|log|sqlite3?|db|sh|md|ini|toml|lock|sql|bak|old|orig|swp|zip|tar|gz|tgz|yml|yaml|dist)$#', $guardUri))
+    || (preg_match('#\.(php\d?|phtml|phar)$#', $guardUri) && !in_array($guardUri, ['/index.php', '/pulse-preview.php'], true))
+) {
+    http_response_code(404);
+    header('Content-Type: text/plain');
+    echo 'Not Found';
+    return true;
+}
+
 // Serve existing static files directly (mirrors "RewriteCond %{REQUEST_FILENAME} !-f").
 // We can't just `return false` here: PHP's built-in server would re-resolve the
 // *original* (unstripped) REQUEST_URI against the docroot, not our rewritten $uri.
