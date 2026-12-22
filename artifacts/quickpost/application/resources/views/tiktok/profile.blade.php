@@ -6,9 +6,17 @@
             <a href="{{ route('user.social.account.index') }}" class="btn btn--base btn-sm">@lang('Back to social accounts')</a>
         </div>
 
+        @if ($reconnect)
+            <div class="col-12">
+                <div class="alert alert-warning mb-0 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <span>@lang('This TikTok account needs to be reconnected.')</span>
+                    <a href="{{ route('user.social.account.connect', 'tiktok') }}" class="btn btn--base btn-sm"><i class="fa-solid fa-rotate-right me-1"></i>@lang('Reconnect')</a>
+                </div>
+            </div>
+        @else
         @if (!$profile['ok'])
             <div class="col-12">
-                <div class="alert alert-warning mb-0">{{ $profile['message'] ?: __('Could not load this TikTok profile.') }}</div>
+                <div class="alert alert-warning mb-0">@lang('TikTok could not load this profile right now. Please try again later.')</div>
             </div>
         @else
             @php $u = $profile['data']; @endphp
@@ -45,7 +53,7 @@
         <div class="col-12">
             <h6 class="mb-3">@lang('Videos')</h6>
             @if (!$videos['ok'])
-                <div class="alert alert-warning mb-0">{{ $videos['message'] ?: __('Could not load the videos.') }}</div>
+                <div class="alert alert-warning mb-0">@lang('TikTok could not load the videos right now. Please try again later.')</div>
             @elseif (empty($videos['data']['videos']))
                 <p class="text-muted mb-0">@lang('No videos yet.')</p>
             @else
@@ -76,5 +84,6 @@
                 @endif
             @endif
         </div>
+        @endif
     </div>
 @endsection

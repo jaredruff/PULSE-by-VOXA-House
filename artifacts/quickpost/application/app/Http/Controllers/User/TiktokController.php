@@ -21,11 +21,14 @@ class TiktokController extends Controller
     {
         $account = $this->account($id);
         $token   = TiktokApi::token($account);
-        $none    = ['ok' => false, 'message' => 'This TikTok account needs to be reconnected.', 'data' => []];
+        $none    = ['ok' => false, 'code' => 'no_token', 'message' => '', 'data' => []];
         $profile = $token ? TiktokApi::userInfo($token) : $none;
         $videos  = $token ? TiktokApi::videoList($token, $request->query('cursor')) : $none;
+        // Expired or revoked access shows one plain "reconnect" message instead of TikTok's raw error.
+        $authErrors = ['no_token', 'access_token_invalid', 'invalid_token', 'token_expired', 'http_401', 'scope_not_authorized', 'scope_permission_missed'];
+        $reconnect  = in_array($profile['code'] ?? '', $authErrors, true) || in_array($videos['code'] ?? '', $authErrors, true);
         $pageTitle = 'TikTok Profile';
-        return view('tiktok.profile', compact('pageTitle', 'account', 'profile', 'videos'));
+        return view('tiktok.profile', compact('pageTitle', 'account', 'profile', 'videos', 'reconnect'));
     }
 
     /** Creator info for the TikTok post settings on the post form (no secrets returned). */

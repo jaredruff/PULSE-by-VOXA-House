@@ -40,7 +40,7 @@ if (
     || preg_match('#^/(application|scripts|docs|node_modules|vendor)(/|$)#', $guardUri)
     || (preg_match('#/\.#', $guardUri) && strpos($guardUri, '/.well-known/') !== 0)
     || (!$guardIsPublicAsset && preg_match('#\.(env|log|sqlite3?|db|sh|md|ini|toml|lock|sql|bak|old|orig|swp|zip|tar|gz|tgz|yml|yaml|dist)$#', $guardUri))
-    || (preg_match('#\.(php\d?|phtml|phar)$#', $guardUri) && !in_array($guardUri, ['/index.php', '/pulse-preview.php'], true))
+    || (preg_match('#\.(php\d?|phtml|phar)$#', $guardUri) && !in_array($guardUri, ['/index.php', '/pulse-preview.php'], true) && !preg_match('#^/assets/presets/[a-z0-9_-]+/css/color\.php$#', $guardUri))
 ) {
     http_response_code(404);
     header('Content-Type: text/plain');
