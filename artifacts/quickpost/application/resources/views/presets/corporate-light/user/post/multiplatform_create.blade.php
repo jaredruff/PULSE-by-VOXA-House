@@ -26,6 +26,9 @@
                     <div class="row g-4">
                         <div class="col-lg-12">
                             <div class="template__radio">
+                                @if ($accounts->isEmpty())
+                                <div class="alert alert-warning w-100 d-flex flex-wrap align-items-center justify-content-between gap-2" role="alert"><span>@lang('Connect or reconnect a social account first. None of your accounts are connected right now.')</span><a class="btn btn--sm btn--base" href="{{ route('user.social.account.index') }}">@lang('Go to Social Accounts')</a></div>
+                                @endif
                                 @foreach ($accounts as $key => $account)
                                     <div class="form-check">
                                         <input class="form-check-input account-switch d-none" type="checkbox" name="account_id[]" value="{{ $account->id }}" id="account-{{ $account->name . '-' . $key }}" data-platform-id = "{{ $account->platform?->id ?? '' }}" data-platform-name="{{ $account->platform?->name }}" data-account="{{ $account }}">
@@ -57,7 +60,7 @@
                                     </small>
                                 </label>
 
-                                <input type="text" id="post_title" name="title" class="form-control post-title" placeholder="@lang('Enter a concise title')..." aria-describedby="titleHelpBlock" required>
+                                <input type="text" id="post_title" name="title" class="form-control post-title" placeholder="@lang('Enter a concise title')..." aria-describedby="titleHelpBlock">
 
                                 <div id="titleHelpBlock" class="form-text text--info">
                                     @lang('This title is for your reference only and won’t appear in the published post.')

@@ -316,6 +316,9 @@ class PostController extends Controller
             'media.*'               => ['required', new FileTypeValidate(['jpeg', 'jpg', 'png', 'mp4', 'mkv'])],
             'account_id'   => 'required|array',
             'account_id.*' => 'required|exists:social_accounts,id',
+        ], [
+            'account_id.required' => 'Connect or reconnect a social account first, then choose at least one account to post to.',
+            'schedule_datetime.required_if' => 'Please pick a date and time for the scheduled post.',
         ]);
 
 
@@ -833,6 +836,9 @@ class PostController extends Controller
             'post_content'               => 'required|string',
             'schedule_datetime'         => 'required_if:submit_type,schedule',
             'media.*'               => ['required', new FileTypeValidate(['jpeg', 'jpg', 'png', 'mp4', 'mkv'])],
+        ], [
+            'account_id.required' => 'Connect or reconnect a social account first, then choose at least one account to post to.',
+            'schedule_datetime.required_if' => 'Please pick a date and time for the scheduled post.',
         ]);
 
         if ($validation->fails()) {
